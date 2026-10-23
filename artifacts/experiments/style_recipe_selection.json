@@ -1,0 +1,61 @@
+{
+  "version": "style-research-selection-2026-10-23",
+  "status": "development_recipe_selection_not_production_default",
+  "input": "encoded native sRGB8 fixed RAW development or decoded photo under existing color contract",
+  "composition": "source -> explicit technical base -> selected look -> encoded RGB style strength blend",
+  "palettes": [
+    {
+      "id": "warm_portrait",
+      "asset": "kodak_portra_400",
+      "strength": 0.7,
+      "file_sha256": "1e55696363f4bb45222616e000e9e099a538fbb116605eea7b75852200d6d3f0",
+      "meaning": "暖人像候选；强黄光/已亮花瓣有代价"
+    },
+    {
+      "id": "soft_daily",
+      "asset": "fuji_400h",
+      "strength": 0.7,
+      "file_sha256": "089608a7a4b68c0ddaf2ec6bd4a5ff07726ef3d5ba5981ed39a485acea0503e1",
+      "meaning": "柔和日常候选；可能进一步偏暖"
+    },
+    {
+      "id": "cool_cinema",
+      "implementation": "existing src.film_style teal_orange",
+      "strength": 0.7,
+      "meaning": "冷调电影候选；肤色/暗部青化风险"
+    }
+  ],
+  "technical_choices": {
+    "original": "no tone adjustment",
+    "gentle_manual": "technical-base-v1.0.1 balanced; gain bound1.4 before rounding",
+    "mood_manual": "technical-base-v1.0.1 mood .30; not auto recognition",
+    "scene_auto": "same v1.0.1 with frozen source-only two-view evidence; hint only, not auto quality acceptance",
+    "strong_manual": "technical-manual-v1.0.0 explicit endpoint; gain bound2.0 before rounding, manual only"
+  },
+  "production_default_changed": false,
+  "not_implemented": [
+    "new WB algorithm / explicit manual color-control candidate",
+    "face masks/regional relighting",
+    "denoising/sharpening/detail generation",
+    "new heldout or human-preference acceptance"
+  ],
+  "evidence": [
+    "style_lut_comparison_v3_raw",
+    "style_recipe_v1",
+    "style_recipe_v2_scene",
+    "style_recipe_v3_manual",
+    "style_recipe_v4_wb"
+  ],
+  "decision_zh": "改良，不重来；保留三种候选风格和独立明暗控制。现有WB实图未通过收益检查，不接自动出片。下一设计改为显式手动校色；混光与主体分区另行验证，继续堆LUT不能替代底图修复。",
+  "white_balance_decision": {
+    "experiment": "style_recipe_v4_wb",
+    "status": "existing_WB_tested_rejected_for_automatic_chaining",
+    "native_output_count": 16,
+    "source_count": 8,
+    "exact_identity_count": 7,
+    "changed_source": "raw-a0903",
+    "finding_zh": "强黄和混光仍未改善，唯一改色的冷雾气氛减弱。数值审计通过不等于视觉收益。",
+    "next_design": "explicit manual display-sRGB cool/warm and green/magenta controls; neutral region chosen by person; not implemented",
+    "browser_limitation": "initial controls/native/crop pass; final revised-gallery reload/screenshot blocked by internal error-page URL policy"
+  }
+}

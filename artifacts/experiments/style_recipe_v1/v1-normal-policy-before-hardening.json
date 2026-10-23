@@ -1,0 +1,5534 @@
+[
+  {
+    "source": "dim",
+    "mode": "auto",
+    "evidence_kind": "none",
+    "plan_without_version": {
+      "rules_sha256": "63a13de8a2cddb51594a59f736bd47d75867e4d26f8b28e7460e6cd109b80a96",
+      "executor_sha256": "d9dbe25b191198026290008d6553c4589173c4b82509bf84ab00b92a28a2f530",
+      "source": {
+        "sha256": "a47cd440cfe1dd3b8585a7c6bd4f0c88623dc5deb328a19ae9edf396f9cf1739",
+        "size": [
+          53,
+          37
+        ]
+      },
+      "mode": "auto",
+      "mode_semantics": "source_distribution_heuristic",
+      "requested_dose": 1.0,
+      "dose": 0.7,
+      "reasons": [
+        "broad_dim_midtones_source_heuristic",
+        "auto_without_scene_evidence_limited",
+        "scene_dose_limited_not_supplied"
+      ],
+      "source_stats": {
+        "sample_size": [
+          53,
+          37
+        ],
+        "encoded_luma_q10_q50_q90": [
+          0.09774039685726166,
+          0.11935058981180191,
+          0.15340393781661987
+        ],
+        "channel_range_p95_codes": 30.0,
+        "dark_fraction": 0.0,
+        "midtone_fraction": 1.0,
+        "highlight_fraction": 0.0,
+        "effective_fraction": 1.0,
+        "effective_median": 0.11935058981180191
+      },
+      "scene_evidence": {
+        "kind": "not_supplied",
+        "cap": null,
+        "meaning": "No scene model is invoked."
+      },
+      "tone_plan": {
+        "version": "global-tone-v1",
+        "source": {
+          "sha256": "a47cd440cfe1dd3b8585a7c6bd4f0c88623dc5deb328a19ae9edf396f9cf1739",
+          "size": [
+            53,
+            37
+          ]
+        },
+        "domain": "display-sRGB encoded channel values; weighted encoded-luma proxy, not physical EV",
+        "curve": {
+          "x": [
+            0.0,
+            0.02,
+            0.08,
+            0.2,
+            0.38,
+            0.58,
+            0.78,
+            0.92,
+            1.0
+          ],
+          "y": [
+            0.0,
+            0.0242,
+            0.1024,
+            0.242,
+            0.4255,
+            0.608,
+            0.787,
+            0.92,
+            1.0
+          ],
+          "interpolation": "piecewise-linear"
+        },
+        "suggestion": "bounded_readability_base",
+        "reasons": [
+          "broad_dim_midtones_source_heuristic",
+          "auto_without_scene_evidence_limited",
+          "scene_dose_limited_not_supplied"
+        ]
+      },
+      "max_encoded_rgb_gain": 1.4,
+      "semantics": "Fixed global encoded-sRGB readability lift; camera WB unchanged. Not face relighting, physical EV, highlight recovery, neutral correction or an artistic S curve."
+    },
+    "pixel_sha256": "c61b0cdd82771155bf6c5f6dfb8250b6db39c4abb82890a34018bb178bbfaedc"
+  },
+  {
+    "source": "dim",
+    "mode": "auto",
+    "evidence_kind": "day",
+    "plan_without_version": {
+      "rules_sha256": "63a13de8a2cddb51594a59f736bd47d75867e4d26f8b28e7460e6cd109b80a96",
+      "executor_sha256": "d9dbe25b191198026290008d6553c4589173c4b82509bf84ab00b92a28a2f530",
+      "source": {
+        "sha256": "a47cd440cfe1dd3b8585a7c6bd4f0c88623dc5deb328a19ae9edf396f9cf1739",
+        "size": [
+          53,
+          37
+        ]
+      },
+      "mode": "auto",
+      "mode_semantics": "source_distribution_heuristic",
+      "requested_dose": 1.0,
+      "dose": 1.0,
+      "reasons": [
+        "broad_dim_midtones_source_heuristic"
+      ],
+      "source_stats": {
+        "sample_size": [
+          53,
+          37
+        ],
+        "encoded_luma_q10_q50_q90": [
+          0.09774039685726166,
+          0.11935058981180191,
+          0.15340393781661987
+        ],
+        "channel_range_p95_codes": 30.0,
+        "dark_fraction": 0.0,
+        "midtone_fraction": 1.0,
+        "highlight_fraction": 0.0,
+        "effective_fraction": 1.0,
+        "effective_median": 0.11935058981180191
+      },
+      "scene_evidence": {
+        "kind": "available_consistent",
+        "cap": 1.0,
+        "top_labels": [
+          "daylight",
+          "daylight"
+        ],
+        "meaning": "Source cosine evidence limits dose; it is not exposure/intent ground truth."
+      },
+      "tone_plan": {
+        "version": "global-tone-v1",
+        "source": {
+          "sha256": "a47cd440cfe1dd3b8585a7c6bd4f0c88623dc5deb328a19ae9edf396f9cf1739",
+          "size": [
+            53,
+            37
+          ]
+        },
+        "domain": "display-sRGB encoded channel values; weighted encoded-luma proxy, not physical EV",
+        "curve": {
+          "x": [
+            0.0,
+            0.02,
+            0.08,
+            0.2,
+            0.38,
+            0.58,
+            0.78,
+            0.92,
+            1.0
+          ],
+          "y": [
+            0.0,
+            0.026,
+            0.112,
+            0.26,
+            0.445,
+            0.62,
+            0.79,
+            0.92,
+            1.0
+          ],
+          "interpolation": "piecewise-linear"
+        },
+        "suggestion": "bounded_readability_base",
+        "reasons": [
+          "broad_dim_midtones_source_heuristic"
+        ]
+      },
+      "max_encoded_rgb_gain": 1.4,
+      "semantics": "Fixed global encoded-sRGB readability lift; camera WB unchanged. Not face relighting, physical EV, highlight recovery, neutral correction or an artistic S curve."
+    },
+    "pixel_sha256": "3fa0f4e3aacea0df45c4f3710ace9b46d550f025af2a98795c268e27d997dc26"
+  },
+  {
+    "source": "dim",
+    "mode": "auto",
+    "evidence_kind": "night",
+    "plan_without_version": {
+      "rules_sha256": "63a13de8a2cddb51594a59f736bd47d75867e4d26f8b28e7460e6cd109b80a96",
+      "executor_sha256": "d9dbe25b191198026290008d6553c4589173c4b82509bf84ab00b92a28a2f530",
+      "source": {
+        "sha256": "a47cd440cfe1dd3b8585a7c6bd4f0c88623dc5deb328a19ae9edf396f9cf1739",
+        "size": [
+          53,
+          37
+        ]
+      },
+      "mode": "auto",
+      "mode_semantics": "source_distribution_heuristic",
+      "requested_dose": 1.0,
+      "dose": 0.25,
+      "reasons": [
+        "broad_dim_midtones_source_heuristic",
+        "scene_dose_limited_night"
+      ],
+      "source_stats": {
+        "sample_size": [
+          53,
+          37
+        ],
+        "encoded_luma_q10_q50_q90": [
+          0.09774039685726166,
+          0.11935058981180191,
+          0.15340393781661987
+        ],
+        "channel_range_p95_codes": 30.0,
+        "dark_fraction": 0.0,
+        "midtone_fraction": 1.0,
+        "highlight_fraction": 0.0,
+        "effective_fraction": 1.0,
+        "effective_median": 0.11935058981180191
+      },
+      "scene_evidence": {
+        "kind": "night",
+        "cap": 0.25,
+        "top_labels": [
+          "night",
+          "night"
+        ],
+        "meaning": "Source cosine evidence limits dose; it is not exposure/intent ground truth."
+      },
+      "tone_plan": {
+        "version": "global-tone-v1",
+        "source": {
+          "sha256": "a47cd440cfe1dd3b8585a7c6bd4f0c88623dc5deb328a19ae9edf396f9cf1739",
+          "size": [
+            53,
+            37
+          ]
+        },
+        "domain": "display-sRGB encoded channel values; weighted encoded-luma proxy, not physical EV",
+        "curve": {
+          "x": [
+            0.0,
+            0.02,
+            0.08,
+            0.2,
+            0.38,
+            0.58,
+            0.78,
+            0.92,
+            1.0
+          ],
+          "y": [
+            0.0,
+            0.0215,
+            0.088,
+            0.21500000000000002,
+            0.39625,
+            0.59,
+            0.7825,
+            0.92,
+            1.0
+          ],
+          "interpolation": "piecewise-linear"
+        },
+        "suggestion": "bounded_readability_base",
+        "reasons": [
+          "broad_dim_midtones_source_heuristic",
+          "scene_dose_limited_night"
+        ]
+      },
+      "max_encoded_rgb_gain": 1.4,
+      "semantics": "Fixed global encoded-sRGB readability lift; camera WB unchanged. Not face relighting, physical EV, highlight recovery, neutral correction or an artistic S curve."
+    },
+    "pixel_sha256": "82d7e92e93b2516a766e0c793e0377b543ff6114aff0c7daa06c2cdb6aa67541"
+  },
+  {
+    "source": "dim",
+    "mode": "auto",
+    "evidence_kind": "sunset",
+    "plan_without_version": {
+      "rules_sha256": "63a13de8a2cddb51594a59f736bd47d75867e4d26f8b28e7460e6cd109b80a96",
+      "executor_sha256": "d9dbe25b191198026290008d6553c4589173c4b82509bf84ab00b92a28a2f530",
+      "source": {
+        "sha256": "a47cd440cfe1dd3b8585a7c6bd4f0c88623dc5deb328a19ae9edf396f9cf1739",
+        "size": [
+          53,
+          37
+        ]
+      },
+      "mode": "auto",
+      "mode_semantics": "source_distribution_heuristic",
+      "requested_dose": 1.0,
+      "dose": 0.35,
+      "reasons": [
+        "broad_dim_midtones_source_heuristic",
+        "scene_dose_limited_sunset"
+      ],
+      "source_stats": {
+        "sample_size": [
+          53,
+          37
+        ],
+        "encoded_luma_q10_q50_q90": [
+          0.09774039685726166,
+          0.11935058981180191,
+          0.15340393781661987
+        ],
+        "channel_range_p95_codes": 30.0,
+        "dark_fraction": 0.0,
+        "midtone_fraction": 1.0,
+        "highlight_fraction": 0.0,
+        "effective_fraction": 1.0,
+        "effective_median": 0.11935058981180191
+      },
+      "scene_evidence": {
+        "kind": "sunset",
+        "cap": 0.35,
+        "top_labels": [
+          "sunset_sunrise",
+          "sunset_sunrise"
+        ],
+        "meaning": "Source cosine evidence limits dose; it is not exposure/intent ground truth."
+      },
+      "tone_plan": {
+        "version": "global-tone-v1",
+        "source": {
+          "sha256": "a47cd440cfe1dd3b8585a7c6bd4f0c88623dc5deb328a19ae9edf396f9cf1739",
+          "size": [
+            53,
+            37
+          ]
+        },
+        "domain": "display-sRGB encoded channel values; weighted encoded-luma proxy, not physical EV",
+        "curve": {
+          "x": [
+            0.0,
+            0.02,
+            0.08,
+            0.2,
+            0.38,
+            0.58,
+            0.78,
+            0.92,
+            1.0
+          ],
+          "y": [
+            0.0,
+            0.0221,
+            0.0912,
+            0.221,
+            0.40275,
+            0.594,
+            0.7835,
+            0.92,
+            1.0
+          ],
+          "interpolation": "piecewise-linear"
+        },
+        "suggestion": "bounded_readability_base",
+        "reasons": [
+          "broad_dim_midtones_source_heuristic",
+          "scene_dose_limited_sunset"
+        ]
+      },
+      "max_encoded_rgb_gain": 1.4,
+      "semantics": "Fixed global encoded-sRGB readability lift; camera WB unchanged. Not face relighting, physical EV, highlight recovery, neutral correction or an artistic S curve."
+    },
+    "pixel_sha256": "abe7a2e740d9e3c8f19576e86f5e98b7be25a3634865561174a2c099a9ebd7f8"
+  },
+  {
+    "source": "dim",
+    "mode": "auto",
+    "evidence_kind": "uncertain",
+    "plan_without_version": {
+      "rules_sha256": "63a13de8a2cddb51594a59f736bd47d75867e4d26f8b28e7460e6cd109b80a96",
+      "executor_sha256": "d9dbe25b191198026290008d6553c4589173c4b82509bf84ab00b92a28a2f530",
+      "source": {
+        "sha256": "a47cd440cfe1dd3b8585a7c6bd4f0c88623dc5deb328a19ae9edf396f9cf1739",
+        "size": [
+          53,
+          37
+        ]
+      },
+      "mode": "auto",
+      "mode_semantics": "source_distribution_heuristic",
+      "requested_dose": 1.0,
+      "dose": 0.45,
+      "reasons": [
+        "broad_dim_midtones_source_heuristic",
+        "scene_dose_limited_uncertain"
+      ],
+      "source_stats": {
+        "sample_size": [
+          53,
+          37
+        ],
+        "encoded_luma_q10_q50_q90": [
+          0.09774039685726166,
+          0.11935058981180191,
+          0.15340393781661987
+        ],
+        "channel_range_p95_codes": 30.0,
+        "dark_fraction": 0.0,
+        "midtone_fraction": 1.0,
+        "highlight_fraction": 0.0,
+        "effective_fraction": 1.0,
+        "effective_median": 0.11935058981180191
+      },
+      "scene_evidence": {
+        "kind": "uncertain",
+        "cap": 0.45,
+        "top_labels": [
+          "daylight",
+          "overcast"
+        ],
+        "meaning": "Source cosine evidence limits dose; it is not exposure/intent ground truth."
+      },
+      "tone_plan": {
+        "version": "global-tone-v1",
+        "source": {
+          "sha256": "a47cd440cfe1dd3b8585a7c6bd4f0c88623dc5deb328a19ae9edf396f9cf1739",
+          "size": [
+            53,
+            37
+          ]
+        },
+        "domain": "display-sRGB encoded channel values; weighted encoded-luma proxy, not physical EV",
+        "curve": {
+          "x": [
+            0.0,
+            0.02,
+            0.08,
+            0.2,
+            0.38,
+            0.58,
+            0.78,
+            0.92,
+            1.0
+          ],
+          "y": [
+            0.0,
+            0.022699999999999998,
+            0.0944,
+            0.227,
+            0.40925,
+            0.598,
+            0.7845,
+            0.92,
+            1.0
+          ],
+          "interpolation": "piecewise-linear"
+        },
+        "suggestion": "bounded_readability_base",
+        "reasons": [
+          "broad_dim_midtones_source_heuristic",
+          "scene_dose_limited_uncertain"
+        ]
+      },
+      "max_encoded_rgb_gain": 1.4,
+      "semantics": "Fixed global encoded-sRGB readability lift; camera WB unchanged. Not face relighting, physical EV, highlight recovery, neutral correction or an artistic S curve."
+    },
+    "pixel_sha256": "88161ed18a312ac7ce234ee03957c1e190f2d0846691ec96c58b7342fc2a0643"
+  },
+  {
+    "source": "dim",
+    "mode": "balanced",
+    "evidence_kind": "none",
+    "plan_without_version": {
+      "rules_sha256": "63a13de8a2cddb51594a59f736bd47d75867e4d26f8b28e7460e6cd109b80a96",
+      "executor_sha256": "d9dbe25b191198026290008d6553c4589173c4b82509bf84ab00b92a28a2f530",
+      "source": {
+        "sha256": "a47cd440cfe1dd3b8585a7c6bd4f0c88623dc5deb328a19ae9edf396f9cf1739",
+        "size": [
+          53,
+          37
+        ]
+      },
+      "mode": "balanced",
+      "mode_semantics": "explicit_manual_choice",
+      "requested_dose": 1.0,
+      "dose": 1.0,
+      "reasons": [
+        "explicit_manual_balanced_base_not_an_underexposure_judgment"
+      ],
+      "source_stats": {
+        "sample_size": [
+          53,
+          37
+        ],
+        "encoded_luma_q10_q50_q90": [
+          0.09774039685726166,
+          0.11935058981180191,
+          0.15340393781661987
+        ],
+        "channel_range_p95_codes": 30.0,
+        "dark_fraction": 0.0,
+        "midtone_fraction": 1.0,
+        "highlight_fraction": 0.0,
+        "effective_fraction": 1.0,
+        "effective_median": 0.11935058981180191
+      },
+      "scene_evidence": {
+        "kind": "not_supplied",
+        "cap": null,
+        "meaning": "No scene model is invoked."
+      },
+      "tone_plan": {
+        "version": "global-tone-v1",
+        "source": {
+          "sha256": "a47cd440cfe1dd3b8585a7c6bd4f0c88623dc5deb328a19ae9edf396f9cf1739",
+          "size": [
+            53,
+            37
+          ]
+        },
+        "domain": "display-sRGB encoded channel values; weighted encoded-luma proxy, not physical EV",
+        "curve": {
+          "x": [
+            0.0,
+            0.02,
+            0.08,
+            0.2,
+            0.38,
+            0.58,
+            0.78,
+            0.92,
+            1.0
+          ],
+          "y": [
+            0.0,
+            0.026,
+            0.112,
+            0.26,
+            0.445,
+            0.62,
+            0.79,
+            0.92,
+            1.0
+          ],
+          "interpolation": "piecewise-linear"
+        },
+        "suggestion": "bounded_readability_base",
+        "reasons": [
+          "explicit_manual_balanced_base_not_an_underexposure_judgment"
+        ]
+      },
+      "max_encoded_rgb_gain": 1.4,
+      "semantics": "Fixed global encoded-sRGB readability lift; camera WB unchanged. Not face relighting, physical EV, highlight recovery, neutral correction or an artistic S curve."
+    },
+    "pixel_sha256": "3fa0f4e3aacea0df45c4f3710ace9b46d550f025af2a98795c268e27d997dc26"
+  },
+  {
+    "source": "dim",
+    "mode": "balanced",
+    "evidence_kind": "day",
+    "plan_without_version": {
+      "rules_sha256": "63a13de8a2cddb51594a59f736bd47d75867e4d26f8b28e7460e6cd109b80a96",
+      "executor_sha256": "d9dbe25b191198026290008d6553c4589173c4b82509bf84ab00b92a28a2f530",
+      "source": {
+        "sha256": "a47cd440cfe1dd3b8585a7c6bd4f0c88623dc5deb328a19ae9edf396f9cf1739",
+        "size": [
+          53,
+          37
+        ]
+      },
+      "mode": "balanced",
+      "mode_semantics": "explicit_manual_choice",
+      "requested_dose": 1.0,
+      "dose": 1.0,
+      "reasons": [
+        "explicit_manual_balanced_base_not_an_underexposure_judgment"
+      ],
+      "source_stats": {
+        "sample_size": [
+          53,
+          37
+        ],
+        "encoded_luma_q10_q50_q90": [
+          0.09774039685726166,
+          0.11935058981180191,
+          0.15340393781661987
+        ],
+        "channel_range_p95_codes": 30.0,
+        "dark_fraction": 0.0,
+        "midtone_fraction": 1.0,
+        "highlight_fraction": 0.0,
+        "effective_fraction": 1.0,
+        "effective_median": 0.11935058981180191
+      },
+      "scene_evidence": {
+        "kind": "available_consistent",
+        "cap": 1.0,
+        "top_labels": [
+          "daylight",
+          "daylight"
+        ],
+        "meaning": "Source cosine evidence limits dose; it is not exposure/intent ground truth."
+      },
+      "tone_plan": {
+        "version": "global-tone-v1",
+        "source": {
+          "sha256": "a47cd440cfe1dd3b8585a7c6bd4f0c88623dc5deb328a19ae9edf396f9cf1739",
+          "size": [
+            53,
+            37
+          ]
+        },
+        "domain": "display-sRGB encoded channel values; weighted encoded-luma proxy, not physical EV",
+        "curve": {
+          "x": [
+            0.0,
+            0.02,
+            0.08,
+            0.2,
+            0.38,
+            0.58,
+            0.78,
+            0.92,
+            1.0
+          ],
+          "y": [
+            0.0,
+            0.026,
+            0.112,
+            0.26,
+            0.445,
+            0.62,
+            0.79,
+            0.92,
+            1.0
+          ],
+          "interpolation": "piecewise-linear"
+        },
+        "suggestion": "bounded_readability_base",
+        "reasons": [
+          "explicit_manual_balanced_base_not_an_underexposure_judgment"
+        ]
+      },
+      "max_encoded_rgb_gain": 1.4,
+      "semantics": "Fixed global encoded-sRGB readability lift; camera WB unchanged. Not face relighting, physical EV, highlight recovery, neutral correction or an artistic S curve."
+    },
+    "pixel_sha256": "3fa0f4e3aacea0df45c4f3710ace9b46d550f025af2a98795c268e27d997dc26"
+  },
+  {
+    "source": "dim",
+    "mode": "balanced",
+    "evidence_kind": "night",
+    "plan_without_version": {
+      "rules_sha256": "63a13de8a2cddb51594a59f736bd47d75867e4d26f8b28e7460e6cd109b80a96",
+      "executor_sha256": "d9dbe25b191198026290008d6553c4589173c4b82509bf84ab00b92a28a2f530",
+      "source": {
+        "sha256": "a47cd440cfe1dd3b8585a7c6bd4f0c88623dc5deb328a19ae9edf396f9cf1739",
+        "size": [
+          53,
+          37
+        ]
+      },
+      "mode": "balanced",
+      "mode_semantics": "explicit_manual_choice",
+      "requested_dose": 1.0,
+      "dose": 0.25,
+      "reasons": [
+        "explicit_manual_balanced_base_not_an_underexposure_judgment",
+        "scene_dose_limited_night"
+      ],
+      "source_stats": {
+        "sample_size": [
+          53,
+          37
+        ],
+        "encoded_luma_q10_q50_q90": [
+          0.09774039685726166,
+          0.11935058981180191,
+          0.15340393781661987
+        ],
+        "channel_range_p95_codes": 30.0,
+        "dark_fraction": 0.0,
+        "midtone_fraction": 1.0,
+        "highlight_fraction": 0.0,
+        "effective_fraction": 1.0,
+        "effective_median": 0.11935058981180191
+      },
+      "scene_evidence": {
+        "kind": "night",
+        "cap": 0.25,
+        "top_labels": [
+          "night",
+          "night"
+        ],
+        "meaning": "Source cosine evidence limits dose; it is not exposure/intent ground truth."
+      },
+      "tone_plan": {
+        "version": "global-tone-v1",
+        "source": {
+          "sha256": "a47cd440cfe1dd3b8585a7c6bd4f0c88623dc5deb328a19ae9edf396f9cf1739",
+          "size": [
+            53,
+            37
+          ]
+        },
+        "domain": "display-sRGB encoded channel values; weighted encoded-luma proxy, not physical EV",
+        "curve": {
+          "x": [
+            0.0,
+            0.02,
+            0.08,
+            0.2,
+            0.38,
+            0.58,
+            0.78,
+            0.92,
+            1.0
+          ],
+          "y": [
+            0.0,
+            0.0215,
+            0.088,
+            0.21500000000000002,
+            0.39625,
+            0.59,
+            0.7825,
+            0.92,
+            1.0
+          ],
+          "interpolation": "piecewise-linear"
+        },
+        "suggestion": "bounded_readability_base",
+        "reasons": [
+          "explicit_manual_balanced_base_not_an_underexposure_judgment",
+          "scene_dose_limited_night"
+        ]
+      },
+      "max_encoded_rgb_gain": 1.4,
+      "semantics": "Fixed global encoded-sRGB readability lift; camera WB unchanged. Not face relighting, physical EV, highlight recovery, neutral correction or an artistic S curve."
+    },
+    "pixel_sha256": "82d7e92e93b2516a766e0c793e0377b543ff6114aff0c7daa06c2cdb6aa67541"
+  },
+  {
+    "source": "dim",
+    "mode": "balanced",
+    "evidence_kind": "sunset",
+    "plan_without_version": {
+      "rules_sha256": "63a13de8a2cddb51594a59f736bd47d75867e4d26f8b28e7460e6cd109b80a96",
+      "executor_sha256": "d9dbe25b191198026290008d6553c4589173c4b82509bf84ab00b92a28a2f530",
+      "source": {
+        "sha256": "a47cd440cfe1dd3b8585a7c6bd4f0c88623dc5deb328a19ae9edf396f9cf1739",
+        "size": [
+          53,
+          37
+        ]
+      },
+      "mode": "balanced",
+      "mode_semantics": "explicit_manual_choice",
+      "requested_dose": 1.0,
+      "dose": 0.35,
+      "reasons": [
+        "explicit_manual_balanced_base_not_an_underexposure_judgment",
+        "scene_dose_limited_sunset"
+      ],
+      "source_stats": {
+        "sample_size": [
+          53,
+          37
+        ],
+        "encoded_luma_q10_q50_q90": [
+          0.09774039685726166,
+          0.11935058981180191,
+          0.15340393781661987
+        ],
+        "channel_range_p95_codes": 30.0,
+        "dark_fraction": 0.0,
+        "midtone_fraction": 1.0,
+        "highlight_fraction": 0.0,
+        "effective_fraction": 1.0,
+        "effective_median": 0.11935058981180191
+      },
+      "scene_evidence": {
+        "kind": "sunset",
+        "cap": 0.35,
+        "top_labels": [
+          "sunset_sunrise",
+          "sunset_sunrise"
+        ],
+        "meaning": "Source cosine evidence limits dose; it is not exposure/intent ground truth."
+      },
+      "tone_plan": {
+        "version": "global-tone-v1",
+        "source": {
+          "sha256": "a47cd440cfe1dd3b8585a7c6bd4f0c88623dc5deb328a19ae9edf396f9cf1739",
+          "size": [
+            53,
+            37
+          ]
+        },
+        "domain": "display-sRGB encoded channel values; weighted encoded-luma proxy, not physical EV",
+        "curve": {
+          "x": [
+            0.0,
+            0.02,
+            0.08,
+            0.2,
+            0.38,
+            0.58,
+            0.78,
+            0.92,
+            1.0
+          ],
+          "y": [
+            0.0,
+            0.0221,
+            0.0912,
+            0.221,
+            0.40275,
+            0.594,
+            0.7835,
+            0.92,
+            1.0
+          ],
+          "interpolation": "piecewise-linear"
+        },
+        "suggestion": "bounded_readability_base",
+        "reasons": [
+          "explicit_manual_balanced_base_not_an_underexposure_judgment",
+          "scene_dose_limited_sunset"
+        ]
+      },
+      "max_encoded_rgb_gain": 1.4,
+      "semantics": "Fixed global encoded-sRGB readability lift; camera WB unchanged. Not face relighting, physical EV, highlight recovery, neutral correction or an artistic S curve."
+    },
+    "pixel_sha256": "abe7a2e740d9e3c8f19576e86f5e98b7be25a3634865561174a2c099a9ebd7f8"
+  },
+  {
+    "source": "dim",
+    "mode": "balanced",
+    "evidence_kind": "uncertain",
+    "plan_without_version": {
+      "rules_sha256": "63a13de8a2cddb51594a59f736bd47d75867e4d26f8b28e7460e6cd109b80a96",
+      "executor_sha256": "d9dbe25b191198026290008d6553c4589173c4b82509bf84ab00b92a28a2f530",
+      "source": {
+        "sha256": "a47cd440cfe1dd3b8585a7c6bd4f0c88623dc5deb328a19ae9edf396f9cf1739",
+        "size": [
+          53,
+          37
+        ]
+      },
+      "mode": "balanced",
+      "mode_semantics": "explicit_manual_choice",
+      "requested_dose": 1.0,
+      "dose": 0.45,
+      "reasons": [
+        "explicit_manual_balanced_base_not_an_underexposure_judgment",
+        "scene_dose_limited_uncertain"
+      ],
+      "source_stats": {
+        "sample_size": [
+          53,
+          37
+        ],
+        "encoded_luma_q10_q50_q90": [
+          0.09774039685726166,
+          0.11935058981180191,
+          0.15340393781661987
+        ],
+        "channel_range_p95_codes": 30.0,
+        "dark_fraction": 0.0,
+        "midtone_fraction": 1.0,
+        "highlight_fraction": 0.0,
+        "effective_fraction": 1.0,
+        "effective_median": 0.11935058981180191
+      },
+      "scene_evidence": {
+        "kind": "uncertain",
+        "cap": 0.45,
+        "top_labels": [
+          "daylight",
+          "overcast"
+        ],
+        "meaning": "Source cosine evidence limits dose; it is not exposure/intent ground truth."
+      },
+      "tone_plan": {
+        "version": "global-tone-v1",
+        "source": {
+          "sha256": "a47cd440cfe1dd3b8585a7c6bd4f0c88623dc5deb328a19ae9edf396f9cf1739",
+          "size": [
+            53,
+            37
+          ]
+        },
+        "domain": "display-sRGB encoded channel values; weighted encoded-luma proxy, not physical EV",
+        "curve": {
+          "x": [
+            0.0,
+            0.02,
+            0.08,
+            0.2,
+            0.38,
+            0.58,
+            0.78,
+            0.92,
+            1.0
+          ],
+          "y": [
+            0.0,
+            0.022699999999999998,
+            0.0944,
+            0.227,
+            0.40925,
+            0.598,
+            0.7845,
+            0.92,
+            1.0
+          ],
+          "interpolation": "piecewise-linear"
+        },
+        "suggestion": "bounded_readability_base",
+        "reasons": [
+          "explicit_manual_balanced_base_not_an_underexposure_judgment",
+          "scene_dose_limited_uncertain"
+        ]
+      },
+      "max_encoded_rgb_gain": 1.4,
+      "semantics": "Fixed global encoded-sRGB readability lift; camera WB unchanged. Not face relighting, physical EV, highlight recovery, neutral correction or an artistic S curve."
+    },
+    "pixel_sha256": "88161ed18a312ac7ce234ee03957c1e190f2d0846691ec96c58b7342fc2a0643"
+  },
+  {
+    "source": "dim",
+    "mode": "mood",
+    "evidence_kind": "none",
+    "plan_without_version": {
+      "rules_sha256": "63a13de8a2cddb51594a59f736bd47d75867e4d26f8b28e7460e6cd109b80a96",
+      "executor_sha256": "d9dbe25b191198026290008d6553c4589173c4b82509bf84ab00b92a28a2f530",
+      "source": {
+        "sha256": "a47cd440cfe1dd3b8585a7c6bd4f0c88623dc5deb328a19ae9edf396f9cf1739",
+        "size": [
+          53,
+          37
+        ]
+      },
+      "mode": "mood",
+      "mode_semantics": "explicit_manual_choice",
+      "requested_dose": 0.3,
+      "dose": 0.3,
+      "reasons": [
+        "explicit_manual_mood_base_not_an_underexposure_judgment"
+      ],
+      "source_stats": {
+        "sample_size": [
+          53,
+          37
+        ],
+        "encoded_luma_q10_q50_q90": [
+          0.09774039685726166,
+          0.11935058981180191,
+          0.15340393781661987
+        ],
+        "channel_range_p95_codes": 30.0,
+        "dark_fraction": 0.0,
+        "midtone_fraction": 1.0,
+        "highlight_fraction": 0.0,
+        "effective_fraction": 1.0,
+        "effective_median": 0.11935058981180191
+      },
+      "scene_evidence": {
+        "kind": "not_supplied",
+        "cap": null,
+        "meaning": "No scene model is invoked."
+      },
+      "tone_plan": {
+        "version": "global-tone-v1",
+        "source": {
+          "sha256": "a47cd440cfe1dd3b8585a7c6bd4f0c88623dc5deb328a19ae9edf396f9cf1739",
+          "size": [
+            53,
+            37
+          ]
+        },
+        "domain": "display-sRGB encoded channel values; weighted encoded-luma proxy, not physical EV",
+        "curve": {
+          "x": [
+            0.0,
+            0.02,
+            0.08,
+            0.2,
+            0.38,
+            0.58,
+            0.78,
+            0.92,
+            1.0
+          ],
+          "y": [
+            0.0,
+            0.0218,
+            0.0896,
+            0.218,
+            0.3995,
+            0.592,
+            0.783,
+            0.92,
+            1.0
+          ],
+          "interpolation": "piecewise-linear"
+        },
+        "suggestion": "bounded_readability_base",
+        "reasons": [
+          "explicit_manual_mood_base_not_an_underexposure_judgment"
+        ]
+      },
+      "max_encoded_rgb_gain": 1.4,
+      "semantics": "Fixed global encoded-sRGB readability lift; camera WB unchanged. Not face relighting, physical EV, highlight recovery, neutral correction or an artistic S curve."
+    },
+    "pixel_sha256": "839039b7e08e45cfaaa083b094e22fc93952aa16147052e60e546c917f274ee4"
+  },
+  {
+    "source": "dim",
+    "mode": "mood",
+    "evidence_kind": "day",
+    "plan_without_version": {
+      "rules_sha256": "63a13de8a2cddb51594a59f736bd47d75867e4d26f8b28e7460e6cd109b80a96",
+      "executor_sha256": "d9dbe25b191198026290008d6553c4589173c4b82509bf84ab00b92a28a2f530",
+      "source": {
+        "sha256": "a47cd440cfe1dd3b8585a7c6bd4f0c88623dc5deb328a19ae9edf396f9cf1739",
+        "size": [
+          53,
+          37
+        ]
+      },
+      "mode": "mood",
+      "mode_semantics": "explicit_manual_choice",
+      "requested_dose": 0.3,
+      "dose": 0.3,
+      "reasons": [
+        "explicit_manual_mood_base_not_an_underexposure_judgment"
+      ],
+      "source_stats": {
+        "sample_size": [
+          53,
+          37
+        ],
+        "encoded_luma_q10_q50_q90": [
+          0.09774039685726166,
+          0.11935058981180191,
+          0.15340393781661987
+        ],
+        "channel_range_p95_codes": 30.0,
+        "dark_fraction": 0.0,
+        "midtone_fraction": 1.0,
+        "highlight_fraction": 0.0,
+        "effective_fraction": 1.0,
+        "effective_median": 0.11935058981180191
+      },
+      "scene_evidence": {
+        "kind": "available_consistent",
+        "cap": 1.0,
+        "top_labels": [
+          "daylight",
+          "daylight"
+        ],
+        "meaning": "Source cosine evidence limits dose; it is not exposure/intent ground truth."
+      },
+      "tone_plan": {
+        "version": "global-tone-v1",
+        "source": {
+          "sha256": "a47cd440cfe1dd3b8585a7c6bd4f0c88623dc5deb328a19ae9edf396f9cf1739",
+          "size": [
+            53,
+            37
+          ]
+        },
+        "domain": "display-sRGB encoded channel values; weighted encoded-luma proxy, not physical EV",
+        "curve": {
+          "x": [
+            0.0,
+            0.02,
+            0.08,
+            0.2,
+            0.38,
+            0.58,
+            0.78,
+            0.92,
+            1.0
+          ],
+          "y": [
+            0.0,
+            0.0218,
+            0.0896,
+            0.218,
+            0.3995,
+            0.592,
+            0.783,
+            0.92,
+            1.0
+          ],
+          "interpolation": "piecewise-linear"
+        },
+        "suggestion": "bounded_readability_base",
+        "reasons": [
+          "explicit_manual_mood_base_not_an_underexposure_judgment"
+        ]
+      },
+      "max_encoded_rgb_gain": 1.4,
+      "semantics": "Fixed global encoded-sRGB readability lift; camera WB unchanged. Not face relighting, physical EV, highlight recovery, neutral correction or an artistic S curve."
+    },
+    "pixel_sha256": "839039b7e08e45cfaaa083b094e22fc93952aa16147052e60e546c917f274ee4"
+  },
+  {
+    "source": "dim",
+    "mode": "mood",
+    "evidence_kind": "night",
+    "plan_without_version": {
+      "rules_sha256": "63a13de8a2cddb51594a59f736bd47d75867e4d26f8b28e7460e6cd109b80a96",
+      "executor_sha256": "d9dbe25b191198026290008d6553c4589173c4b82509bf84ab00b92a28a2f530",
+      "source": {
+        "sha256": "a47cd440cfe1dd3b8585a7c6bd4f0c88623dc5deb328a19ae9edf396f9cf1739",
+        "size": [
+          53,
+          37
+        ]
+      },
+      "mode": "mood",
+      "mode_semantics": "explicit_manual_choice",
+      "requested_dose": 0.3,
+      "dose": 0.25,
+      "reasons": [
+        "explicit_manual_mood_base_not_an_underexposure_judgment",
+        "scene_dose_limited_night"
+      ],
+      "source_stats": {
+        "sample_size": [
+          53,
+          37
+        ],
+        "encoded_luma_q10_q50_q90": [
+          0.09774039685726166,
+          0.11935058981180191,
+          0.15340393781661987
+        ],
+        "channel_range_p95_codes": 30.0,
+        "dark_fraction": 0.0,
+        "midtone_fraction": 1.0,
+        "highlight_fraction": 0.0,
+        "effective_fraction": 1.0,
+        "effective_median": 0.11935058981180191
+      },
+      "scene_evidence": {
+        "kind": "night",
+        "cap": 0.25,
+        "top_labels": [
+          "night",
+          "night"
+        ],
+        "meaning": "Source cosine evidence limits dose; it is not exposure/intent ground truth."
+      },
+      "tone_plan": {
+        "version": "global-tone-v1",
+        "source": {
+          "sha256": "a47cd440cfe1dd3b8585a7c6bd4f0c88623dc5deb328a19ae9edf396f9cf1739",
+          "size": [
+            53,
+            37
+          ]
+        },
+        "domain": "display-sRGB encoded channel values; weighted encoded-luma proxy, not physical EV",
+        "curve": {
+          "x": [
+            0.0,
+            0.02,
+            0.08,
+            0.2,
+            0.38,
+            0.58,
+            0.78,
+            0.92,
+            1.0
+          ],
+          "y": [
+            0.0,
+            0.0215,
+            0.088,
+            0.21500000000000002,
+            0.39625,
+            0.59,
+            0.7825,
+            0.92,
+            1.0
+          ],
+          "interpolation": "piecewise-linear"
+        },
+        "suggestion": "bounded_readability_base",
+        "reasons": [
+          "explicit_manual_mood_base_not_an_underexposure_judgment",
+          "scene_dose_limited_night"
+        ]
+      },
+      "max_encoded_rgb_gain": 1.4,
+      "semantics": "Fixed global encoded-sRGB readability lift; camera WB unchanged. Not face relighting, physical EV, highlight recovery, neutral correction or an artistic S curve."
+    },
+    "pixel_sha256": "82d7e92e93b2516a766e0c793e0377b543ff6114aff0c7daa06c2cdb6aa67541"
+  },
+  {
+    "source": "dim",
+    "mode": "mood",
+    "evidence_kind": "sunset",
+    "plan_without_version": {
+      "rules_sha256": "63a13de8a2cddb51594a59f736bd47d75867e4d26f8b28e7460e6cd109b80a96",
+      "executor_sha256": "d9dbe25b191198026290008d6553c4589173c4b82509bf84ab00b92a28a2f530",
+      "source": {
+        "sha256": "a47cd440cfe1dd3b8585a7c6bd4f0c88623dc5deb328a19ae9edf396f9cf1739",
+        "size": [
+          53,
+          37
+        ]
+      },
+      "mode": "mood",
+      "mode_semantics": "explicit_manual_choice",
+      "requested_dose": 0.3,
+      "dose": 0.3,
+      "reasons": [
+        "explicit_manual_mood_base_not_an_underexposure_judgment"
+      ],
+      "source_stats": {
+        "sample_size": [
+          53,
+          37
+        ],
+        "encoded_luma_q10_q50_q90": [
+          0.09774039685726166,
+          0.11935058981180191,
+          0.15340393781661987
+        ],
+        "channel_range_p95_codes": 30.0,
+        "dark_fraction": 0.0,
+        "midtone_fraction": 1.0,
+        "highlight_fraction": 0.0,
+        "effective_fraction": 1.0,
+        "effective_median": 0.11935058981180191
+      },
+      "scene_evidence": {
+        "kind": "sunset",
+        "cap": 0.35,
+        "top_labels": [
+          "sunset_sunrise",
+          "sunset_sunrise"
+        ],
+        "meaning": "Source cosine evidence limits dose; it is not exposure/intent ground truth."
+      },
+      "tone_plan": {
+        "version": "global-tone-v1",
+        "source": {
+          "sha256": "a47cd440cfe1dd3b8585a7c6bd4f0c88623dc5deb328a19ae9edf396f9cf1739",
+          "size": [
+            53,
+            37
+          ]
+        },
+        "domain": "display-sRGB encoded channel values; weighted encoded-luma proxy, not physical EV",
+        "curve": {
+          "x": [
+            0.0,
+            0.02,
+            0.08,
+            0.2,
+            0.38,
+            0.58,
+            0.78,
+            0.92,
+            1.0
+          ],
+          "y": [
+            0.0,
+            0.0218,
+            0.0896,
+            0.218,
+            0.3995,
+            0.592,
+            0.783,
+            0.92,
+            1.0
+          ],
+          "interpolation": "piecewise-linear"
+        },
+        "suggestion": "bounded_readability_base",
+        "reasons": [
+          "explicit_manual_mood_base_not_an_underexposure_judgment"
+        ]
+      },
+      "max_encoded_rgb_gain": 1.4,
+      "semantics": "Fixed global encoded-sRGB readability lift; camera WB unchanged. Not face relighting, physical EV, highlight recovery, neutral correction or an artistic S curve."
+    },
+    "pixel_sha256": "839039b7e08e45cfaaa083b094e22fc93952aa16147052e60e546c917f274ee4"
+  },
+  {
+    "source": "dim",
+    "mode": "mood",
+    "evidence_kind": "uncertain",
+    "plan_without_version": {
+      "rules_sha256": "63a13de8a2cddb51594a59f736bd47d75867e4d26f8b28e7460e6cd109b80a96",
+      "executor_sha256": "d9dbe25b191198026290008d6553c4589173c4b82509bf84ab00b92a28a2f530",
+      "source": {
+        "sha256": "a47cd440cfe1dd3b8585a7c6bd4f0c88623dc5deb328a19ae9edf396f9cf1739",
+        "size": [
+          53,
+          37
+        ]
+      },
+      "mode": "mood",
+      "mode_semantics": "explicit_manual_choice",
+      "requested_dose": 0.3,
+      "dose": 0.3,
+      "reasons": [
+        "explicit_manual_mood_base_not_an_underexposure_judgment"
+      ],
+      "source_stats": {
+        "sample_size": [
+          53,
+          37
+        ],
+        "encoded_luma_q10_q50_q90": [
+          0.09774039685726166,
+          0.11935058981180191,
+          0.15340393781661987
+        ],
+        "channel_range_p95_codes": 30.0,
+        "dark_fraction": 0.0,
+        "midtone_fraction": 1.0,
+        "highlight_fraction": 0.0,
+        "effective_fraction": 1.0,
+        "effective_median": 0.11935058981180191
+      },
+      "scene_evidence": {
+        "kind": "uncertain",
+        "cap": 0.45,
+        "top_labels": [
+          "daylight",
+          "overcast"
+        ],
+        "meaning": "Source cosine evidence limits dose; it is not exposure/intent ground truth."
+      },
+      "tone_plan": {
+        "version": "global-tone-v1",
+        "source": {
+          "sha256": "a47cd440cfe1dd3b8585a7c6bd4f0c88623dc5deb328a19ae9edf396f9cf1739",
+          "size": [
+            53,
+            37
+          ]
+        },
+        "domain": "display-sRGB encoded channel values; weighted encoded-luma proxy, not physical EV",
+        "curve": {
+          "x": [
+            0.0,
+            0.02,
+            0.08,
+            0.2,
+            0.38,
+            0.58,
+            0.78,
+            0.92,
+            1.0
+          ],
+          "y": [
+            0.0,
+            0.0218,
+            0.0896,
+            0.218,
+            0.3995,
+            0.592,
+            0.783,
+            0.92,
+            1.0
+          ],
+          "interpolation": "piecewise-linear"
+        },
+        "suggestion": "bounded_readability_base",
+        "reasons": [
+          "explicit_manual_mood_base_not_an_underexposure_judgment"
+        ]
+      },
+      "max_encoded_rgb_gain": 1.4,
+      "semantics": "Fixed global encoded-sRGB readability lift; camera WB unchanged. Not face relighting, physical EV, highlight recovery, neutral correction or an artistic S curve."
+    },
+    "pixel_sha256": "839039b7e08e45cfaaa083b094e22fc93952aa16147052e60e546c917f274ee4"
+  },
+  {
+    "source": "gray",
+    "mode": "auto",
+    "evidence_kind": "none",
+    "plan_without_version": {
+      "rules_sha256": "63a13de8a2cddb51594a59f736bd47d75867e4d26f8b28e7460e6cd109b80a96",
+      "executor_sha256": "d9dbe25b191198026290008d6553c4589173c4b82509bf84ab00b92a28a2f530",
+      "source": {
+        "sha256": "72432263dbfe17abc40ed269f24c7a344e077e3671007dfc8a2f3851f8193dc2",
+        "size": [
+          256,
+          1
+        ]
+      },
+      "mode": "auto",
+      "mode_semantics": "source_distribution_heuristic",
+      "requested_dose": 0.0,
+      "dose": 0.0,
+      "reasons": [
+        "near_gray_auto_preserved",
+        "auto_without_scene_evidence_limited"
+      ],
+      "source_stats": {
+        "sample_size": [
+          256,
+          1
+        ],
+        "encoded_luma_q10_q50_q90": [
+          0.10000000149011612,
+          0.5000000149011612,
+          0.9000000059604645
+        ],
+        "channel_range_p95_codes": 0.0,
+        "dark_fraction": 0.03515625,
+        "midtone_fraction": 0.5078125,
+        "highlight_fraction": 0.15234375,
+        "effective_fraction": 0.8125,
+        "effective_median": 0.44117647409439087
+      },
+      "scene_evidence": {
+        "kind": "not_supplied",
+        "cap": null,
+        "meaning": "No scene model is invoked."
+      },
+      "tone_plan": {
+        "version": "global-tone-v1",
+        "source": {
+          "sha256": "72432263dbfe17abc40ed269f24c7a344e077e3671007dfc8a2f3851f8193dc2",
+          "size": [
+            256,
+            1
+          ]
+        },
+        "domain": "display-sRGB encoded channel values; weighted encoded-luma proxy, not physical EV",
+        "curve": {
+          "x": [
+            0.0,
+            0.02,
+            0.08,
+            0.2,
+            0.38,
+            0.58,
+            0.78,
+            0.92,
+            1.0
+          ],
+          "y": [
+            0.0,
+            0.02,
+            0.08,
+            0.2,
+            0.38,
+            0.58,
+            0.78,
+            0.92,
+            1.0
+          ],
+          "interpolation": "piecewise-linear"
+        },
+        "suggestion": "identity",
+        "reasons": [
+          "near_gray_auto_preserved",
+          "auto_without_scene_evidence_limited"
+        ]
+      },
+      "max_encoded_rgb_gain": 1.4,
+      "semantics": "Fixed global encoded-sRGB readability lift; camera WB unchanged. Not face relighting, physical EV, highlight recovery, neutral correction or an artistic S curve."
+    },
+    "pixel_sha256": "72432263dbfe17abc40ed269f24c7a344e077e3671007dfc8a2f3851f8193dc2"
+  },
+  {
+    "source": "gray",
+    "mode": "auto",
+    "evidence_kind": "day",
+    "plan_without_version": {
+      "rules_sha256": "63a13de8a2cddb51594a59f736bd47d75867e4d26f8b28e7460e6cd109b80a96",
+      "executor_sha256": "d9dbe25b191198026290008d6553c4589173c4b82509bf84ab00b92a28a2f530",
+      "source": {
+        "sha256": "72432263dbfe17abc40ed269f24c7a344e077e3671007dfc8a2f3851f8193dc2",
+        "size": [
+          256,
+          1
+        ]
+      },
+      "mode": "auto",
+      "mode_semantics": "source_distribution_heuristic",
+      "requested_dose": 0.0,
+      "dose": 0.0,
+      "reasons": [
+        "near_gray_auto_preserved"
+      ],
+      "source_stats": {
+        "sample_size": [
+          256,
+          1
+        ],
+        "encoded_luma_q10_q50_q90": [
+          0.10000000149011612,
+          0.5000000149011612,
+          0.9000000059604645
+        ],
+        "channel_range_p95_codes": 0.0,
+        "dark_fraction": 0.03515625,
+        "midtone_fraction": 0.5078125,
+        "highlight_fraction": 0.15234375,
+        "effective_fraction": 0.8125,
+        "effective_median": 0.44117647409439087
+      },
+      "scene_evidence": {
+        "kind": "available_consistent",
+        "cap": 1.0,
+        "top_labels": [
+          "daylight",
+          "daylight"
+        ],
+        "meaning": "Source cosine evidence limits dose; it is not exposure/intent ground truth."
+      },
+      "tone_plan": {
+        "version": "global-tone-v1",
+        "source": {
+          "sha256": "72432263dbfe17abc40ed269f24c7a344e077e3671007dfc8a2f3851f8193dc2",
+          "size": [
+            256,
+            1
+          ]
+        },
+        "domain": "display-sRGB encoded channel values; weighted encoded-luma proxy, not physical EV",
+        "curve": {
+          "x": [
+            0.0,
+            0.02,
+            0.08,
+            0.2,
+            0.38,
+            0.58,
+            0.78,
+            0.92,
+            1.0
+          ],
+          "y": [
+            0.0,
+            0.02,
+            0.08,
+            0.2,
+            0.38,
+            0.58,
+            0.78,
+            0.92,
+            1.0
+          ],
+          "interpolation": "piecewise-linear"
+        },
+        "suggestion": "identity",
+        "reasons": [
+          "near_gray_auto_preserved"
+        ]
+      },
+      "max_encoded_rgb_gain": 1.4,
+      "semantics": "Fixed global encoded-sRGB readability lift; camera WB unchanged. Not face relighting, physical EV, highlight recovery, neutral correction or an artistic S curve."
+    },
+    "pixel_sha256": "72432263dbfe17abc40ed269f24c7a344e077e3671007dfc8a2f3851f8193dc2"
+  },
+  {
+    "source": "gray",
+    "mode": "auto",
+    "evidence_kind": "night",
+    "plan_without_version": {
+      "rules_sha256": "63a13de8a2cddb51594a59f736bd47d75867e4d26f8b28e7460e6cd109b80a96",
+      "executor_sha256": "d9dbe25b191198026290008d6553c4589173c4b82509bf84ab00b92a28a2f530",
+      "source": {
+        "sha256": "72432263dbfe17abc40ed269f24c7a344e077e3671007dfc8a2f3851f8193dc2",
+        "size": [
+          256,
+          1
+        ]
+      },
+      "mode": "auto",
+      "mode_semantics": "source_distribution_heuristic",
+      "requested_dose": 0.0,
+      "dose": 0.0,
+      "reasons": [
+        "near_gray_auto_preserved"
+      ],
+      "source_stats": {
+        "sample_size": [
+          256,
+          1
+        ],
+        "encoded_luma_q10_q50_q90": [
+          0.10000000149011612,
+          0.5000000149011612,
+          0.9000000059604645
+        ],
+        "channel_range_p95_codes": 0.0,
+        "dark_fraction": 0.03515625,
+        "midtone_fraction": 0.5078125,
+        "highlight_fraction": 0.15234375,
+        "effective_fraction": 0.8125,
+        "effective_median": 0.44117647409439087
+      },
+      "scene_evidence": {
+        "kind": "night",
+        "cap": 0.25,
+        "top_labels": [
+          "night",
+          "night"
+        ],
+        "meaning": "Source cosine evidence limits dose; it is not exposure/intent ground truth."
+      },
+      "tone_plan": {
+        "version": "global-tone-v1",
+        "source": {
+          "sha256": "72432263dbfe17abc40ed269f24c7a344e077e3671007dfc8a2f3851f8193dc2",
+          "size": [
+            256,
+            1
+          ]
+        },
+        "domain": "display-sRGB encoded channel values; weighted encoded-luma proxy, not physical EV",
+        "curve": {
+          "x": [
+            0.0,
+            0.02,
+            0.08,
+            0.2,
+            0.38,
+            0.58,
+            0.78,
+            0.92,
+            1.0
+          ],
+          "y": [
+            0.0,
+            0.02,
+            0.08,
+            0.2,
+            0.38,
+            0.58,
+            0.78,
+            0.92,
+            1.0
+          ],
+          "interpolation": "piecewise-linear"
+        },
+        "suggestion": "identity",
+        "reasons": [
+          "near_gray_auto_preserved"
+        ]
+      },
+      "max_encoded_rgb_gain": 1.4,
+      "semantics": "Fixed global encoded-sRGB readability lift; camera WB unchanged. Not face relighting, physical EV, highlight recovery, neutral correction or an artistic S curve."
+    },
+    "pixel_sha256": "72432263dbfe17abc40ed269f24c7a344e077e3671007dfc8a2f3851f8193dc2"
+  },
+  {
+    "source": "gray",
+    "mode": "auto",
+    "evidence_kind": "sunset",
+    "plan_without_version": {
+      "rules_sha256": "63a13de8a2cddb51594a59f736bd47d75867e4d26f8b28e7460e6cd109b80a96",
+      "executor_sha256": "d9dbe25b191198026290008d6553c4589173c4b82509bf84ab00b92a28a2f530",
+      "source": {
+        "sha256": "72432263dbfe17abc40ed269f24c7a344e077e3671007dfc8a2f3851f8193dc2",
+        "size": [
+          256,
+          1
+        ]
+      },
+      "mode": "auto",
+      "mode_semantics": "source_distribution_heuristic",
+      "requested_dose": 0.0,
+      "dose": 0.0,
+      "reasons": [
+        "near_gray_auto_preserved"
+      ],
+      "source_stats": {
+        "sample_size": [
+          256,
+          1
+        ],
+        "encoded_luma_q10_q50_q90": [
+          0.10000000149011612,
+          0.5000000149011612,
+          0.9000000059604645
+        ],
+        "channel_range_p95_codes": 0.0,
+        "dark_fraction": 0.03515625,
+        "midtone_fraction": 0.5078125,
+        "highlight_fraction": 0.15234375,
+        "effective_fraction": 0.8125,
+        "effective_median": 0.44117647409439087
+      },
+      "scene_evidence": {
+        "kind": "sunset",
+        "cap": 0.35,
+        "top_labels": [
+          "sunset_sunrise",
+          "sunset_sunrise"
+        ],
+        "meaning": "Source cosine evidence limits dose; it is not exposure/intent ground truth."
+      },
+      "tone_plan": {
+        "version": "global-tone-v1",
+        "source": {
+          "sha256": "72432263dbfe17abc40ed269f24c7a344e077e3671007dfc8a2f3851f8193dc2",
+          "size": [
+            256,
+            1
+          ]
+        },
+        "domain": "display-sRGB encoded channel values; weighted encoded-luma proxy, not physical EV",
+        "curve": {
+          "x": [
+            0.0,
+            0.02,
+            0.08,
+            0.2,
+            0.38,
+            0.58,
+            0.78,
+            0.92,
+            1.0
+          ],
+          "y": [
+            0.0,
+            0.02,
+            0.08,
+            0.2,
+            0.38,
+            0.58,
+            0.78,
+            0.92,
+            1.0
+          ],
+          "interpolation": "piecewise-linear"
+        },
+        "suggestion": "identity",
+        "reasons": [
+          "near_gray_auto_preserved"
+        ]
+      },
+      "max_encoded_rgb_gain": 1.4,
+      "semantics": "Fixed global encoded-sRGB readability lift; camera WB unchanged. Not face relighting, physical EV, highlight recovery, neutral correction or an artistic S curve."
+    },
+    "pixel_sha256": "72432263dbfe17abc40ed269f24c7a344e077e3671007dfc8a2f3851f8193dc2"
+  },
+  {
+    "source": "gray",
+    "mode": "auto",
+    "evidence_kind": "uncertain",
+    "plan_without_version": {
+      "rules_sha256": "63a13de8a2cddb51594a59f736bd47d75867e4d26f8b28e7460e6cd109b80a96",
+      "executor_sha256": "d9dbe25b191198026290008d6553c4589173c4b82509bf84ab00b92a28a2f530",
+      "source": {
+        "sha256": "72432263dbfe17abc40ed269f24c7a344e077e3671007dfc8a2f3851f8193dc2",
+        "size": [
+          256,
+          1
+        ]
+      },
+      "mode": "auto",
+      "mode_semantics": "source_distribution_heuristic",
+      "requested_dose": 0.0,
+      "dose": 0.0,
+      "reasons": [
+        "near_gray_auto_preserved"
+      ],
+      "source_stats": {
+        "sample_size": [
+          256,
+          1
+        ],
+        "encoded_luma_q10_q50_q90": [
+          0.10000000149011612,
+          0.5000000149011612,
+          0.9000000059604645
+        ],
+        "channel_range_p95_codes": 0.0,
+        "dark_fraction": 0.03515625,
+        "midtone_fraction": 0.5078125,
+        "highlight_fraction": 0.15234375,
+        "effective_fraction": 0.8125,
+        "effective_median": 0.44117647409439087
+      },
+      "scene_evidence": {
+        "kind": "uncertain",
+        "cap": 0.45,
+        "top_labels": [
+          "daylight",
+          "overcast"
+        ],
+        "meaning": "Source cosine evidence limits dose; it is not exposure/intent ground truth."
+      },
+      "tone_plan": {
+        "version": "global-tone-v1",
+        "source": {
+          "sha256": "72432263dbfe17abc40ed269f24c7a344e077e3671007dfc8a2f3851f8193dc2",
+          "size": [
+            256,
+            1
+          ]
+        },
+        "domain": "display-sRGB encoded channel values; weighted encoded-luma proxy, not physical EV",
+        "curve": {
+          "x": [
+            0.0,
+            0.02,
+            0.08,
+            0.2,
+            0.38,
+            0.58,
+            0.78,
+            0.92,
+            1.0
+          ],
+          "y": [
+            0.0,
+            0.02,
+            0.08,
+            0.2,
+            0.38,
+            0.58,
+            0.78,
+            0.92,
+            1.0
+          ],
+          "interpolation": "piecewise-linear"
+        },
+        "suggestion": "identity",
+        "reasons": [
+          "near_gray_auto_preserved"
+        ]
+      },
+      "max_encoded_rgb_gain": 1.4,
+      "semantics": "Fixed global encoded-sRGB readability lift; camera WB unchanged. Not face relighting, physical EV, highlight recovery, neutral correction or an artistic S curve."
+    },
+    "pixel_sha256": "72432263dbfe17abc40ed269f24c7a344e077e3671007dfc8a2f3851f8193dc2"
+  },
+  {
+    "source": "gray",
+    "mode": "balanced",
+    "evidence_kind": "none",
+    "plan_without_version": {
+      "rules_sha256": "63a13de8a2cddb51594a59f736bd47d75867e4d26f8b28e7460e6cd109b80a96",
+      "executor_sha256": "d9dbe25b191198026290008d6553c4589173c4b82509bf84ab00b92a28a2f530",
+      "source": {
+        "sha256": "72432263dbfe17abc40ed269f24c7a344e077e3671007dfc8a2f3851f8193dc2",
+        "size": [
+          256,
+          1
+        ]
+      },
+      "mode": "balanced",
+      "mode_semantics": "explicit_manual_choice",
+      "requested_dose": 1.0,
+      "dose": 1.0,
+      "reasons": [
+        "explicit_manual_balanced_base_not_an_underexposure_judgment"
+      ],
+      "source_stats": {
+        "sample_size": [
+          256,
+          1
+        ],
+        "encoded_luma_q10_q50_q90": [
+          0.10000000149011612,
+          0.5000000149011612,
+          0.9000000059604645
+        ],
+        "channel_range_p95_codes": 0.0,
+        "dark_fraction": 0.03515625,
+        "midtone_fraction": 0.5078125,
+        "highlight_fraction": 0.15234375,
+        "effective_fraction": 0.8125,
+        "effective_median": 0.44117647409439087
+      },
+      "scene_evidence": {
+        "kind": "not_supplied",
+        "cap": null,
+        "meaning": "No scene model is invoked."
+      },
+      "tone_plan": {
+        "version": "global-tone-v1",
+        "source": {
+          "sha256": "72432263dbfe17abc40ed269f24c7a344e077e3671007dfc8a2f3851f8193dc2",
+          "size": [
+            256,
+            1
+          ]
+        },
+        "domain": "display-sRGB encoded channel values; weighted encoded-luma proxy, not physical EV",
+        "curve": {
+          "x": [
+            0.0,
+            0.02,
+            0.08,
+            0.2,
+            0.38,
+            0.58,
+            0.78,
+            0.92,
+            1.0
+          ],
+          "y": [
+            0.0,
+            0.026,
+            0.112,
+            0.26,
+            0.445,
+            0.62,
+            0.79,
+            0.92,
+            1.0
+          ],
+          "interpolation": "piecewise-linear"
+        },
+        "suggestion": "bounded_readability_base",
+        "reasons": [
+          "explicit_manual_balanced_base_not_an_underexposure_judgment"
+        ]
+      },
+      "max_encoded_rgb_gain": 1.4,
+      "semantics": "Fixed global encoded-sRGB readability lift; camera WB unchanged. Not face relighting, physical EV, highlight recovery, neutral correction or an artistic S curve."
+    },
+    "pixel_sha256": "2740fdfc3e7179c582fd665d2f3d933a7a8d2aa4b42b1a60174b799d9743778f"
+  },
+  {
+    "source": "gray",
+    "mode": "balanced",
+    "evidence_kind": "day",
+    "plan_without_version": {
+      "rules_sha256": "63a13de8a2cddb51594a59f736bd47d75867e4d26f8b28e7460e6cd109b80a96",
+      "executor_sha256": "d9dbe25b191198026290008d6553c4589173c4b82509bf84ab00b92a28a2f530",
+      "source": {
+        "sha256": "72432263dbfe17abc40ed269f24c7a344e077e3671007dfc8a2f3851f8193dc2",
+        "size": [
+          256,
+          1
+        ]
+      },
+      "mode": "balanced",
+      "mode_semantics": "explicit_manual_choice",
+      "requested_dose": 1.0,
+      "dose": 1.0,
+      "reasons": [
+        "explicit_manual_balanced_base_not_an_underexposure_judgment"
+      ],
+      "source_stats": {
+        "sample_size": [
+          256,
+          1
+        ],
+        "encoded_luma_q10_q50_q90": [
+          0.10000000149011612,
+          0.5000000149011612,
+          0.9000000059604645
+        ],
+        "channel_range_p95_codes": 0.0,
+        "dark_fraction": 0.03515625,
+        "midtone_fraction": 0.5078125,
+        "highlight_fraction": 0.15234375,
+        "effective_fraction": 0.8125,
+        "effective_median": 0.44117647409439087
+      },
+      "scene_evidence": {
+        "kind": "available_consistent",
+        "cap": 1.0,
+        "top_labels": [
+          "daylight",
+          "daylight"
+        ],
+        "meaning": "Source cosine evidence limits dose; it is not exposure/intent ground truth."
+      },
+      "tone_plan": {
+        "version": "global-tone-v1",
+        "source": {
+          "sha256": "72432263dbfe17abc40ed269f24c7a344e077e3671007dfc8a2f3851f8193dc2",
+          "size": [
+            256,
+            1
+          ]
+        },
+        "domain": "display-sRGB encoded channel values; weighted encoded-luma proxy, not physical EV",
+        "curve": {
+          "x": [
+            0.0,
+            0.02,
+            0.08,
+            0.2,
+            0.38,
+            0.58,
+            0.78,
+            0.92,
+            1.0
+          ],
+          "y": [
+            0.0,
+            0.026,
+            0.112,
+            0.26,
+            0.445,
+            0.62,
+            0.79,
+            0.92,
+            1.0
+          ],
+          "interpolation": "piecewise-linear"
+        },
+        "suggestion": "bounded_readability_base",
+        "reasons": [
+          "explicit_manual_balanced_base_not_an_underexposure_judgment"
+        ]
+      },
+      "max_encoded_rgb_gain": 1.4,
+      "semantics": "Fixed global encoded-sRGB readability lift; camera WB unchanged. Not face relighting, physical EV, highlight recovery, neutral correction or an artistic S curve."
+    },
+    "pixel_sha256": "2740fdfc3e7179c582fd665d2f3d933a7a8d2aa4b42b1a60174b799d9743778f"
+  },
+  {
+    "source": "gray",
+    "mode": "balanced",
+    "evidence_kind": "night",
+    "plan_without_version": {
+      "rules_sha256": "63a13de8a2cddb51594a59f736bd47d75867e4d26f8b28e7460e6cd109b80a96",
+      "executor_sha256": "d9dbe25b191198026290008d6553c4589173c4b82509bf84ab00b92a28a2f530",
+      "source": {
+        "sha256": "72432263dbfe17abc40ed269f24c7a344e077e3671007dfc8a2f3851f8193dc2",
+        "size": [
+          256,
+          1
+        ]
+      },
+      "mode": "balanced",
+      "mode_semantics": "explicit_manual_choice",
+      "requested_dose": 1.0,
+      "dose": 0.25,
+      "reasons": [
+        "explicit_manual_balanced_base_not_an_underexposure_judgment",
+        "scene_dose_limited_night"
+      ],
+      "source_stats": {
+        "sample_size": [
+          256,
+          1
+        ],
+        "encoded_luma_q10_q50_q90": [
+          0.10000000149011612,
+          0.5000000149011612,
+          0.9000000059604645
+        ],
+        "channel_range_p95_codes": 0.0,
+        "dark_fraction": 0.03515625,
+        "midtone_fraction": 0.5078125,
+        "highlight_fraction": 0.15234375,
+        "effective_fraction": 0.8125,
+        "effective_median": 0.44117647409439087
+      },
+      "scene_evidence": {
+        "kind": "night",
+        "cap": 0.25,
+        "top_labels": [
+          "night",
+          "night"
+        ],
+        "meaning": "Source cosine evidence limits dose; it is not exposure/intent ground truth."
+      },
+      "tone_plan": {
+        "version": "global-tone-v1",
+        "source": {
+          "sha256": "72432263dbfe17abc40ed269f24c7a344e077e3671007dfc8a2f3851f8193dc2",
+          "size": [
+            256,
+            1
+          ]
+        },
+        "domain": "display-sRGB encoded channel values; weighted encoded-luma proxy, not physical EV",
+        "curve": {
+          "x": [
+            0.0,
+            0.02,
+            0.08,
+            0.2,
+            0.38,
+            0.58,
+            0.78,
+            0.92,
+            1.0
+          ],
+          "y": [
+            0.0,
+            0.0215,
+            0.088,
+            0.21500000000000002,
+            0.39625,
+            0.59,
+            0.7825,
+            0.92,
+            1.0
+          ],
+          "interpolation": "piecewise-linear"
+        },
+        "suggestion": "bounded_readability_base",
+        "reasons": [
+          "explicit_manual_balanced_base_not_an_underexposure_judgment",
+          "scene_dose_limited_night"
+        ]
+      },
+      "max_encoded_rgb_gain": 1.4,
+      "semantics": "Fixed global encoded-sRGB readability lift; camera WB unchanged. Not face relighting, physical EV, highlight recovery, neutral correction or an artistic S curve."
+    },
+    "pixel_sha256": "4822ac52738c7d260aef2c3c356c0f46fc8da6e9647d429ee1e2b43559ffa37c"
+  },
+  {
+    "source": "gray",
+    "mode": "balanced",
+    "evidence_kind": "sunset",
+    "plan_without_version": {
+      "rules_sha256": "63a13de8a2cddb51594a59f736bd47d75867e4d26f8b28e7460e6cd109b80a96",
+      "executor_sha256": "d9dbe25b191198026290008d6553c4589173c4b82509bf84ab00b92a28a2f530",
+      "source": {
+        "sha256": "72432263dbfe17abc40ed269f24c7a344e077e3671007dfc8a2f3851f8193dc2",
+        "size": [
+          256,
+          1
+        ]
+      },
+      "mode": "balanced",
+      "mode_semantics": "explicit_manual_choice",
+      "requested_dose": 1.0,
+      "dose": 0.35,
+      "reasons": [
+        "explicit_manual_balanced_base_not_an_underexposure_judgment",
+        "scene_dose_limited_sunset"
+      ],
+      "source_stats": {
+        "sample_size": [
+          256,
+          1
+        ],
+        "encoded_luma_q10_q50_q90": [
+          0.10000000149011612,
+          0.5000000149011612,
+          0.9000000059604645
+        ],
+        "channel_range_p95_codes": 0.0,
+        "dark_fraction": 0.03515625,
+        "midtone_fraction": 0.5078125,
+        "highlight_fraction": 0.15234375,
+        "effective_fraction": 0.8125,
+        "effective_median": 0.44117647409439087
+      },
+      "scene_evidence": {
+        "kind": "sunset",
+        "cap": 0.35,
+        "top_labels": [
+          "sunset_sunrise",
+          "sunset_sunrise"
+        ],
+        "meaning": "Source cosine evidence limits dose; it is not exposure/intent ground truth."
+      },
+      "tone_plan": {
+        "version": "global-tone-v1",
+        "source": {
+          "sha256": "72432263dbfe17abc40ed269f24c7a344e077e3671007dfc8a2f3851f8193dc2",
+          "size": [
+            256,
+            1
+          ]
+        },
+        "domain": "display-sRGB encoded channel values; weighted encoded-luma proxy, not physical EV",
+        "curve": {
+          "x": [
+            0.0,
+            0.02,
+            0.08,
+            0.2,
+            0.38,
+            0.58,
+            0.78,
+            0.92,
+            1.0
+          ],
+          "y": [
+            0.0,
+            0.0221,
+            0.0912,
+            0.221,
+            0.40275,
+            0.594,
+            0.7835,
+            0.92,
+            1.0
+          ],
+          "interpolation": "piecewise-linear"
+        },
+        "suggestion": "bounded_readability_base",
+        "reasons": [
+          "explicit_manual_balanced_base_not_an_underexposure_judgment",
+          "scene_dose_limited_sunset"
+        ]
+      },
+      "max_encoded_rgb_gain": 1.4,
+      "semantics": "Fixed global encoded-sRGB readability lift; camera WB unchanged. Not face relighting, physical EV, highlight recovery, neutral correction or an artistic S curve."
+    },
+    "pixel_sha256": "70a8148f8920fec6b58287401ec271941f67d70c38e306300f2e8f32c04ab34f"
+  },
+  {
+    "source": "gray",
+    "mode": "balanced",
+    "evidence_kind": "uncertain",
+    "plan_without_version": {
+      "rules_sha256": "63a13de8a2cddb51594a59f736bd47d75867e4d26f8b28e7460e6cd109b80a96",
+      "executor_sha256": "d9dbe25b191198026290008d6553c4589173c4b82509bf84ab00b92a28a2f530",
+      "source": {
+        "sha256": "72432263dbfe17abc40ed269f24c7a344e077e3671007dfc8a2f3851f8193dc2",
+        "size": [
+          256,
+          1
+        ]
+      },
+      "mode": "balanced",
+      "mode_semantics": "explicit_manual_choice",
+      "requested_dose": 1.0,
+      "dose": 0.45,
+      "reasons": [
+        "explicit_manual_balanced_base_not_an_underexposure_judgment",
+        "scene_dose_limited_uncertain"
+      ],
+      "source_stats": {
+        "sample_size": [
+          256,
+          1
+        ],
+        "encoded_luma_q10_q50_q90": [
+          0.10000000149011612,
+          0.5000000149011612,
+          0.9000000059604645
+        ],
+        "channel_range_p95_codes": 0.0,
+        "dark_fraction": 0.03515625,
+        "midtone_fraction": 0.5078125,
+        "highlight_fraction": 0.15234375,
+        "effective_fraction": 0.8125,
+        "effective_median": 0.44117647409439087
+      },
+      "scene_evidence": {
+        "kind": "uncertain",
+        "cap": 0.45,
+        "top_labels": [
+          "daylight",
+          "overcast"
+        ],
+        "meaning": "Source cosine evidence limits dose; it is not exposure/intent ground truth."
+      },
+      "tone_plan": {
+        "version": "global-tone-v1",
+        "source": {
+          "sha256": "72432263dbfe17abc40ed269f24c7a344e077e3671007dfc8a2f3851f8193dc2",
+          "size": [
+            256,
+            1
+          ]
+        },
+        "domain": "display-sRGB encoded channel values; weighted encoded-luma proxy, not physical EV",
+        "curve": {
+          "x": [
+            0.0,
+            0.02,
+            0.08,
+            0.2,
+            0.38,
+            0.58,
+            0.78,
+            0.92,
+            1.0
+          ],
+          "y": [
+            0.0,
+            0.022699999999999998,
+            0.0944,
+            0.227,
+            0.40925,
+            0.598,
+            0.7845,
+            0.92,
+            1.0
+          ],
+          "interpolation": "piecewise-linear"
+        },
+        "suggestion": "bounded_readability_base",
+        "reasons": [
+          "explicit_manual_balanced_base_not_an_underexposure_judgment",
+          "scene_dose_limited_uncertain"
+        ]
+      },
+      "max_encoded_rgb_gain": 1.4,
+      "semantics": "Fixed global encoded-sRGB readability lift; camera WB unchanged. Not face relighting, physical EV, highlight recovery, neutral correction or an artistic S curve."
+    },
+    "pixel_sha256": "18fee24068121597bb0209d2f6fff17cc83a9cf51fa88d10b875fce87490cef6"
+  },
+  {
+    "source": "gray",
+    "mode": "mood",
+    "evidence_kind": "none",
+    "plan_without_version": {
+      "rules_sha256": "63a13de8a2cddb51594a59f736bd47d75867e4d26f8b28e7460e6cd109b80a96",
+      "executor_sha256": "d9dbe25b191198026290008d6553c4589173c4b82509bf84ab00b92a28a2f530",
+      "source": {
+        "sha256": "72432263dbfe17abc40ed269f24c7a344e077e3671007dfc8a2f3851f8193dc2",
+        "size": [
+          256,
+          1
+        ]
+      },
+      "mode": "mood",
+      "mode_semantics": "explicit_manual_choice",
+      "requested_dose": 0.3,
+      "dose": 0.3,
+      "reasons": [
+        "explicit_manual_mood_base_not_an_underexposure_judgment"
+      ],
+      "source_stats": {
+        "sample_size": [
+          256,
+          1
+        ],
+        "encoded_luma_q10_q50_q90": [
+          0.10000000149011612,
+          0.5000000149011612,
+          0.9000000059604645
+        ],
+        "channel_range_p95_codes": 0.0,
+        "dark_fraction": 0.03515625,
+        "midtone_fraction": 0.5078125,
+        "highlight_fraction": 0.15234375,
+        "effective_fraction": 0.8125,
+        "effective_median": 0.44117647409439087
+      },
+      "scene_evidence": {
+        "kind": "not_supplied",
+        "cap": null,
+        "meaning": "No scene model is invoked."
+      },
+      "tone_plan": {
+        "version": "global-tone-v1",
+        "source": {
+          "sha256": "72432263dbfe17abc40ed269f24c7a344e077e3671007dfc8a2f3851f8193dc2",
+          "size": [
+            256,
+            1
+          ]
+        },
+        "domain": "display-sRGB encoded channel values; weighted encoded-luma proxy, not physical EV",
+        "curve": {
+          "x": [
+            0.0,
+            0.02,
+            0.08,
+            0.2,
+            0.38,
+            0.58,
+            0.78,
+            0.92,
+            1.0
+          ],
+          "y": [
+            0.0,
+            0.0218,
+            0.0896,
+            0.218,
+            0.3995,
+            0.592,
+            0.783,
+            0.92,
+            1.0
+          ],
+          "interpolation": "piecewise-linear"
+        },
+        "suggestion": "bounded_readability_base",
+        "reasons": [
+          "explicit_manual_mood_base_not_an_underexposure_judgment"
+        ]
+      },
+      "max_encoded_rgb_gain": 1.4,
+      "semantics": "Fixed global encoded-sRGB readability lift; camera WB unchanged. Not face relighting, physical EV, highlight recovery, neutral correction or an artistic S curve."
+    },
+    "pixel_sha256": "4871bc91524fc7c018856fd3ad8b1e358a6de13b7619d693443fb4ef05347d84"
+  },
+  {
+    "source": "gray",
+    "mode": "mood",
+    "evidence_kind": "day",
+    "plan_without_version": {
+      "rules_sha256": "63a13de8a2cddb51594a59f736bd47d75867e4d26f8b28e7460e6cd109b80a96",
+      "executor_sha256": "d9dbe25b191198026290008d6553c4589173c4b82509bf84ab00b92a28a2f530",
+      "source": {
+        "sha256": "72432263dbfe17abc40ed269f24c7a344e077e3671007dfc8a2f3851f8193dc2",
+        "size": [
+          256,
+          1
+        ]
+      },
+      "mode": "mood",
+      "mode_semantics": "explicit_manual_choice",
+      "requested_dose": 0.3,
+      "dose": 0.3,
+      "reasons": [
+        "explicit_manual_mood_base_not_an_underexposure_judgment"
+      ],
+      "source_stats": {
+        "sample_size": [
+          256,
+          1
+        ],
+        "encoded_luma_q10_q50_q90": [
+          0.10000000149011612,
+          0.5000000149011612,
+          0.9000000059604645
+        ],
+        "channel_range_p95_codes": 0.0,
+        "dark_fraction": 0.03515625,
+        "midtone_fraction": 0.5078125,
+        "highlight_fraction": 0.15234375,
+        "effective_fraction": 0.8125,
+        "effective_median": 0.44117647409439087
+      },
+      "scene_evidence": {
+        "kind": "available_consistent",
+        "cap": 1.0,
+        "top_labels": [
+          "daylight",
+          "daylight"
+        ],
+        "meaning": "Source cosine evidence limits dose; it is not exposure/intent ground truth."
+      },
+      "tone_plan": {
+        "version": "global-tone-v1",
+        "source": {
+          "sha256": "72432263dbfe17abc40ed269f24c7a344e077e3671007dfc8a2f3851f8193dc2",
+          "size": [
+            256,
+            1
+          ]
+        },
+        "domain": "display-sRGB encoded channel values; weighted encoded-luma proxy, not physical EV",
+        "curve": {
+          "x": [
+            0.0,
+            0.02,
+            0.08,
+            0.2,
+            0.38,
+            0.58,
+            0.78,
+            0.92,
+            1.0
+          ],
+          "y": [
+            0.0,
+            0.0218,
+            0.0896,
+            0.218,
+            0.3995,
+            0.592,
+            0.783,
+            0.92,
+            1.0
+          ],
+          "interpolation": "piecewise-linear"
+        },
+        "suggestion": "bounded_readability_base",
+        "reasons": [
+          "explicit_manual_mood_base_not_an_underexposure_judgment"
+        ]
+      },
+      "max_encoded_rgb_gain": 1.4,
+      "semantics": "Fixed global encoded-sRGB readability lift; camera WB unchanged. Not face relighting, physical EV, highlight recovery, neutral correction or an artistic S curve."
+    },
+    "pixel_sha256": "4871bc91524fc7c018856fd3ad8b1e358a6de13b7619d693443fb4ef05347d84"
+  },
+  {
+    "source": "gray",
+    "mode": "mood",
+    "evidence_kind": "night",
+    "plan_without_version": {
+      "rules_sha256": "63a13de8a2cddb51594a59f736bd47d75867e4d26f8b28e7460e6cd109b80a96",
+      "executor_sha256": "d9dbe25b191198026290008d6553c4589173c4b82509bf84ab00b92a28a2f530",
+      "source": {
+        "sha256": "72432263dbfe17abc40ed269f24c7a344e077e3671007dfc8a2f3851f8193dc2",
+        "size": [
+          256,
+          1
+        ]
+      },
+      "mode": "mood",
+      "mode_semantics": "explicit_manual_choice",
+      "requested_dose": 0.3,
+      "dose": 0.25,
+      "reasons": [
+        "explicit_manual_mood_base_not_an_underexposure_judgment",
+        "scene_dose_limited_night"
+      ],
+      "source_stats": {
+        "sample_size": [
+          256,
+          1
+        ],
+        "encoded_luma_q10_q50_q90": [
+          0.10000000149011612,
+          0.5000000149011612,
+          0.9000000059604645
+        ],
+        "channel_range_p95_codes": 0.0,
+        "dark_fraction": 0.03515625,
+        "midtone_fraction": 0.5078125,
+        "highlight_fraction": 0.15234375,
+        "effective_fraction": 0.8125,
+        "effective_median": 0.44117647409439087
+      },
+      "scene_evidence": {
+        "kind": "night",
+        "cap": 0.25,
+        "top_labels": [
+          "night",
+          "night"
+        ],
+        "meaning": "Source cosine evidence limits dose; it is not exposure/intent ground truth."
+      },
+      "tone_plan": {
+        "version": "global-tone-v1",
+        "source": {
+          "sha256": "72432263dbfe17abc40ed269f24c7a344e077e3671007dfc8a2f3851f8193dc2",
+          "size": [
+            256,
+            1
+          ]
+        },
+        "domain": "display-sRGB encoded channel values; weighted encoded-luma proxy, not physical EV",
+        "curve": {
+          "x": [
+            0.0,
+            0.02,
+            0.08,
+            0.2,
+            0.38,
+            0.58,
+            0.78,
+            0.92,
+            1.0
+          ],
+          "y": [
+            0.0,
+            0.0215,
+            0.088,
+            0.21500000000000002,
+            0.39625,
+            0.59,
+            0.7825,
+            0.92,
+            1.0
+          ],
+          "interpolation": "piecewise-linear"
+        },
+        "suggestion": "bounded_readability_base",
+        "reasons": [
+          "explicit_manual_mood_base_not_an_underexposure_judgment",
+          "scene_dose_limited_night"
+        ]
+      },
+      "max_encoded_rgb_gain": 1.4,
+      "semantics": "Fixed global encoded-sRGB readability lift; camera WB unchanged. Not face relighting, physical EV, highlight recovery, neutral correction or an artistic S curve."
+    },
+    "pixel_sha256": "4822ac52738c7d260aef2c3c356c0f46fc8da6e9647d429ee1e2b43559ffa37c"
+  },
+  {
+    "source": "gray",
+    "mode": "mood",
+    "evidence_kind": "sunset",
+    "plan_without_version": {
+      "rules_sha256": "63a13de8a2cddb51594a59f736bd47d75867e4d26f8b28e7460e6cd109b80a96",
+      "executor_sha256": "d9dbe25b191198026290008d6553c4589173c4b82509bf84ab00b92a28a2f530",
+      "source": {
+        "sha256": "72432263dbfe17abc40ed269f24c7a344e077e3671007dfc8a2f3851f8193dc2",
+        "size": [
+          256,
+          1
+        ]
+      },
+      "mode": "mood",
+      "mode_semantics": "explicit_manual_choice",
+      "requested_dose": 0.3,
+      "dose": 0.3,
+      "reasons": [
+        "explicit_manual_mood_base_not_an_underexposure_judgment"
+      ],
+      "source_stats": {
+        "sample_size": [
+          256,
+          1
+        ],
+        "encoded_luma_q10_q50_q90": [
+          0.10000000149011612,
+          0.5000000149011612,
+          0.9000000059604645
+        ],
+        "channel_range_p95_codes": 0.0,
+        "dark_fraction": 0.03515625,
+        "midtone_fraction": 0.5078125,
+        "highlight_fraction": 0.15234375,
+        "effective_fraction": 0.8125,
+        "effective_median": 0.44117647409439087
+      },
+      "scene_evidence": {
+        "kind": "sunset",
+        "cap": 0.35,
+        "top_labels": [
+          "sunset_sunrise",
+          "sunset_sunrise"
+        ],
+        "meaning": "Source cosine evidence limits dose; it is not exposure/intent ground truth."
+      },
+      "tone_plan": {
+        "version": "global-tone-v1",
+        "source": {
+          "sha256": "72432263dbfe17abc40ed269f24c7a344e077e3671007dfc8a2f3851f8193dc2",
+          "size": [
+            256,
+            1
+          ]
+        },
+        "domain": "display-sRGB encoded channel values; weighted encoded-luma proxy, not physical EV",
+        "curve": {
+          "x": [
+            0.0,
+            0.02,
+            0.08,
+            0.2,
+            0.38,
+            0.58,
+            0.78,
+            0.92,
+            1.0
+          ],
+          "y": [
+            0.0,
+            0.0218,
+            0.0896,
+            0.218,
+            0.3995,
+            0.592,
+            0.783,
+            0.92,
+            1.0
+          ],
+          "interpolation": "piecewise-linear"
+        },
+        "suggestion": "bounded_readability_base",
+        "reasons": [
+          "explicit_manual_mood_base_not_an_underexposure_judgment"
+        ]
+      },
+      "max_encoded_rgb_gain": 1.4,
+      "semantics": "Fixed global encoded-sRGB readability lift; camera WB unchanged. Not face relighting, physical EV, highlight recovery, neutral correction or an artistic S curve."
+    },
+    "pixel_sha256": "4871bc91524fc7c018856fd3ad8b1e358a6de13b7619d693443fb4ef05347d84"
+  },
+  {
+    "source": "gray",
+    "mode": "mood",
+    "evidence_kind": "uncertain",
+    "plan_without_version": {
+      "rules_sha256": "63a13de8a2cddb51594a59f736bd47d75867e4d26f8b28e7460e6cd109b80a96",
+      "executor_sha256": "d9dbe25b191198026290008d6553c4589173c4b82509bf84ab00b92a28a2f530",
+      "source": {
+        "sha256": "72432263dbfe17abc40ed269f24c7a344e077e3671007dfc8a2f3851f8193dc2",
+        "size": [
+          256,
+          1
+        ]
+      },
+      "mode": "mood",
+      "mode_semantics": "explicit_manual_choice",
+      "requested_dose": 0.3,
+      "dose": 0.3,
+      "reasons": [
+        "explicit_manual_mood_base_not_an_underexposure_judgment"
+      ],
+      "source_stats": {
+        "sample_size": [
+          256,
+          1
+        ],
+        "encoded_luma_q10_q50_q90": [
+          0.10000000149011612,
+          0.5000000149011612,
+          0.9000000059604645
+        ],
+        "channel_range_p95_codes": 0.0,
+        "dark_fraction": 0.03515625,
+        "midtone_fraction": 0.5078125,
+        "highlight_fraction": 0.15234375,
+        "effective_fraction": 0.8125,
+        "effective_median": 0.44117647409439087
+      },
+      "scene_evidence": {
+        "kind": "uncertain",
+        "cap": 0.45,
+        "top_labels": [
+          "daylight",
+          "overcast"
+        ],
+        "meaning": "Source cosine evidence limits dose; it is not exposure/intent ground truth."
+      },
+      "tone_plan": {
+        "version": "global-tone-v1",
+        "source": {
+          "sha256": "72432263dbfe17abc40ed269f24c7a344e077e3671007dfc8a2f3851f8193dc2",
+          "size": [
+            256,
+            1
+          ]
+        },
+        "domain": "display-sRGB encoded channel values; weighted encoded-luma proxy, not physical EV",
+        "curve": {
+          "x": [
+            0.0,
+            0.02,
+            0.08,
+            0.2,
+            0.38,
+            0.58,
+            0.78,
+            0.92,
+            1.0
+          ],
+          "y": [
+            0.0,
+            0.0218,
+            0.0896,
+            0.218,
+            0.3995,
+            0.592,
+            0.783,
+            0.92,
+            1.0
+          ],
+          "interpolation": "piecewise-linear"
+        },
+        "suggestion": "bounded_readability_base",
+        "reasons": [
+          "explicit_manual_mood_base_not_an_underexposure_judgment"
+        ]
+      },
+      "max_encoded_rgb_gain": 1.4,
+      "semantics": "Fixed global encoded-sRGB readability lift; camera WB unchanged. Not face relighting, physical EV, highlight recovery, neutral correction or an artistic S curve."
+    },
+    "pixel_sha256": "4871bc91524fc7c018856fd3ad8b1e358a6de13b7619d693443fb4ef05347d84"
+  },
+  {
+    "source": "bright",
+    "mode": "auto",
+    "evidence_kind": "none",
+    "plan_without_version": {
+      "rules_sha256": "63a13de8a2cddb51594a59f736bd47d75867e4d26f8b28e7460e6cd109b80a96",
+      "executor_sha256": "d9dbe25b191198026290008d6553c4589173c4b82509bf84ab00b92a28a2f530",
+      "source": {
+        "sha256": "a152d746b6cdb5854dc9f70a830dba1cdce5eba7ec14ce41f39838ff9d141d18",
+        "size": [
+          27,
+          19
+        ]
+      },
+      "mode": "auto",
+      "mode_semantics": "source_distribution_heuristic",
+      "requested_dose": 0.0,
+      "dose": 0.0,
+      "reasons": [
+        "normal_or_no_effective_midtone_need",
+        "auto_without_scene_evidence_limited"
+      ],
+      "source_stats": {
+        "sample_size": [
+          27,
+          19
+        ],
+        "encoded_luma_q10_q50_q90": [
+          0.5403450727462769,
+          0.5403450727462769,
+          0.5403450727462769
+        ],
+        "channel_range_p95_codes": 60.0,
+        "dark_fraction": 0.0,
+        "midtone_fraction": 1.0,
+        "highlight_fraction": 0.0,
+        "effective_fraction": 1.0,
+        "effective_median": 0.5403450727462769
+      },
+      "scene_evidence": {
+        "kind": "not_supplied",
+        "cap": null,
+        "meaning": "No scene model is invoked."
+      },
+      "tone_plan": {
+        "version": "global-tone-v1",
+        "source": {
+          "sha256": "a152d746b6cdb5854dc9f70a830dba1cdce5eba7ec14ce41f39838ff9d141d18",
+          "size": [
+            27,
+            19
+          ]
+        },
+        "domain": "display-sRGB encoded channel values; weighted encoded-luma proxy, not physical EV",
+        "curve": {
+          "x": [
+            0.0,
+            0.02,
+            0.08,
+            0.2,
+            0.38,
+            0.58,
+            0.78,
+            0.92,
+            1.0
+          ],
+          "y": [
+            0.0,
+            0.02,
+            0.08,
+            0.2,
+            0.38,
+            0.58,
+            0.78,
+            0.92,
+            1.0
+          ],
+          "interpolation": "piecewise-linear"
+        },
+        "suggestion": "identity",
+        "reasons": [
+          "normal_or_no_effective_midtone_need",
+          "auto_without_scene_evidence_limited"
+        ]
+      },
+      "max_encoded_rgb_gain": 1.4,
+      "semantics": "Fixed global encoded-sRGB readability lift; camera WB unchanged. Not face relighting, physical EV, highlight recovery, neutral correction or an artistic S curve."
+    },
+    "pixel_sha256": "a152d746b6cdb5854dc9f70a830dba1cdce5eba7ec14ce41f39838ff9d141d18"
+  },
+  {
+    "source": "bright",
+    "mode": "auto",
+    "evidence_kind": "day",
+    "plan_without_version": {
+      "rules_sha256": "63a13de8a2cddb51594a59f736bd47d75867e4d26f8b28e7460e6cd109b80a96",
+      "executor_sha256": "d9dbe25b191198026290008d6553c4589173c4b82509bf84ab00b92a28a2f530",
+      "source": {
+        "sha256": "a152d746b6cdb5854dc9f70a830dba1cdce5eba7ec14ce41f39838ff9d141d18",
+        "size": [
+          27,
+          19
+        ]
+      },
+      "mode": "auto",
+      "mode_semantics": "source_distribution_heuristic",
+      "requested_dose": 0.0,
+      "dose": 0.0,
+      "reasons": [
+        "normal_or_no_effective_midtone_need"
+      ],
+      "source_stats": {
+        "sample_size": [
+          27,
+          19
+        ],
+        "encoded_luma_q10_q50_q90": [
+          0.5403450727462769,
+          0.5403450727462769,
+          0.5403450727462769
+        ],
+        "channel_range_p95_codes": 60.0,
+        "dark_fraction": 0.0,
+        "midtone_fraction": 1.0,
+        "highlight_fraction": 0.0,
+        "effective_fraction": 1.0,
+        "effective_median": 0.5403450727462769
+      },
+      "scene_evidence": {
+        "kind": "available_consistent",
+        "cap": 1.0,
+        "top_labels": [
+          "daylight",
+          "daylight"
+        ],
+        "meaning": "Source cosine evidence limits dose; it is not exposure/intent ground truth."
+      },
+      "tone_plan": {
+        "version": "global-tone-v1",
+        "source": {
+          "sha256": "a152d746b6cdb5854dc9f70a830dba1cdce5eba7ec14ce41f39838ff9d141d18",
+          "size": [
+            27,
+            19
+          ]
+        },
+        "domain": "display-sRGB encoded channel values; weighted encoded-luma proxy, not physical EV",
+        "curve": {
+          "x": [
+            0.0,
+            0.02,
+            0.08,
+            0.2,
+            0.38,
+            0.58,
+            0.78,
+            0.92,
+            1.0
+          ],
+          "y": [
+            0.0,
+            0.02,
+            0.08,
+            0.2,
+            0.38,
+            0.58,
+            0.78,
+            0.92,
+            1.0
+          ],
+          "interpolation": "piecewise-linear"
+        },
+        "suggestion": "identity",
+        "reasons": [
+          "normal_or_no_effective_midtone_need"
+        ]
+      },
+      "max_encoded_rgb_gain": 1.4,
+      "semantics": "Fixed global encoded-sRGB readability lift; camera WB unchanged. Not face relighting, physical EV, highlight recovery, neutral correction or an artistic S curve."
+    },
+    "pixel_sha256": "a152d746b6cdb5854dc9f70a830dba1cdce5eba7ec14ce41f39838ff9d141d18"
+  },
+  {
+    "source": "bright",
+    "mode": "auto",
+    "evidence_kind": "night",
+    "plan_without_version": {
+      "rules_sha256": "63a13de8a2cddb51594a59f736bd47d75867e4d26f8b28e7460e6cd109b80a96",
+      "executor_sha256": "d9dbe25b191198026290008d6553c4589173c4b82509bf84ab00b92a28a2f530",
+      "source": {
+        "sha256": "a152d746b6cdb5854dc9f70a830dba1cdce5eba7ec14ce41f39838ff9d141d18",
+        "size": [
+          27,
+          19
+        ]
+      },
+      "mode": "auto",
+      "mode_semantics": "source_distribution_heuristic",
+      "requested_dose": 0.0,
+      "dose": 0.0,
+      "reasons": [
+        "normal_or_no_effective_midtone_need"
+      ],
+      "source_stats": {
+        "sample_size": [
+          27,
+          19
+        ],
+        "encoded_luma_q10_q50_q90": [
+          0.5403450727462769,
+          0.5403450727462769,
+          0.5403450727462769
+        ],
+        "channel_range_p95_codes": 60.0,
+        "dark_fraction": 0.0,
+        "midtone_fraction": 1.0,
+        "highlight_fraction": 0.0,
+        "effective_fraction": 1.0,
+        "effective_median": 0.5403450727462769
+      },
+      "scene_evidence": {
+        "kind": "night",
+        "cap": 0.25,
+        "top_labels": [
+          "night",
+          "night"
+        ],
+        "meaning": "Source cosine evidence limits dose; it is not exposure/intent ground truth."
+      },
+      "tone_plan": {
+        "version": "global-tone-v1",
+        "source": {
+          "sha256": "a152d746b6cdb5854dc9f70a830dba1cdce5eba7ec14ce41f39838ff9d141d18",
+          "size": [
+            27,
+            19
+          ]
+        },
+        "domain": "display-sRGB encoded channel values; weighted encoded-luma proxy, not physical EV",
+        "curve": {
+          "x": [
+            0.0,
+            0.02,
+            0.08,
+            0.2,
+            0.38,
+            0.58,
+            0.78,
+            0.92,
+            1.0
+          ],
+          "y": [
+            0.0,
+            0.02,
+            0.08,
+            0.2,
+            0.38,
+            0.58,
+            0.78,
+            0.92,
+            1.0
+          ],
+          "interpolation": "piecewise-linear"
+        },
+        "suggestion": "identity",
+        "reasons": [
+          "normal_or_no_effective_midtone_need"
+        ]
+      },
+      "max_encoded_rgb_gain": 1.4,
+      "semantics": "Fixed global encoded-sRGB readability lift; camera WB unchanged. Not face relighting, physical EV, highlight recovery, neutral correction or an artistic S curve."
+    },
+    "pixel_sha256": "a152d746b6cdb5854dc9f70a830dba1cdce5eba7ec14ce41f39838ff9d141d18"
+  },
+  {
+    "source": "bright",
+    "mode": "auto",
+    "evidence_kind": "sunset",
+    "plan_without_version": {
+      "rules_sha256": "63a13de8a2cddb51594a59f736bd47d75867e4d26f8b28e7460e6cd109b80a96",
+      "executor_sha256": "d9dbe25b191198026290008d6553c4589173c4b82509bf84ab00b92a28a2f530",
+      "source": {
+        "sha256": "a152d746b6cdb5854dc9f70a830dba1cdce5eba7ec14ce41f39838ff9d141d18",
+        "size": [
+          27,
+          19
+        ]
+      },
+      "mode": "auto",
+      "mode_semantics": "source_distribution_heuristic",
+      "requested_dose": 0.0,
+      "dose": 0.0,
+      "reasons": [
+        "normal_or_no_effective_midtone_need"
+      ],
+      "source_stats": {
+        "sample_size": [
+          27,
+          19
+        ],
+        "encoded_luma_q10_q50_q90": [
+          0.5403450727462769,
+          0.5403450727462769,
+          0.5403450727462769
+        ],
+        "channel_range_p95_codes": 60.0,
+        "dark_fraction": 0.0,
+        "midtone_fraction": 1.0,
+        "highlight_fraction": 0.0,
+        "effective_fraction": 1.0,
+        "effective_median": 0.5403450727462769
+      },
+      "scene_evidence": {
+        "kind": "sunset",
+        "cap": 0.35,
+        "top_labels": [
+          "sunset_sunrise",
+          "sunset_sunrise"
+        ],
+        "meaning": "Source cosine evidence limits dose; it is not exposure/intent ground truth."
+      },
+      "tone_plan": {
+        "version": "global-tone-v1",
+        "source": {
+          "sha256": "a152d746b6cdb5854dc9f70a830dba1cdce5eba7ec14ce41f39838ff9d141d18",
+          "size": [
+            27,
+            19
+          ]
+        },
+        "domain": "display-sRGB encoded channel values; weighted encoded-luma proxy, not physical EV",
+        "curve": {
+          "x": [
+            0.0,
+            0.02,
+            0.08,
+            0.2,
+            0.38,
+            0.58,
+            0.78,
+            0.92,
+            1.0
+          ],
+          "y": [
+            0.0,
+            0.02,
+            0.08,
+            0.2,
+            0.38,
+            0.58,
+            0.78,
+            0.92,
+            1.0
+          ],
+          "interpolation": "piecewise-linear"
+        },
+        "suggestion": "identity",
+        "reasons": [
+          "normal_or_no_effective_midtone_need"
+        ]
+      },
+      "max_encoded_rgb_gain": 1.4,
+      "semantics": "Fixed global encoded-sRGB readability lift; camera WB unchanged. Not face relighting, physical EV, highlight recovery, neutral correction or an artistic S curve."
+    },
+    "pixel_sha256": "a152d746b6cdb5854dc9f70a830dba1cdce5eba7ec14ce41f39838ff9d141d18"
+  },
+  {
+    "source": "bright",
+    "mode": "auto",
+    "evidence_kind": "uncertain",
+    "plan_without_version": {
+      "rules_sha256": "63a13de8a2cddb51594a59f736bd47d75867e4d26f8b28e7460e6cd109b80a96",
+      "executor_sha256": "d9dbe25b191198026290008d6553c4589173c4b82509bf84ab00b92a28a2f530",
+      "source": {
+        "sha256": "a152d746b6cdb5854dc9f70a830dba1cdce5eba7ec14ce41f39838ff9d141d18",
+        "size": [
+          27,
+          19
+        ]
+      },
+      "mode": "auto",
+      "mode_semantics": "source_distribution_heuristic",
+      "requested_dose": 0.0,
+      "dose": 0.0,
+      "reasons": [
+        "normal_or_no_effective_midtone_need"
+      ],
+      "source_stats": {
+        "sample_size": [
+          27,
+          19
+        ],
+        "encoded_luma_q10_q50_q90": [
+          0.5403450727462769,
+          0.5403450727462769,
+          0.5403450727462769
+        ],
+        "channel_range_p95_codes": 60.0,
+        "dark_fraction": 0.0,
+        "midtone_fraction": 1.0,
+        "highlight_fraction": 0.0,
+        "effective_fraction": 1.0,
+        "effective_median": 0.5403450727462769
+      },
+      "scene_evidence": {
+        "kind": "uncertain",
+        "cap": 0.45,
+        "top_labels": [
+          "daylight",
+          "overcast"
+        ],
+        "meaning": "Source cosine evidence limits dose; it is not exposure/intent ground truth."
+      },
+      "tone_plan": {
+        "version": "global-tone-v1",
+        "source": {
+          "sha256": "a152d746b6cdb5854dc9f70a830dba1cdce5eba7ec14ce41f39838ff9d141d18",
+          "size": [
+            27,
+            19
+          ]
+        },
+        "domain": "display-sRGB encoded channel values; weighted encoded-luma proxy, not physical EV",
+        "curve": {
+          "x": [
+            0.0,
+            0.02,
+            0.08,
+            0.2,
+            0.38,
+            0.58,
+            0.78,
+            0.92,
+            1.0
+          ],
+          "y": [
+            0.0,
+            0.02,
+            0.08,
+            0.2,
+            0.38,
+            0.58,
+            0.78,
+            0.92,
+            1.0
+          ],
+          "interpolation": "piecewise-linear"
+        },
+        "suggestion": "identity",
+        "reasons": [
+          "normal_or_no_effective_midtone_need"
+        ]
+      },
+      "max_encoded_rgb_gain": 1.4,
+      "semantics": "Fixed global encoded-sRGB readability lift; camera WB unchanged. Not face relighting, physical EV, highlight recovery, neutral correction or an artistic S curve."
+    },
+    "pixel_sha256": "a152d746b6cdb5854dc9f70a830dba1cdce5eba7ec14ce41f39838ff9d141d18"
+  },
+  {
+    "source": "bright",
+    "mode": "balanced",
+    "evidence_kind": "none",
+    "plan_without_version": {
+      "rules_sha256": "63a13de8a2cddb51594a59f736bd47d75867e4d26f8b28e7460e6cd109b80a96",
+      "executor_sha256": "d9dbe25b191198026290008d6553c4589173c4b82509bf84ab00b92a28a2f530",
+      "source": {
+        "sha256": "a152d746b6cdb5854dc9f70a830dba1cdce5eba7ec14ce41f39838ff9d141d18",
+        "size": [
+          27,
+          19
+        ]
+      },
+      "mode": "balanced",
+      "mode_semantics": "explicit_manual_choice",
+      "requested_dose": 1.0,
+      "dose": 1.0,
+      "reasons": [
+        "explicit_manual_balanced_base_not_an_underexposure_judgment"
+      ],
+      "source_stats": {
+        "sample_size": [
+          27,
+          19
+        ],
+        "encoded_luma_q10_q50_q90": [
+          0.5403450727462769,
+          0.5403450727462769,
+          0.5403450727462769
+        ],
+        "channel_range_p95_codes": 60.0,
+        "dark_fraction": 0.0,
+        "midtone_fraction": 1.0,
+        "highlight_fraction": 0.0,
+        "effective_fraction": 1.0,
+        "effective_median": 0.5403450727462769
+      },
+      "scene_evidence": {
+        "kind": "not_supplied",
+        "cap": null,
+        "meaning": "No scene model is invoked."
+      },
+      "tone_plan": {
+        "version": "global-tone-v1",
+        "source": {
+          "sha256": "a152d746b6cdb5854dc9f70a830dba1cdce5eba7ec14ce41f39838ff9d141d18",
+          "size": [
+            27,
+            19
+          ]
+        },
+        "domain": "display-sRGB encoded channel values; weighted encoded-luma proxy, not physical EV",
+        "curve": {
+          "x": [
+            0.0,
+            0.02,
+            0.08,
+            0.2,
+            0.38,
+            0.58,
+            0.78,
+            0.92,
+            1.0
+          ],
+          "y": [
+            0.0,
+            0.026,
+            0.112,
+            0.26,
+            0.445,
+            0.62,
+            0.79,
+            0.92,
+            1.0
+          ],
+          "interpolation": "piecewise-linear"
+        },
+        "suggestion": "bounded_readability_base",
+        "reasons": [
+          "explicit_manual_balanced_base_not_an_underexposure_judgment"
+        ]
+      },
+      "max_encoded_rgb_gain": 1.4,
+      "semantics": "Fixed global encoded-sRGB readability lift; camera WB unchanged. Not face relighting, physical EV, highlight recovery, neutral correction or an artistic S curve."
+    },
+    "pixel_sha256": "9bba305d40ee18b736e35d9ae299a959fa633f1c9bf30bb0b312322ea3fcfa4e"
+  },
+  {
+    "source": "bright",
+    "mode": "balanced",
+    "evidence_kind": "day",
+    "plan_without_version": {
+      "rules_sha256": "63a13de8a2cddb51594a59f736bd47d75867e4d26f8b28e7460e6cd109b80a96",
+      "executor_sha256": "d9dbe25b191198026290008d6553c4589173c4b82509bf84ab00b92a28a2f530",
+      "source": {
+        "sha256": "a152d746b6cdb5854dc9f70a830dba1cdce5eba7ec14ce41f39838ff9d141d18",
+        "size": [
+          27,
+          19
+        ]
+      },
+      "mode": "balanced",
+      "mode_semantics": "explicit_manual_choice",
+      "requested_dose": 1.0,
+      "dose": 1.0,
+      "reasons": [
+        "explicit_manual_balanced_base_not_an_underexposure_judgment"
+      ],
+      "source_stats": {
+        "sample_size": [
+          27,
+          19
+        ],
+        "encoded_luma_q10_q50_q90": [
+          0.5403450727462769,
+          0.5403450727462769,
+          0.5403450727462769
+        ],
+        "channel_range_p95_codes": 60.0,
+        "dark_fraction": 0.0,
+        "midtone_fraction": 1.0,
+        "highlight_fraction": 0.0,
+        "effective_fraction": 1.0,
+        "effective_median": 0.5403450727462769
+      },
+      "scene_evidence": {
+        "kind": "available_consistent",
+        "cap": 1.0,
+        "top_labels": [
+          "daylight",
+          "daylight"
+        ],
+        "meaning": "Source cosine evidence limits dose; it is not exposure/intent ground truth."
+      },
+      "tone_plan": {
+        "version": "global-tone-v1",
+        "source": {
+          "sha256": "a152d746b6cdb5854dc9f70a830dba1cdce5eba7ec14ce41f39838ff9d141d18",
+          "size": [
+            27,
+            19
+          ]
+        },
+        "domain": "display-sRGB encoded channel values; weighted encoded-luma proxy, not physical EV",
+        "curve": {
+          "x": [
+            0.0,
+            0.02,
+            0.08,
+            0.2,
+            0.38,
+            0.58,
+            0.78,
+            0.92,
+            1.0
+          ],
+          "y": [
+            0.0,
+            0.026,
+            0.112,
+            0.26,
+            0.445,
+            0.62,
+            0.79,
+            0.92,
+            1.0
+          ],
+          "interpolation": "piecewise-linear"
+        },
+        "suggestion": "bounded_readability_base",
+        "reasons": [
+          "explicit_manual_balanced_base_not_an_underexposure_judgment"
+        ]
+      },
+      "max_encoded_rgb_gain": 1.4,
+      "semantics": "Fixed global encoded-sRGB readability lift; camera WB unchanged. Not face relighting, physical EV, highlight recovery, neutral correction or an artistic S curve."
+    },
+    "pixel_sha256": "9bba305d40ee18b736e35d9ae299a959fa633f1c9bf30bb0b312322ea3fcfa4e"
+  },
+  {
+    "source": "bright",
+    "mode": "balanced",
+    "evidence_kind": "night",
+    "plan_without_version": {
+      "rules_sha256": "63a13de8a2cddb51594a59f736bd47d75867e4d26f8b28e7460e6cd109b80a96",
+      "executor_sha256": "d9dbe25b191198026290008d6553c4589173c4b82509bf84ab00b92a28a2f530",
+      "source": {
+        "sha256": "a152d746b6cdb5854dc9f70a830dba1cdce5eba7ec14ce41f39838ff9d141d18",
+        "size": [
+          27,
+          19
+        ]
+      },
+      "mode": "balanced",
+      "mode_semantics": "explicit_manual_choice",
+      "requested_dose": 1.0,
+      "dose": 0.25,
+      "reasons": [
+        "explicit_manual_balanced_base_not_an_underexposure_judgment",
+        "scene_dose_limited_night"
+      ],
+      "source_stats": {
+        "sample_size": [
+          27,
+          19
+        ],
+        "encoded_luma_q10_q50_q90": [
+          0.5403450727462769,
+          0.5403450727462769,
+          0.5403450727462769
+        ],
+        "channel_range_p95_codes": 60.0,
+        "dark_fraction": 0.0,
+        "midtone_fraction": 1.0,
+        "highlight_fraction": 0.0,
+        "effective_fraction": 1.0,
+        "effective_median": 0.5403450727462769
+      },
+      "scene_evidence": {
+        "kind": "night",
+        "cap": 0.25,
+        "top_labels": [
+          "night",
+          "night"
+        ],
+        "meaning": "Source cosine evidence limits dose; it is not exposure/intent ground truth."
+      },
+      "tone_plan": {
+        "version": "global-tone-v1",
+        "source": {
+          "sha256": "a152d746b6cdb5854dc9f70a830dba1cdce5eba7ec14ce41f39838ff9d141d18",
+          "size": [
+            27,
+            19
+          ]
+        },
+        "domain": "display-sRGB encoded channel values; weighted encoded-luma proxy, not physical EV",
+        "curve": {
+          "x": [
+            0.0,
+            0.02,
+            0.08,
+            0.2,
+            0.38,
+            0.58,
+            0.78,
+            0.92,
+            1.0
+          ],
+          "y": [
+            0.0,
+            0.0215,
+            0.088,
+            0.21500000000000002,
+            0.39625,
+            0.59,
+            0.7825,
+            0.92,
+            1.0
+          ],
+          "interpolation": "piecewise-linear"
+        },
+        "suggestion": "bounded_readability_base",
+        "reasons": [
+          "explicit_manual_balanced_base_not_an_underexposure_judgment",
+          "scene_dose_limited_night"
+        ]
+      },
+      "max_encoded_rgb_gain": 1.4,
+      "semantics": "Fixed global encoded-sRGB readability lift; camera WB unchanged. Not face relighting, physical EV, highlight recovery, neutral correction or an artistic S curve."
+    },
+    "pixel_sha256": "5d7e0e0c7a9e138f4014fe492dcb58d46bb04cd4d6f505b87923794b4f3348b7"
+  },
+  {
+    "source": "bright",
+    "mode": "balanced",
+    "evidence_kind": "sunset",
+    "plan_without_version": {
+      "rules_sha256": "63a13de8a2cddb51594a59f736bd47d75867e4d26f8b28e7460e6cd109b80a96",
+      "executor_sha256": "d9dbe25b191198026290008d6553c4589173c4b82509bf84ab00b92a28a2f530",
+      "source": {
+        "sha256": "a152d746b6cdb5854dc9f70a830dba1cdce5eba7ec14ce41f39838ff9d141d18",
+        "size": [
+          27,
+          19
+        ]
+      },
+      "mode": "balanced",
+      "mode_semantics": "explicit_manual_choice",
+      "requested_dose": 1.0,
+      "dose": 0.35,
+      "reasons": [
+        "explicit_manual_balanced_base_not_an_underexposure_judgment",
+        "scene_dose_limited_sunset"
+      ],
+      "source_stats": {
+        "sample_size": [
+          27,
+          19
+        ],
+        "encoded_luma_q10_q50_q90": [
+          0.5403450727462769,
+          0.5403450727462769,
+          0.5403450727462769
+        ],
+        "channel_range_p95_codes": 60.0,
+        "dark_fraction": 0.0,
+        "midtone_fraction": 1.0,
+        "highlight_fraction": 0.0,
+        "effective_fraction": 1.0,
+        "effective_median": 0.5403450727462769
+      },
+      "scene_evidence": {
+        "kind": "sunset",
+        "cap": 0.35,
+        "top_labels": [
+          "sunset_sunrise",
+          "sunset_sunrise"
+        ],
+        "meaning": "Source cosine evidence limits dose; it is not exposure/intent ground truth."
+      },
+      "tone_plan": {
+        "version": "global-tone-v1",
+        "source": {
+          "sha256": "a152d746b6cdb5854dc9f70a830dba1cdce5eba7ec14ce41f39838ff9d141d18",
+          "size": [
+            27,
+            19
+          ]
+        },
+        "domain": "display-sRGB encoded channel values; weighted encoded-luma proxy, not physical EV",
+        "curve": {
+          "x": [
+            0.0,
+            0.02,
+            0.08,
+            0.2,
+            0.38,
+            0.58,
+            0.78,
+            0.92,
+            1.0
+          ],
+          "y": [
+            0.0,
+            0.0221,
+            0.0912,
+            0.221,
+            0.40275,
+            0.594,
+            0.7835,
+            0.92,
+            1.0
+          ],
+          "interpolation": "piecewise-linear"
+        },
+        "suggestion": "bounded_readability_base",
+        "reasons": [
+          "explicit_manual_balanced_base_not_an_underexposure_judgment",
+          "scene_dose_limited_sunset"
+        ]
+      },
+      "max_encoded_rgb_gain": 1.4,
+      "semantics": "Fixed global encoded-sRGB readability lift; camera WB unchanged. Not face relighting, physical EV, highlight recovery, neutral correction or an artistic S curve."
+    },
+    "pixel_sha256": "c60f928509d461dd35ac491804fed6da8482bb0a4102b152a4203be9e078360e"
+  },
+  {
+    "source": "bright",
+    "mode": "balanced",
+    "evidence_kind": "uncertain",
+    "plan_without_version": {
+      "rules_sha256": "63a13de8a2cddb51594a59f736bd47d75867e4d26f8b28e7460e6cd109b80a96",
+      "executor_sha256": "d9dbe25b191198026290008d6553c4589173c4b82509bf84ab00b92a28a2f530",
+      "source": {
+        "sha256": "a152d746b6cdb5854dc9f70a830dba1cdce5eba7ec14ce41f39838ff9d141d18",
+        "size": [
+          27,
+          19
+        ]
+      },
+      "mode": "balanced",
+      "mode_semantics": "explicit_manual_choice",
+      "requested_dose": 1.0,
+      "dose": 0.45,
+      "reasons": [
+        "explicit_manual_balanced_base_not_an_underexposure_judgment",
+        "scene_dose_limited_uncertain"
+      ],
+      "source_stats": {
+        "sample_size": [
+          27,
+          19
+        ],
+        "encoded_luma_q10_q50_q90": [
+          0.5403450727462769,
+          0.5403450727462769,
+          0.5403450727462769
+        ],
+        "channel_range_p95_codes": 60.0,
+        "dark_fraction": 0.0,
+        "midtone_fraction": 1.0,
+        "highlight_fraction": 0.0,
+        "effective_fraction": 1.0,
+        "effective_median": 0.5403450727462769
+      },
+      "scene_evidence": {
+        "kind": "uncertain",
+        "cap": 0.45,
+        "top_labels": [
+          "daylight",
+          "overcast"
+        ],
+        "meaning": "Source cosine evidence limits dose; it is not exposure/intent ground truth."
+      },
+      "tone_plan": {
+        "version": "global-tone-v1",
+        "source": {
+          "sha256": "a152d746b6cdb5854dc9f70a830dba1cdce5eba7ec14ce41f39838ff9d141d18",
+          "size": [
+            27,
+            19
+          ]
+        },
+        "domain": "display-sRGB encoded channel values; weighted encoded-luma proxy, not physical EV",
+        "curve": {
+          "x": [
+            0.0,
+            0.02,
+            0.08,
+            0.2,
+            0.38,
+            0.58,
+            0.78,
+            0.92,
+            1.0
+          ],
+          "y": [
+            0.0,
+            0.022699999999999998,
+            0.0944,
+            0.227,
+            0.40925,
+            0.598,
+            0.7845,
+            0.92,
+            1.0
+          ],
+          "interpolation": "piecewise-linear"
+        },
+        "suggestion": "bounded_readability_base",
+        "reasons": [
+          "explicit_manual_balanced_base_not_an_underexposure_judgment",
+          "scene_dose_limited_uncertain"
+        ]
+      },
+      "max_encoded_rgb_gain": 1.4,
+      "semantics": "Fixed global encoded-sRGB readability lift; camera WB unchanged. Not face relighting, physical EV, highlight recovery, neutral correction or an artistic S curve."
+    },
+    "pixel_sha256": "a5901e239baf66de4f5257070e0dccd535a1ae94a205edfda806077fc1b6c921"
+  },
+  {
+    "source": "bright",
+    "mode": "mood",
+    "evidence_kind": "none",
+    "plan_without_version": {
+      "rules_sha256": "63a13de8a2cddb51594a59f736bd47d75867e4d26f8b28e7460e6cd109b80a96",
+      "executor_sha256": "d9dbe25b191198026290008d6553c4589173c4b82509bf84ab00b92a28a2f530",
+      "source": {
+        "sha256": "a152d746b6cdb5854dc9f70a830dba1cdce5eba7ec14ce41f39838ff9d141d18",
+        "size": [
+          27,
+          19
+        ]
+      },
+      "mode": "mood",
+      "mode_semantics": "explicit_manual_choice",
+      "requested_dose": 0.3,
+      "dose": 0.3,
+      "reasons": [
+        "explicit_manual_mood_base_not_an_underexposure_judgment"
+      ],
+      "source_stats": {
+        "sample_size": [
+          27,
+          19
+        ],
+        "encoded_luma_q10_q50_q90": [
+          0.5403450727462769,
+          0.5403450727462769,
+          0.5403450727462769
+        ],
+        "channel_range_p95_codes": 60.0,
+        "dark_fraction": 0.0,
+        "midtone_fraction": 1.0,
+        "highlight_fraction": 0.0,
+        "effective_fraction": 1.0,
+        "effective_median": 0.5403450727462769
+      },
+      "scene_evidence": {
+        "kind": "not_supplied",
+        "cap": null,
+        "meaning": "No scene model is invoked."
+      },
+      "tone_plan": {
+        "version": "global-tone-v1",
+        "source": {
+          "sha256": "a152d746b6cdb5854dc9f70a830dba1cdce5eba7ec14ce41f39838ff9d141d18",
+          "size": [
+            27,
+            19
+          ]
+        },
+        "domain": "display-sRGB encoded channel values; weighted encoded-luma proxy, not physical EV",
+        "curve": {
+          "x": [
+            0.0,
+            0.02,
+            0.08,
+            0.2,
+            0.38,
+            0.58,
+            0.78,
+            0.92,
+            1.0
+          ],
+          "y": [
+            0.0,
+            0.0218,
+            0.0896,
+            0.218,
+            0.3995,
+            0.592,
+            0.783,
+            0.92,
+            1.0
+          ],
+          "interpolation": "piecewise-linear"
+        },
+        "suggestion": "bounded_readability_base",
+        "reasons": [
+          "explicit_manual_mood_base_not_an_underexposure_judgment"
+        ]
+      },
+      "max_encoded_rgb_gain": 1.4,
+      "semantics": "Fixed global encoded-sRGB readability lift; camera WB unchanged. Not face relighting, physical EV, highlight recovery, neutral correction or an artistic S curve."
+    },
+    "pixel_sha256": "b24c66bf20bf4b523423fb66d245968c2d539cddfcbb8e33e69b87390caab99f"
+  },
+  {
+    "source": "bright",
+    "mode": "mood",
+    "evidence_kind": "day",
+    "plan_without_version": {
+      "rules_sha256": "63a13de8a2cddb51594a59f736bd47d75867e4d26f8b28e7460e6cd109b80a96",
+      "executor_sha256": "d9dbe25b191198026290008d6553c4589173c4b82509bf84ab00b92a28a2f530",
+      "source": {
+        "sha256": "a152d746b6cdb5854dc9f70a830dba1cdce5eba7ec14ce41f39838ff9d141d18",
+        "size": [
+          27,
+          19
+        ]
+      },
+      "mode": "mood",
+      "mode_semantics": "explicit_manual_choice",
+      "requested_dose": 0.3,
+      "dose": 0.3,
+      "reasons": [
+        "explicit_manual_mood_base_not_an_underexposure_judgment"
+      ],
+      "source_stats": {
+        "sample_size": [
+          27,
+          19
+        ],
+        "encoded_luma_q10_q50_q90": [
+          0.5403450727462769,
+          0.5403450727462769,
+          0.5403450727462769
+        ],
+        "channel_range_p95_codes": 60.0,
+        "dark_fraction": 0.0,
+        "midtone_fraction": 1.0,
+        "highlight_fraction": 0.0,
+        "effective_fraction": 1.0,
+        "effective_median": 0.5403450727462769
+      },
+      "scene_evidence": {
+        "kind": "available_consistent",
+        "cap": 1.0,
+        "top_labels": [
+          "daylight",
+          "daylight"
+        ],
+        "meaning": "Source cosine evidence limits dose; it is not exposure/intent ground truth."
+      },
+      "tone_plan": {
+        "version": "global-tone-v1",
+        "source": {
+          "sha256": "a152d746b6cdb5854dc9f70a830dba1cdce5eba7ec14ce41f39838ff9d141d18",
+          "size": [
+            27,
+            19
+          ]
+        },
+        "domain": "display-sRGB encoded channel values; weighted encoded-luma proxy, not physical EV",
+        "curve": {
+          "x": [
+            0.0,
+            0.02,
+            0.08,
+            0.2,
+            0.38,
+            0.58,
+            0.78,
+            0.92,
+            1.0
+          ],
+          "y": [
+            0.0,
+            0.0218,
+            0.0896,
+            0.218,
+            0.3995,
+            0.592,
+            0.783,
+            0.92,
+            1.0
+          ],
+          "interpolation": "piecewise-linear"
+        },
+        "suggestion": "bounded_readability_base",
+        "reasons": [
+          "explicit_manual_mood_base_not_an_underexposure_judgment"
+        ]
+      },
+      "max_encoded_rgb_gain": 1.4,
+      "semantics": "Fixed global encoded-sRGB readability lift; camera WB unchanged. Not face relighting, physical EV, highlight recovery, neutral correction or an artistic S curve."
+    },
+    "pixel_sha256": "b24c66bf20bf4b523423fb66d245968c2d539cddfcbb8e33e69b87390caab99f"
+  },
+  {
+    "source": "bright",
+    "mode": "mood",
+    "evidence_kind": "night",
+    "plan_without_version": {
+      "rules_sha256": "63a13de8a2cddb51594a59f736bd47d75867e4d26f8b28e7460e6cd109b80a96",
+      "executor_sha256": "d9dbe25b191198026290008d6553c4589173c4b82509bf84ab00b92a28a2f530",
+      "source": {
+        "sha256": "a152d746b6cdb5854dc9f70a830dba1cdce5eba7ec14ce41f39838ff9d141d18",
+        "size": [
+          27,
+          19
+        ]
+      },
+      "mode": "mood",
+      "mode_semantics": "explicit_manual_choice",
+      "requested_dose": 0.3,
+      "dose": 0.25,
+      "reasons": [
+        "explicit_manual_mood_base_not_an_underexposure_judgment",
+        "scene_dose_limited_night"
+      ],
+      "source_stats": {
+        "sample_size": [
+          27,
+          19
+        ],
+        "encoded_luma_q10_q50_q90": [
+          0.5403450727462769,
+          0.5403450727462769,
+          0.5403450727462769
+        ],
+        "channel_range_p95_codes": 60.0,
+        "dark_fraction": 0.0,
+        "midtone_fraction": 1.0,
+        "highlight_fraction": 0.0,
+        "effective_fraction": 1.0,
+        "effective_median": 0.5403450727462769
+      },
+      "scene_evidence": {
+        "kind": "night",
+        "cap": 0.25,
+        "top_labels": [
+          "night",
+          "night"
+        ],
+        "meaning": "Source cosine evidence limits dose; it is not exposure/intent ground truth."
+      },
+      "tone_plan": {
+        "version": "global-tone-v1",
+        "source": {
+          "sha256": "a152d746b6cdb5854dc9f70a830dba1cdce5eba7ec14ce41f39838ff9d141d18",
+          "size": [
+            27,
+            19
+          ]
+        },
+        "domain": "display-sRGB encoded channel values; weighted encoded-luma proxy, not physical EV",
+        "curve": {
+          "x": [
+            0.0,
+            0.02,
+            0.08,
+            0.2,
+            0.38,
+            0.58,
+            0.78,
+            0.92,
+            1.0
+          ],
+          "y": [
+            0.0,
+            0.0215,
+            0.088,
+            0.21500000000000002,
+            0.39625,
+            0.59,
+            0.7825,
+            0.92,
+            1.0
+          ],
+          "interpolation": "piecewise-linear"
+        },
+        "suggestion": "bounded_readability_base",
+        "reasons": [
+          "explicit_manual_mood_base_not_an_underexposure_judgment",
+          "scene_dose_limited_night"
+        ]
+      },
+      "max_encoded_rgb_gain": 1.4,
+      "semantics": "Fixed global encoded-sRGB readability lift; camera WB unchanged. Not face relighting, physical EV, highlight recovery, neutral correction or an artistic S curve."
+    },
+    "pixel_sha256": "5d7e0e0c7a9e138f4014fe492dcb58d46bb04cd4d6f505b87923794b4f3348b7"
+  },
+  {
+    "source": "bright",
+    "mode": "mood",
+    "evidence_kind": "sunset",
+    "plan_without_version": {
+      "rules_sha256": "63a13de8a2cddb51594a59f736bd47d75867e4d26f8b28e7460e6cd109b80a96",
+      "executor_sha256": "d9dbe25b191198026290008d6553c4589173c4b82509bf84ab00b92a28a2f530",
+      "source": {
+        "sha256": "a152d746b6cdb5854dc9f70a830dba1cdce5eba7ec14ce41f39838ff9d141d18",
+        "size": [
+          27,
+          19
+        ]
+      },
+      "mode": "mood",
+      "mode_semantics": "explicit_manual_choice",
+      "requested_dose": 0.3,
+      "dose": 0.3,
+      "reasons": [
+        "explicit_manual_mood_base_not_an_underexposure_judgment"
+      ],
+      "source_stats": {
+        "sample_size": [
+          27,
+          19
+        ],
+        "encoded_luma_q10_q50_q90": [
+          0.5403450727462769,
+          0.5403450727462769,
+          0.5403450727462769
+        ],
+        "channel_range_p95_codes": 60.0,
+        "dark_fraction": 0.0,
+        "midtone_fraction": 1.0,
+        "highlight_fraction": 0.0,
+        "effective_fraction": 1.0,
+        "effective_median": 0.5403450727462769
+      },
+      "scene_evidence": {
+        "kind": "sunset",
+        "cap": 0.35,
+        "top_labels": [
+          "sunset_sunrise",
+          "sunset_sunrise"
+        ],
+        "meaning": "Source cosine evidence limits dose; it is not exposure/intent ground truth."
+      },
+      "tone_plan": {
+        "version": "global-tone-v1",
+        "source": {
+          "sha256": "a152d746b6cdb5854dc9f70a830dba1cdce5eba7ec14ce41f39838ff9d141d18",
+          "size": [
+            27,
+            19
+          ]
+        },
+        "domain": "display-sRGB encoded channel values; weighted encoded-luma proxy, not physical EV",
+        "curve": {
+          "x": [
+            0.0,
+            0.02,
+            0.08,
+            0.2,
+            0.38,
+            0.58,
+            0.78,
+            0.92,
+            1.0
+          ],
+          "y": [
+            0.0,
+            0.0218,
+            0.0896,
+            0.218,
+            0.3995,
+            0.592,
+            0.783,
+            0.92,
+            1.0
+          ],
+          "interpolation": "piecewise-linear"
+        },
+        "suggestion": "bounded_readability_base",
+        "reasons": [
+          "explicit_manual_mood_base_not_an_underexposure_judgment"
+        ]
+      },
+      "max_encoded_rgb_gain": 1.4,
+      "semantics": "Fixed global encoded-sRGB readability lift; camera WB unchanged. Not face relighting, physical EV, highlight recovery, neutral correction or an artistic S curve."
+    },
+    "pixel_sha256": "b24c66bf20bf4b523423fb66d245968c2d539cddfcbb8e33e69b87390caab99f"
+  },
+  {
+    "source": "bright",
+    "mode": "mood",
+    "evidence_kind": "uncertain",
+    "plan_without_version": {
+      "rules_sha256": "63a13de8a2cddb51594a59f736bd47d75867e4d26f8b28e7460e6cd109b80a96",
+      "executor_sha256": "d9dbe25b191198026290008d6553c4589173c4b82509bf84ab00b92a28a2f530",
+      "source": {
+        "sha256": "a152d746b6cdb5854dc9f70a830dba1cdce5eba7ec14ce41f39838ff9d141d18",
+        "size": [
+          27,
+          19
+        ]
+      },
+      "mode": "mood",
+      "mode_semantics": "explicit_manual_choice",
+      "requested_dose": 0.3,
+      "dose": 0.3,
+      "reasons": [
+        "explicit_manual_mood_base_not_an_underexposure_judgment"
+      ],
+      "source_stats": {
+        "sample_size": [
+          27,
+          19
+        ],
+        "encoded_luma_q10_q50_q90": [
+          0.5403450727462769,
+          0.5403450727462769,
+          0.5403450727462769
+        ],
+        "channel_range_p95_codes": 60.0,
+        "dark_fraction": 0.0,
+        "midtone_fraction": 1.0,
+        "highlight_fraction": 0.0,
+        "effective_fraction": 1.0,
+        "effective_median": 0.5403450727462769
+      },
+      "scene_evidence": {
+        "kind": "uncertain",
+        "cap": 0.45,
+        "top_labels": [
+          "daylight",
+          "overcast"
+        ],
+        "meaning": "Source cosine evidence limits dose; it is not exposure/intent ground truth."
+      },
+      "tone_plan": {
+        "version": "global-tone-v1",
+        "source": {
+          "sha256": "a152d746b6cdb5854dc9f70a830dba1cdce5eba7ec14ce41f39838ff9d141d18",
+          "size": [
+            27,
+            19
+          ]
+        },
+        "domain": "display-sRGB encoded channel values; weighted encoded-luma proxy, not physical EV",
+        "curve": {
+          "x": [
+            0.0,
+            0.02,
+            0.08,
+            0.2,
+            0.38,
+            0.58,
+            0.78,
+            0.92,
+            1.0
+          ],
+          "y": [
+            0.0,
+            0.0218,
+            0.0896,
+            0.218,
+            0.3995,
+            0.592,
+            0.783,
+            0.92,
+            1.0
+          ],
+          "interpolation": "piecewise-linear"
+        },
+        "suggestion": "bounded_readability_base",
+        "reasons": [
+          "explicit_manual_mood_base_not_an_underexposure_judgment"
+        ]
+      },
+      "max_encoded_rgb_gain": 1.4,
+      "semantics": "Fixed global encoded-sRGB readability lift; camera WB unchanged. Not face relighting, physical EV, highlight recovery, neutral correction or an artistic S curve."
+    },
+    "pixel_sha256": "b24c66bf20bf4b523423fb66d245968c2d539cddfcbb8e33e69b87390caab99f"
+  },
+  {
+    "source": "window",
+    "mode": "auto",
+    "evidence_kind": "none",
+    "plan_without_version": {
+      "rules_sha256": "63a13de8a2cddb51594a59f736bd47d75867e4d26f8b28e7460e6cd109b80a96",
+      "executor_sha256": "d9dbe25b191198026290008d6553c4589173c4b82509bf84ab00b92a28a2f530",
+      "source": {
+        "sha256": "e84f1d236da5685a9bc19c8b19fc44a9154b4dba1181c09b231ca6dc7616f539",
+        "size": [
+          40,
+          30
+        ]
+      },
+      "mode": "auto",
+      "mode_semantics": "source_distribution_heuristic",
+      "requested_dose": 0.7989280919233958,
+      "dose": 0.65,
+      "reasons": [
+        "broad_dim_midtones_source_heuristic",
+        "auto_without_scene_evidence_limited",
+        "scene_dose_limited_not_supplied",
+        "bright_region_dose_limited_not_rejected"
+      ],
+      "source_stats": {
+        "sample_size": [
+          40,
+          30
+        ],
+        "encoded_luma_q10_q50_q90": [
+          0.15619294345378876,
+          0.15619294345378876,
+          1.0
+        ],
+        "channel_range_p95_codes": 22.0,
+        "dark_fraction": 0.0,
+        "midtone_fraction": 0.8,
+        "highlight_fraction": 0.2,
+        "effective_fraction": 0.8,
+        "effective_median": 0.15619294345378876
+      },
+      "scene_evidence": {
+        "kind": "not_supplied",
+        "cap": null,
+        "meaning": "No scene model is invoked."
+      },
+      "tone_plan": {
+        "version": "global-tone-v1",
+        "source": {
+          "sha256": "e84f1d236da5685a9bc19c8b19fc44a9154b4dba1181c09b231ca6dc7616f539",
+          "size": [
+            40,
+            30
+          ]
+        },
+        "domain": "display-sRGB encoded channel values; weighted encoded-luma proxy, not physical EV",
+        "curve": {
+          "x": [
+            0.0,
+            0.02,
+            0.08,
+            0.2,
+            0.38,
+            0.58,
+            0.78,
+            0.92,
+            1.0
+          ],
+          "y": [
+            0.0,
+            0.023899999999999998,
+            0.1008,
+            0.23900000000000002,
+            0.42225,
+            0.606,
+            0.7865,
+            0.92,
+            1.0
+          ],
+          "interpolation": "piecewise-linear"
+        },
+        "suggestion": "bounded_readability_base",
+        "reasons": [
+          "broad_dim_midtones_source_heuristic",
+          "auto_without_scene_evidence_limited",
+          "scene_dose_limited_not_supplied",
+          "bright_region_dose_limited_not_rejected"
+        ]
+      },
+      "max_encoded_rgb_gain": 1.4,
+      "semantics": "Fixed global encoded-sRGB readability lift; camera WB unchanged. Not face relighting, physical EV, highlight recovery, neutral correction or an artistic S curve."
+    },
+    "pixel_sha256": "0ec8c1cdb3b53a820adaea52f9ed73c967cf46269065cce4e2fbb9548b9c1032"
+  },
+  {
+    "source": "window",
+    "mode": "auto",
+    "evidence_kind": "day",
+    "plan_without_version": {
+      "rules_sha256": "63a13de8a2cddb51594a59f736bd47d75867e4d26f8b28e7460e6cd109b80a96",
+      "executor_sha256": "d9dbe25b191198026290008d6553c4589173c4b82509bf84ab00b92a28a2f530",
+      "source": {
+        "sha256": "e84f1d236da5685a9bc19c8b19fc44a9154b4dba1181c09b231ca6dc7616f539",
+        "size": [
+          40,
+          30
+        ]
+      },
+      "mode": "auto",
+      "mode_semantics": "source_distribution_heuristic",
+      "requested_dose": 0.7989280919233958,
+      "dose": 0.65,
+      "reasons": [
+        "broad_dim_midtones_source_heuristic",
+        "bright_region_dose_limited_not_rejected"
+      ],
+      "source_stats": {
+        "sample_size": [
+          40,
+          30
+        ],
+        "encoded_luma_q10_q50_q90": [
+          0.15619294345378876,
+          0.15619294345378876,
+          1.0
+        ],
+        "channel_range_p95_codes": 22.0,
+        "dark_fraction": 0.0,
+        "midtone_fraction": 0.8,
+        "highlight_fraction": 0.2,
+        "effective_fraction": 0.8,
+        "effective_median": 0.15619294345378876
+      },
+      "scene_evidence": {
+        "kind": "available_consistent",
+        "cap": 1.0,
+        "top_labels": [
+          "daylight",
+          "daylight"
+        ],
+        "meaning": "Source cosine evidence limits dose; it is not exposure/intent ground truth."
+      },
+      "tone_plan": {
+        "version": "global-tone-v1",
+        "source": {
+          "sha256": "e84f1d236da5685a9bc19c8b19fc44a9154b4dba1181c09b231ca6dc7616f539",
+          "size": [
+            40,
+            30
+          ]
+        },
+        "domain": "display-sRGB encoded channel values; weighted encoded-luma proxy, not physical EV",
+        "curve": {
+          "x": [
+            0.0,
+            0.02,
+            0.08,
+            0.2,
+            0.38,
+            0.58,
+            0.78,
+            0.92,
+            1.0
+          ],
+          "y": [
+            0.0,
+            0.023899999999999998,
+            0.1008,
+            0.23900000000000002,
+            0.42225,
+            0.606,
+            0.7865,
+            0.92,
+            1.0
+          ],
+          "interpolation": "piecewise-linear"
+        },
+        "suggestion": "bounded_readability_base",
+        "reasons": [
+          "broad_dim_midtones_source_heuristic",
+          "bright_region_dose_limited_not_rejected"
+        ]
+      },
+      "max_encoded_rgb_gain": 1.4,
+      "semantics": "Fixed global encoded-sRGB readability lift; camera WB unchanged. Not face relighting, physical EV, highlight recovery, neutral correction or an artistic S curve."
+    },
+    "pixel_sha256": "0ec8c1cdb3b53a820adaea52f9ed73c967cf46269065cce4e2fbb9548b9c1032"
+  },
+  {
+    "source": "window",
+    "mode": "auto",
+    "evidence_kind": "night",
+    "plan_without_version": {
+      "rules_sha256": "63a13de8a2cddb51594a59f736bd47d75867e4d26f8b28e7460e6cd109b80a96",
+      "executor_sha256": "d9dbe25b191198026290008d6553c4589173c4b82509bf84ab00b92a28a2f530",
+      "source": {
+        "sha256": "e84f1d236da5685a9bc19c8b19fc44a9154b4dba1181c09b231ca6dc7616f539",
+        "size": [
+          40,
+          30
+        ]
+      },
+      "mode": "auto",
+      "mode_semantics": "source_distribution_heuristic",
+      "requested_dose": 0.7989280919233958,
+      "dose": 0.25,
+      "reasons": [
+        "broad_dim_midtones_source_heuristic",
+        "scene_dose_limited_night"
+      ],
+      "source_stats": {
+        "sample_size": [
+          40,
+          30
+        ],
+        "encoded_luma_q10_q50_q90": [
+          0.15619294345378876,
+          0.15619294345378876,
+          1.0
+        ],
+        "channel_range_p95_codes": 22.0,
+        "dark_fraction": 0.0,
+        "midtone_fraction": 0.8,
+        "highlight_fraction": 0.2,
+        "effective_fraction": 0.8,
+        "effective_median": 0.15619294345378876
+      },
+      "scene_evidence": {
+        "kind": "night",
+        "cap": 0.25,
+        "top_labels": [
+          "night",
+          "night"
+        ],
+        "meaning": "Source cosine evidence limits dose; it is not exposure/intent ground truth."
+      },
+      "tone_plan": {
+        "version": "global-tone-v1",
+        "source": {
+          "sha256": "e84f1d236da5685a9bc19c8b19fc44a9154b4dba1181c09b231ca6dc7616f539",
+          "size": [
+            40,
+            30
+          ]
+        },
+        "domain": "display-sRGB encoded channel values; weighted encoded-luma proxy, not physical EV",
+        "curve": {
+          "x": [
+            0.0,
+            0.02,
+            0.08,
+            0.2,
+            0.38,
+            0.58,
+            0.78,
+            0.92,
+            1.0
+          ],
+          "y": [
+            0.0,
+            0.0215,
+            0.088,
+            0.21500000000000002,
+            0.39625,
+            0.59,
+            0.7825,
+            0.92,
+            1.0
+          ],
+          "interpolation": "piecewise-linear"
+        },
+        "suggestion": "bounded_readability_base",
+        "reasons": [
+          "broad_dim_midtones_source_heuristic",
+          "scene_dose_limited_night"
+        ]
+      },
+      "max_encoded_rgb_gain": 1.4,
+      "semantics": "Fixed global encoded-sRGB readability lift; camera WB unchanged. Not face relighting, physical EV, highlight recovery, neutral correction or an artistic S curve."
+    },
+    "pixel_sha256": "2ef3fe60993307981cd8101e640908d26c0b8130a903944f5e13c561ae9ade94"
+  },
+  {
+    "source": "window",
+    "mode": "auto",
+    "evidence_kind": "sunset",
+    "plan_without_version": {
+      "rules_sha256": "63a13de8a2cddb51594a59f736bd47d75867e4d26f8b28e7460e6cd109b80a96",
+      "executor_sha256": "d9dbe25b191198026290008d6553c4589173c4b82509bf84ab00b92a28a2f530",
+      "source": {
+        "sha256": "e84f1d236da5685a9bc19c8b19fc44a9154b4dba1181c09b231ca6dc7616f539",
+        "size": [
+          40,
+          30
+        ]
+      },
+      "mode": "auto",
+      "mode_semantics": "source_distribution_heuristic",
+      "requested_dose": 0.7989280919233958,
+      "dose": 0.35,
+      "reasons": [
+        "broad_dim_midtones_source_heuristic",
+        "scene_dose_limited_sunset"
+      ],
+      "source_stats": {
+        "sample_size": [
+          40,
+          30
+        ],
+        "encoded_luma_q10_q50_q90": [
+          0.15619294345378876,
+          0.15619294345378876,
+          1.0
+        ],
+        "channel_range_p95_codes": 22.0,
+        "dark_fraction": 0.0,
+        "midtone_fraction": 0.8,
+        "highlight_fraction": 0.2,
+        "effective_fraction": 0.8,
+        "effective_median": 0.15619294345378876
+      },
+      "scene_evidence": {
+        "kind": "sunset",
+        "cap": 0.35,
+        "top_labels": [
+          "sunset_sunrise",
+          "sunset_sunrise"
+        ],
+        "meaning": "Source cosine evidence limits dose; it is not exposure/intent ground truth."
+      },
+      "tone_plan": {
+        "version": "global-tone-v1",
+        "source": {
+          "sha256": "e84f1d236da5685a9bc19c8b19fc44a9154b4dba1181c09b231ca6dc7616f539",
+          "size": [
+            40,
+            30
+          ]
+        },
+        "domain": "display-sRGB encoded channel values; weighted encoded-luma proxy, not physical EV",
+        "curve": {
+          "x": [
+            0.0,
+            0.02,
+            0.08,
+            0.2,
+            0.38,
+            0.58,
+            0.78,
+            0.92,
+            1.0
+          ],
+          "y": [
+            0.0,
+            0.0221,
+            0.0912,
+            0.221,
+            0.40275,
+            0.594,
+            0.7835,
+            0.92,
+            1.0
+          ],
+          "interpolation": "piecewise-linear"
+        },
+        "suggestion": "bounded_readability_base",
+        "reasons": [
+          "broad_dim_midtones_source_heuristic",
+          "scene_dose_limited_sunset"
+        ]
+      },
+      "max_encoded_rgb_gain": 1.4,
+      "semantics": "Fixed global encoded-sRGB readability lift; camera WB unchanged. Not face relighting, physical EV, highlight recovery, neutral correction or an artistic S curve."
+    },
+    "pixel_sha256": "359cee6c2b01a2184292247b593bbbc59e68eecc5d77086bd2a266526a9d833b"
+  },
+  {
+    "source": "window",
+    "mode": "auto",
+    "evidence_kind": "uncertain",
+    "plan_without_version": {
+      "rules_sha256": "63a13de8a2cddb51594a59f736bd47d75867e4d26f8b28e7460e6cd109b80a96",
+      "executor_sha256": "d9dbe25b191198026290008d6553c4589173c4b82509bf84ab00b92a28a2f530",
+      "source": {
+        "sha256": "e84f1d236da5685a9bc19c8b19fc44a9154b4dba1181c09b231ca6dc7616f539",
+        "size": [
+          40,
+          30
+        ]
+      },
+      "mode": "auto",
+      "mode_semantics": "source_distribution_heuristic",
+      "requested_dose": 0.7989280919233958,
+      "dose": 0.45,
+      "reasons": [
+        "broad_dim_midtones_source_heuristic",
+        "scene_dose_limited_uncertain"
+      ],
+      "source_stats": {
+        "sample_size": [
+          40,
+          30
+        ],
+        "encoded_luma_q10_q50_q90": [
+          0.15619294345378876,
+          0.15619294345378876,
+          1.0
+        ],
+        "channel_range_p95_codes": 22.0,
+        "dark_fraction": 0.0,
+        "midtone_fraction": 0.8,
+        "highlight_fraction": 0.2,
+        "effective_fraction": 0.8,
+        "effective_median": 0.15619294345378876
+      },
+      "scene_evidence": {
+        "kind": "uncertain",
+        "cap": 0.45,
+        "top_labels": [
+          "daylight",
+          "overcast"
+        ],
+        "meaning": "Source cosine evidence limits dose; it is not exposure/intent ground truth."
+      },
+      "tone_plan": {
+        "version": "global-tone-v1",
+        "source": {
+          "sha256": "e84f1d236da5685a9bc19c8b19fc44a9154b4dba1181c09b231ca6dc7616f539",
+          "size": [
+            40,
+            30
+          ]
+        },
+        "domain": "display-sRGB encoded channel values; weighted encoded-luma proxy, not physical EV",
+        "curve": {
+          "x": [
+            0.0,
+            0.02,
+            0.08,
+            0.2,
+            0.38,
+            0.58,
+            0.78,
+            0.92,
+            1.0
+          ],
+          "y": [
+            0.0,
+            0.022699999999999998,
+            0.0944,
+            0.227,
+            0.40925,
+            0.598,
+            0.7845,
+            0.92,
+            1.0
+          ],
+          "interpolation": "piecewise-linear"
+        },
+        "suggestion": "bounded_readability_base",
+        "reasons": [
+          "broad_dim_midtones_source_heuristic",
+          "scene_dose_limited_uncertain"
+        ]
+      },
+      "max_encoded_rgb_gain": 1.4,
+      "semantics": "Fixed global encoded-sRGB readability lift; camera WB unchanged. Not face relighting, physical EV, highlight recovery, neutral correction or an artistic S curve."
+    },
+    "pixel_sha256": "b040e553c25d9ea14e751e434549f4e73d2b64efa4e6014ee4db689e096b9ed7"
+  },
+  {
+    "source": "window",
+    "mode": "balanced",
+    "evidence_kind": "none",
+    "plan_without_version": {
+      "rules_sha256": "63a13de8a2cddb51594a59f736bd47d75867e4d26f8b28e7460e6cd109b80a96",
+      "executor_sha256": "d9dbe25b191198026290008d6553c4589173c4b82509bf84ab00b92a28a2f530",
+      "source": {
+        "sha256": "e84f1d236da5685a9bc19c8b19fc44a9154b4dba1181c09b231ca6dc7616f539",
+        "size": [
+          40,
+          30
+        ]
+      },
+      "mode": "balanced",
+      "mode_semantics": "explicit_manual_choice",
+      "requested_dose": 1.0,
+      "dose": 1.0,
+      "reasons": [
+        "explicit_manual_balanced_base_not_an_underexposure_judgment"
+      ],
+      "source_stats": {
+        "sample_size": [
+          40,
+          30
+        ],
+        "encoded_luma_q10_q50_q90": [
+          0.15619294345378876,
+          0.15619294345378876,
+          1.0
+        ],
+        "channel_range_p95_codes": 22.0,
+        "dark_fraction": 0.0,
+        "midtone_fraction": 0.8,
+        "highlight_fraction": 0.2,
+        "effective_fraction": 0.8,
+        "effective_median": 0.15619294345378876
+      },
+      "scene_evidence": {
+        "kind": "not_supplied",
+        "cap": null,
+        "meaning": "No scene model is invoked."
+      },
+      "tone_plan": {
+        "version": "global-tone-v1",
+        "source": {
+          "sha256": "e84f1d236da5685a9bc19c8b19fc44a9154b4dba1181c09b231ca6dc7616f539",
+          "size": [
+            40,
+            30
+          ]
+        },
+        "domain": "display-sRGB encoded channel values; weighted encoded-luma proxy, not physical EV",
+        "curve": {
+          "x": [
+            0.0,
+            0.02,
+            0.08,
+            0.2,
+            0.38,
+            0.58,
+            0.78,
+            0.92,
+            1.0
+          ],
+          "y": [
+            0.0,
+            0.026,
+            0.112,
+            0.26,
+            0.445,
+            0.62,
+            0.79,
+            0.92,
+            1.0
+          ],
+          "interpolation": "piecewise-linear"
+        },
+        "suggestion": "bounded_readability_base",
+        "reasons": [
+          "explicit_manual_balanced_base_not_an_underexposure_judgment"
+        ]
+      },
+      "max_encoded_rgb_gain": 1.4,
+      "semantics": "Fixed global encoded-sRGB readability lift; camera WB unchanged. Not face relighting, physical EV, highlight recovery, neutral correction or an artistic S curve."
+    },
+    "pixel_sha256": "7af619cabb2b73f6975547221c2be4c4eb8d08e0b903a910abe1821ed450c111"
+  },
+  {
+    "source": "window",
+    "mode": "balanced",
+    "evidence_kind": "day",
+    "plan_without_version": {
+      "rules_sha256": "63a13de8a2cddb51594a59f736bd47d75867e4d26f8b28e7460e6cd109b80a96",
+      "executor_sha256": "d9dbe25b191198026290008d6553c4589173c4b82509bf84ab00b92a28a2f530",
+      "source": {
+        "sha256": "e84f1d236da5685a9bc19c8b19fc44a9154b4dba1181c09b231ca6dc7616f539",
+        "size": [
+          40,
+          30
+        ]
+      },
+      "mode": "balanced",
+      "mode_semantics": "explicit_manual_choice",
+      "requested_dose": 1.0,
+      "dose": 1.0,
+      "reasons": [
+        "explicit_manual_balanced_base_not_an_underexposure_judgment"
+      ],
+      "source_stats": {
+        "sample_size": [
+          40,
+          30
+        ],
+        "encoded_luma_q10_q50_q90": [
+          0.15619294345378876,
+          0.15619294345378876,
+          1.0
+        ],
+        "channel_range_p95_codes": 22.0,
+        "dark_fraction": 0.0,
+        "midtone_fraction": 0.8,
+        "highlight_fraction": 0.2,
+        "effective_fraction": 0.8,
+        "effective_median": 0.15619294345378876
+      },
+      "scene_evidence": {
+        "kind": "available_consistent",
+        "cap": 1.0,
+        "top_labels": [
+          "daylight",
+          "daylight"
+        ],
+        "meaning": "Source cosine evidence limits dose; it is not exposure/intent ground truth."
+      },
+      "tone_plan": {
+        "version": "global-tone-v1",
+        "source": {
+          "sha256": "e84f1d236da5685a9bc19c8b19fc44a9154b4dba1181c09b231ca6dc7616f539",
+          "size": [
+            40,
+            30
+          ]
+        },
+        "domain": "display-sRGB encoded channel values; weighted encoded-luma proxy, not physical EV",
+        "curve": {
+          "x": [
+            0.0,
+            0.02,
+            0.08,
+            0.2,
+            0.38,
+            0.58,
+            0.78,
+            0.92,
+            1.0
+          ],
+          "y": [
+            0.0,
+            0.026,
+            0.112,
+            0.26,
+            0.445,
+            0.62,
+            0.79,
+            0.92,
+            1.0
+          ],
+          "interpolation": "piecewise-linear"
+        },
+        "suggestion": "bounded_readability_base",
+        "reasons": [
+          "explicit_manual_balanced_base_not_an_underexposure_judgment"
+        ]
+      },
+      "max_encoded_rgb_gain": 1.4,
+      "semantics": "Fixed global encoded-sRGB readability lift; camera WB unchanged. Not face relighting, physical EV, highlight recovery, neutral correction or an artistic S curve."
+    },
+    "pixel_sha256": "7af619cabb2b73f6975547221c2be4c4eb8d08e0b903a910abe1821ed450c111"
+  },
+  {
+    "source": "window",
+    "mode": "balanced",
+    "evidence_kind": "night",
+    "plan_without_version": {
+      "rules_sha256": "63a13de8a2cddb51594a59f736bd47d75867e4d26f8b28e7460e6cd109b80a96",
+      "executor_sha256": "d9dbe25b191198026290008d6553c4589173c4b82509bf84ab00b92a28a2f530",
+      "source": {
+        "sha256": "e84f1d236da5685a9bc19c8b19fc44a9154b4dba1181c09b231ca6dc7616f539",
+        "size": [
+          40,
+          30
+        ]
+      },
+      "mode": "balanced",
+      "mode_semantics": "explicit_manual_choice",
+      "requested_dose": 1.0,
+      "dose": 0.25,
+      "reasons": [
+        "explicit_manual_balanced_base_not_an_underexposure_judgment",
+        "scene_dose_limited_night"
+      ],
+      "source_stats": {
+        "sample_size": [
+          40,
+          30
+        ],
+        "encoded_luma_q10_q50_q90": [
+          0.15619294345378876,
+          0.15619294345378876,
+          1.0
+        ],
+        "channel_range_p95_codes": 22.0,
+        "dark_fraction": 0.0,
+        "midtone_fraction": 0.8,
+        "highlight_fraction": 0.2,
+        "effective_fraction": 0.8,
+        "effective_median": 0.15619294345378876
+      },
+      "scene_evidence": {
+        "kind": "night",
+        "cap": 0.25,
+        "top_labels": [
+          "night",
+          "night"
+        ],
+        "meaning": "Source cosine evidence limits dose; it is not exposure/intent ground truth."
+      },
+      "tone_plan": {
+        "version": "global-tone-v1",
+        "source": {
+          "sha256": "e84f1d236da5685a9bc19c8b19fc44a9154b4dba1181c09b231ca6dc7616f539",
+          "size": [
+            40,
+            30
+          ]
+        },
+        "domain": "display-sRGB encoded channel values; weighted encoded-luma proxy, not physical EV",
+        "curve": {
+          "x": [
+            0.0,
+            0.02,
+            0.08,
+            0.2,
+            0.38,
+            0.58,
+            0.78,
+            0.92,
+            1.0
+          ],
+          "y": [
+            0.0,
+            0.0215,
+            0.088,
+            0.21500000000000002,
+            0.39625,
+            0.59,
+            0.7825,
+            0.92,
+            1.0
+          ],
+          "interpolation": "piecewise-linear"
+        },
+        "suggestion": "bounded_readability_base",
+        "reasons": [
+          "explicit_manual_balanced_base_not_an_underexposure_judgment",
+          "scene_dose_limited_night"
+        ]
+      },
+      "max_encoded_rgb_gain": 1.4,
+      "semantics": "Fixed global encoded-sRGB readability lift; camera WB unchanged. Not face relighting, physical EV, highlight recovery, neutral correction or an artistic S curve."
+    },
+    "pixel_sha256": "2ef3fe60993307981cd8101e640908d26c0b8130a903944f5e13c561ae9ade94"
+  },
+  {
+    "source": "window",
+    "mode": "balanced",
+    "evidence_kind": "sunset",
+    "plan_without_version": {
+      "rules_sha256": "63a13de8a2cddb51594a59f736bd47d75867e4d26f8b28e7460e6cd109b80a96",
+      "executor_sha256": "d9dbe25b191198026290008d6553c4589173c4b82509bf84ab00b92a28a2f530",
+      "source": {
+        "sha256": "e84f1d236da5685a9bc19c8b19fc44a9154b4dba1181c09b231ca6dc7616f539",
+        "size": [
+          40,
+          30
+        ]
+      },
+      "mode": "balanced",
+      "mode_semantics": "explicit_manual_choice",
+      "requested_dose": 1.0,
+      "dose": 0.35,
+      "reasons": [
+        "explicit_manual_balanced_base_not_an_underexposure_judgment",
+        "scene_dose_limited_sunset"
+      ],
+      "source_stats": {
+        "sample_size": [
+          40,
+          30
+        ],
+        "encoded_luma_q10_q50_q90": [
+          0.15619294345378876,
+          0.15619294345378876,
+          1.0
+        ],
+        "channel_range_p95_codes": 22.0,
+        "dark_fraction": 0.0,
+        "midtone_fraction": 0.8,
+        "highlight_fraction": 0.2,
+        "effective_fraction": 0.8,
+        "effective_median": 0.15619294345378876
+      },
+      "scene_evidence": {
+        "kind": "sunset",
+        "cap": 0.35,
+        "top_labels": [
+          "sunset_sunrise",
+          "sunset_sunrise"
+        ],
+        "meaning": "Source cosine evidence limits dose; it is not exposure/intent ground truth."
+      },
+      "tone_plan": {
+        "version": "global-tone-v1",
+        "source": {
+          "sha256": "e84f1d236da5685a9bc19c8b19fc44a9154b4dba1181c09b231ca6dc7616f539",
+          "size": [
+            40,
+            30
+          ]
+        },
+        "domain": "display-sRGB encoded channel values; weighted encoded-luma proxy, not physical EV",
+        "curve": {
+          "x": [
+            0.0,
+            0.02,
+            0.08,
+            0.2,
+            0.38,
+            0.58,
+            0.78,
+            0.92,
+            1.0
+          ],
+          "y": [
+            0.0,
+            0.0221,
+            0.0912,
+            0.221,
+            0.40275,
+            0.594,
+            0.7835,
+            0.92,
+            1.0
+          ],
+          "interpolation": "piecewise-linear"
+        },
+        "suggestion": "bounded_readability_base",
+        "reasons": [
+          "explicit_manual_balanced_base_not_an_underexposure_judgment",
+          "scene_dose_limited_sunset"
+        ]
+      },
+      "max_encoded_rgb_gain": 1.4,
+      "semantics": "Fixed global encoded-sRGB readability lift; camera WB unchanged. Not face relighting, physical EV, highlight recovery, neutral correction or an artistic S curve."
+    },
+    "pixel_sha256": "359cee6c2b01a2184292247b593bbbc59e68eecc5d77086bd2a266526a9d833b"
+  },
+  {
+    "source": "window",
+    "mode": "balanced",
+    "evidence_kind": "uncertain",
+    "plan_without_version": {
+      "rules_sha256": "63a13de8a2cddb51594a59f736bd47d75867e4d26f8b28e7460e6cd109b80a96",
+      "executor_sha256": "d9dbe25b191198026290008d6553c4589173c4b82509bf84ab00b92a28a2f530",
+      "source": {
+        "sha256": "e84f1d236da5685a9bc19c8b19fc44a9154b4dba1181c09b231ca6dc7616f539",
+        "size": [
+          40,
+          30
+        ]
+      },
+      "mode": "balanced",
+      "mode_semantics": "explicit_manual_choice",
+      "requested_dose": 1.0,
+      "dose": 0.45,
+      "reasons": [
+        "explicit_manual_balanced_base_not_an_underexposure_judgment",
+        "scene_dose_limited_uncertain"
+      ],
+      "source_stats": {
+        "sample_size": [
+          40,
+          30
+        ],
+        "encoded_luma_q10_q50_q90": [
+          0.15619294345378876,
+          0.15619294345378876,
+          1.0
+        ],
+        "channel_range_p95_codes": 22.0,
+        "dark_fraction": 0.0,
+        "midtone_fraction": 0.8,
+        "highlight_fraction": 0.2,
+        "effective_fraction": 0.8,
+        "effective_median": 0.15619294345378876
+      },
+      "scene_evidence": {
+        "kind": "uncertain",
+        "cap": 0.45,
+        "top_labels": [
+          "daylight",
+          "overcast"
+        ],
+        "meaning": "Source cosine evidence limits dose; it is not exposure/intent ground truth."
+      },
+      "tone_plan": {
+        "version": "global-tone-v1",
+        "source": {
+          "sha256": "e84f1d236da5685a9bc19c8b19fc44a9154b4dba1181c09b231ca6dc7616f539",
+          "size": [
+            40,
+            30
+          ]
+        },
+        "domain": "display-sRGB encoded channel values; weighted encoded-luma proxy, not physical EV",
+        "curve": {
+          "x": [
+            0.0,
+            0.02,
+            0.08,
+            0.2,
+            0.38,
+            0.58,
+            0.78,
+            0.92,
+            1.0
+          ],
+          "y": [
+            0.0,
+            0.022699999999999998,
+            0.0944,
+            0.227,
+            0.40925,
+            0.598,
+            0.7845,
+            0.92,
+            1.0
+          ],
+          "interpolation": "piecewise-linear"
+        },
+        "suggestion": "bounded_readability_base",
+        "reasons": [
+          "explicit_manual_balanced_base_not_an_underexposure_judgment",
+          "scene_dose_limited_uncertain"
+        ]
+      },
+      "max_encoded_rgb_gain": 1.4,
+      "semantics": "Fixed global encoded-sRGB readability lift; camera WB unchanged. Not face relighting, physical EV, highlight recovery, neutral correction or an artistic S curve."
+    },
+    "pixel_sha256": "b040e553c25d9ea14e751e434549f4e73d2b64efa4e6014ee4db689e096b9ed7"
+  },
+  {
+    "source": "window",
+    "mode": "mood",
+    "evidence_kind": "none",
+    "plan_without_version": {
+      "rules_sha256": "63a13de8a2cddb51594a59f736bd47d75867e4d26f8b28e7460e6cd109b80a96",
+      "executor_sha256": "d9dbe25b191198026290008d6553c4589173c4b82509bf84ab00b92a28a2f530",
+      "source": {
+        "sha256": "e84f1d236da5685a9bc19c8b19fc44a9154b4dba1181c09b231ca6dc7616f539",
+        "size": [
+          40,
+          30
+        ]
+      },
+      "mode": "mood",
+      "mode_semantics": "explicit_manual_choice",
+      "requested_dose": 0.3,
+      "dose": 0.3,
+      "reasons": [
+        "explicit_manual_mood_base_not_an_underexposure_judgment"
+      ],
+      "source_stats": {
+        "sample_size": [
+          40,
+          30
+        ],
+        "encoded_luma_q10_q50_q90": [
+          0.15619294345378876,
+          0.15619294345378876,
+          1.0
+        ],
+        "channel_range_p95_codes": 22.0,
+        "dark_fraction": 0.0,
+        "midtone_fraction": 0.8,
+        "highlight_fraction": 0.2,
+        "effective_fraction": 0.8,
+        "effective_median": 0.15619294345378876
+      },
+      "scene_evidence": {
+        "kind": "not_supplied",
+        "cap": null,
+        "meaning": "No scene model is invoked."
+      },
+      "tone_plan": {
+        "version": "global-tone-v1",
+        "source": {
+          "sha256": "e84f1d236da5685a9bc19c8b19fc44a9154b4dba1181c09b231ca6dc7616f539",
+          "size": [
+            40,
+            30
+          ]
+        },
+        "domain": "display-sRGB encoded channel values; weighted encoded-luma proxy, not physical EV",
+        "curve": {
+          "x": [
+            0.0,
+            0.02,
+            0.08,
+            0.2,
+            0.38,
+            0.58,
+            0.78,
+            0.92,
+            1.0
+          ],
+          "y": [
+            0.0,
+            0.0218,
+            0.0896,
+            0.218,
+            0.3995,
+            0.592,
+            0.783,
+            0.92,
+            1.0
+          ],
+          "interpolation": "piecewise-linear"
+        },
+        "suggestion": "bounded_readability_base",
+        "reasons": [
+          "explicit_manual_mood_base_not_an_underexposure_judgment"
+        ]
+      },
+      "max_encoded_rgb_gain": 1.4,
+      "semantics": "Fixed global encoded-sRGB readability lift; camera WB unchanged. Not face relighting, physical EV, highlight recovery, neutral correction or an artistic S curve."
+    },
+    "pixel_sha256": "e9bf9449e8e383c90bdbb5a5a3e3ec4df0697c3e7d4a09dd7a1ce3e55282f8d2"
+  },
+  {
+    "source": "window",
+    "mode": "mood",
+    "evidence_kind": "day",
+    "plan_without_version": {
+      "rules_sha256": "63a13de8a2cddb51594a59f736bd47d75867e4d26f8b28e7460e6cd109b80a96",
+      "executor_sha256": "d9dbe25b191198026290008d6553c4589173c4b82509bf84ab00b92a28a2f530",
+      "source": {
+        "sha256": "e84f1d236da5685a9bc19c8b19fc44a9154b4dba1181c09b231ca6dc7616f539",
+        "size": [
+          40,
+          30
+        ]
+      },
+      "mode": "mood",
+      "mode_semantics": "explicit_manual_choice",
+      "requested_dose": 0.3,
+      "dose": 0.3,
+      "reasons": [
+        "explicit_manual_mood_base_not_an_underexposure_judgment"
+      ],
+      "source_stats": {
+        "sample_size": [
+          40,
+          30
+        ],
+        "encoded_luma_q10_q50_q90": [
+          0.15619294345378876,
+          0.15619294345378876,
+          1.0
+        ],
+        "channel_range_p95_codes": 22.0,
+        "dark_fraction": 0.0,
+        "midtone_fraction": 0.8,
+        "highlight_fraction": 0.2,
+        "effective_fraction": 0.8,
+        "effective_median": 0.15619294345378876
+      },
+      "scene_evidence": {
+        "kind": "available_consistent",
+        "cap": 1.0,
+        "top_labels": [
+          "daylight",
+          "daylight"
+        ],
+        "meaning": "Source cosine evidence limits dose; it is not exposure/intent ground truth."
+      },
+      "tone_plan": {
+        "version": "global-tone-v1",
+        "source": {
+          "sha256": "e84f1d236da5685a9bc19c8b19fc44a9154b4dba1181c09b231ca6dc7616f539",
+          "size": [
+            40,
+            30
+          ]
+        },
+        "domain": "display-sRGB encoded channel values; weighted encoded-luma proxy, not physical EV",
+        "curve": {
+          "x": [
+            0.0,
+            0.02,
+            0.08,
+            0.2,
+            0.38,
+            0.58,
+            0.78,
+            0.92,
+            1.0
+          ],
+          "y": [
+            0.0,
+            0.0218,
+            0.0896,
+            0.218,
+            0.3995,
+            0.592,
+            0.783,
+            0.92,
+            1.0
+          ],
+          "interpolation": "piecewise-linear"
+        },
+        "suggestion": "bounded_readability_base",
+        "reasons": [
+          "explicit_manual_mood_base_not_an_underexposure_judgment"
+        ]
+      },
+      "max_encoded_rgb_gain": 1.4,
+      "semantics": "Fixed global encoded-sRGB readability lift; camera WB unchanged. Not face relighting, physical EV, highlight recovery, neutral correction or an artistic S curve."
+    },
+    "pixel_sha256": "e9bf9449e8e383c90bdbb5a5a3e3ec4df0697c3e7d4a09dd7a1ce3e55282f8d2"
+  },
+  {
+    "source": "window",
+    "mode": "mood",
+    "evidence_kind": "night",
+    "plan_without_version": {
+      "rules_sha256": "63a13de8a2cddb51594a59f736bd47d75867e4d26f8b28e7460e6cd109b80a96",
+      "executor_sha256": "d9dbe25b191198026290008d6553c4589173c4b82509bf84ab00b92a28a2f530",
+      "source": {
+        "sha256": "e84f1d236da5685a9bc19c8b19fc44a9154b4dba1181c09b231ca6dc7616f539",
+        "size": [
+          40,
+          30
+        ]
+      },
+      "mode": "mood",
+      "mode_semantics": "explicit_manual_choice",
+      "requested_dose": 0.3,
+      "dose": 0.25,
+      "reasons": [
+        "explicit_manual_mood_base_not_an_underexposure_judgment",
+        "scene_dose_limited_night"
+      ],
+      "source_stats": {
+        "sample_size": [
+          40,
+          30
+        ],
+        "encoded_luma_q10_q50_q90": [
+          0.15619294345378876,
+          0.15619294345378876,
+          1.0
+        ],
+        "channel_range_p95_codes": 22.0,
+        "dark_fraction": 0.0,
+        "midtone_fraction": 0.8,
+        "highlight_fraction": 0.2,
+        "effective_fraction": 0.8,
+        "effective_median": 0.15619294345378876
+      },
+      "scene_evidence": {
+        "kind": "night",
+        "cap": 0.25,
+        "top_labels": [
+          "night",
+          "night"
+        ],
+        "meaning": "Source cosine evidence limits dose; it is not exposure/intent ground truth."
+      },
+      "tone_plan": {
+        "version": "global-tone-v1",
+        "source": {
+          "sha256": "e84f1d236da5685a9bc19c8b19fc44a9154b4dba1181c09b231ca6dc7616f539",
+          "size": [
+            40,
+            30
+          ]
+        },
+        "domain": "display-sRGB encoded channel values; weighted encoded-luma proxy, not physical EV",
+        "curve": {
+          "x": [
+            0.0,
+            0.02,
+            0.08,
+            0.2,
+            0.38,
+            0.58,
+            0.78,
+            0.92,
+            1.0
+          ],
+          "y": [
+            0.0,
+            0.0215,
+            0.088,
+            0.21500000000000002,
+            0.39625,
+            0.59,
+            0.7825,
+            0.92,
+            1.0
+          ],
+          "interpolation": "piecewise-linear"
+        },
+        "suggestion": "bounded_readability_base",
+        "reasons": [
+          "explicit_manual_mood_base_not_an_underexposure_judgment",
+          "scene_dose_limited_night"
+        ]
+      },
+      "max_encoded_rgb_gain": 1.4,
+      "semantics": "Fixed global encoded-sRGB readability lift; camera WB unchanged. Not face relighting, physical EV, highlight recovery, neutral correction or an artistic S curve."
+    },
+    "pixel_sha256": "2ef3fe60993307981cd8101e640908d26c0b8130a903944f5e13c561ae9ade94"
+  },
+  {
+    "source": "window",
+    "mode": "mood",
+    "evidence_kind": "sunset",
+    "plan_without_version": {
+      "rules_sha256": "63a13de8a2cddb51594a59f736bd47d75867e4d26f8b28e7460e6cd109b80a96",
+      "executor_sha256": "d9dbe25b191198026290008d6553c4589173c4b82509bf84ab00b92a28a2f530",
+      "source": {
+        "sha256": "e84f1d236da5685a9bc19c8b19fc44a9154b4dba1181c09b231ca6dc7616f539",
+        "size": [
+          40,
+          30
+        ]
+      },
+      "mode": "mood",
+      "mode_semantics": "explicit_manual_choice",
+      "requested_dose": 0.3,
+      "dose": 0.3,
+      "reasons": [
+        "explicit_manual_mood_base_not_an_underexposure_judgment"
+      ],
+      "source_stats": {
+        "sample_size": [
+          40,
+          30
+        ],
+        "encoded_luma_q10_q50_q90": [
+          0.15619294345378876,
+          0.15619294345378876,
+          1.0
+        ],
+        "channel_range_p95_codes": 22.0,
+        "dark_fraction": 0.0,
+        "midtone_fraction": 0.8,
+        "highlight_fraction": 0.2,
+        "effective_fraction": 0.8,
+        "effective_median": 0.15619294345378876
+      },
+      "scene_evidence": {
+        "kind": "sunset",
+        "cap": 0.35,
+        "top_labels": [
+          "sunset_sunrise",
+          "sunset_sunrise"
+        ],
+        "meaning": "Source cosine evidence limits dose; it is not exposure/intent ground truth."
+      },
+      "tone_plan": {
+        "version": "global-tone-v1",
+        "source": {
+          "sha256": "e84f1d236da5685a9bc19c8b19fc44a9154b4dba1181c09b231ca6dc7616f539",
+          "size": [
+            40,
+            30
+          ]
+        },
+        "domain": "display-sRGB encoded channel values; weighted encoded-luma proxy, not physical EV",
+        "curve": {
+          "x": [
+            0.0,
+            0.02,
+            0.08,
+            0.2,
+            0.38,
+            0.58,
+            0.78,
+            0.92,
+            1.0
+          ],
+          "y": [
+            0.0,
+            0.0218,
+            0.0896,
+            0.218,
+            0.3995,
+            0.592,
+            0.783,
+            0.92,
+            1.0
+          ],
+          "interpolation": "piecewise-linear"
+        },
+        "suggestion": "bounded_readability_base",
+        "reasons": [
+          "explicit_manual_mood_base_not_an_underexposure_judgment"
+        ]
+      },
+      "max_encoded_rgb_gain": 1.4,
+      "semantics": "Fixed global encoded-sRGB readability lift; camera WB unchanged. Not face relighting, physical EV, highlight recovery, neutral correction or an artistic S curve."
+    },
+    "pixel_sha256": "e9bf9449e8e383c90bdbb5a5a3e3ec4df0697c3e7d4a09dd7a1ce3e55282f8d2"
+  },
+  {
+    "source": "window",
+    "mode": "mood",
+    "evidence_kind": "uncertain",
+    "plan_without_version": {
+      "rules_sha256": "63a13de8a2cddb51594a59f736bd47d75867e4d26f8b28e7460e6cd109b80a96",
+      "executor_sha256": "d9dbe25b191198026290008d6553c4589173c4b82509bf84ab00b92a28a2f530",
+      "source": {
+        "sha256": "e84f1d236da5685a9bc19c8b19fc44a9154b4dba1181c09b231ca6dc7616f539",
+        "size": [
+          40,
+          30
+        ]
+      },
+      "mode": "mood",
+      "mode_semantics": "explicit_manual_choice",
+      "requested_dose": 0.3,
+      "dose": 0.3,
+      "reasons": [
+        "explicit_manual_mood_base_not_an_underexposure_judgment"
+      ],
+      "source_stats": {
+        "sample_size": [
+          40,
+          30
+        ],
+        "encoded_luma_q10_q50_q90": [
+          0.15619294345378876,
+          0.15619294345378876,
+          1.0
+        ],
+        "channel_range_p95_codes": 22.0,
+        "dark_fraction": 0.0,
+        "midtone_fraction": 0.8,
+        "highlight_fraction": 0.2,
+        "effective_fraction": 0.8,
+        "effective_median": 0.15619294345378876
+      },
+      "scene_evidence": {
+        "kind": "uncertain",
+        "cap": 0.45,
+        "top_labels": [
+          "daylight",
+          "overcast"
+        ],
+        "meaning": "Source cosine evidence limits dose; it is not exposure/intent ground truth."
+      },
+      "tone_plan": {
+        "version": "global-tone-v1",
+        "source": {
+          "sha256": "e84f1d236da5685a9bc19c8b19fc44a9154b4dba1181c09b231ca6dc7616f539",
+          "size": [
+            40,
+            30
+          ]
+        },
+        "domain": "display-sRGB encoded channel values; weighted encoded-luma proxy, not physical EV",
+        "curve": {
+          "x": [
+            0.0,
+            0.02,
+            0.08,
+            0.2,
+            0.38,
+            0.58,
+            0.78,
+            0.92,
+            1.0
+          ],
+          "y": [
+            0.0,
+            0.0218,
+            0.0896,
+            0.218,
+            0.3995,
+            0.592,
+            0.783,
+            0.92,
+            1.0
+          ],
+          "interpolation": "piecewise-linear"
+        },
+        "suggestion": "bounded_readability_base",
+        "reasons": [
+          "explicit_manual_mood_base_not_an_underexposure_judgment"
+        ]
+      },
+      "max_encoded_rgb_gain": 1.4,
+      "semantics": "Fixed global encoded-sRGB readability lift; camera WB unchanged. Not face relighting, physical EV, highlight recovery, neutral correction or an artistic S curve."
+    },
+    "pixel_sha256": "e9bf9449e8e383c90bdbb5a5a3e3ec4df0697c3e7d4a09dd7a1ce3e55282f8d2"
+  }
+]

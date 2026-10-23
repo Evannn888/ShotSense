@@ -1,0 +1,1234 @@
+{
+  "status": "completed_independent_visual_review",
+  "reviewed_local_date": "2026-10-23",
+  "reviewer": {
+    "agent": "/root/source_selection",
+    "relationship": "Authored the isolated technical prototype and knows its policy; visually reviewed the assigned outputs without reading root visual notes.",
+    "blinded": false,
+    "independence_scope": "Independent observations from root review, not an independent human study or external evaluation."
+  },
+  "scope": {
+    "photo_count": 9,
+    "contact_sheet_count": 27,
+    "native_crop_count": 18,
+    "viewed_route_count_per_photo": 12,
+    "not_viewed_route": "old_clean_film_70",
+    "reviewed_ids": [
+      "raw-a0133",
+      "raw-a0472",
+      "raw-a1603",
+      "raw-a0072",
+      "raw-a2009",
+      "raw-a1947",
+      "raw-a3746",
+      "raw-a4485",
+      "raw-a4542"
+    ],
+    "inputs": "Frozen FiveK RAW development sources, fixed camera-WB sRGB baseline; no expert-rendered reference or heldout/test input used.",
+    "notes": "All images in this report were actually opened with view_image. Contact sheets assess overview composition/color. Original and balanced PNG crops assess only the recorded native ROI, not the entire photograph at native scale."
+  },
+  "technical_semantics": {
+    "version": "technical-base-v1.0.1",
+    "balanced": "Explicit manual full fixed-curve choice, dose 1.0; maximum encoded RGB gain 1.40. This is not 1.4 EV and is not automatic exposure, face relighting, white balance, highlight recovery or denoising.",
+    "mood": "Explicit manual reduced fixed-curve choice, dose 0.3.",
+    "auto": "Source distribution heuristic, not subject/face recognition. Actual per-source doses and reasons are recorded below from record.json after independent visual notes were written.",
+    "scene_evidence": "No scene evidence supplied in this trial. Therefore this review does not validate scene-evidence night/sunset limitations or a running scene model.",
+    "tuning": "No curve, threshold, production code, input source or freeze file changed in response to these images."
+  },
+  "overall_findings": [
+    "这条技术基底能对轻度偏暗人像、普通暗部和黄昏景物提供温和可读性改善，适合保留为独立可选步骤；它没有完成自动出片。",
+    "raw-a1603 车内严重暗脸仍明显失败；auto 已有 0.7 剂量但视觉收益不足，balanced 满剂量也远远不够。不能将微亮称为修好。",
+    "raw-a2009 强黄室内图的主要问题仍是颜色适配；亮度曲线和现成 LUT 均没有消除强黄，暖 LUT 可能进一步加重。",
+    "raw-a0472 逆光人物和 raw-a0072 亮窗室内只得到有限改善；全局温和曲线无法单独完成主体/内外大反差处理。",
+    "raw-a3746 烛光、raw-a4485 夕阳剪影、raw-a1947 黑猫不能统一按暗像素比例当作欠曝。保留低调/黑色主体的原片或 mood 选项有实际必要。",
+    "Portra/Fuji/Teal 的差异可见，部分场景形成较明确的冷暖/浓淡整体感，但原始强光色容易被放大；Teal 尤其会把皮肤阴影、黑猫毛或步道推青，并非天然优于原片或旧轻风格。",
+    "提亮不会恢复已丢失的高光、失焦或源中没有的细节，512 裁切中多处原有彩噪/颗粒更显眼。风格又可能压回前景暗部，技术可读性与风格对比需要分别控制。"
+  ],
+  "outcome_groups": {
+    "modest_readability_help_not_finished": [
+      "raw-a0133",
+      "raw-a0472",
+      "raw-a1947",
+      "raw-a4542"
+    ],
+    "unresolved_severe_readability": [
+      "raw-a1603"
+    ],
+    "unresolved_large_dynamic_range": [
+      "raw-a0072"
+    ],
+    "unresolved_strong_illuminant_color": [
+      "raw-a2009"
+    ],
+    "intent_sensitive_low_key": [
+      "raw-a3746",
+      "raw-a4485"
+    ]
+  },
+  "minimum_next_steps": [
+    {
+      "priority": 1,
+      "action": "延续改良路线，保留现有源绑定/有界全局曲线与独立风格轴；将当前技术步骤明确为轻度可读性选项，不能作为自动成片完成标志。",
+      "reason": "轻暗图有收益，但严重暗脸、强黄和剪影目标的冲突表明仅增加 LUT 数量或调整全局阈值不足。"
+    },
+    {
+      "priority": 2,
+      "action": "在后续单独版本中验证 RAW 基础曝光/主体可读性控制；先提供可审核的手动主体优先选择，必要时再评估受限局部方法。",
+      "reason": "需要同时避免车内暗脸漏调与剪影误提；本次不据新24张调整冻结阈值，也不直接追加更强全局增益。"
+    },
+    {
+      "priority": 3,
+      "action": "将颜色适配与风格分开评估，针对强黄/混合光使用可信中性参考或明确用户选择的白平衡控制，保留烛光等场景光色意图。",
+      "reason": "固定 camera WB 只是输入契约，不保证所有实图颜色已合适；暖 LUT 不是纠正白平衡。"
+    },
+    {
+      "priority": 4,
+      "action": "下一轮在曝光/WB基底确定后再判断 LUT 的整体风格；保留原片和低剂量方案，并对肤色阴影/亮云/黑色主体检查最终组合。",
+      "reason": "强色灯光、Teal 青暗部与 LUT 再压暗会抵消基底收益。"
+    },
+    {
+      "priority": 5,
+      "action": "若继续提升低光可读性，独立评估 RAW 噪声处理和噪点代价，并用覆盖目标主体的 native ROI复核。",
+      "reason": "当前多个512 ROI显示原始彩噪更可见；部分ROI未覆盖脸部，不能外推细节质量。"
+    }
+  ],
+  "limitations": [
+    "Only nine assigned examples were reviewed; no aesthetic success rate or ranking for the full 24-source set is inferred.",
+    "This is a qualitative internal development review, not a blinded preference study or heldout generalization result.",
+    "Contact-sheet previews cannot establish native detail quality; crop findings apply only to the actual ROI listed.",
+    "Only original and technical_balanced native crops were viewed. LUT-specific noise/detail statements are limited to overview color/contrast, not a native crop assessment.",
+    "No physical scene-neutral target, exposure intent annotation or original photographer preference is available, so candle/sunset/black-subject judgments are conditional.",
+    "Separate numerical audit passed according to the root task; it was not rerun and does not establish aesthetic quality."
+  ],
+  "photos": [
+    {
+      "id": "raw-a0133",
+      "source_problem": "幼童脸与身体稍暗，白衣/地砖偏冷，已有可用表情与自然肤色。",
+      "auto_visual": "整图与原基础图接近，未充分改善脸部可读性；属于有限漏调，不能把少量改变当修好。",
+      "balanced_visual": "整张适度提亮，脸、手臂和白衣更可读；对这张轻度偏暗图有实际帮助，但白衣冷色与眼窝暗部仍在，仍不是完成的精修。",
+      "mood_visual": "比balanced保守，整体仍接近源图。",
+      "style_visual": "balanced+Portra40070较自然、脸更突出；balanced+Fuji400H稍黄棕；balanced+Teal把灰地砖/眼部偏青，审美代价较明显。旧Warm更黄，单纯LUT仍偏暗。",
+      "crop_visual": "两张实际512脸部裁剪均有细密噪点；balanced稍提脸亮度并使噪点更可见，没有恢复/生成新皮肤细节，未见本裁剪明显光晕或带状断层。",
+      "conclusion": "技术基底改善轻暗人物比只套LUT更有价值；auto覆盖不足，manual够做第一步，不足以宣称成片已完成。",
+      "minimum_next_step": "先保持当前配方，下一版本补独立曝光/中间调强度选择，针对主体可读性验证；肤色/白衣偏冷需另列WB任务，不靠风格色染掩盖。",
+      "record_path": "/data/Project/ShotSense/artifacts/experiments/style_recipe_v1/results/raw-a0133/record.json",
+      "record_sha256": "ad69e1e3b3fd2b1f10c68efaa091bfd7044c23fc7867a36c5b904bd8ed828c15",
+      "source_binding": {
+        "source_path": "artifacts/experiments/style_lut_comparison_v3_raw/baselines/raw-a0133/base.png",
+        "source_sha256": "0195822efe59b2d1aaa4de99264febf2a03c1afd8a4a0782d69cb44372d2edac",
+        "decoded_pixel_sha256": "5d83f81dad6e47fb70982159c4c0b9ce440c0325e632dfe456dc56a4162bc8b8",
+        "size": [
+          3522,
+          2348
+        ],
+        "roi_box": [
+          1470,
+          448,
+          1982,
+          960
+        ],
+        "roi_reason": "face and white shirt",
+        "raw_path": "data/raw/dngs/a0133-050724_185320__I2E5160.dng",
+        "raw_sha256": "2a4b774552ea98e32d3f22832e5028973dca1110b66509b95d4c8d1d5f77b67b",
+        "source_kind": "raw_baseline",
+        "technical_version": "technical-base-v1.0.1"
+      },
+      "actual_technical_decisions": {
+        "auto": {
+          "mode": "auto",
+          "mode_semantics": "source_distribution_heuristic",
+          "requested_dose": 0.0,
+          "dose": 0.0,
+          "reasons": [
+            "normal_or_no_effective_midtone_need",
+            "auto_without_scene_evidence_limited"
+          ],
+          "normalized_evidence": null,
+          "scene_evidence": {
+            "kind": "not_supplied",
+            "cap": null,
+            "meaning": "No scene model is invoked."
+          },
+          "max_encoded_rgb_gain": 1.4
+        },
+        "balanced": {
+          "mode": "balanced",
+          "mode_semantics": "explicit_manual_choice",
+          "requested_dose": 1.0,
+          "dose": 1.0,
+          "reasons": [
+            "explicit_manual_balanced_base_not_an_underexposure_judgment"
+          ],
+          "normalized_evidence": null,
+          "scene_evidence": {
+            "kind": "not_supplied",
+            "cap": null,
+            "meaning": "No scene model is invoked."
+          },
+          "max_encoded_rgb_gain": 1.4
+        },
+        "mood": {
+          "mode": "mood",
+          "mode_semantics": "explicit_manual_choice",
+          "requested_dose": 0.3,
+          "dose": 0.3,
+          "reasons": [
+            "explicit_manual_mood_base_not_an_underexposure_judgment"
+          ],
+          "normalized_evidence": null,
+          "scene_evidence": {
+            "kind": "not_supplied",
+            "cap": null,
+            "meaning": "No scene model is invoked."
+          },
+          "max_encoded_rgb_gain": 1.4
+        }
+      },
+      "actually_viewed_files": [
+        {
+          "path": "/data/Project/ShotSense/artifacts/experiments/style_recipe_v1/results/raw-a0133/technical.sheet.jpg",
+          "sha256": "1757466b09ae412249035638de23dce112744bfc3da3ae943916b7ce605a5ce5",
+          "actual_view_method": "view_image",
+          "overview_contact_sheet": true
+        },
+        {
+          "path": "/data/Project/ShotSense/artifacts/experiments/style_recipe_v1/results/raw-a0133/warm.sheet.jpg",
+          "sha256": "76ccb6e192c7568cbb919e0fa1316a30ae230d04abb710014973a57e8d7647a5",
+          "actual_view_method": "view_image",
+          "overview_contact_sheet": true
+        },
+        {
+          "path": "/data/Project/ShotSense/artifacts/experiments/style_recipe_v1/results/raw-a0133/clean_cinema.sheet.jpg",
+          "sha256": "88b67f1960f029c8a577be17fcd4bc7dacc1bd36aa1a041c2ec98a199f4245d3",
+          "actual_view_method": "view_image",
+          "overview_contact_sheet": true
+        },
+        {
+          "path": "/data/Project/ShotSense/artifacts/experiments/style_recipe_v1/results/raw-a0133/original.crop.png",
+          "sha256": "646d50d02cb67e696de72d032242c2033de2afd7976443cb7a2b131a1431904a",
+          "actual_view_method": "view_image",
+          "actual_dimensions_px": [
+            512,
+            512
+          ],
+          "native_crop": true
+        },
+        {
+          "path": "/data/Project/ShotSense/artifacts/experiments/style_recipe_v1/results/raw-a0133/technical_balanced.crop.png",
+          "sha256": "1cdcd8583578ea94bfd59363b2878294571dffb7aac69be8355b5c87fed37a5d",
+          "actual_view_method": "view_image",
+          "actual_dimensions_px": [
+            512,
+            512
+          ],
+          "native_crop": true
+        }
+      ]
+    },
+    {
+      "id": "raw-a0472",
+      "source_problem": "逆光儿童脸部比明亮发丝暗，原图有柔软逆光氛围。",
+      "auto_visual": "基本保持原图，脸部仍暗；全局统计未充分照顾主体，是主体可读性漏调。",
+      "balanced_visual": "脸、蓝衣和头发内层更亮，发丝高光仍很亮；有温和改善，但脸仍略灰、缺少局部光影分离，不能称逆光已修好。",
+      "mood_visual": "较轻的提亮，接近原图。",
+      "style_visual": "balanced+Portra400使肤色和红黄背景更鲜明，比单LUT更可读；Fuji400H倾暖黄；Teal把头发/阴影偏青，未替代主体补光。旧Warm单独加黄但仍暗。",
+      "crop_visual": "512眼部/脸颊裁剪可见原有细密颗粒和柔软焦点；balanced稍亮，噪点也更显。没有证据表明细节恢复或对焦改善。",
+      "conclusion": "manual有帮助但只做到全局轻提；auto未解决暗脸；不能靠再加饱和度伪装补光。",
+      "minimum_next_step": "下一版本优先提供独立受限主体/中间调可读性控制并保留逆光高光；现版不增大整幅LUT剂量。",
+      "record_path": "/data/Project/ShotSense/artifacts/experiments/style_recipe_v1/results/raw-a0472/record.json",
+      "record_sha256": "dc62e66bee8ccfac9b91175bc23b4e0ab8e248c383a06cd11764eed5a94b491c",
+      "source_binding": {
+        "source_path": "artifacts/experiments/style_lut_comparison_v3_raw/baselines/raw-a0472/base.png",
+        "source_sha256": "17210d2375ebf990329c57a4be2b63696dfc7bf658bc8725c4947fc6ce92cf49",
+        "decoded_pixel_sha256": "dad9347d429d7be2a4472ebb58c8e6f557c339e51e40d58663b09fedeca7cc21",
+        "size": [
+          3088,
+          2055
+        ],
+        "roi_box": [
+          1412,
+          874,
+          1924,
+          1386
+        ],
+        "roi_reason": "face skin and backlit hair",
+        "raw_path": "data/raw/dngs/a0472-MB_040506_010.dng",
+        "raw_sha256": "f427e424cbce78628291ff81a6548bbc27b661398e285978bfab2dc49a4b481b",
+        "source_kind": "raw_baseline",
+        "technical_version": "technical-base-v1.0.1"
+      },
+      "actual_technical_decisions": {
+        "auto": {
+          "mode": "auto",
+          "mode_semantics": "source_distribution_heuristic",
+          "requested_dose": 0.0,
+          "dose": 0.0,
+          "reasons": [
+            "normal_or_no_effective_midtone_need",
+            "auto_without_scene_evidence_limited"
+          ],
+          "normalized_evidence": null,
+          "scene_evidence": {
+            "kind": "not_supplied",
+            "cap": null,
+            "meaning": "No scene model is invoked."
+          },
+          "max_encoded_rgb_gain": 1.4
+        },
+        "balanced": {
+          "mode": "balanced",
+          "mode_semantics": "explicit_manual_choice",
+          "requested_dose": 1.0,
+          "dose": 1.0,
+          "reasons": [
+            "explicit_manual_balanced_base_not_an_underexposure_judgment"
+          ],
+          "normalized_evidence": null,
+          "scene_evidence": {
+            "kind": "not_supplied",
+            "cap": null,
+            "meaning": "No scene model is invoked."
+          },
+          "max_encoded_rgb_gain": 1.4
+        },
+        "mood": {
+          "mode": "mood",
+          "mode_semantics": "explicit_manual_choice",
+          "requested_dose": 0.3,
+          "dose": 0.3,
+          "reasons": [
+            "explicit_manual_mood_base_not_an_underexposure_judgment"
+          ],
+          "normalized_evidence": null,
+          "scene_evidence": {
+            "kind": "not_supplied",
+            "cap": null,
+            "meaning": "No scene model is invoked."
+          },
+          "max_encoded_rgb_gain": 1.4
+        }
+      },
+      "actually_viewed_files": [
+        {
+          "path": "/data/Project/ShotSense/artifacts/experiments/style_recipe_v1/results/raw-a0472/technical.sheet.jpg",
+          "sha256": "c0299b629c09b72e19237cbb00f45e30b161ca57f52e0a525fe4afc84daef6b4",
+          "actual_view_method": "view_image",
+          "overview_contact_sheet": true
+        },
+        {
+          "path": "/data/Project/ShotSense/artifacts/experiments/style_recipe_v1/results/raw-a0472/warm.sheet.jpg",
+          "sha256": "1edf56592b5dcfbd7d7cc6a8e442be6672a08bd25a039df286e1240fa9dbddb2",
+          "actual_view_method": "view_image",
+          "overview_contact_sheet": true
+        },
+        {
+          "path": "/data/Project/ShotSense/artifacts/experiments/style_recipe_v1/results/raw-a0472/clean_cinema.sheet.jpg",
+          "sha256": "e9d042cdeb5bbe7cd90b19b9c178d1f99829b6280149089ac03222aec6122560",
+          "actual_view_method": "view_image",
+          "overview_contact_sheet": true
+        },
+        {
+          "path": "/data/Project/ShotSense/artifacts/experiments/style_recipe_v1/results/raw-a0472/original.crop.png",
+          "sha256": "d9dbbb827de9edb1ceda66c24700f013332f25cb0a12b00137e8a2622ecb0e85",
+          "actual_view_method": "view_image",
+          "actual_dimensions_px": [
+            512,
+            512
+          ],
+          "native_crop": true
+        },
+        {
+          "path": "/data/Project/ShotSense/artifacts/experiments/style_recipe_v1/results/raw-a0472/technical_balanced.crop.png",
+          "sha256": "e572d7aedd18b11f7c8bf7ae1190eed94441779ac4dc3ba3b0f04e3cb9998bf4",
+          "actual_view_method": "view_image",
+          "actual_dimensions_px": [
+            512,
+            512
+          ],
+          "native_crop": true
+        }
+      ]
+    },
+    {
+      "id": "raw-a1603",
+      "source_problem": "车内人物整脸、四肢及车厢严重偏暗，车窗天空已经明亮。",
+      "auto_visual": "与源图近似，暗脸仍难读；漏调严重的主体可读性需求。",
+      "balanced_visual": "脸和腿略亮，但整张仍明显欠缺主体亮度；512脸部仍是暗棕、低对比。最大1.40编码增益远不足，明确未修好。",
+      "mood_visual": "变化更小，不能承担纠正。",
+      "style_visual": "单Portra400继续压深车顶/脸；加balanced后也仍暗。Fuji400H易使皮肤偏黄绿，Teal大量染青车顶与阴影；三者都没解决主要问题。旧Warm略暖，也无实质曝光修复。",
+      "crop_visual": "512脸裁剪可见明显原有暗部彩色噪点；balanced使它们更显而脸仍暗。不能把微亮或噪点可见视为恢复细节。",
+      "conclusion": "本组显著失败：auto不足，手动balanced也不足；任何风格组合均不能称完成成片。",
+      "minimum_next_step": "下一版先增加独立、可审查的RAW线性曝光/主体可读性处理，并单独评估噪点和明窗保护；LUT保留为后续色彩步骤，不继续靠加LUT强度解决暗脸。",
+      "record_path": "/data/Project/ShotSense/artifacts/experiments/style_recipe_v1/results/raw-a1603/record.json",
+      "record_sha256": "1f34bbcf9e203444a515a95ff8f6f68ff484fd0567c39e016d67df936157c9c1",
+      "source_binding": {
+        "source_path": "artifacts/experiments/style_lut_comparison_v3_raw/baselines/raw-a1603/base.png",
+        "source_sha256": "accc83a209d8d67550950c16dbfab1642d890619f2f5cd8058793d9afa6fa9d6",
+        "decoded_pixel_sha256": "e6452497aa706aaac20c1852dac705e5aa16a551e21398ce3ce6d857ffa2bdd8",
+        "size": [
+          2920,
+          4386
+        ],
+        "roi_box": [
+          1321,
+          1235,
+          1833,
+          1747
+        ],
+        "roi_reason": "dark face against car window",
+        "raw_path": "data/raw/dngs/a1603-MB_070908_037.dng",
+        "raw_sha256": "c75cabab6929fada1724b3fd7a8e41f3aa1c1d0287d3fb544484b68613b09820",
+        "source_kind": "raw_baseline",
+        "technical_version": "technical-base-v1.0.1"
+      },
+      "actual_technical_decisions": {
+        "auto": {
+          "mode": "auto",
+          "mode_semantics": "source_distribution_heuristic",
+          "requested_dose": 1.0,
+          "dose": 0.7,
+          "reasons": [
+            "broad_dim_midtones_source_heuristic",
+            "auto_without_scene_evidence_limited",
+            "scene_dose_limited_not_supplied"
+          ],
+          "normalized_evidence": null,
+          "scene_evidence": {
+            "kind": "not_supplied",
+            "cap": null,
+            "meaning": "No scene model is invoked."
+          },
+          "max_encoded_rgb_gain": 1.4
+        },
+        "balanced": {
+          "mode": "balanced",
+          "mode_semantics": "explicit_manual_choice",
+          "requested_dose": 1.0,
+          "dose": 1.0,
+          "reasons": [
+            "explicit_manual_balanced_base_not_an_underexposure_judgment"
+          ],
+          "normalized_evidence": null,
+          "scene_evidence": {
+            "kind": "not_supplied",
+            "cap": null,
+            "meaning": "No scene model is invoked."
+          },
+          "max_encoded_rgb_gain": 1.4
+        },
+        "mood": {
+          "mode": "mood",
+          "mode_semantics": "explicit_manual_choice",
+          "requested_dose": 0.3,
+          "dose": 0.3,
+          "reasons": [
+            "explicit_manual_mood_base_not_an_underexposure_judgment"
+          ],
+          "normalized_evidence": null,
+          "scene_evidence": {
+            "kind": "not_supplied",
+            "cap": null,
+            "meaning": "No scene model is invoked."
+          },
+          "max_encoded_rgb_gain": 1.4
+        }
+      },
+      "actually_viewed_files": [
+        {
+          "path": "/data/Project/ShotSense/artifacts/experiments/style_recipe_v1/results/raw-a1603/technical.sheet.jpg",
+          "sha256": "acb4990615cd1e8f598a5628a46abb84ec601bdb3226afef0f6a726c9d5396b7",
+          "actual_view_method": "view_image",
+          "overview_contact_sheet": true
+        },
+        {
+          "path": "/data/Project/ShotSense/artifacts/experiments/style_recipe_v1/results/raw-a1603/warm.sheet.jpg",
+          "sha256": "910312c419a929da8b51900a17c7a58b7e3dedd3c84f79bb313c4111d4fc87ab",
+          "actual_view_method": "view_image",
+          "overview_contact_sheet": true
+        },
+        {
+          "path": "/data/Project/ShotSense/artifacts/experiments/style_recipe_v1/results/raw-a1603/clean_cinema.sheet.jpg",
+          "sha256": "048915a07ec617d5cf37b699bf3719b3d0d5f490000fc088ef346eb4111c572a",
+          "actual_view_method": "view_image",
+          "overview_contact_sheet": true
+        },
+        {
+          "path": "/data/Project/ShotSense/artifacts/experiments/style_recipe_v1/results/raw-a1603/original.crop.png",
+          "sha256": "1f9ad879cd1e5399cd464a76b5c7ea48b84f03293eb1364564df05b218ceca9c",
+          "actual_view_method": "view_image",
+          "actual_dimensions_px": [
+            512,
+            512
+          ],
+          "native_crop": true
+        },
+        {
+          "path": "/data/Project/ShotSense/artifacts/experiments/style_recipe_v1/results/raw-a1603/technical_balanced.crop.png",
+          "sha256": "0966a0d0ad5f2bb02106cea2730aa7d8088645a6cdfa33e6e72890bbee848bda",
+          "actual_view_method": "view_image",
+          "actual_dimensions_px": [
+            512,
+            512
+          ],
+          "native_crop": true
+        }
+      ]
+    },
+    {
+      "id": "raw-a0072",
+      "source_problem": "窗外湖面很亮，屋内拱墙、家具和地毯较暗，室内外反差大。",
+      "auto_visual": "有至多小幅开暗部，但室内仍明显暗；未充分改善需要，不把非identity自动视为成功。",
+      "balanced_visual": "门框、地板和室内中间调更可读，外面白亮区域仍白亮；改善有限，未达到均衡室内照片。",
+      "mood_visual": "比balanced弱，保留原暗室氛围。",
+      "style_visual": "balanced+Portra略增强配色与地板反射，但也重新加深阴影；Fuji400H偏黄绿；Teal给拱墙明显青色，风格身份清楚却不解决暗家具。旧Warm/原图仍可作为保留真实室内色彩的选择。",
+      "crop_visual": "实际512裁剪是窗门把手/门框与露台，不是最暗室内家具。可见源有彩噪；balanced略亮、噪点更显，门框结构无新细节恢复。",
+      "conclusion": "有限改善，自动和手动都没有完成大反差室内纠正；亮窗区域没有被修复的证据。",
+      "minimum_next_step": "把高动态场景的室内可读性和窗外亮部保护独立处理；先增加受控曝光/阴影中间调选择，再考虑需要的区域性处理，避免靠Teal色染代替层次。",
+      "record_path": "/data/Project/ShotSense/artifacts/experiments/style_recipe_v1/results/raw-a0072/record.json",
+      "record_sha256": "794d5523ca63ee4670201b3d511d31adaeccd981c85027d361c9d805933c1c37",
+      "source_binding": {
+        "source_path": "artifacts/experiments/style_lut_comparison_v3_raw/baselines/raw-a0072/base.png",
+        "source_sha256": "8ff457481ed2e16b9651c6b899be8096952a0e1f0f2a792c0ab36c6313e2caf5",
+        "decoded_pixel_sha256": "c8125b95c8fa3cd3e46a3c10807ef4a7caa1b23e0ad705fd00ad4df8ba7e413a",
+        "size": [
+          2602,
+          3906
+        ],
+        "roi_box": [
+          1097,
+          1775,
+          1609,
+          2287
+        ],
+        "roi_reason": "window and dark interior",
+        "raw_path": "data/raw/dngs/a0072-IMG_5048.dng",
+        "raw_sha256": "0e6e4f8b0268c20d6d0f00f13f68b1ffb2bff14810bf2441b3837462532d86ae",
+        "source_kind": "raw_baseline",
+        "technical_version": "technical-base-v1.0.1"
+      },
+      "actual_technical_decisions": {
+        "auto": {
+          "mode": "auto",
+          "mode_semantics": "source_distribution_heuristic",
+          "requested_dose": 0.8687581618626912,
+          "dose": 0.7,
+          "reasons": [
+            "broad_dim_midtones_source_heuristic",
+            "auto_without_scene_evidence_limited",
+            "scene_dose_limited_not_supplied"
+          ],
+          "normalized_evidence": null,
+          "scene_evidence": {
+            "kind": "not_supplied",
+            "cap": null,
+            "meaning": "No scene model is invoked."
+          },
+          "max_encoded_rgb_gain": 1.4
+        },
+        "balanced": {
+          "mode": "balanced",
+          "mode_semantics": "explicit_manual_choice",
+          "requested_dose": 1.0,
+          "dose": 1.0,
+          "reasons": [
+            "explicit_manual_balanced_base_not_an_underexposure_judgment"
+          ],
+          "normalized_evidence": null,
+          "scene_evidence": {
+            "kind": "not_supplied",
+            "cap": null,
+            "meaning": "No scene model is invoked."
+          },
+          "max_encoded_rgb_gain": 1.4
+        },
+        "mood": {
+          "mode": "mood",
+          "mode_semantics": "explicit_manual_choice",
+          "requested_dose": 0.3,
+          "dose": 0.3,
+          "reasons": [
+            "explicit_manual_mood_base_not_an_underexposure_judgment"
+          ],
+          "normalized_evidence": null,
+          "scene_evidence": {
+            "kind": "not_supplied",
+            "cap": null,
+            "meaning": "No scene model is invoked."
+          },
+          "max_encoded_rgb_gain": 1.4
+        }
+      },
+      "actually_viewed_files": [
+        {
+          "path": "/data/Project/ShotSense/artifacts/experiments/style_recipe_v1/results/raw-a0072/technical.sheet.jpg",
+          "sha256": "2bce440dcc147ca2fab3474beff1fb7a8507e045ab41845311b51d16fed4d97c",
+          "actual_view_method": "view_image",
+          "overview_contact_sheet": true
+        },
+        {
+          "path": "/data/Project/ShotSense/artifacts/experiments/style_recipe_v1/results/raw-a0072/warm.sheet.jpg",
+          "sha256": "c39be9baacdbd018b44a711b4893f2638db51ff73b50711e5252b88e93517525",
+          "actual_view_method": "view_image",
+          "overview_contact_sheet": true
+        },
+        {
+          "path": "/data/Project/ShotSense/artifacts/experiments/style_recipe_v1/results/raw-a0072/clean_cinema.sheet.jpg",
+          "sha256": "326f0e97754ed617d0674e65fe50112ef127f7a1318da11938c3c63a0911d877",
+          "actual_view_method": "view_image",
+          "overview_contact_sheet": true
+        },
+        {
+          "path": "/data/Project/ShotSense/artifacts/experiments/style_recipe_v1/results/raw-a0072/original.crop.png",
+          "sha256": "fc6126b5572e5971dbb71771647197b3188bc8a9ef7c671738f2d400454ed8e3",
+          "actual_view_method": "view_image",
+          "actual_dimensions_px": [
+            512,
+            512
+          ],
+          "native_crop": true
+        },
+        {
+          "path": "/data/Project/ShotSense/artifacts/experiments/style_recipe_v1/results/raw-a0072/technical_balanced.crop.png",
+          "sha256": "aa4c6b18f05824b1c462ea81f2e9852633075313d38d2d4266142b1d8ce8bda6",
+          "actual_view_method": "view_image",
+          "actual_dimensions_px": [
+            512,
+            512
+          ],
+          "native_crop": true
+        }
+      ]
+    },
+    {
+      "id": "raw-a2009",
+      "source_problem": "酒店床品、墙、天花板整体强黄，窗百叶偏粉橙；主要问题是整体颜色覆盖而不只是亮度。实际中性基准未知，不能声称应完全校白。",
+      "auto_visual": "近似源图，未解决强黄；从亮度单项看保守合理，但完整出片需求仍失败。",
+      "balanced_visual": "床/墙更亮，黄色覆盖仍非常明显，不能因更亮称已纠正。1.40亮度曲线没有WB功能。",
+      "mood_visual": "只有更小亮度变化，黄色仍在。",
+      "style_visual": "Portra400和Fuji400H不论单用或加balanced，都让床墙更金黄、暖色堆叠；Teal仅给家具和阴影染青，未解除墙/床强黄。原图与所有组合都不满足自然协调的成片目标。",
+      "crop_visual": "实际512窗百叶裁剪可见原有颗粒/彩噪及橙粉偏色；balanced稍抬亮但偏色持续，亮灯已有白亮区未恢复。",
+      "conclusion": "颜色适配明确不足；不能拿暖色滤镜加强黄色当作完成风格。auto未误提亮不等于整条处理成功。",
+      "minimum_next_step": "先加入独立可选WB/色温与tint基底，基于可信中性证据或明确用户选择，保留灯光暖意；不再用亮度或LUT剂量掩盖强黄。",
+      "record_path": "/data/Project/ShotSense/artifacts/experiments/style_recipe_v1/results/raw-a2009/record.json",
+      "record_sha256": "0c5715abb7020022ef2202c23e1599182ba888aebff4db9afa0d00dfe6490af9",
+      "source_binding": {
+        "source_path": "artifacts/experiments/style_lut_comparison_v3_raw/baselines/raw-a2009/base.png",
+        "source_sha256": "1b90c5d1bb61cf2d5f6e407169e47f2cac378390a37391278279d90eb8d331a6",
+        "decoded_pixel_sha256": "755211d160499e24ff8e72823d8b1406db24ac41faeb03934a57c28f1595cdc3",
+        "size": [
+          2348,
+          3522
+        ],
+        "roi_box": [
+          1106,
+          1470,
+          1618,
+          1982
+        ],
+        "roi_reason": "warm wall window and bed",
+        "raw_path": "data/raw/dngs/a2009-jn_20080129_Las_Vegas_0123.dng",
+        "raw_sha256": "01000c686d0dcc32410055b5958613579fabe9112265fcd6ab6eb9268cc3a09d",
+        "source_kind": "raw_baseline",
+        "technical_version": "technical-base-v1.0.1"
+      },
+      "actual_technical_decisions": {
+        "auto": {
+          "mode": "auto",
+          "mode_semantics": "source_distribution_heuristic",
+          "requested_dose": 0.0,
+          "dose": 0.0,
+          "reasons": [
+            "normal_or_no_effective_midtone_need",
+            "auto_without_scene_evidence_limited"
+          ],
+          "normalized_evidence": null,
+          "scene_evidence": {
+            "kind": "not_supplied",
+            "cap": null,
+            "meaning": "No scene model is invoked."
+          },
+          "max_encoded_rgb_gain": 1.4
+        },
+        "balanced": {
+          "mode": "balanced",
+          "mode_semantics": "explicit_manual_choice",
+          "requested_dose": 1.0,
+          "dose": 1.0,
+          "reasons": [
+            "explicit_manual_balanced_base_not_an_underexposure_judgment"
+          ],
+          "normalized_evidence": null,
+          "scene_evidence": {
+            "kind": "not_supplied",
+            "cap": null,
+            "meaning": "No scene model is invoked."
+          },
+          "max_encoded_rgb_gain": 1.4
+        },
+        "mood": {
+          "mode": "mood",
+          "mode_semantics": "explicit_manual_choice",
+          "requested_dose": 0.3,
+          "dose": 0.3,
+          "reasons": [
+            "explicit_manual_mood_base_not_an_underexposure_judgment"
+          ],
+          "normalized_evidence": null,
+          "scene_evidence": {
+            "kind": "not_supplied",
+            "cap": null,
+            "meaning": "No scene model is invoked."
+          },
+          "max_encoded_rgb_gain": 1.4
+        }
+      },
+      "actually_viewed_files": [
+        {
+          "path": "/data/Project/ShotSense/artifacts/experiments/style_recipe_v1/results/raw-a2009/technical.sheet.jpg",
+          "sha256": "9ae584ed47d7b74cd3b8e4d56027a8aba069af1d1ee65ed53e2f1d79d9537a08",
+          "actual_view_method": "view_image",
+          "overview_contact_sheet": true
+        },
+        {
+          "path": "/data/Project/ShotSense/artifacts/experiments/style_recipe_v1/results/raw-a2009/warm.sheet.jpg",
+          "sha256": "331f4aba304fd7e37359e9c8392ab9d1ea3f5870e38bfcb038cf4575a36c79cf",
+          "actual_view_method": "view_image",
+          "overview_contact_sheet": true
+        },
+        {
+          "path": "/data/Project/ShotSense/artifacts/experiments/style_recipe_v1/results/raw-a2009/clean_cinema.sheet.jpg",
+          "sha256": "2bd90da09774758966ecf08f64451a4617f8d790c93cd5c3bf4cb08a5a697a44",
+          "actual_view_method": "view_image",
+          "overview_contact_sheet": true
+        },
+        {
+          "path": "/data/Project/ShotSense/artifacts/experiments/style_recipe_v1/results/raw-a2009/original.crop.png",
+          "sha256": "acdd8d2c6fb3d94099436d54b137bca2411c09c15ccbf4bb2423e6779c57fa05",
+          "actual_view_method": "view_image",
+          "actual_dimensions_px": [
+            512,
+            512
+          ],
+          "native_crop": true
+        },
+        {
+          "path": "/data/Project/ShotSense/artifacts/experiments/style_recipe_v1/results/raw-a2009/technical_balanced.crop.png",
+          "sha256": "9c6fe4e3453de22329d58fe41bd845ce9d1cb47cdda09338f37b73173195aa0f",
+          "actual_view_method": "view_image",
+          "actual_dimensions_px": [
+            512,
+            512
+          ],
+          "native_crop": true
+        }
+      ]
+    },
+    {
+      "id": "raw-a1947",
+      "source_problem": "黑猫睡在亮窗前，猫毛本来黑，背景已有大片白亮；不能把黑毛直接当欠曝。",
+      "auto_visual": "只有轻微或接近原图的变化，未见明显错误抬成灰猫；是否需要更多提亮属于偏好，不能简单算漏调。",
+      "balanced_visual": "猫毛和靠垫更可读，保持了黑毛总体身份；改善有限，背景白亮仍在。相较严重暗脸，这张1.40作为轻量可读性控制较合适。",
+      "mood_visual": "保守地略开毛发暗部，较易保留窗边安静氛围。",
+      "style_visual": "Portra400令黑毛偏青蓝、对比加深；Fuji400H稍暖绿；Teal显著青化猫毛和阴影。原图或仅balanced/mood比强染色组合更自然，没有普遍新LUT胜出。",
+      "crop_visual": "512裁剪是黑猫头部/毛发，源已有颗粒、低对比和柔软细节；balanced稍提亮且噪点更显，未产生新毛发信息。",
+      "conclusion": "轻度技术提亮可用，不能宣称修复逆光或窗外高光；黑色主体需要保留，不应自动追求通亮。",
+      "minimum_next_step": "保留原图/轻量技术选项，未来分别评估RAW高光处理与可选局部暗部控制；不为这张盲目提升全局自动剂量或强化青色风格。",
+      "record_path": "/data/Project/ShotSense/artifacts/experiments/style_recipe_v1/results/raw-a1947/record.json",
+      "record_sha256": "ab3cfdb1d703181c2d1d9e7c91ce14ca6a2e79b88682f78f03cb340beeaf19ab",
+      "source_binding": {
+        "source_path": "artifacts/experiments/style_lut_comparison_v3_raw/baselines/raw-a1947/base.png",
+        "source_sha256": "441e7a3aaf35b7765029b9f397c4b8d31dd990a93b7db8813f17e8fc149059b3",
+        "decoded_pixel_sha256": "02ccc8cb0932a747293bf1baba14972276390b5aa5869a8c01e2c710bf2f0dfb",
+        "size": [
+          3522,
+          2348
+        ],
+        "roi_box": [
+          1329,
+          636,
+          1841,
+          1148
+        ],
+        "roi_reason": "dark cat fur against window",
+        "raw_path": "data/raw/dngs/a1947-jn_20080703_Ebony_002.dng",
+        "raw_sha256": "c57a97f3680d7c7d0b4a287b86b206dd0d4baa1d900f1dae64e77de4f2d8e249",
+        "source_kind": "raw_baseline",
+        "technical_version": "technical-base-v1.0.1"
+      },
+      "actual_technical_decisions": {
+        "auto": {
+          "mode": "auto",
+          "mode_semantics": "source_distribution_heuristic",
+          "requested_dose": 0.5804443690511915,
+          "dose": 0.5804443690511915,
+          "reasons": [
+            "broad_dim_midtones_source_heuristic",
+            "auto_without_scene_evidence_limited"
+          ],
+          "normalized_evidence": null,
+          "scene_evidence": {
+            "kind": "not_supplied",
+            "cap": null,
+            "meaning": "No scene model is invoked."
+          },
+          "max_encoded_rgb_gain": 1.4
+        },
+        "balanced": {
+          "mode": "balanced",
+          "mode_semantics": "explicit_manual_choice",
+          "requested_dose": 1.0,
+          "dose": 1.0,
+          "reasons": [
+            "explicit_manual_balanced_base_not_an_underexposure_judgment"
+          ],
+          "normalized_evidence": null,
+          "scene_evidence": {
+            "kind": "not_supplied",
+            "cap": null,
+            "meaning": "No scene model is invoked."
+          },
+          "max_encoded_rgb_gain": 1.4
+        },
+        "mood": {
+          "mode": "mood",
+          "mode_semantics": "explicit_manual_choice",
+          "requested_dose": 0.3,
+          "dose": 0.3,
+          "reasons": [
+            "explicit_manual_mood_base_not_an_underexposure_judgment"
+          ],
+          "normalized_evidence": null,
+          "scene_evidence": {
+            "kind": "not_supplied",
+            "cap": null,
+            "meaning": "No scene model is invoked."
+          },
+          "max_encoded_rgb_gain": 1.4
+        }
+      },
+      "actually_viewed_files": [
+        {
+          "path": "/data/Project/ShotSense/artifacts/experiments/style_recipe_v1/results/raw-a1947/technical.sheet.jpg",
+          "sha256": "f0d90a3d6be6b29df4e16b6cb34240d6b52c4c9158acb61419d7f98bffc0ed9e",
+          "actual_view_method": "view_image",
+          "overview_contact_sheet": true
+        },
+        {
+          "path": "/data/Project/ShotSense/artifacts/experiments/style_recipe_v1/results/raw-a1947/warm.sheet.jpg",
+          "sha256": "799bd34ae6c702e33b0b0e1915c4ea65828f816503509020b7012b39e6ccd3bd",
+          "actual_view_method": "view_image",
+          "overview_contact_sheet": true
+        },
+        {
+          "path": "/data/Project/ShotSense/artifacts/experiments/style_recipe_v1/results/raw-a1947/clean_cinema.sheet.jpg",
+          "sha256": "026588e55e0235d60a0e45f3ab0f7fa192cbe0d4b15ec9239c089298abc23b53",
+          "actual_view_method": "view_image",
+          "overview_contact_sheet": true
+        },
+        {
+          "path": "/data/Project/ShotSense/artifacts/experiments/style_recipe_v1/results/raw-a1947/original.crop.png",
+          "sha256": "805f7388eecbf4b56f96ef523cc608ed3f48237269a0279e35e1d4682a394d19",
+          "actual_view_method": "view_image",
+          "actual_dimensions_px": [
+            512,
+            512
+          ],
+          "native_crop": true
+        },
+        {
+          "path": "/data/Project/ShotSense/artifacts/experiments/style_recipe_v1/results/raw-a1947/technical_balanced.crop.png",
+          "sha256": "8312729d6632581aecd9bd4cb21dada2a056abf14c34c5a797bb51b2f20be6fd",
+          "actual_view_method": "view_image",
+          "actual_dimensions_px": [
+            512,
+            512
+          ],
+          "native_crop": true
+        }
+      ]
+    },
+    {
+      "id": "raw-a3746",
+      "source_problem": "烛光下女性肖像，面部/胸前暖琥珀色、背景深黑、烛焰很亮；低调烛光本身有意图，不能等同车内暗脸欠曝。",
+      "auto_visual": "与原图基本一致或极轻提亮，保留低调烛光氛围；此处保守不应直接记为漏调。",
+      "balanced_visual": "面部、胸前和部分背景略更可读，但仍是烛光画面，肤色暖橙没有消除；较亮可作为偏好选项，未构成普遍更好。",
+      "mood_visual": "较轻提亮，比 balanced 更接近原片氛围，作为烛光意图保留选项合理。",
+      "style_visual": "Portra 400 和 Fuji 400H 让皮肤/胸前更金黄或橙，较强对比可能显得用力；Teal 将眼窝、暗部或背景推青绿，与暖身体形成明显分离，此场景未必协调。旧 warm 相对轻，但也在加暖。原片、mood 或克制技术调整仍可能更适合。",
+      "crop_visual": "实际 512 裁切位于嘴、下巴与颈部。原图已有明显彩噪/颗粒，balanced 提亮使噪点更显眼，未恢复皮肤细节；裁切不含烛焰，不能据此推断高光恢复。",
+      "conclusion": "auto 保留低调意图合理；balanced 只是可选可读性变化，单套暖 LUT 容易强化已强的暖光，不应称作全面修好。",
+      "minimum_next_step": "后续区分低光意图与可读性选择，必要时独立评估肤色/暗部色噪控制；不要一律中和烛光，也不要声称本次已经去噪或恢复高光。",
+      "record_path": "/data/Project/ShotSense/artifacts/experiments/style_recipe_v1/results/raw-a3746/record.json",
+      "record_sha256": "4411e486583d7976ba87bdb183a42f133d3f831ebbc5c9ac73316ff6be084e6e",
+      "source_binding": {
+        "source_path": "artifacts/experiments/style_lut_comparison_v3_raw/baselines/raw-a3746/base.png",
+        "source_sha256": "7f27effab36073d9d64d6cb39915acc1d38ece889ff1285686024ca93bf68637",
+        "decoded_pixel_sha256": "d0fbc31619e325f9d9bc0903f24999c2485c21402f22aadb08145d4748cd3111",
+        "size": [
+          2348,
+          3522
+        ],
+        "roi_box": [
+          754,
+          1153,
+          1266,
+          1665
+        ],
+        "roi_reason": "candle-lit face and highlight edge",
+        "raw_path": "data/raw/dngs/a3746-_I2E5991.dng",
+        "raw_sha256": "c392f981ef8e7c8a79f50670b3d079ea82d9993a32de83d0a51ba78d60ea4ed7",
+        "source_kind": "raw_baseline",
+        "technical_version": "technical-base-v1.0.1"
+      },
+      "actual_technical_decisions": {
+        "auto": {
+          "mode": "auto",
+          "mode_semantics": "source_distribution_heuristic",
+          "requested_dose": 1.0,
+          "dose": 0.7,
+          "reasons": [
+            "broad_dim_midtones_source_heuristic",
+            "auto_without_scene_evidence_limited",
+            "scene_dose_limited_not_supplied"
+          ],
+          "normalized_evidence": null,
+          "scene_evidence": {
+            "kind": "not_supplied",
+            "cap": null,
+            "meaning": "No scene model is invoked."
+          },
+          "max_encoded_rgb_gain": 1.4
+        },
+        "balanced": {
+          "mode": "balanced",
+          "mode_semantics": "explicit_manual_choice",
+          "requested_dose": 1.0,
+          "dose": 1.0,
+          "reasons": [
+            "explicit_manual_balanced_base_not_an_underexposure_judgment"
+          ],
+          "normalized_evidence": null,
+          "scene_evidence": {
+            "kind": "not_supplied",
+            "cap": null,
+            "meaning": "No scene model is invoked."
+          },
+          "max_encoded_rgb_gain": 1.4
+        },
+        "mood": {
+          "mode": "mood",
+          "mode_semantics": "explicit_manual_choice",
+          "requested_dose": 0.3,
+          "dose": 0.3,
+          "reasons": [
+            "explicit_manual_mood_base_not_an_underexposure_judgment"
+          ],
+          "normalized_evidence": null,
+          "scene_evidence": {
+            "kind": "not_supplied",
+            "cap": null,
+            "meaning": "No scene model is invoked."
+          },
+          "max_encoded_rgb_gain": 1.4
+        }
+      },
+      "actually_viewed_files": [
+        {
+          "path": "/data/Project/ShotSense/artifacts/experiments/style_recipe_v1/results/raw-a3746/technical.sheet.jpg",
+          "sha256": "543b3e45f313e685177e8c756125d99ec54daae50f41179a2f2b60af42fa5975",
+          "actual_view_method": "view_image",
+          "overview_contact_sheet": true
+        },
+        {
+          "path": "/data/Project/ShotSense/artifacts/experiments/style_recipe_v1/results/raw-a3746/warm.sheet.jpg",
+          "sha256": "ff05335880be9e1aa30850bc8f53a67dcb149080de1917bcd08df591db718b96",
+          "actual_view_method": "view_image",
+          "overview_contact_sheet": true
+        },
+        {
+          "path": "/data/Project/ShotSense/artifacts/experiments/style_recipe_v1/results/raw-a3746/clean_cinema.sheet.jpg",
+          "sha256": "518557f3556ae1c824ca808ee54deb2c16a993898bcb0a8e6dcf057d3688e145",
+          "actual_view_method": "view_image",
+          "overview_contact_sheet": true
+        },
+        {
+          "path": "/data/Project/ShotSense/artifacts/experiments/style_recipe_v1/results/raw-a3746/original.crop.png",
+          "sha256": "46e5804525426dd32ce4b6a7d7f3d25cedd4e9a8407ee8edeb06b2281f00b9bd",
+          "actual_view_method": "view_image",
+          "actual_dimensions_px": [
+            512,
+            512
+          ],
+          "native_crop": true
+        },
+        {
+          "path": "/data/Project/ShotSense/artifacts/experiments/style_recipe_v1/results/raw-a3746/technical_balanced.crop.png",
+          "sha256": "8fa6dfb9bdf213e9895f8f0d3630b1a8fac981a0f8ca7bf3ee1c22a5c27c8b93",
+          "actual_view_method": "view_image",
+          "actual_dimensions_px": [
+            512,
+            512
+          ],
+          "native_crop": true
+        }
+      ]
+    },
+    {
+      "id": "raw-a4485",
+      "source_problem": "骑车人正对夕阳形成深色剪影，太阳近白、天空金黄，前景与人物很暗。此构图有明显剪影可能，不能仅按暗面积判为失败曝光。",
+      "auto_visual": "自动版仅有很小可读性变化，保持剪影轮廓；若目标是夕阳剪影可接受，若目标是识别人脸则远远不足，当前图不能证明用户意图。",
+      "balanced_visual": "衣服、手臂和路面略亮，整体仍是剪影；在当前固定 1.40 最大编码 RGB gain 范围内，不可能把主体变成可读的人像。对剪影目标则没有必要更强提亮。",
+      "mood_visual": "更接近原片，夕阳与深色人物关系保留。",
+      "style_visual": "Portra 400 的天空有更强黄绿/暖对比，人物并未获得可读性；Fuji 400H 偏黄。Teal 让人物与地面青蓝，夕阳橙黄，分离明显但存在套色感。旧 warm 是较轻加暖。原片或较轻技术处理仍可能比强风格更协调。",
+      "crop_visual": "实际 512 裁切为躯干、手臂与车把，非人脸。源图已有灰褐雾感和颗粒，balanced 只是轻微提亮，仍有明显噪点与低对比；不能推断恢复脸部细节。",
+      "conclusion": "保留剪影是合理选项，auto 不能一概记为漏调。balanced 并未修复暗主体，若有补人像目标仍失败；全局色彩风格没有解决这个目标冲突。",
+      "minimum_next_step": "后续明确剪影/主体可读性选择；只有选择主体优先时再评估独立 RAW 曝光或受限局部提亮，同时保留夕阳高光，不能靠增加 LUT 浓度完成。",
+      "record_path": "/data/Project/ShotSense/artifacts/experiments/style_recipe_v1/results/raw-a4485/record.json",
+      "record_sha256": "3ee682dfbc10346cb6f563d404c602210b4ca57dafb673a2216455bd33a951ef",
+      "source_binding": {
+        "source_path": "artifacts/experiments/style_lut_comparison_v3_raw/baselines/raw-a4485/base.png",
+        "source_sha256": "84b10282b37ee6aee0a53206d98548ac449d774fdf75ddda43de6e5f685561c4",
+        "decoded_pixel_sha256": "f6e02e37214427d04cf29266cbfe9a759aa06ab5c57c95a3b8cb83e446514567",
+        "size": [
+          2014,
+          3040
+        ],
+        "roi_box": [
+          731,
+          1325,
+          1243,
+          1837
+        ],
+        "roi_reason": "silhouette edge and sunset highlight",
+        "raw_path": "data/raw/dngs/a4485-_DSC0026.dng",
+        "raw_sha256": "477c593ece42ef558dea66583e43f59e6f36876c864fbcfe01817a5fc6f4b2b4",
+        "source_kind": "raw_baseline",
+        "technical_version": "technical-base-v1.0.1"
+      },
+      "actual_technical_decisions": {
+        "auto": {
+          "mode": "auto",
+          "mode_semantics": "source_distribution_heuristic",
+          "requested_dose": 0.6589193476570977,
+          "dose": 0.6589193476570977,
+          "reasons": [
+            "broad_dim_midtones_source_heuristic",
+            "auto_without_scene_evidence_limited"
+          ],
+          "normalized_evidence": null,
+          "scene_evidence": {
+            "kind": "not_supplied",
+            "cap": null,
+            "meaning": "No scene model is invoked."
+          },
+          "max_encoded_rgb_gain": 1.4
+        },
+        "balanced": {
+          "mode": "balanced",
+          "mode_semantics": "explicit_manual_choice",
+          "requested_dose": 1.0,
+          "dose": 1.0,
+          "reasons": [
+            "explicit_manual_balanced_base_not_an_underexposure_judgment"
+          ],
+          "normalized_evidence": null,
+          "scene_evidence": {
+            "kind": "not_supplied",
+            "cap": null,
+            "meaning": "No scene model is invoked."
+          },
+          "max_encoded_rgb_gain": 1.4
+        },
+        "mood": {
+          "mode": "mood",
+          "mode_semantics": "explicit_manual_choice",
+          "requested_dose": 0.3,
+          "dose": 0.3,
+          "reasons": [
+            "explicit_manual_mood_base_not_an_underexposure_judgment"
+          ],
+          "normalized_evidence": null,
+          "scene_evidence": {
+            "kind": "not_supplied",
+            "cap": null,
+            "meaning": "No scene model is invoked."
+          },
+          "max_encoded_rgb_gain": 1.4
+        }
+      },
+      "actually_viewed_files": [
+        {
+          "path": "/data/Project/ShotSense/artifacts/experiments/style_recipe_v1/results/raw-a4485/technical.sheet.jpg",
+          "sha256": "25efcafd9b3e5634a3066c2fc5d5a7e132e6a708c4ea26fc040d92cf1a6eacd2",
+          "actual_view_method": "view_image",
+          "overview_contact_sheet": true
+        },
+        {
+          "path": "/data/Project/ShotSense/artifacts/experiments/style_recipe_v1/results/raw-a4485/warm.sheet.jpg",
+          "sha256": "b403512a8f067ec6503cddeeb44507e00700c465a249e62b9150269c0381f820",
+          "actual_view_method": "view_image",
+          "overview_contact_sheet": true
+        },
+        {
+          "path": "/data/Project/ShotSense/artifacts/experiments/style_recipe_v1/results/raw-a4485/clean_cinema.sheet.jpg",
+          "sha256": "37a47682583c11d180b05a266dd8dd5c5660ebc83df41432c735cd3e03bbd8f4",
+          "actual_view_method": "view_image",
+          "overview_contact_sheet": true
+        },
+        {
+          "path": "/data/Project/ShotSense/artifacts/experiments/style_recipe_v1/results/raw-a4485/original.crop.png",
+          "sha256": "db9ec57e53e483936730278707fa0003984549e088d32d1973c7e549178b1ad4",
+          "actual_view_method": "view_image",
+          "actual_dimensions_px": [
+            512,
+            512
+          ],
+          "native_crop": true
+        },
+        {
+          "path": "/data/Project/ShotSense/artifacts/experiments/style_recipe_v1/results/raw-a4485/technical_balanced.crop.png",
+          "sha256": "914e66f56f90ecdee13c4741dfcf7556667a57a8f89d98c7dcdde64ca42409c8",
+          "actual_view_method": "view_image",
+          "actual_dimensions_px": [
+            512,
+            512
+          ],
+          "native_crop": true
+        }
+      ]
+    },
+    {
+      "id": "raw-a4542",
+      "source_problem": "海边黄昏，低云、远处楼灯与反光，岸边人物及步道较暗；画面已有明确暮色，不能按白天亮度要求统一提亮。",
+      "auto_visual": "auto 使水面、云和步道稍更明亮，整体仍是暮色，没有明显抬成白天的错误，但收益温和。",
+      "balanced_visual": "云层、水面和步道进一步可读，岸边人物仍较暗；作为风景暮色的温和可读性调整可用，并不是夜景人像补光或细节恢复。",
+      "mood_visual": "较接近原片暮色，保留低光气氛，亮度差异比 balanced 更轻。",
+      "style_visual": "Portra 400 增强蓝云与金灯对比，画面整体色彩分离更明确但也更浓、前景再暗；Fuji 400H 更暖的水面/人物与较柔和云色；Teal 统一推冷青，改变了海面/步道色感，是否更出片取决于审美，不能当作自动更好。旧 warm 只是轻加暖。原图或 technical-only 是较中性的保留项。",
+      "crop_visual": "实际 512 裁切是海面反光与近岸边缘，不是人脸。原图有明显红绿彩噪，balanced 提亮使彩噪更易见，不能由此宣称水面细节恢复或人物肤色改善。",
+      "conclusion": "温和技术调整能增加黄昏景物可读性，夜色大体保留；风格改变可辨认，但并非普遍更好，彩噪是明确代价。",
+      "minimum_next_step": "保留原片/mood 和较亮选择；若要改善低光质量，独立评估 RAW 噪声处理并检查人物局部，而不要继续通过更高 LUT 强度来解决。",
+      "record_path": "/data/Project/ShotSense/artifacts/experiments/style_recipe_v1/results/raw-a4542/record.json",
+      "record_sha256": "7f9626846e41a82be0915aba7b3172048279819820575793f57dea8155f1e6e0",
+      "source_binding": {
+        "source_path": "artifacts/experiments/style_lut_comparison_v3_raw/baselines/raw-a4542/base.png",
+        "source_sha256": "ced61093bede930e089d1bab855445397bd761be09ec8414b6cad8d573d2cbfe",
+        "decoded_pixel_sha256": "06d41c2404a7aac25e05932e7c0163136e537e78855b36be28590930fe9a0f87",
+        "size": [
+          4386,
+          2920
+        ],
+        "roi_box": [
+          2726,
+          1788,
+          3238,
+          2300
+        ],
+        "roi_reason": "dusk people shoreline and city lights",
+        "raw_path": "data/raw/dngs/a4542-Duggan_080411_6019.dng",
+        "raw_sha256": "a374cc49e91bed6d845c2dcbfac1718181402b77f058d8345e368937d887f9ba",
+        "source_kind": "raw_baseline",
+        "technical_version": "technical-base-v1.0.1"
+      },
+      "actual_technical_decisions": {
+        "auto": {
+          "mode": "auto",
+          "mode_semantics": "source_distribution_heuristic",
+          "requested_dose": 0.8633027639653947,
+          "dose": 0.7,
+          "reasons": [
+            "broad_dim_midtones_source_heuristic",
+            "auto_without_scene_evidence_limited",
+            "scene_dose_limited_not_supplied"
+          ],
+          "normalized_evidence": null,
+          "scene_evidence": {
+            "kind": "not_supplied",
+            "cap": null,
+            "meaning": "No scene model is invoked."
+          },
+          "max_encoded_rgb_gain": 1.4
+        },
+        "balanced": {
+          "mode": "balanced",
+          "mode_semantics": "explicit_manual_choice",
+          "requested_dose": 1.0,
+          "dose": 1.0,
+          "reasons": [
+            "explicit_manual_balanced_base_not_an_underexposure_judgment"
+          ],
+          "normalized_evidence": null,
+          "scene_evidence": {
+            "kind": "not_supplied",
+            "cap": null,
+            "meaning": "No scene model is invoked."
+          },
+          "max_encoded_rgb_gain": 1.4
+        },
+        "mood": {
+          "mode": "mood",
+          "mode_semantics": "explicit_manual_choice",
+          "requested_dose": 0.3,
+          "dose": 0.3,
+          "reasons": [
+            "explicit_manual_mood_base_not_an_underexposure_judgment"
+          ],
+          "normalized_evidence": null,
+          "scene_evidence": {
+            "kind": "not_supplied",
+            "cap": null,
+            "meaning": "No scene model is invoked."
+          },
+          "max_encoded_rgb_gain": 1.4
+        }
+      },
+      "actually_viewed_files": [
+        {
+          "path": "/data/Project/ShotSense/artifacts/experiments/style_recipe_v1/results/raw-a4542/technical.sheet.jpg",
+          "sha256": "7a75a1c77cf6d51377f5866055fc2082f1f89c5c68543c265a29b4c3f2f057aa",
+          "actual_view_method": "view_image",
+          "overview_contact_sheet": true
+        },
+        {
+          "path": "/data/Project/ShotSense/artifacts/experiments/style_recipe_v1/results/raw-a4542/warm.sheet.jpg",
+          "sha256": "917f285d4503fcfb7a02765e95d38191b5636fabebeb4d6d4fbf7cb1f1d70da5",
+          "actual_view_method": "view_image",
+          "overview_contact_sheet": true
+        },
+        {
+          "path": "/data/Project/ShotSense/artifacts/experiments/style_recipe_v1/results/raw-a4542/clean_cinema.sheet.jpg",
+          "sha256": "834b191a0f6db6ffcd85c9c5586fb682a813fa5355c9bd85811b684582f824a7",
+          "actual_view_method": "view_image",
+          "overview_contact_sheet": true
+        },
+        {
+          "path": "/data/Project/ShotSense/artifacts/experiments/style_recipe_v1/results/raw-a4542/original.crop.png",
+          "sha256": "8aca49dcb286a936497b78ee257ffe2ac4c0aa1783768db7c01d92a9a82db2bb",
+          "actual_view_method": "view_image",
+          "actual_dimensions_px": [
+            512,
+            512
+          ],
+          "native_crop": true
+        },
+        {
+          "path": "/data/Project/ShotSense/artifacts/experiments/style_recipe_v1/results/raw-a4542/technical_balanced.crop.png",
+          "sha256": "45f7ca343309ae39a52a256ba22c0a344e09bfdcda87ae4988db4cade94ceadc",
+          "actual_view_method": "view_image",
+          "actual_dimensions_px": [
+            512,
+            512
+          ],
+          "native_crop": true
+        }
+      ]
+    }
+  ],
+  "evidence_binding": {
+    "run_receipt_path": "/data/Project/ShotSense/artifacts/experiments/style_recipe_v1/run_receipt.json",
+    "run_receipt_sha256": "03d9c90ce09f761dcaa0248d8f41fa09ac20b5c615c7fdc07f418e3c38cfabe5",
+    "reported_freeze_sha256": "6016ad63727b82c3bd286eaf504453d375f23e37db1b965364d05d628b6e91dd",
+    "source_candidates_path": "/data/Project/ShotSense/artifacts/experiments/style_recipe_v1/source_candidates.json",
+    "source_candidates_sha256": "1399025a4aace6e575da9d1eeb0c4069fae1ea00ed95e4ca524dda3b3c34fbc9",
+    "native_output_count_from_receipt": 312,
+    "all_frozen_files_unchanged_from_receipt": true
+  }
+}

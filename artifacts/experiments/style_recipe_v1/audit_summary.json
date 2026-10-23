@@ -1,0 +1,1378 @@
+{
+  "created_utc": "2026-10-23T13:34:57.445637+00:00",
+  "status": "summary_of_completed_passed_audit",
+  "inputs": {
+    "run_receipt.json": "03d9c90ce09f761dcaa0248d8f41fa09ac20b5c615c7fdc07f418e3c38cfabe5",
+    "independent_native_audit.json": "d51f2433e9811e31e9ff43ec21dae921f6daa697308403ce2b9f9389e9201900",
+    "freeze.json": "6016ad63727b82c3bd286eaf504453d375f23e37db1b965364d05d628b6e91dd",
+    "source_candidates.json": "1399025a4aace6e575da9d1eeb0c4069fae1ea00ed95e4ca524dda3b3c34fbc9"
+  },
+  "audit": {
+    "status": "passed",
+    "checks": 7450,
+    "photo_count": 24,
+    "native_outputs": 312,
+    "native_crops": 312,
+    "previews": 312,
+    "core_control_native_byte_identity_count": 144,
+    "literal_technical_crop_exact_count": 72,
+    "failures": []
+  },
+  "auto": {
+    "positive_dose_count": 15,
+    "nonidentity_count": 15,
+    "identity_count": 9,
+    "positive_dose_ids": [
+      "raw-a1603",
+      "raw-a3746",
+      "raw-a0072",
+      "raw-a4133",
+      "raw-a4720",
+      "raw-a0903",
+      "raw-a2375",
+      "raw-a1417",
+      "raw-a1947",
+      "raw-a2754",
+      "raw-a4485",
+      "raw-a0104",
+      "raw-a1026",
+      "raw-a3806",
+      "raw-a4542"
+    ],
+    "identity_ids": [
+      "raw-a0133",
+      "raw-a0472",
+      "raw-a3663",
+      "raw-a4925",
+      "raw-a0784",
+      "raw-a2009",
+      "raw-a1305",
+      "raw-a1788",
+      "raw-a4755"
+    ],
+    "all24": [
+      {
+        "id": "raw-a0133",
+        "dose": 0.0,
+        "identity": true,
+        "changed_pixels": 0
+      },
+      {
+        "id": "raw-a0472",
+        "dose": 0.0,
+        "identity": true,
+        "changed_pixels": 0
+      },
+      {
+        "id": "raw-a1603",
+        "dose": 0.7,
+        "identity": false,
+        "changed_pixels": 12388133
+      },
+      {
+        "id": "raw-a3663",
+        "dose": 0.0,
+        "identity": true,
+        "changed_pixels": 0
+      },
+      {
+        "id": "raw-a3746",
+        "dose": 0.7,
+        "identity": false,
+        "changed_pixels": 7997947
+      },
+      {
+        "id": "raw-a4925",
+        "dose": 0.0,
+        "identity": true,
+        "changed_pixels": 0
+      },
+      {
+        "id": "raw-a0072",
+        "dose": 0.7,
+        "identity": false,
+        "changed_pixels": 9612896
+      },
+      {
+        "id": "raw-a0784",
+        "dose": 0.0,
+        "identity": true,
+        "changed_pixels": 0
+      },
+      {
+        "id": "raw-a2009",
+        "dose": 0.0,
+        "identity": true,
+        "changed_pixels": 0
+      },
+      {
+        "id": "raw-a4133",
+        "dose": 0.07981253994835742,
+        "identity": false,
+        "changed_pixels": 10170479
+      },
+      {
+        "id": "raw-a4720",
+        "dose": 0.49779954883787364,
+        "identity": false,
+        "changed_pixels": 6076179
+      },
+      {
+        "id": "raw-a0903",
+        "dose": 0.2686971757147047,
+        "identity": false,
+        "changed_pixels": 6122560
+      },
+      {
+        "id": "raw-a1305",
+        "dose": 0.0,
+        "identity": true,
+        "changed_pixels": 0
+      },
+      {
+        "id": "raw-a1788",
+        "dose": 0.0,
+        "identity": true,
+        "changed_pixels": 0
+      },
+      {
+        "id": "raw-a2375",
+        "dose": 0.7,
+        "identity": false,
+        "changed_pixels": 12250994
+      },
+      {
+        "id": "raw-a4755",
+        "dose": 0.0,
+        "identity": true,
+        "changed_pixels": 0
+      },
+      {
+        "id": "raw-a1417",
+        "dose": 0.65,
+        "identity": false,
+        "changed_pixels": 8919429
+      },
+      {
+        "id": "raw-a1947",
+        "dose": 0.5804443690511915,
+        "identity": false,
+        "changed_pixels": 6155583
+      },
+      {
+        "id": "raw-a2754",
+        "dose": 0.26747710174984396,
+        "identity": false,
+        "changed_pixels": 11101807
+      },
+      {
+        "id": "raw-a4485",
+        "dose": 0.6589193476570977,
+        "identity": false,
+        "changed_pixels": 5688295
+      },
+      {
+        "id": "raw-a0104",
+        "dose": 0.7,
+        "identity": false,
+        "changed_pixels": 12228270
+      },
+      {
+        "id": "raw-a1026",
+        "dose": 0.7,
+        "identity": false,
+        "changed_pixels": 12155098
+      },
+      {
+        "id": "raw-a3806",
+        "dose": 0.5084879861937629,
+        "identity": false,
+        "changed_pixels": 12324521
+      },
+      {
+        "id": "raw-a4542",
+        "dose": 0.7,
+        "identity": false,
+        "changed_pixels": 12764296
+      }
+    ]
+  },
+  "endpoint_definitions": {
+    "new_black_pixels": "source RGB not all0 -> output RGB all0; pixel positions",
+    "new_all_white_rgb_pixels": "source RGB not all255 -> output RGB all255; pixel positions",
+    "new_full_pixels": "source had no255 channel -> output has any255 channel; NOT necessarily RGB all-white",
+    "new_full_channels": "individual channel values below255 ->255",
+    "new_zero_channels": "individual channel values above0 ->0",
+    "max_count_photos": "empty when count0 on every photograph; max fractions also supplied because image sizes differ"
+  },
+  "new_route_endpoint_maxima": {
+    "technical_auto": {
+      "new_black_pixels": {
+        "max_count": 0,
+        "max_count_photos": [],
+        "zero_on_all24": true,
+        "affected_photo_count": 0,
+        "total_count_across24_route_outputs": 0,
+        "max_fraction": 0.0,
+        "max_fraction_photos": []
+      },
+      "new_all_white_rgb_pixels": {
+        "max_count": 0,
+        "max_count_photos": [],
+        "zero_on_all24": true,
+        "affected_photo_count": 0,
+        "total_count_across24_route_outputs": 0,
+        "max_fraction": 0.0,
+        "max_fraction_photos": []
+      },
+      "new_full_pixels": {
+        "max_count": 0,
+        "max_count_photos": [],
+        "zero_on_all24": true,
+        "affected_photo_count": 0,
+        "total_count_across24_route_outputs": 0,
+        "max_fraction": 0.0,
+        "max_fraction_photos": []
+      },
+      "new_full_channels": {
+        "max_count": 0,
+        "max_count_photos": [],
+        "zero_on_all24": true,
+        "affected_photo_count": 0,
+        "total_count_across24_route_outputs": 0,
+        "max_fraction": 0.0,
+        "max_fraction_photos": []
+      },
+      "new_zero_channels": {
+        "max_count": 0,
+        "max_count_photos": [],
+        "zero_on_all24": true,
+        "affected_photo_count": 0,
+        "total_count_across24_route_outputs": 0,
+        "max_fraction": 0.0,
+        "max_fraction_photos": []
+      }
+    },
+    "technical_balanced": {
+      "new_black_pixels": {
+        "max_count": 0,
+        "max_count_photos": [],
+        "zero_on_all24": true,
+        "affected_photo_count": 0,
+        "total_count_across24_route_outputs": 0,
+        "max_fraction": 0.0,
+        "max_fraction_photos": []
+      },
+      "new_all_white_rgb_pixels": {
+        "max_count": 0,
+        "max_count_photos": [],
+        "zero_on_all24": true,
+        "affected_photo_count": 0,
+        "total_count_across24_route_outputs": 0,
+        "max_fraction": 0.0,
+        "max_fraction_photos": []
+      },
+      "new_full_pixels": {
+        "max_count": 0,
+        "max_count_photos": [],
+        "zero_on_all24": true,
+        "affected_photo_count": 0,
+        "total_count_across24_route_outputs": 0,
+        "max_fraction": 0.0,
+        "max_fraction_photos": []
+      },
+      "new_full_channels": {
+        "max_count": 0,
+        "max_count_photos": [],
+        "zero_on_all24": true,
+        "affected_photo_count": 0,
+        "total_count_across24_route_outputs": 0,
+        "max_fraction": 0.0,
+        "max_fraction_photos": []
+      },
+      "new_zero_channels": {
+        "max_count": 0,
+        "max_count_photos": [],
+        "zero_on_all24": true,
+        "affected_photo_count": 0,
+        "total_count_across24_route_outputs": 0,
+        "max_fraction": 0.0,
+        "max_fraction_photos": []
+      }
+    },
+    "technical_mood": {
+      "new_black_pixels": {
+        "max_count": 0,
+        "max_count_photos": [],
+        "zero_on_all24": true,
+        "affected_photo_count": 0,
+        "total_count_across24_route_outputs": 0,
+        "max_fraction": 0.0,
+        "max_fraction_photos": []
+      },
+      "new_all_white_rgb_pixels": {
+        "max_count": 0,
+        "max_count_photos": [],
+        "zero_on_all24": true,
+        "affected_photo_count": 0,
+        "total_count_across24_route_outputs": 0,
+        "max_fraction": 0.0,
+        "max_fraction_photos": []
+      },
+      "new_full_pixels": {
+        "max_count": 0,
+        "max_count_photos": [],
+        "zero_on_all24": true,
+        "affected_photo_count": 0,
+        "total_count_across24_route_outputs": 0,
+        "max_fraction": 0.0,
+        "max_fraction_photos": []
+      },
+      "new_full_channels": {
+        "max_count": 0,
+        "max_count_photos": [],
+        "zero_on_all24": true,
+        "affected_photo_count": 0,
+        "total_count_across24_route_outputs": 0,
+        "max_fraction": 0.0,
+        "max_fraction_photos": []
+      },
+      "new_zero_channels": {
+        "max_count": 0,
+        "max_count_photos": [],
+        "zero_on_all24": true,
+        "affected_photo_count": 0,
+        "total_count_across24_route_outputs": 0,
+        "max_fraction": 0.0,
+        "max_fraction_photos": []
+      }
+    },
+    "balanced_portra400_70": {
+      "new_black_pixels": {
+        "max_count": 0,
+        "max_count_photos": [],
+        "zero_on_all24": true,
+        "affected_photo_count": 0,
+        "total_count_across24_route_outputs": 0,
+        "max_fraction": 0.0,
+        "max_fraction_photos": []
+      },
+      "new_all_white_rgb_pixels": {
+        "max_count": 0,
+        "max_count_photos": [],
+        "zero_on_all24": true,
+        "affected_photo_count": 0,
+        "total_count_across24_route_outputs": 0,
+        "max_fraction": 0.0,
+        "max_fraction_photos": []
+      },
+      "new_full_pixels": {
+        "max_count": 61423,
+        "max_count_photos": [
+          "raw-a1788"
+        ],
+        "zero_on_all24": false,
+        "affected_photo_count": 15,
+        "total_count_across24_route_outputs": 66502,
+        "max_fraction": 0.005013205748499866,
+        "max_fraction_photos": [
+          "raw-a1788"
+        ]
+      },
+      "new_full_channels": {
+        "max_count": 61423,
+        "max_count_photos": [
+          "raw-a1788"
+        ],
+        "zero_on_all24": false,
+        "affected_photo_count": 15,
+        "total_count_across24_route_outputs": 66502,
+        "max_fraction": 0.005013205748499866,
+        "max_fraction_photos": [
+          "raw-a1788"
+        ]
+      },
+      "new_zero_channels": {
+        "max_count": 3851,
+        "max_count_photos": [
+          "raw-a3746"
+        ],
+        "zero_on_all24": false,
+        "affected_photo_count": 19,
+        "total_count_across24_route_outputs": 4844,
+        "max_fraction": 0.00046567837888299103,
+        "max_fraction_photos": [
+          "raw-a3746"
+        ]
+      }
+    },
+    "balanced_fuji400h_70": {
+      "new_black_pixels": {
+        "max_count": 0,
+        "max_count_photos": [],
+        "zero_on_all24": true,
+        "affected_photo_count": 0,
+        "total_count_across24_route_outputs": 0,
+        "max_fraction": 0.0,
+        "max_fraction_photos": []
+      },
+      "new_all_white_rgb_pixels": {
+        "max_count": 0,
+        "max_count_photos": [],
+        "zero_on_all24": true,
+        "affected_photo_count": 0,
+        "total_count_across24_route_outputs": 0,
+        "max_fraction": 0.0,
+        "max_fraction_photos": []
+      },
+      "new_full_pixels": {
+        "max_count": 9,
+        "max_count_photos": [
+          "raw-a4720"
+        ],
+        "zero_on_all24": false,
+        "affected_photo_count": 1,
+        "total_count_across24_route_outputs": 9,
+        "max_fraction": 1.4699733444833534e-06,
+        "max_fraction_photos": [
+          "raw-a4720"
+        ]
+      },
+      "new_full_channels": {
+        "max_count": 9,
+        "max_count_photos": [
+          "raw-a4720"
+        ],
+        "zero_on_all24": false,
+        "affected_photo_count": 1,
+        "total_count_across24_route_outputs": 9,
+        "max_fraction": 1.4699733444833534e-06,
+        "max_fraction_photos": [
+          "raw-a4720"
+        ]
+      },
+      "new_zero_channels": {
+        "max_count": 11958,
+        "max_count_photos": [
+          "raw-a2009"
+        ],
+        "zero_on_all24": false,
+        "affected_photo_count": 18,
+        "total_count_across24_route_outputs": 22937,
+        "max_fraction": 0.0014460093624208794,
+        "max_fraction_photos": [
+          "raw-a2009"
+        ]
+      }
+    },
+    "balanced_teal_70": {
+      "new_black_pixels": {
+        "max_count": 0,
+        "max_count_photos": [],
+        "zero_on_all24": true,
+        "affected_photo_count": 0,
+        "total_count_across24_route_outputs": 0,
+        "max_fraction": 0.0,
+        "max_fraction_photos": []
+      },
+      "new_all_white_rgb_pixels": {
+        "max_count": 0,
+        "max_count_photos": [],
+        "zero_on_all24": true,
+        "affected_photo_count": 0,
+        "total_count_across24_route_outputs": 0,
+        "max_fraction": 0.0,
+        "max_fraction_photos": []
+      },
+      "new_full_pixels": {
+        "max_count": 0,
+        "max_count_photos": [],
+        "zero_on_all24": true,
+        "affected_photo_count": 0,
+        "total_count_across24_route_outputs": 0,
+        "max_fraction": 0.0,
+        "max_fraction_photos": []
+      },
+      "new_full_channels": {
+        "max_count": 0,
+        "max_count_photos": [],
+        "zero_on_all24": true,
+        "affected_photo_count": 0,
+        "total_count_across24_route_outputs": 0,
+        "max_fraction": 0.0,
+        "max_fraction_photos": []
+      },
+      "new_zero_channels": {
+        "max_count": 85191,
+        "max_count_photos": [
+          "raw-a1026"
+        ],
+        "zero_on_all24": false,
+        "affected_photo_count": 23,
+        "total_count_across24_route_outputs": 363775,
+        "max_fraction": 0.006953095923684159,
+        "max_fraction_photos": [
+          "raw-a1026"
+        ]
+      }
+    },
+    "auto_portra400_70": {
+      "new_black_pixels": {
+        "max_count": 0,
+        "max_count_photos": [],
+        "zero_on_all24": true,
+        "affected_photo_count": 0,
+        "total_count_across24_route_outputs": 0,
+        "max_fraction": 0.0,
+        "max_fraction_photos": []
+      },
+      "new_all_white_rgb_pixels": {
+        "max_count": 0,
+        "max_count_photos": [],
+        "zero_on_all24": true,
+        "affected_photo_count": 0,
+        "total_count_across24_route_outputs": 0,
+        "max_fraction": 0.0,
+        "max_fraction_photos": []
+      },
+      "new_full_pixels": {
+        "max_count": 1425,
+        "max_count_photos": [
+          "raw-a0104"
+        ],
+        "zero_on_all24": false,
+        "affected_photo_count": 14,
+        "total_count_across24_route_outputs": 3068,
+        "max_fraction": 0.00011126623315780597,
+        "max_fraction_photos": [
+          "raw-a0104"
+        ]
+      },
+      "new_full_channels": {
+        "max_count": 1425,
+        "max_count_photos": [
+          "raw-a0104"
+        ],
+        "zero_on_all24": false,
+        "affected_photo_count": 14,
+        "total_count_across24_route_outputs": 3068,
+        "max_fraction": 0.00011126623315780597,
+        "max_fraction_photos": [
+          "raw-a0104"
+        ]
+      },
+      "new_zero_channels": {
+        "max_count": 2262,
+        "max_count_photos": [
+          "raw-a3746"
+        ],
+        "zero_on_all24": false,
+        "affected_photo_count": 17,
+        "total_count_across24_route_outputs": 2591,
+        "max_fraction": 0.00027353012023716584,
+        "max_fraction_photos": [
+          "raw-a3746"
+        ]
+      }
+    }
+  },
+  "all_white_rgb_supplement": {
+    "reason": "Original receipt does not separately count all-white RGB; this summary adds the specifically requested distinction. No rerender or repeat of full audit.",
+    "zero_inferred_from_zero_new_full_channels_outputs": 138,
+    "native_outputs_read_only_for_additional_allwhite_count": 30,
+    "positive_new_full_channel_routes_checked": [
+      {
+        "id": "raw-a0472",
+        "route": "balanced_portra400_70",
+        "native_sha256": "5d2daef5fa8972846283ca062fb83896d5a2943896e933f34a543508d44a50bc",
+        "new_all_white_rgb_pixels": 0
+      },
+      {
+        "id": "raw-a0472",
+        "route": "auto_portra400_70",
+        "native_sha256": "88c7171c9985920b79f409731a3d07b39a2f0db487617a53ddffe36c0f747f53",
+        "new_all_white_rgb_pixels": 0
+      },
+      {
+        "id": "raw-a3663",
+        "route": "balanced_portra400_70",
+        "native_sha256": "e9baa9194061d6471df8c0a19526bd732f027823186c185855e1f2e0554dc000",
+        "new_all_white_rgb_pixels": 0
+      },
+      {
+        "id": "raw-a3663",
+        "route": "auto_portra400_70",
+        "native_sha256": "65d58581f4a4f3548f5082cd119a5b6b9103c7fe69cae52fc55a384e074f5f26",
+        "new_all_white_rgb_pixels": 0
+      },
+      {
+        "id": "raw-a3746",
+        "route": "balanced_portra400_70",
+        "native_sha256": "ea2cbf07b071b8b7b5efc2d770ff3999c02f4020cde3cfdf478952a746793230",
+        "new_all_white_rgb_pixels": 0
+      },
+      {
+        "id": "raw-a3746",
+        "route": "auto_portra400_70",
+        "native_sha256": "508de8e99c5635268f32eff80c03a8d8f9ce19b7d9e6418c3f669438bda7521f",
+        "new_all_white_rgb_pixels": 0
+      },
+      {
+        "id": "raw-a0072",
+        "route": "balanced_portra400_70",
+        "native_sha256": "4430e3efc92cc37f42cd5bf062212e3e88aab71ead2b08cd7c18e2dceef2ecbe",
+        "new_all_white_rgb_pixels": 0
+      },
+      {
+        "id": "raw-a0072",
+        "route": "auto_portra400_70",
+        "native_sha256": "6290cd35b979234953d66eb880619c6b2cbd99a064425e787c45ee255de6d9cf",
+        "new_all_white_rgb_pixels": 0
+      },
+      {
+        "id": "raw-a0784",
+        "route": "balanced_portra400_70",
+        "native_sha256": "cb04775a2c3c58df081fffe5e59e8cd4b426bd06e75ad8d7d8ee8f5f9058d991",
+        "new_all_white_rgb_pixels": 0
+      },
+      {
+        "id": "raw-a0784",
+        "route": "auto_portra400_70",
+        "native_sha256": "b48848aaf402d835ac74f6b564c4367f130385e82f74418a9c3d57a92c5593dc",
+        "new_all_white_rgb_pixels": 0
+      },
+      {
+        "id": "raw-a2009",
+        "route": "balanced_portra400_70",
+        "native_sha256": "8d781229599472ffbfd9b739686beeb11bf544e53a6e7865dae57979fd201a74",
+        "new_all_white_rgb_pixels": 0
+      },
+      {
+        "id": "raw-a2009",
+        "route": "auto_portra400_70",
+        "native_sha256": "ddd8494b5e429c26ea92c21b672711e97b56e057194cf86d701badcdbf402bf4",
+        "new_all_white_rgb_pixels": 0
+      },
+      {
+        "id": "raw-a4133",
+        "route": "balanced_portra400_70",
+        "native_sha256": "ccf9af93774ad97554b57d1351a8207cbed541d1899a9cf0962126124443d463",
+        "new_all_white_rgb_pixels": 0
+      },
+      {
+        "id": "raw-a4133",
+        "route": "auto_portra400_70",
+        "native_sha256": "ee39be0e1aae255ac12a13bab5d118722a18cc98cbd660348bb8193702ebad16",
+        "new_all_white_rgb_pixels": 0
+      },
+      {
+        "id": "raw-a4720",
+        "route": "balanced_portra400_70",
+        "native_sha256": "e2e6cf9ce583ca81a4bdf0266c4868b5a2a9d95762aaabf0ef61833041542409",
+        "new_all_white_rgb_pixels": 0
+      },
+      {
+        "id": "raw-a4720",
+        "route": "balanced_fuji400h_70",
+        "native_sha256": "041e33af8e796af09678228f448eed493898d8405425b21797f498013c6d5535",
+        "new_all_white_rgb_pixels": 0
+      },
+      {
+        "id": "raw-a4720",
+        "route": "auto_portra400_70",
+        "native_sha256": "eb6cb61ae9a4c5bb4dac488af8e02317c9f40b3c3c889e694ce4440c4eab9752",
+        "new_all_white_rgb_pixels": 0
+      },
+      {
+        "id": "raw-a1788",
+        "route": "balanced_portra400_70",
+        "native_sha256": "3759c5424b02919e2ca2c842e0b5907dfd56b0c9baf8c52f5ffae4cb40c19acf",
+        "new_all_white_rgb_pixels": 0
+      },
+      {
+        "id": "raw-a1788",
+        "route": "auto_portra400_70",
+        "native_sha256": "fc33c6f15367897a7969b846b3469385ceac32ebf805a534bb28126fa91a4a1e",
+        "new_all_white_rgb_pixels": 0
+      },
+      {
+        "id": "raw-a4755",
+        "route": "balanced_portra400_70",
+        "native_sha256": "696857283ef5c1dfb8efd53b964035d86ad903a69dc6a51da44a85a2226a575a",
+        "new_all_white_rgb_pixels": 0
+      },
+      {
+        "id": "raw-a1417",
+        "route": "balanced_portra400_70",
+        "native_sha256": "504c63c64667cef0de9ae314aa67122eb307a639be70db04c065345d05a36b02",
+        "new_all_white_rgb_pixels": 0
+      },
+      {
+        "id": "raw-a1417",
+        "route": "auto_portra400_70",
+        "native_sha256": "b66c1813d0994e9ca881258fcc52f32d3839690f7b0362ccf594972bad7e2d66",
+        "new_all_white_rgb_pixels": 0
+      },
+      {
+        "id": "raw-a0104",
+        "route": "balanced_portra400_70",
+        "native_sha256": "f37a7e064d50f3de8931fb523fc7a2d563ff4bb76662d49f2cc0d51c1494d959",
+        "new_all_white_rgb_pixels": 0
+      },
+      {
+        "id": "raw-a0104",
+        "route": "auto_portra400_70",
+        "native_sha256": "fedc942c0afe6c814d94fb9499189d5ea6d893faf838fc1d96e2bda708317df7",
+        "new_all_white_rgb_pixels": 0
+      },
+      {
+        "id": "raw-a1026",
+        "route": "balanced_portra400_70",
+        "native_sha256": "28eea00e777021ec454b1ea9e095745efc874e401734d5a1147bbc1a862adb9e",
+        "new_all_white_rgb_pixels": 0
+      },
+      {
+        "id": "raw-a1026",
+        "route": "auto_portra400_70",
+        "native_sha256": "9d0cda88d45de3ec9a3534033df99ee52d10a0295366c6b7e7f8c9a4f69a8fc7",
+        "new_all_white_rgb_pixels": 0
+      },
+      {
+        "id": "raw-a3806",
+        "route": "balanced_portra400_70",
+        "native_sha256": "157f19aa754721c2ad4c5c7796f58c12507423a9859a4f598f0c4f9bddf1732a",
+        "new_all_white_rgb_pixels": 0
+      },
+      {
+        "id": "raw-a3806",
+        "route": "auto_portra400_70",
+        "native_sha256": "30724ae89369f6582d4482dc6e39709466c167c6b8d9ce40cc4a986ff7e5403d",
+        "new_all_white_rgb_pixels": 0
+      },
+      {
+        "id": "raw-a4542",
+        "route": "balanced_portra400_70",
+        "native_sha256": "20ebb02690f04526584b75941a401b9e6693910e400c297d4a9a2024cbb8a675",
+        "new_all_white_rgb_pixels": 0
+      },
+      {
+        "id": "raw-a4542",
+        "route": "auto_portra400_70",
+        "native_sha256": "c1d5a226e7083afb4245a74ee01ba23214749a08987443bb593a26757ff975a0",
+        "new_all_white_rgb_pixels": 0
+      }
+    ]
+  },
+  "lut_crop_reference": {
+    "crop_count": 72,
+    "exact_crops": 23,
+    "max_abs_code_histogram": {
+      "0": 23,
+      "1": 49
+    },
+    "global_max_abs_code": 1,
+    "different_channel_values_total": 661,
+    "compared_channel_values": 56623104,
+    "different_channel_fraction": 1.167368005823206e-05,
+    "max_different_channel_values_one_crop": 68,
+    "max_different_channel_crops": [
+      {
+        "id": "raw-a0472",
+        "route": "auto_portra400_70"
+      }
+    ],
+    "interpretation": "Independent float64 eight-corner reference versus staged float32 sampler; all observed differences are at most1code and explicitly counted, not bit-exact parity.",
+    "all72": [
+      {
+        "id": "raw-a0133",
+        "route": "balanced_portra400_70",
+        "max_abs_code": 1,
+        "different_channel_values": 4,
+        "exact": false,
+        "meaning": "float64 eight-corner diagnostic versus staged float32; adjacent half-tie quantization differences explicitly retained"
+      },
+      {
+        "id": "raw-a0133",
+        "route": "balanced_fuji400h_70",
+        "max_abs_code": 1,
+        "different_channel_values": 44,
+        "exact": false,
+        "meaning": "float64 eight-corner diagnostic versus staged float32; adjacent half-tie quantization differences explicitly retained"
+      },
+      {
+        "id": "raw-a0133",
+        "route": "auto_portra400_70",
+        "max_abs_code": 1,
+        "different_channel_values": 59,
+        "exact": false,
+        "meaning": "float64 eight-corner diagnostic versus staged float32; adjacent half-tie quantization differences explicitly retained"
+      },
+      {
+        "id": "raw-a0472",
+        "route": "balanced_portra400_70",
+        "max_abs_code": 1,
+        "different_channel_values": 1,
+        "exact": false,
+        "meaning": "float64 eight-corner diagnostic versus staged float32; adjacent half-tie quantization differences explicitly retained"
+      },
+      {
+        "id": "raw-a0472",
+        "route": "balanced_fuji400h_70",
+        "max_abs_code": 1,
+        "different_channel_values": 28,
+        "exact": false,
+        "meaning": "float64 eight-corner diagnostic versus staged float32; adjacent half-tie quantization differences explicitly retained"
+      },
+      {
+        "id": "raw-a0472",
+        "route": "auto_portra400_70",
+        "max_abs_code": 1,
+        "different_channel_values": 68,
+        "exact": false,
+        "meaning": "float64 eight-corner diagnostic versus staged float32; adjacent half-tie quantization differences explicitly retained"
+      },
+      {
+        "id": "raw-a1603",
+        "route": "balanced_portra400_70",
+        "max_abs_code": 0,
+        "different_channel_values": 0,
+        "exact": true,
+        "meaning": "float64 eight-corner diagnostic versus staged float32; adjacent half-tie quantization differences explicitly retained"
+      },
+      {
+        "id": "raw-a1603",
+        "route": "balanced_fuji400h_70",
+        "max_abs_code": 0,
+        "different_channel_values": 0,
+        "exact": true,
+        "meaning": "float64 eight-corner diagnostic versus staged float32; adjacent half-tie quantization differences explicitly retained"
+      },
+      {
+        "id": "raw-a1603",
+        "route": "auto_portra400_70",
+        "max_abs_code": 0,
+        "different_channel_values": 0,
+        "exact": true,
+        "meaning": "float64 eight-corner diagnostic versus staged float32; adjacent half-tie quantization differences explicitly retained"
+      },
+      {
+        "id": "raw-a3663",
+        "route": "balanced_portra400_70",
+        "max_abs_code": 1,
+        "different_channel_values": 10,
+        "exact": false,
+        "meaning": "float64 eight-corner diagnostic versus staged float32; adjacent half-tie quantization differences explicitly retained"
+      },
+      {
+        "id": "raw-a3663",
+        "route": "balanced_fuji400h_70",
+        "max_abs_code": 1,
+        "different_channel_values": 9,
+        "exact": false,
+        "meaning": "float64 eight-corner diagnostic versus staged float32; adjacent half-tie quantization differences explicitly retained"
+      },
+      {
+        "id": "raw-a3663",
+        "route": "auto_portra400_70",
+        "max_abs_code": 1,
+        "different_channel_values": 5,
+        "exact": false,
+        "meaning": "float64 eight-corner diagnostic versus staged float32; adjacent half-tie quantization differences explicitly retained"
+      },
+      {
+        "id": "raw-a3746",
+        "route": "balanced_portra400_70",
+        "max_abs_code": 1,
+        "different_channel_values": 8,
+        "exact": false,
+        "meaning": "float64 eight-corner diagnostic versus staged float32; adjacent half-tie quantization differences explicitly retained"
+      },
+      {
+        "id": "raw-a3746",
+        "route": "balanced_fuji400h_70",
+        "max_abs_code": 1,
+        "different_channel_values": 37,
+        "exact": false,
+        "meaning": "float64 eight-corner diagnostic versus staged float32; adjacent half-tie quantization differences explicitly retained"
+      },
+      {
+        "id": "raw-a3746",
+        "route": "auto_portra400_70",
+        "max_abs_code": 1,
+        "different_channel_values": 15,
+        "exact": false,
+        "meaning": "float64 eight-corner diagnostic versus staged float32; adjacent half-tie quantization differences explicitly retained"
+      },
+      {
+        "id": "raw-a4925",
+        "route": "balanced_portra400_70",
+        "max_abs_code": 1,
+        "different_channel_values": 5,
+        "exact": false,
+        "meaning": "float64 eight-corner diagnostic versus staged float32; adjacent half-tie quantization differences explicitly retained"
+      },
+      {
+        "id": "raw-a4925",
+        "route": "balanced_fuji400h_70",
+        "max_abs_code": 1,
+        "different_channel_values": 14,
+        "exact": false,
+        "meaning": "float64 eight-corner diagnostic versus staged float32; adjacent half-tie quantization differences explicitly retained"
+      },
+      {
+        "id": "raw-a4925",
+        "route": "auto_portra400_70",
+        "max_abs_code": 1,
+        "different_channel_values": 5,
+        "exact": false,
+        "meaning": "float64 eight-corner diagnostic versus staged float32; adjacent half-tie quantization differences explicitly retained"
+      },
+      {
+        "id": "raw-a0072",
+        "route": "balanced_portra400_70",
+        "max_abs_code": 1,
+        "different_channel_values": 1,
+        "exact": false,
+        "meaning": "float64 eight-corner diagnostic versus staged float32; adjacent half-tie quantization differences explicitly retained"
+      },
+      {
+        "id": "raw-a0072",
+        "route": "balanced_fuji400h_70",
+        "max_abs_code": 1,
+        "different_channel_values": 2,
+        "exact": false,
+        "meaning": "float64 eight-corner diagnostic versus staged float32; adjacent half-tie quantization differences explicitly retained"
+      },
+      {
+        "id": "raw-a0072",
+        "route": "auto_portra400_70",
+        "max_abs_code": 1,
+        "different_channel_values": 2,
+        "exact": false,
+        "meaning": "float64 eight-corner diagnostic versus staged float32; adjacent half-tie quantization differences explicitly retained"
+      },
+      {
+        "id": "raw-a0784",
+        "route": "balanced_portra400_70",
+        "max_abs_code": 0,
+        "different_channel_values": 0,
+        "exact": true,
+        "meaning": "float64 eight-corner diagnostic versus staged float32; adjacent half-tie quantization differences explicitly retained"
+      },
+      {
+        "id": "raw-a0784",
+        "route": "balanced_fuji400h_70",
+        "max_abs_code": 1,
+        "different_channel_values": 2,
+        "exact": false,
+        "meaning": "float64 eight-corner diagnostic versus staged float32; adjacent half-tie quantization differences explicitly retained"
+      },
+      {
+        "id": "raw-a0784",
+        "route": "auto_portra400_70",
+        "max_abs_code": 0,
+        "different_channel_values": 0,
+        "exact": true,
+        "meaning": "float64 eight-corner diagnostic versus staged float32; adjacent half-tie quantization differences explicitly retained"
+      },
+      {
+        "id": "raw-a2009",
+        "route": "balanced_portra400_70",
+        "max_abs_code": 1,
+        "different_channel_values": 22,
+        "exact": false,
+        "meaning": "float64 eight-corner diagnostic versus staged float32; adjacent half-tie quantization differences explicitly retained"
+      },
+      {
+        "id": "raw-a2009",
+        "route": "balanced_fuji400h_70",
+        "max_abs_code": 1,
+        "different_channel_values": 5,
+        "exact": false,
+        "meaning": "float64 eight-corner diagnostic versus staged float32; adjacent half-tie quantization differences explicitly retained"
+      },
+      {
+        "id": "raw-a2009",
+        "route": "auto_portra400_70",
+        "max_abs_code": 1,
+        "different_channel_values": 9,
+        "exact": false,
+        "meaning": "float64 eight-corner diagnostic versus staged float32; adjacent half-tie quantization differences explicitly retained"
+      },
+      {
+        "id": "raw-a4133",
+        "route": "balanced_portra400_70",
+        "max_abs_code": 1,
+        "different_channel_values": 18,
+        "exact": false,
+        "meaning": "float64 eight-corner diagnostic versus staged float32; adjacent half-tie quantization differences explicitly retained"
+      },
+      {
+        "id": "raw-a4133",
+        "route": "balanced_fuji400h_70",
+        "max_abs_code": 1,
+        "different_channel_values": 19,
+        "exact": false,
+        "meaning": "float64 eight-corner diagnostic versus staged float32; adjacent half-tie quantization differences explicitly retained"
+      },
+      {
+        "id": "raw-a4133",
+        "route": "auto_portra400_70",
+        "max_abs_code": 1,
+        "different_channel_values": 14,
+        "exact": false,
+        "meaning": "float64 eight-corner diagnostic versus staged float32; adjacent half-tie quantization differences explicitly retained"
+      },
+      {
+        "id": "raw-a4720",
+        "route": "balanced_portra400_70",
+        "max_abs_code": 1,
+        "different_channel_values": 1,
+        "exact": false,
+        "meaning": "float64 eight-corner diagnostic versus staged float32; adjacent half-tie quantization differences explicitly retained"
+      },
+      {
+        "id": "raw-a4720",
+        "route": "balanced_fuji400h_70",
+        "max_abs_code": 1,
+        "different_channel_values": 7,
+        "exact": false,
+        "meaning": "float64 eight-corner diagnostic versus staged float32; adjacent half-tie quantization differences explicitly retained"
+      },
+      {
+        "id": "raw-a4720",
+        "route": "auto_portra400_70",
+        "max_abs_code": 1,
+        "different_channel_values": 1,
+        "exact": false,
+        "meaning": "float64 eight-corner diagnostic versus staged float32; adjacent half-tie quantization differences explicitly retained"
+      },
+      {
+        "id": "raw-a0903",
+        "route": "balanced_portra400_70",
+        "max_abs_code": 0,
+        "different_channel_values": 0,
+        "exact": true,
+        "meaning": "float64 eight-corner diagnostic versus staged float32; adjacent half-tie quantization differences explicitly retained"
+      },
+      {
+        "id": "raw-a0903",
+        "route": "balanced_fuji400h_70",
+        "max_abs_code": 0,
+        "different_channel_values": 0,
+        "exact": true,
+        "meaning": "float64 eight-corner diagnostic versus staged float32; adjacent half-tie quantization differences explicitly retained"
+      },
+      {
+        "id": "raw-a0903",
+        "route": "auto_portra400_70",
+        "max_abs_code": 0,
+        "different_channel_values": 0,
+        "exact": true,
+        "meaning": "float64 eight-corner diagnostic versus staged float32; adjacent half-tie quantization differences explicitly retained"
+      },
+      {
+        "id": "raw-a1305",
+        "route": "balanced_portra400_70",
+        "max_abs_code": 1,
+        "different_channel_values": 27,
+        "exact": false,
+        "meaning": "float64 eight-corner diagnostic versus staged float32; adjacent half-tie quantization differences explicitly retained"
+      },
+      {
+        "id": "raw-a1305",
+        "route": "balanced_fuji400h_70",
+        "max_abs_code": 0,
+        "different_channel_values": 0,
+        "exact": true,
+        "meaning": "float64 eight-corner diagnostic versus staged float32; adjacent half-tie quantization differences explicitly retained"
+      },
+      {
+        "id": "raw-a1305",
+        "route": "auto_portra400_70",
+        "max_abs_code": 1,
+        "different_channel_values": 6,
+        "exact": false,
+        "meaning": "float64 eight-corner diagnostic versus staged float32; adjacent half-tie quantization differences explicitly retained"
+      },
+      {
+        "id": "raw-a1788",
+        "route": "balanced_portra400_70",
+        "max_abs_code": 1,
+        "different_channel_values": 17,
+        "exact": false,
+        "meaning": "float64 eight-corner diagnostic versus staged float32; adjacent half-tie quantization differences explicitly retained"
+      },
+      {
+        "id": "raw-a1788",
+        "route": "balanced_fuji400h_70",
+        "max_abs_code": 1,
+        "different_channel_values": 7,
+        "exact": false,
+        "meaning": "float64 eight-corner diagnostic versus staged float32; adjacent half-tie quantization differences explicitly retained"
+      },
+      {
+        "id": "raw-a1788",
+        "route": "auto_portra400_70",
+        "max_abs_code": 1,
+        "different_channel_values": 31,
+        "exact": false,
+        "meaning": "float64 eight-corner diagnostic versus staged float32; adjacent half-tie quantization differences explicitly retained"
+      },
+      {
+        "id": "raw-a2375",
+        "route": "balanced_portra400_70",
+        "max_abs_code": 1,
+        "different_channel_values": 6,
+        "exact": false,
+        "meaning": "float64 eight-corner diagnostic versus staged float32; adjacent half-tie quantization differences explicitly retained"
+      },
+      {
+        "id": "raw-a2375",
+        "route": "balanced_fuji400h_70",
+        "max_abs_code": 1,
+        "different_channel_values": 30,
+        "exact": false,
+        "meaning": "float64 eight-corner diagnostic versus staged float32; adjacent half-tie quantization differences explicitly retained"
+      },
+      {
+        "id": "raw-a2375",
+        "route": "auto_portra400_70",
+        "max_abs_code": 1,
+        "different_channel_values": 8,
+        "exact": false,
+        "meaning": "float64 eight-corner diagnostic versus staged float32; adjacent half-tie quantization differences explicitly retained"
+      },
+      {
+        "id": "raw-a4755",
+        "route": "balanced_portra400_70",
+        "max_abs_code": 1,
+        "different_channel_values": 1,
+        "exact": false,
+        "meaning": "float64 eight-corner diagnostic versus staged float32; adjacent half-tie quantization differences explicitly retained"
+      },
+      {
+        "id": "raw-a4755",
+        "route": "balanced_fuji400h_70",
+        "max_abs_code": 1,
+        "different_channel_values": 6,
+        "exact": false,
+        "meaning": "float64 eight-corner diagnostic versus staged float32; adjacent half-tie quantization differences explicitly retained"
+      },
+      {
+        "id": "raw-a4755",
+        "route": "auto_portra400_70",
+        "max_abs_code": 0,
+        "different_channel_values": 0,
+        "exact": true,
+        "meaning": "float64 eight-corner diagnostic versus staged float32; adjacent half-tie quantization differences explicitly retained"
+      },
+      {
+        "id": "raw-a1417",
+        "route": "balanced_portra400_70",
+        "max_abs_code": 0,
+        "different_channel_values": 0,
+        "exact": true,
+        "meaning": "float64 eight-corner diagnostic versus staged float32; adjacent half-tie quantization differences explicitly retained"
+      },
+      {
+        "id": "raw-a1417",
+        "route": "balanced_fuji400h_70",
+        "max_abs_code": 1,
+        "different_channel_values": 3,
+        "exact": false,
+        "meaning": "float64 eight-corner diagnostic versus staged float32; adjacent half-tie quantization differences explicitly retained"
+      },
+      {
+        "id": "raw-a1417",
+        "route": "auto_portra400_70",
+        "max_abs_code": 1,
+        "different_channel_values": 2,
+        "exact": false,
+        "meaning": "float64 eight-corner diagnostic versus staged float32; adjacent half-tie quantization differences explicitly retained"
+      },
+      {
+        "id": "raw-a1947",
+        "route": "balanced_portra400_70",
+        "max_abs_code": 0,
+        "different_channel_values": 0,
+        "exact": true,
+        "meaning": "float64 eight-corner diagnostic versus staged float32; adjacent half-tie quantization differences explicitly retained"
+      },
+      {
+        "id": "raw-a1947",
+        "route": "balanced_fuji400h_70",
+        "max_abs_code": 1,
+        "different_channel_values": 2,
+        "exact": false,
+        "meaning": "float64 eight-corner diagnostic versus staged float32; adjacent half-tie quantization differences explicitly retained"
+      },
+      {
+        "id": "raw-a1947",
+        "route": "auto_portra400_70",
+        "max_abs_code": 0,
+        "different_channel_values": 0,
+        "exact": true,
+        "meaning": "float64 eight-corner diagnostic versus staged float32; adjacent half-tie quantization differences explicitly retained"
+      },
+      {
+        "id": "raw-a2754",
+        "route": "balanced_portra400_70",
+        "max_abs_code": 0,
+        "different_channel_values": 0,
+        "exact": true,
+        "meaning": "float64 eight-corner diagnostic versus staged float32; adjacent half-tie quantization differences explicitly retained"
+      },
+      {
+        "id": "raw-a2754",
+        "route": "balanced_fuji400h_70",
+        "max_abs_code": 1,
+        "different_channel_values": 2,
+        "exact": false,
+        "meaning": "float64 eight-corner diagnostic versus staged float32; adjacent half-tie quantization differences explicitly retained"
+      },
+      {
+        "id": "raw-a2754",
+        "route": "auto_portra400_70",
+        "max_abs_code": 0,
+        "different_channel_values": 0,
+        "exact": true,
+        "meaning": "float64 eight-corner diagnostic versus staged float32; adjacent half-tie quantization differences explicitly retained"
+      },
+      {
+        "id": "raw-a4485",
+        "route": "balanced_portra400_70",
+        "max_abs_code": 1,
+        "different_channel_values": 21,
+        "exact": false,
+        "meaning": "float64 eight-corner diagnostic versus staged float32; adjacent half-tie quantization differences explicitly retained"
+      },
+      {
+        "id": "raw-a4485",
+        "route": "balanced_fuji400h_70",
+        "max_abs_code": 0,
+        "different_channel_values": 0,
+        "exact": true,
+        "meaning": "float64 eight-corner diagnostic versus staged float32; adjacent half-tie quantization differences explicitly retained"
+      },
+      {
+        "id": "raw-a4485",
+        "route": "auto_portra400_70",
+        "max_abs_code": 1,
+        "different_channel_values": 14,
+        "exact": false,
+        "meaning": "float64 eight-corner diagnostic versus staged float32; adjacent half-tie quantization differences explicitly retained"
+      },
+      {
+        "id": "raw-a0104",
+        "route": "balanced_portra400_70",
+        "max_abs_code": 1,
+        "different_channel_values": 5,
+        "exact": false,
+        "meaning": "float64 eight-corner diagnostic versus staged float32; adjacent half-tie quantization differences explicitly retained"
+      },
+      {
+        "id": "raw-a0104",
+        "route": "balanced_fuji400h_70",
+        "max_abs_code": 1,
+        "different_channel_values": 29,
+        "exact": false,
+        "meaning": "float64 eight-corner diagnostic versus staged float32; adjacent half-tie quantization differences explicitly retained"
+      },
+      {
+        "id": "raw-a0104",
+        "route": "auto_portra400_70",
+        "max_abs_code": 1,
+        "different_channel_values": 9,
+        "exact": false,
+        "meaning": "float64 eight-corner diagnostic versus staged float32; adjacent half-tie quantization differences explicitly retained"
+      },
+      {
+        "id": "raw-a1026",
+        "route": "balanced_portra400_70",
+        "max_abs_code": 0,
+        "different_channel_values": 0,
+        "exact": true,
+        "meaning": "float64 eight-corner diagnostic versus staged float32; adjacent half-tie quantization differences explicitly retained"
+      },
+      {
+        "id": "raw-a1026",
+        "route": "balanced_fuji400h_70",
+        "max_abs_code": 0,
+        "different_channel_values": 0,
+        "exact": true,
+        "meaning": "float64 eight-corner diagnostic versus staged float32; adjacent half-tie quantization differences explicitly retained"
+      },
+      {
+        "id": "raw-a1026",
+        "route": "auto_portra400_70",
+        "max_abs_code": 0,
+        "different_channel_values": 0,
+        "exact": true,
+        "meaning": "float64 eight-corner diagnostic versus staged float32; adjacent half-tie quantization differences explicitly retained"
+      },
+      {
+        "id": "raw-a3806",
+        "route": "balanced_portra400_70",
+        "max_abs_code": 0,
+        "different_channel_values": 0,
+        "exact": true,
+        "meaning": "float64 eight-corner diagnostic versus staged float32; adjacent half-tie quantization differences explicitly retained"
+      },
+      {
+        "id": "raw-a3806",
+        "route": "balanced_fuji400h_70",
+        "max_abs_code": 0,
+        "different_channel_values": 0,
+        "exact": true,
+        "meaning": "float64 eight-corner diagnostic versus staged float32; adjacent half-tie quantization differences explicitly retained"
+      },
+      {
+        "id": "raw-a3806",
+        "route": "auto_portra400_70",
+        "max_abs_code": 1,
+        "different_channel_values": 11,
+        "exact": false,
+        "meaning": "float64 eight-corner diagnostic versus staged float32; adjacent half-tie quantization differences explicitly retained"
+      },
+      {
+        "id": "raw-a4542",
+        "route": "balanced_portra400_70",
+        "max_abs_code": 0,
+        "different_channel_values": 0,
+        "exact": true,
+        "meaning": "float64 eight-corner diagnostic versus staged float32; adjacent half-tie quantization differences explicitly retained"
+      },
+      {
+        "id": "raw-a4542",
+        "route": "balanced_fuji400h_70",
+        "max_abs_code": 1,
+        "different_channel_values": 9,
+        "exact": false,
+        "meaning": "float64 eight-corner diagnostic versus staged float32; adjacent half-tie quantization differences explicitly retained"
+      },
+      {
+        "id": "raw-a4542",
+        "route": "auto_portra400_70",
+        "max_abs_code": 0,
+        "different_channel_values": 0,
+        "exact": true,
+        "meaning": "float64 eight-corner diagnostic versus staged float32; adjacent half-tie quantization differences explicitly retained"
+      }
+    ]
+  },
+  "freeze": {
+    "file_count_before": 632,
+    "file_count_after": 632,
+    "all_before_after_hashes_match": true,
+    "freeze_sha_matches_run_and_audit": true,
+    "production_protected_count": 12,
+    "production_before_after_all_match": true,
+    "RAW_and_base_sources": "All24 RAW and base PNG before/after hashes were checked by completed independent audit; this summary does not rerun them."
+  },
+  "limits": [
+    "Same24 reused training/development RAW bases; no heldout or user preference acceptance.",
+    "Readability base is global encoded-RGB gain, not face relighting or physical exposure recovery.",
+    "Zero new all-black/all-white pixels does not imply zero channel clipping or preserved every shadow detail."
+  ]
+}

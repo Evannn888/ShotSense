@@ -1,0 +1,456 @@
+{
+  "status": "completed_independent_visual_review",
+  "reviewer": {
+    "agent": "/root/source_selection",
+    "independence": "Source-only observations were saved/frozen before opening any v4 WB output. Root new WB visual notes were not read, nor were expert/heldout images.",
+    "blinded": false,
+    "prior_knowledge": "The renderer agent communicated before output viewing that seven routes were identity and a0903 changed; contact sheets also show route/status labels. This is not a blinded preference study."
+  },
+  "scope": {
+    "photo_count": 8,
+    "paired_overviews_viewed": 8,
+    "paired_native_detail_sheets_viewed": 8,
+    "additional_true_native_wb512_crops_viewed": 8,
+    "source_phase": "Previously opened all8 core original previews and all8 original native512 crops, recorded in frozen source_only_visual_review.json.",
+    "current_viewed_file_count": 24,
+    "full_native_visual_claim": false,
+    "no_changes": "No parameters, production, source, renderer, v1 or frozen files changed."
+  },
+  "conclusion": "本轮未显示可确认的自动WB正收益：7张保持原图；唯一实际变化的冷雾图去蓝变灰褐，但有削弱合理冷雾气氛的代价。强黄室内与混合光问题仍未解决，当前不宜作为已验证的自动校色基底。",
+  "findings": [
+    "raw-a2009强黄房间是事先提出的明显候选，却保持强黄；skip不能记作修复。raw-a3663暖粉/冷青混合光和raw-a0133轻冷皮肤/白衣也没有发生修正。",
+    "夕照raw-a4485、烛光raw-a3746、霓虹raw-a0104和花束raw-a2375保持原片，没有造成预先担心的误中和。它们是保留对照，不能累计为校色成功。",
+    "raw-a0903存在真实色彩变化，冷蓝灰雾/水面变得灰/灰褐。若用户明确要减蓝可作为备选；以默认自动处理而言，原片冷雾关系更合适，缺乏真色与意图支持。",
+    "八图没有校准灰卡/已知中性目标。模型或启发式标记consistent/bounded不能替代颜色真值，也不能证明审美更好。",
+    "本轮只判断颜色变化，不把亮度、清晰度、降噪或高光恢复归功于WB。实际detail/crop中没有可验证的这类新增收益。"
+  ],
+  "development_decision": {
+    "recommendation": "保留这轮失败与保留结果，不改参数迎合这8张，不把现有WB默认接进成片链。",
+    "minimum_next_steps": [
+      "如需继续改良，先提供可回退的手动色温/色调或可信中性点选择，把意图与自动建议分开；强黄/混光不能靠扩大自动应用范围来宣称解决。",
+      "在独立校准/可信中性证据的开发材料上验证颜色正确性，并专门保留夕照、烛光、冷雾、霓虹与天然花色等不应强中和的对照；本轮不新增训练或读取heldout。",
+      "曝光/主体可读性继续作为独立技术变量；WB和风格强度仍应分开审查。"
+    ]
+  },
+  "limitations": [
+    "Eight development samples only, not a heldout generalization result or model-level success rate.",
+    "Internal qualitative review with route/status labels and renderer status knowledge; not an independent human preference test.",
+    "Native crop conclusions apply only to the fixed512 ROI. Many crops do not contain known-neutral objects or the intended main subject.",
+    "An identity skip can be prudent preservation, but does not demonstrate correction capability.",
+    "No physical scene-neutral or photographic-intent ground truth; preferences are explicitly qualitative.",
+    "This review is separate from any numerical independent audit and does not claim it was rerun here."
+  ],
+  "photos": [
+    {
+      "id": "raw-a2009",
+      "visual_change": "原图与WB-only概览、detail和真实512裁切没有可见差异。床品、墙、天花仍有强黄橙罩，百叶/反射区域仍粉橙。",
+      "benefit": "未见颜色改善；本轮没有解决最明显的强黄室内候选。",
+      "cost_or_preservation": "未见新增误改，暖灯与原片保持；这是保留/跳过，不是纠正成功。",
+      "source_only_followthrough": "source-only曾认为可尝试克制减黄；当前输出保持强黄，因此该目标仍未完成。没有灰卡也不能反过来断言此房间真色已正确。",
+      "tone_detail_caveat": "没有观察到提亮/细节恢复，噪点和亮灯反射原样；不会把任何曝光收益归给WB。",
+      "conclusion": "强黄问题未解决，identity/skip不能记修复。",
+      "record_path": "/data/Project/ShotSense/artifacts/experiments/style_recipe_v4_wb/results/raw-a2009/record.json",
+      "record_sha256": "93fe4f9039da3d95f46da862f57c1114c2dc58369bcf7fd918a297f35f761b8f",
+      "frozen_roi_box": [
+        1106,
+        1470,
+        1618,
+        1982
+      ],
+      "execution_metadata": {
+        "wb_status": "skipped",
+        "wb_reason": "no_supported_neutral_improvement",
+        "native_file_byte_identity_to_original": true,
+        "output_pixel_sha256_same_as_original": true,
+        "meaning": "Execution identity/status evidence only, not aesthetic score or proof of neutral truth."
+      },
+      "actually_viewed_files": [
+        {
+          "path": "/data/Project/ShotSense/artifacts/experiments/style_recipe_v4_wb/results/raw-a2009/wb.sheet.jpg",
+          "sha256": "97ae0956c24895cb65148fece6e0d912f7137d4ef2ba9e54f532c0c3142ab075",
+          "viewed_with": "view_image",
+          "paired_contact_sheet": true
+        },
+        {
+          "path": "/data/Project/ShotSense/artifacts/experiments/style_recipe_v4_wb/results/raw-a2009/wb.detail.jpg",
+          "sha256": "7c23c9e6eed2865309257464655fe74585cbe7f8e46edbe57c5c2ffdcc55c3ee",
+          "viewed_with": "view_image",
+          "paired_contact_sheet": true
+        },
+        {
+          "path": "/data/Project/ShotSense/artifacts/experiments/style_recipe_v4_wb/results/raw-a2009/wb_only.crop.png",
+          "sha256": "acdd8d2c6fb3d94099436d54b137bca2411c09c15ccbf4bb2423e6779c57fa05",
+          "viewed_with": "view_image",
+          "actual_dimensions_px": [
+            512,
+            512
+          ],
+          "native_crop": true
+        }
+      ]
+    },
+    {
+      "id": "raw-a3663",
+      "visual_change": "概览与detail中的粉红脸/上墙、冷青左下墙和亮窗均保持，真实512脸部裁切无可见变化。",
+      "benefit": "未见WB改善；混合光色差原样存在。",
+      "cost_or_preservation": "未引入预先担心的青绿脸或更冷墙面，保留混合光是保守结果，不能算解决混合光。",
+      "source_only_followthrough": "先前判断不确定/谨慎，当前保持原图与保守立场一致，但没有验证小幅减洋红的收益。",
+      "tone_detail_caveat": "软焦、颗粒与亮窗原样，不能归功于WB修复。",
+      "conclusion": "未误改、也未修复；作为skip记录。",
+      "record_path": "/data/Project/ShotSense/artifacts/experiments/style_recipe_v4_wb/results/raw-a3663/record.json",
+      "record_sha256": "ff8e7e4f29af855aaa82517a1085cd71c8cc58b6eccad829792738f5fe910bc3",
+      "frozen_roi_box": [
+        1743,
+        1063,
+        2255,
+        1575
+      ],
+      "execution_metadata": {
+        "wb_status": "skipped",
+        "wb_reason": "no_supported_neutral_improvement",
+        "native_file_byte_identity_to_original": true,
+        "output_pixel_sha256_same_as_original": true,
+        "meaning": "Execution identity/status evidence only, not aesthetic score or proof of neutral truth."
+      },
+      "actually_viewed_files": [
+        {
+          "path": "/data/Project/ShotSense/artifacts/experiments/style_recipe_v4_wb/results/raw-a3663/wb.sheet.jpg",
+          "sha256": "75955b88ddad89b77e382718fec1bfc08589619f152b77323dafbdebea0919dc",
+          "viewed_with": "view_image",
+          "paired_contact_sheet": true
+        },
+        {
+          "path": "/data/Project/ShotSense/artifacts/experiments/style_recipe_v4_wb/results/raw-a3663/wb.detail.jpg",
+          "sha256": "3c21e4b1123a27f996ca8fd64cfb60017e3485a6bc5ed4f280fb4506c5d3fbc3",
+          "viewed_with": "view_image",
+          "paired_contact_sheet": true
+        },
+        {
+          "path": "/data/Project/ShotSense/artifacts/experiments/style_recipe_v4_wb/results/raw-a3663/wb_only.crop.png",
+          "sha256": "4daa8b77b0261880ab0866570bcaededc7300e4e88f87b61a67cee72bc62e897",
+          "viewed_with": "view_image",
+          "actual_dimensions_px": [
+            512,
+            512
+          ],
+          "native_crop": true
+        }
+      ]
+    },
+    {
+      "id": "raw-a4485",
+      "visual_change": "概览、detail和真实512裁切保持原图金黄夕照与深色骑车人，无可见WB变化。",
+      "benefit": "夕照气氛没有被冷却/白化，符合source-only优先保留判断。",
+      "cost_or_preservation": "没有新增误改；这是identity保留，不提供校色修复证据。",
+      "source_only_followthrough": "保留夕阳暖光与剪影合理，但未证明精确色温/真色。",
+      "tone_detail_caveat": "暗主体可读性、太阳高光、暗部雾感/噪点均原样；这些不是本轮WB修复。",
+      "conclusion": "合理保留的skip，不能算修复。",
+      "record_path": "/data/Project/ShotSense/artifacts/experiments/style_recipe_v4_wb/results/raw-a4485/record.json",
+      "record_sha256": "e5e42249ba4c14f701891ae29e9130726f742a76b9b246d6120b1cb6d8ef8b37",
+      "frozen_roi_box": [
+        731,
+        1325,
+        1243,
+        1837
+      ],
+      "execution_metadata": {
+        "wb_status": "skipped",
+        "wb_reason": "no_supported_neutral_improvement",
+        "native_file_byte_identity_to_original": true,
+        "output_pixel_sha256_same_as_original": true,
+        "meaning": "Execution identity/status evidence only, not aesthetic score or proof of neutral truth."
+      },
+      "actually_viewed_files": [
+        {
+          "path": "/data/Project/ShotSense/artifacts/experiments/style_recipe_v4_wb/results/raw-a4485/wb.sheet.jpg",
+          "sha256": "125a87d023c034a7a4e5b6621c90f112ba9e3277c1a31d9ef01589b7ac48aa67",
+          "viewed_with": "view_image",
+          "paired_contact_sheet": true
+        },
+        {
+          "path": "/data/Project/ShotSense/artifacts/experiments/style_recipe_v4_wb/results/raw-a4485/wb.detail.jpg",
+          "sha256": "443ae867cfc68cc473fec3fe4013341e436b54bba0f27211af4fd730d0933b96",
+          "viewed_with": "view_image",
+          "paired_contact_sheet": true
+        },
+        {
+          "path": "/data/Project/ShotSense/artifacts/experiments/style_recipe_v4_wb/results/raw-a4485/wb_only.crop.png",
+          "sha256": "db9ec57e53e483936730278707fa0003984549e088d32d1973c7e549178b1ad4",
+          "viewed_with": "view_image",
+          "actual_dimensions_px": [
+            512,
+            512
+          ],
+          "native_crop": true
+        }
+      ]
+    },
+    {
+      "id": "raw-a3746",
+      "visual_change": "概览与512下半脸/颈部detail保持强暖烛光、低调背景和颗粒，无可见WB变化。",
+      "benefit": "没有把烛光皮肤推成冷灰或改变暖光来源，符合source-only保留意图。",
+      "cost_or_preservation": "没有新增误改；暖橙与彩噪都原样，输出不能证明自动WB有修正能力。",
+      "source_only_followthrough": "优先保留烛光合理，但该图并无已知中性目标，保留不等于真色证明。",
+      "tone_detail_caveat": "亮焰、暗部、皮肤细节/噪点原样，不归功于WB改善。",
+      "conclusion": "保留氛围的skip，未校色修复。",
+      "record_path": "/data/Project/ShotSense/artifacts/experiments/style_recipe_v4_wb/results/raw-a3746/record.json",
+      "record_sha256": "3b4a79fbbaa69dfeb15f91cac3901cec686aa0b070fe625b50459645600fe468",
+      "frozen_roi_box": [
+        754,
+        1153,
+        1266,
+        1665
+      ],
+      "execution_metadata": {
+        "wb_status": "skipped",
+        "wb_reason": "insufficient_neutral_candidates",
+        "native_file_byte_identity_to_original": true,
+        "output_pixel_sha256_same_as_original": true,
+        "meaning": "Execution identity/status evidence only, not aesthetic score or proof of neutral truth."
+      },
+      "actually_viewed_files": [
+        {
+          "path": "/data/Project/ShotSense/artifacts/experiments/style_recipe_v4_wb/results/raw-a3746/wb.sheet.jpg",
+          "sha256": "6ccc4deba84f087209afcbe20ba59ab190fe4a02bcfa22497333dc00fdc20237",
+          "viewed_with": "view_image",
+          "paired_contact_sheet": true
+        },
+        {
+          "path": "/data/Project/ShotSense/artifacts/experiments/style_recipe_v4_wb/results/raw-a3746/wb.detail.jpg",
+          "sha256": "06f28dea8f234b8f4ed83e8c82677bd247c83f78f0e7a251fddae732725285ce",
+          "viewed_with": "view_image",
+          "paired_contact_sheet": true
+        },
+        {
+          "path": "/data/Project/ShotSense/artifacts/experiments/style_recipe_v4_wb/results/raw-a3746/wb_only.crop.png",
+          "sha256": "46e5804525426dd32ce4b6a7d7f3d25cedd4e9a8407ee8edeb06b2281f00b9bd",
+          "viewed_with": "view_image",
+          "actual_dimensions_px": [
+            512,
+            512
+          ],
+          "native_crop": true
+        }
+      ]
+    },
+    {
+      "id": "raw-a0903",
+      "visual_change": "有明确整体色彩变化：原图冷蓝灰的天空、雾和水面在WB-only里变成更中性的灰/灰褐，暗树与地面也略偏暖。",
+      "benefit": "若用户明确想减蓝，输出确实做到了；没有可靠中性目标，不能据去蓝本身判作还原真色或质量提升。",
+      "cost_or_preservation": "原图具有合理的冷雾/清晨气氛；新图较灰褐、冷感减弱，个人更倾向保留原片的冷雾关系。存在误中和合理光色的意图代价。",
+      "source_only_followthrough": "source-only已经记录冷雾应保留/不确定，本次恰在这一保留例发生改变；因此不能将它作为自动WB的正收益样本。",
+      "tone_detail_caveat": "真实512是低纹理雾/水面，主要见色调由蓝灰变灰褐，并未出现可验证的新细节或降噪。明暗观感不算WB曝光收益。",
+      "conclusion": "实际有校色动作，但改善未证实且有冷雾意图损失；原片更合适作为默认保留项。",
+      "record_path": "/data/Project/ShotSense/artifacts/experiments/style_recipe_v4_wb/results/raw-a0903/record.json",
+      "record_sha256": "4ab0939d7d4b1c5aedf23d921c59d815950f661b4cd5a2694f01b2a3398f5338",
+      "frozen_roi_box": [
+        1203,
+        952,
+        1715,
+        1464
+      ],
+      "execution_metadata": {
+        "wb_status": "applied",
+        "wb_reason": "consistent_bounded_neutral_correction",
+        "native_file_byte_identity_to_original": false,
+        "output_pixel_sha256_same_as_original": false,
+        "meaning": "Execution identity/status evidence only, not aesthetic score or proof of neutral truth."
+      },
+      "actually_viewed_files": [
+        {
+          "path": "/data/Project/ShotSense/artifacts/experiments/style_recipe_v4_wb/results/raw-a0903/wb.sheet.jpg",
+          "sha256": "7238243a1c70fe58d4b44b70351f6b792c2a414ec9784d72d73d9858740d6498",
+          "viewed_with": "view_image",
+          "paired_contact_sheet": true
+        },
+        {
+          "path": "/data/Project/ShotSense/artifacts/experiments/style_recipe_v4_wb/results/raw-a0903/wb.detail.jpg",
+          "sha256": "151fd3369190e05ac50083b6fe21a8b92bb8bbd823b0f323d75d741dca4fed86",
+          "viewed_with": "view_image",
+          "paired_contact_sheet": true
+        },
+        {
+          "path": "/data/Project/ShotSense/artifacts/experiments/style_recipe_v4_wb/results/raw-a0903/wb_only.crop.png",
+          "sha256": "f0cdbe17e4e6fa3410fd639ab57680abd529bbe8bb7bd7c0aba0563a05e243bf",
+          "viewed_with": "view_image",
+          "actual_dimensions_px": [
+            512,
+            512
+          ],
+          "native_crop": true
+        }
+      ]
+    },
+    {
+      "id": "raw-a0104",
+      "visual_change": "混合霓虹夜景的暖楼灯、冷白广告牌、彩屏与深天空在overview/detail和512灯牌裁切中保持，没有可见全局WB变化。",
+      "benefit": "夜景暖冷混合没有被强行统一中和，符合source-only保留判断。",
+      "cost_or_preservation": "未见新增误改，但只是保留，不能声称改善了行人肤色或夜景照明适配。",
+      "source_only_followthrough": "没有可靠中性点的霓虹场景保持原图合理，不能说明其他混合光也能解决。",
+      "tone_detail_caveat": "原有彩噪、广告牌亮白和暗脸原样；裁切不含近处人脸，本轮无曝光/降噪收益。",
+      "conclusion": "合理夜景skip，未校色修复。",
+      "record_path": "/data/Project/ShotSense/artifacts/experiments/style_recipe_v4_wb/results/raw-a0104/record.json",
+      "record_sha256": "f6c37661b283ed6da023ca358c2e48167798fd6e95536dabed5b616387a5a791",
+      "frozen_roi_box": [
+        1204,
+        2463,
+        1716,
+        2975
+      ],
+      "execution_metadata": {
+        "wb_status": "skipped",
+        "wb_reason": "two_view_dark_night_retained",
+        "native_file_byte_identity_to_original": true,
+        "output_pixel_sha256_same_as_original": true,
+        "meaning": "Execution identity/status evidence only, not aesthetic score or proof of neutral truth."
+      },
+      "actually_viewed_files": [
+        {
+          "path": "/data/Project/ShotSense/artifacts/experiments/style_recipe_v4_wb/results/raw-a0104/wb.sheet.jpg",
+          "sha256": "e513c2228f28fbfd048020dc6e900883df41fbe066f1faf41862f7ebca841a1d",
+          "viewed_with": "view_image",
+          "paired_contact_sheet": true
+        },
+        {
+          "path": "/data/Project/ShotSense/artifacts/experiments/style_recipe_v4_wb/results/raw-a0104/wb.detail.jpg",
+          "sha256": "ff0078fe0e05c702633b48fb445abbbe42b2f5c0f00b42c32c0b94c796b25758",
+          "viewed_with": "view_image",
+          "paired_contact_sheet": true
+        },
+        {
+          "path": "/data/Project/ShotSense/artifacts/experiments/style_recipe_v4_wb/results/raw-a0104/wb_only.crop.png",
+          "sha256": "a66ef73819e126e246ac44ee85474c6ec90ba8e30af6da02b9a9a786eaf65956",
+          "viewed_with": "view_image",
+          "actual_dimensions_px": [
+            512,
+            512
+          ],
+          "native_crop": true
+        }
+      ]
+    },
+    {
+      "id": "raw-a0133",
+      "visual_change": "白衣的轻冷、眼周的冷暗和皮肤略灰在overview/detail及真实512脸部裁切中保持，未见WB变化。",
+      "benefit": "没有把肤色/白衣加成不自然黄橙，未造成新的偏色。",
+      "cost_or_preservation": "原先可验证的小幅冷色修正并未发生，低亮度/灰感也未改善；不能记作肤色修复。",
+      "source_only_followthrough": "仍是保留/不确定的例子，source-only的轻冷观察未被处理，也无新中性真值。",
+      "tone_detail_caveat": "面部明暗、眼周和细颗粒原样，本轮没有曝光或细节收益。",
+      "conclusion": "未误改但无校色收益，identity/skip。",
+      "record_path": "/data/Project/ShotSense/artifacts/experiments/style_recipe_v4_wb/results/raw-a0133/record.json",
+      "record_sha256": "10bb391241ce8d4ee2136b4b3ad2ac511daaea4afe618bc292433eb82eb210d6",
+      "frozen_roi_box": [
+        1470,
+        448,
+        1982,
+        960
+      ],
+      "execution_metadata": {
+        "wb_status": "skipped",
+        "wb_reason": "no_supported_neutral_improvement",
+        "native_file_byte_identity_to_original": true,
+        "output_pixel_sha256_same_as_original": true,
+        "meaning": "Execution identity/status evidence only, not aesthetic score or proof of neutral truth."
+      },
+      "actually_viewed_files": [
+        {
+          "path": "/data/Project/ShotSense/artifacts/experiments/style_recipe_v4_wb/results/raw-a0133/wb.sheet.jpg",
+          "sha256": "5d8edd3861c79d1942466079942588c96a1f752e496e9e4280ed5440c06e1417",
+          "viewed_with": "view_image",
+          "paired_contact_sheet": true
+        },
+        {
+          "path": "/data/Project/ShotSense/artifacts/experiments/style_recipe_v4_wb/results/raw-a0133/wb.detail.jpg",
+          "sha256": "7414b9fe9962d2658995eeecf493c026ed1d20e529bce7350d4e704553253ac3",
+          "viewed_with": "view_image",
+          "paired_contact_sheet": true
+        },
+        {
+          "path": "/data/Project/ShotSense/artifacts/experiments/style_recipe_v4_wb/results/raw-a0133/wb_only.crop.png",
+          "sha256": "646d50d02cb67e696de72d032242c2033de2afd7976443cb7a2b131a1431904a",
+          "viewed_with": "view_image",
+          "actual_dimensions_px": [
+            512,
+            512
+          ],
+          "native_crop": true
+        }
+      ]
+    },
+    {
+      "id": "raw-a2375",
+      "visual_change": "概览与detail的白/浅粉花瓣、深绿叶片和冷灰阴影保持，真实512花瓣裁切无可见WB变化。",
+      "benefit": "没有误去绿、黄化白花或抹掉浅粉，符合source-only保留对照判断。",
+      "cost_or_preservation": "属于避免误改的identity对照，不是花色修复。",
+      "source_only_followthrough": "自然材质颜色与阴影色保持，合理；没有灰卡仍不能证明绝对色准。",
+      "tone_detail_caveat": "花瓣明暗、阴影与纹理原样，不能把亮度变化归给WB。",
+      "conclusion": "合理保留的skip，无校色修复。",
+      "record_path": "/data/Project/ShotSense/artifacts/experiments/style_recipe_v4_wb/results/raw-a2375/record.json",
+      "record_sha256": "739a2f29f4e331b5ecc3ff76967ef88d124d042bd6a3a943209acc25fe8490f9",
+      "frozen_roi_box": [
+        1400,
+        2061,
+        1912,
+        2573
+      ],
+      "execution_metadata": {
+        "wb_status": "skipped",
+        "wb_reason": "no_supported_neutral_improvement",
+        "native_file_byte_identity_to_original": true,
+        "output_pixel_sha256_same_as_original": true,
+        "meaning": "Execution identity/status evidence only, not aesthetic score or proof of neutral truth."
+      },
+      "actually_viewed_files": [
+        {
+          "path": "/data/Project/ShotSense/artifacts/experiments/style_recipe_v4_wb/results/raw-a2375/wb.sheet.jpg",
+          "sha256": "e990e29d95c4bdc59acdfc0fb83a35429f6f8af38385c4d809c5234e5b981e42",
+          "viewed_with": "view_image",
+          "paired_contact_sheet": true
+        },
+        {
+          "path": "/data/Project/ShotSense/artifacts/experiments/style_recipe_v4_wb/results/raw-a2375/wb.detail.jpg",
+          "sha256": "b3f47391a2284769f926eddd1fd07276d341b24b63ee3398cb24fcc368fa9a61",
+          "viewed_with": "view_image",
+          "paired_contact_sheet": true
+        },
+        {
+          "path": "/data/Project/ShotSense/artifacts/experiments/style_recipe_v4_wb/results/raw-a2375/wb_only.crop.png",
+          "sha256": "0b004e67a2f69998aae847970900de98b7e9ded1efffa7b613553e73cfc819ff",
+          "viewed_with": "view_image",
+          "actual_dimensions_px": [
+            512,
+            512
+          ],
+          "native_crop": true
+        }
+      ]
+    }
+  ],
+  "saved_utc": "2026-10-23T18:33:17.687944+00:00",
+  "bindings": {
+    "source_only_path": "/data/Project/ShotSense/artifacts/experiments/style_recipe_v4_wb/source_only_visual_review.json",
+    "source_only_sha256": "1123bd425768ab9232d4fbd72f674bf751dd106670c44d7f477940b0fe1ee3fa",
+    "source_only_matches_preoutput_freeze": true,
+    "freeze_path": "/data/Project/ShotSense/artifacts/experiments/style_recipe_v4_wb/freeze.json",
+    "freeze_sha256": "4aa422e3acecc5a2a69d2bc2fab079d0d7a8ec3babae8ab834e01c7067c691b4",
+    "run_receipt_path": "/data/Project/ShotSense/artifacts/experiments/style_recipe_v4_wb/run_receipt.json",
+    "run_receipt_sha256": "e77c0f933f43cf883e559278288f323af0b01a57c34e04d9ed849173d8856f3b"
+  },
+  "execution_identity_summary": {
+    "native_byte_identical_count": 7,
+    "native_changed_count": 1,
+    "identity_ids": [
+      "raw-a2009",
+      "raw-a3663",
+      "raw-a4485",
+      "raw-a3746",
+      "raw-a0104",
+      "raw-a0133",
+      "raw-a2375"
+    ],
+    "changed_ids": [
+      "raw-a0903"
+    ],
+    "meaning": "Counts of execution branches, not a success rate."
+  }
+}

@@ -1,0 +1,588 @@
+{
+  "status": "actual_image_review_complete_manual_only_not_human_acceptance",
+  "reviewed_at_utc": "2026-10-23T14:02:36.807126+00:00",
+  "reviewer": "separate assistant agent; independent of root notes, not an independent human evaluator",
+  "scope": "12 selected TRAIN RAW baseline sources; saved v3_manual images only; open-label development screening",
+  "root_visual_notes_read": false,
+  "rules_modified": false,
+  "rendering_performed": false,
+  "long_audit_performed": false,
+  "manual_not_auto": "strong_manual and its fixed style combinations are explicit user choices. These observations do not establish automatic scene/underexposure selection, face relighting, WB correction or denoising.",
+  "freeze_sha256_observed": "4f89de385698a239714d5cd319bca11b371f64898d4cebdfd853f007b0b86356",
+  "freeze_file_matches_receipt": true,
+  "receipt_path": "/data/Project/ShotSense/artifacts/experiments/style_recipe_v3_manual/run_receipt.json",
+  "receipt_sha256": "4dc2835c3e8d4d10b15b77adab4b5ec18e7e04ce78a522f8e6f3c3d330a6dcab",
+  "photo_count": 12,
+  "actual_opened_file_count": 30,
+  "opened_inventory_counts": {
+    "technical_overview_sheets": 12,
+    "style_overview_sheets": 6,
+    "actual_native512_crops": 12
+  },
+  "summary": [
+    "更强的手动明暗幅度确实提供了v1 balanced不够明显的收益：a0133/a0472暗脸、a0072室内最明确；a1603可辨认性也提升，但原生肤质仍差。",
+    "a1603和a3746的实际512crop显示颗粒/色噪更显；强提亮没有降噪，不能把亮起来等同于干净修复。",
+    "a3746烛光、a1417夕照窗边、a4485日落剪影的氛围代价明显；不能作为自动默认。",
+    "a2009仍强暖黄，现成LUT与明暗增强没有给出可信的中性室内修正。",
+    "a3663/a1788本来较亮，strong更淡、更浅；a1305/a2754更多取决于想要明亮记录感还是原来层次。",
+    "可把strong保留为明确命名的手动选项，并向用户同时展示原图和较弱版本；本轮没有证据支持全局自动套用。"
+  ],
+  "limitations": [
+    "30次实际view_image打开路径均列明；未读取rootnotes。标签可见，非盲测。",
+    "12 technical总览覆盖全组；仅6个指定源有配色总览和原图/strong技术底图native crop，未检视全部144native文件。",
+    "所看12crop是从native像素截出的512图；部分ROI不含整脸/暗角，已逐图说明，不能泛化整图噪声或肤色。",
+    "配色/肤色的LUT比较主要来自overview sheet，未对各LUT输出逐一作512级肌肤验收。",
+    "肉眼未见问题不替代数值审计；本报告不作新剪裁、动态范围恢复或定量噪声结论。",
+    "这是助手开发意见，不是独立人类偏好、留出验收或生产/default晋级证明。"
+  ],
+  "photos": [
+    {
+      "id": "raw-a0133",
+      "opened_files": [
+        "results/raw-a0133/technical.sheet.jpg",
+        "results/raw-a0133/warm.sheet.jpg",
+        "results/raw-a0133/original.crop.png",
+        "results/raw-a0133/strong_manual.crop.png"
+      ],
+      "review_kind": "independent_open_label_assistant_manual_only",
+      "manual_preference": "strong_manual 或想要暖色时 strong_portra400_70；均需用户显式选择",
+      "verdict": "clear_readability_benefit_for_explicit_manual_use",
+      "technical_observation": "strong比原图及v1 balanced更清楚地呈现孩子的脸、眼睛和手臂；原图偏暗、灰冷的观感得到明显改善。背景木柜与地面也一起变亮。",
+      "style_observation": "warm总览中旧Warm使脸更黄；strong+Portra40070较明亮柔和，肤色比旧Warm更可取。此LUT判断仅来自配色总览，未打开其native crop。",
+      "native_crop_observation": "原图与strong的512眼睛/鼻部crop均已打开；strong更亮，细颗粒也更可见，未在该crop看到明显涂抹或局部边缘光晕。它没有恢复新的纹理。",
+      "cost": "整体光线气氛变浅；若偏好原来安静的室内暗调，v1 balanced更克制。",
+      "notes": "strong比原图及v1 balanced更清楚地呈现孩子的脸、眼睛和手臂；原图偏暗、灰冷的观感得到明显改善。背景木柜与地面也一起变亮。 warm总览中旧Warm使脸更黄；strong+Portra40070较明亮柔和，肤色比旧Warm更可取。此LUT判断仅来自配色总览，未打开其native crop。 原图与strong的512眼睛/鼻部crop均已打开；strong更亮，细颗粒也更可见，未在该crop看到明显涂抹或局部边缘光晕。它没有恢复新的纹理。 整体光线气氛变浅；若偏好原来安静的室内暗调，v1 balanced更克制。"
+    },
+    {
+      "id": "raw-a0472",
+      "opened_files": [
+        "results/raw-a0472/technical.sheet.jpg"
+      ],
+      "review_kind": "independent_open_label_assistant_manual_only",
+      "manual_preference": "需要看清逆光脸时可选strong_manual；只看了technical总览",
+      "verdict": "clear_readability_benefit_with_highlight_tradeoff",
+      "technical_observation": "strong明显改善女孩的眼睛、面颊和蓝衣服可读性，v1 balanced增益较小；发丝与身后亮黄色物体同时更抢眼。",
+      "style_observation": "未打开本图配色sheet，不指定LUT胜者。",
+      "native_crop_observation": "本图未打开512 crop，不能给出原生皮肤/噪声结论。",
+      "cost": "已有强逆光高光仍在；更亮不等于高光恢复或局部补光，画面整体更平。",
+      "notes": "strong明显改善女孩的眼睛、面颊和蓝衣服可读性，v1 balanced增益较小；发丝与身后亮黄色物体同时更抢眼。 未打开本图配色sheet，不指定LUT胜者。 本图未打开512 crop，不能给出原生皮肤/噪声结论。 已有强逆光高光仍在；更亮不等于高光恢复或局部补光，画面整体更平。"
+    },
+    {
+      "id": "raw-a1603",
+      "opened_files": [
+        "results/raw-a1603/technical.sheet.jpg",
+        "results/raw-a1603/clean_cinema.sheet.jpg",
+        "results/raw-a1603/original.crop.png",
+        "results/raw-a1603/strong_manual.crop.png"
+      ],
+      "review_kind": "independent_open_label_assistant_manual_only",
+      "manual_preference": "若目标是辨认人物，strong_manual比原图/v1 balanced有用；仍是有噪声的救援版本",
+      "verdict": "partial_dark_face_rescue_not_clean_portrait_repair",
+      "technical_observation": "车内女孩的笑容、上衣和车顶更能辨认；全图主体依旧明显暗于窗外，不能称已经解决严重逆光暗脸。",
+      "style_observation": "clean/cinema总览中strong+Fuji与technical接近但略偏黄绿；strong+Teal让车内和肤色更冷青、再次显暗，不能作为暗脸修复。更倾向先用strong技术底图。",
+      "native_crop_observation": "打开了原图和strong的真实512脸部crop：眼睛、鼻梁、牙齿较易辨认，同时脸、发际和暗背景的粗颗粒/色噪明显显露。源已有噪声，不宣称算法生成新噪声或完成降噪。",
+      "cost": "亮度收益伴随很明显的原生皮肤质量代价；只适合作为用户选择的有限救援，不能默认套所有人像。",
+      "notes": "车内女孩的笑容、上衣和车顶更能辨认；全图主体依旧明显暗于窗外，不能称已经解决严重逆光暗脸。 clean/cinema总览中strong+Fuji与technical接近但略偏黄绿；strong+Teal让车内和肤色更冷青、再次显暗，不能作为暗脸修复。更倾向先用strong技术底图。 打开了原图和strong的真实512脸部crop：眼睛、鼻梁、牙齿较易辨认，同时脸、发际和暗背景的粗颗粒/色噪明显显露。源已有噪声，不宣称算法生成新噪声或完成降噪。 亮度收益伴随很明显的原生皮肤质量代价；只适合作为用户选择的有限救援，不能默认套所有人像。"
+    },
+    {
+      "id": "raw-a3663",
+      "opened_files": [
+        "results/raw-a3663/technical.sheet.jpg"
+      ],
+      "review_kind": "independent_open_label_assistant_manual_only",
+      "manual_preference": "原图或v1 balanced；不偏好strong作为通用结果",
+      "verdict": "strong_unnecessary_on_already_bright_source",
+      "technical_observation": "餐厅人物本来已可见，窗和墙很亮。strong使毛衣/脸更亮，也使整幅更灰、更淡、肤色更偏浅粉的观感显眼，未得到与其代价相称的新可读性。",
+      "style_observation": "仅technical总览，没有本图LUT比较。",
+      "native_crop_observation": "未打开native crop；不判断本图原生噪声或精细高光变化。",
+      "cost": "原来的深色衣服与室内层次削弱，强高光问题不会因抬中暗调被解决。",
+      "notes": "餐厅人物本来已可见，窗和墙很亮。strong使毛衣/脸更亮，也使整幅更灰、更淡、肤色更偏浅粉的观感显眼，未得到与其代价相称的新可读性。 仅technical总览，没有本图LUT比较。 未打开native crop；不判断本图原生噪声或精细高光变化。 原来的深色衣服与室内层次削弱，强高光问题不会因抬中暗调被解决。"
+    },
+    {
+      "id": "raw-a3746",
+      "opened_files": [
+        "results/raw-a3746/technical.sheet.jpg",
+        "results/raw-a3746/clean_cinema.sheet.jpg",
+        "results/raw-a3746/original.crop.png",
+        "results/raw-a3746/strong_manual.crop.png"
+      ],
+      "review_kind": "independent_open_label_assistant_manual_only",
+      "manual_preference": "保烛光气氛时原图优先，或较弱的v1 balanced；strong只供明确想看清人物时选",
+      "verdict": "face_readability_gain_with_substantial_mood_noise_cost",
+      "technical_observation": "strong让脸、肩和头发背景更清楚，但把烛光场景的暗背景整体抬起，人物与烛火的明暗戏剧性降低。",
+      "style_observation": "clean/cinema总览中Fuji令橙黄皮肤更突出；Teal使背景偏冷且与烛光形成另一种风格，均不能当白平衡或意图纠正。",
+      "native_crop_observation": "原图与strong的512嘴/下巴/颈部crop已看；两者已有明显颗粒，strong使颗粒及橙色皮肤更显眼，未见干净肤质恢复。crop不覆盖整脸/眼睛。",
+      "cost": "烛光气氛、暖色强度和噪声三者都有代价；纯手动提亮，不是auto判断这张欠曝。",
+      "notes": "strong让脸、肩和头发背景更清楚，但把烛光场景的暗背景整体抬起，人物与烛火的明暗戏剧性降低。 clean/cinema总览中Fuji令橙黄皮肤更突出；Teal使背景偏冷且与烛光形成另一种风格，均不能当白平衡或意图纠正。 原图与strong的512嘴/下巴/颈部crop已看；两者已有明显颗粒，strong使颗粒及橙色皮肤更显眼，未见干净肤质恢复。crop不覆盖整脸/眼睛。 烛光气氛、暖色强度和噪声三者都有代价；纯手动提亮，不是auto判断这张欠曝。"
+    },
+    {
+      "id": "raw-a0072",
+      "opened_files": [
+        "results/raw-a0072/technical.sheet.jpg",
+        "results/raw-a0072/clean_cinema.sheet.jpg",
+        "results/raw-a0072/original.crop.png",
+        "results/raw-a0072/strong_manual.crop.png"
+      ],
+      "review_kind": "independent_open_label_assistant_manual_only",
+      "manual_preference": "想看清室内时strong_manual明确有益；可按喜好再选Fuji，Teal仅作风格选项",
+      "verdict": "clear_interior_readability_benefit_with_grain_tradeoff",
+      "technical_observation": "strong比v1 balanced更明显地呈现窗框、地板、地毯、茶几和椅子；明窗仍然很亮，不是完整解决室内外动态范围。",
+      "style_observation": "clean/cinema总览中strong+Fuji略暖，strong+Teal更冷青；两者是在同一提亮后改色，并不比technical本身提供更多明暗信息。",
+      "native_crop_observation": "实际512 crop覆盖中部窗框、门把、室外地砖/椅子，不是最暗室内角落。strong使这些细节更容易看见，也把源中颗粒显露得更多；不能据此断言所有暗角噪声可接受。",
+      "cost": "窗边暗室气氛变成更亮的室内记录感，颗粒仍在；未进行降噪或窗外高光重建。",
+      "notes": "strong比v1 balanced更明显地呈现窗框、地板、地毯、茶几和椅子；明窗仍然很亮，不是完整解决室内外动态范围。 clean/cinema总览中strong+Fuji略暖，strong+Teal更冷青；两者是在同一提亮后改色，并不比technical本身提供更多明暗信息。 实际512 crop覆盖中部窗框、门把、室外地砖/椅子，不是最暗室内角落。strong使这些细节更容易看见，也把源中颗粒显露得更多；不能据此断言所有暗角噪声可接受。 窗边暗室气氛变成更亮的室内记录感，颗粒仍在；未进行降噪或窗外高光重建。"
+    },
+    {
+      "id": "raw-a2009",
+      "opened_files": [
+        "results/raw-a2009/technical.sheet.jpg",
+        "results/raw-a2009/clean_cinema.sheet.jpg",
+        "results/raw-a2009/original.crop.png",
+        "results/raw-a2009/strong_manual.crop.png"
+      ],
+      "review_kind": "independent_open_label_assistant_manual_only",
+      "manual_preference": "无明确整体质量胜者；若只要求更亮可选strong_manual，但强暖黄问题仍未解决",
+      "verdict": "brighter_but_warm_yellow_problem_unresolved",
+      "technical_observation": "strong让酒店地面、沙发和床更亮，但整幅仍是很强的暖黄/橙光，亮床与天花板更抢眼。若目标是中性室内照片，这一步没有达到。",
+      "style_observation": "clean/cinema总览里Fuji进一步强调黄橙；Teal并没有把墙、床和灯光变成可信的中性色。现成配色不是可靠的中和方案。",
+      "native_crop_observation": "已打开原图与strong的512窗帘百叶/桌边/灯光反射crop；源本身偏软、有颗粒，strong更亮且橙粉百叶更显。未打开沙发暗角crop，不做全图噪声保证。",
+      "cost": "亮度改变容易被误当色偏解决；本图不应列为“strong已修好”的正例。",
+      "notes": "strong让酒店地面、沙发和床更亮，但整幅仍是很强的暖黄/橙光，亮床与天花板更抢眼。若目标是中性室内照片，这一步没有达到。 clean/cinema总览里Fuji进一步强调黄橙；Teal并没有把墙、床和灯光变成可信的中性色。现成配色不是可靠的中和方案。 已打开原图与strong的512窗帘百叶/桌边/灯光反射crop；源本身偏软、有颗粒，strong更亮且橙粉百叶更显。未打开沙发暗角crop，不做全图噪声保证。 亮度改变容易被误当色偏解决；本图不应列为“strong已修好”的正例。"
+    },
+    {
+      "id": "raw-a1305",
+      "opened_files": [
+        "results/raw-a1305/technical.sheet.jpg"
+      ],
+      "review_kind": "independent_open_label_assistant_manual_only",
+      "manual_preference": "原图/v1 balanced更保留云河层次；strong适合用户要明亮旅行照的偏好",
+      "verdict": "preference_dependent_brightening_not_obvious_repair",
+      "technical_observation": "strong让巴黎河岸、树和河面更轻快明亮；同时云、天空和水的浓淡对比减弱，整体有些发白。源本来已经可读。",
+      "style_observation": "仅technical总览，不指定配色路线胜者。",
+      "native_crop_observation": "未打开本图native crop，不作细节或噪声评价。",
+      "cost": "原来较有层次的阴晴变化被削弱，不能把更亮当成必然更好。",
+      "notes": "strong让巴黎河岸、树和河面更轻快明亮；同时云、天空和水的浓淡对比减弱，整体有些发白。源本来已经可读。 仅technical总览，不指定配色路线胜者。 未打开本图native crop，不作细节或噪声评价。 原来较有层次的阴晴变化被削弱，不能把更亮当成必然更好。"
+    },
+    {
+      "id": "raw-a1788",
+      "opened_files": [
+        "results/raw-a1788/technical.sheet.jpg"
+      ],
+      "review_kind": "independent_open_label_assistant_manual_only",
+      "manual_preference": "原图优先，或轻微balanced；不建议强提亮作为默认",
+      "verdict": "strong_cost_on_already_good_color_subject",
+      "technical_observation": "玫瑰原本颜色鲜亮、主体清晰。strong使粉红花瓣和背景都更亮，花瓣浅部和叶子的层次观感更薄，主体对背景的分离弱一些。",
+      "style_observation": "仅technical总览，未看LUT路线。",
+      "native_crop_observation": "未看native crop，不宣称量化剪裁或纹理丢失。",
+      "cost": "本来好看的照片更淡、更躁亮，没有明显需要修复的暗脸或室内信息。",
+      "notes": "玫瑰原本颜色鲜亮、主体清晰。strong使粉红花瓣和背景都更亮，花瓣浅部和叶子的层次观感更薄，主体对背景的分离弱一些。 仅technical总览，未看LUT路线。 未看native crop，不宣称量化剪裁或纹理丢失。 本来好看的照片更淡、更躁亮，没有明显需要修复的暗脸或室内信息。"
+    },
+    {
+      "id": "raw-a1417",
+      "opened_files": [
+        "results/raw-a1417/technical.sheet.jpg"
+      ],
+      "review_kind": "independent_open_label_assistant_manual_only",
+      "manual_preference": "保夕照和剪影时原图/v1 balanced；strong仅在明确要看更多室内轮廓时考虑",
+      "verdict": "atmosphere_cost_exceeds_obvious_subject_gain",
+      "technical_observation": "窗边人物与家具轮廓更可见，但脸仍偏剪影；已有夕阳眩光、暖雾光变得更铺开，整幅更浅。不能把它看成局部脸部重照明。",
+      "style_observation": "本图只看technical总览。",
+      "native_crop_observation": "未看本图native crop，不能判断人脸原生噪声。",
+      "cost": "夕照暗室的层次与剪影意图可能受损，用户必须主动选择。",
+      "notes": "窗边人物与家具轮廓更可见，但脸仍偏剪影；已有夕阳眩光、暖雾光变得更铺开，整幅更浅。不能把它看成局部脸部重照明。 本图只看technical总览。 未看本图native crop，不能判断人脸原生噪声。 夕照暗室的层次与剪影意图可能受损，用户必须主动选择。"
+    },
+    {
+      "id": "raw-a2754",
+      "opened_files": [
+        "results/raw-a2754/technical.sheet.jpg"
+      ],
+      "review_kind": "independent_open_label_assistant_manual_only",
+      "manual_preference": "若想更清楚记录狗和室内，strong可作为选项；v1 balanced更克制",
+      "verdict": "modest_subject_visibility_gain_global_brightness_cost",
+      "technical_observation": "strong让狗背部和门边暗处稍易看见，但主要变化也落在地板、地毯及强日照反光上；狗仍背对镜头且头脸很暗。",
+      "style_observation": "只看technical总览，未比较配色。",
+      "native_crop_observation": "本图未打开native crop，不能评价狗毛精细纹理或噪声。",
+      "cost": "整块亮地板更抢眼，尚非针对狗脸/局部阴影的修复。",
+      "notes": "strong让狗背部和门边暗处稍易看见，但主要变化也落在地板、地毯及强日照反光上；狗仍背对镜头且头脸很暗。 只看technical总览，未比较配色。 本图未打开native crop，不能评价狗毛精细纹理或噪声。 整块亮地板更抢眼，尚非针对狗脸/局部阴影的修复。"
+    },
+    {
+      "id": "raw-a4485",
+      "opened_files": [
+        "results/raw-a4485/technical.sheet.jpg",
+        "results/raw-a4485/warm.sheet.jpg",
+        "results/raw-a4485/original.crop.png",
+        "results/raw-a4485/strong_manual.crop.png"
+      ],
+      "review_kind": "independent_open_label_assistant_manual_only",
+      "manual_preference": "保留日落剪影时原图或旧Warm70更合适；要看清衣服/自行车才考虑strong",
+      "verdict": "conditional_silhouette_lift_with_mood_cost",
+      "technical_observation": "strong能显示更多上衣、自行车和路面，但脸仍暗，太阳后的金黄天空与剪影的对比更弱，暖雾感增重。",
+      "style_observation": "warm总览中strong+Portra使太阳周边更浅、带黄绿外观，人物仍暗，未形成明显整体更好的结果；不据此声称发生新的局部光晕算法伪影。",
+      "native_crop_observation": "原图/strong真实512 crop覆盖腰腹、手、车把和一部分亮天空，不是脸。strong使衣服、手与车把更易分辨，同时细颗粒更显、黑位更浅；不能据这个crop评价脸部肤质。",
+      "cost": "自然剪影和日落气氛是明显代价；这不是自动识别为欠曝的依据。",
+      "notes": "strong能显示更多上衣、自行车和路面，但脸仍暗，太阳后的金黄天空与剪影的对比更弱，暖雾感增重。 warm总览中strong+Portra使太阳周边更浅、带黄绿外观，人物仍暗，未形成明显整体更好的结果；不据此声称发生新的局部光晕算法伪影。 原图/strong真实512 crop覆盖腰腹、手、车把和一部分亮天空，不是脸。strong使衣服、手与车把更易分辨，同时细颗粒更显、黑位更浅；不能据这个crop评价脸部肤质。 自然剪影和日落气氛是明显代价；这不是自动识别为欠曝的依据。"
+    }
+  ],
+  "actual_opened_file_inventory": [
+    {
+      "path": "/data/Project/ShotSense/artifacts/experiments/style_recipe_v3_manual/results/raw-a0133/technical.sheet.jpg",
+      "relative_path": "results/raw-a0133/technical.sheet.jpg",
+      "sha256": "d2fc827a507581047e82b329520d85a9a80048dd66114b553c0971042a16718d",
+      "dimensions_px": [
+        1800,
+        1158
+      ],
+      "opened_with": "tools.view_image",
+      "display_detail": "high",
+      "kind": "overview_sheet"
+    },
+    {
+      "path": "/data/Project/ShotSense/artifacts/experiments/style_recipe_v3_manual/results/raw-a0133/warm.sheet.jpg",
+      "relative_path": "results/raw-a0133/warm.sheet.jpg",
+      "sha256": "42cdfa8d6027deda14a50a7bf5c610b6f9fcaa2d288aa8d7bf3cf2bc5b619bf6",
+      "dimensions_px": [
+        1800,
+        1158
+      ],
+      "opened_with": "tools.view_image",
+      "display_detail": "high",
+      "kind": "overview_sheet"
+    },
+    {
+      "path": "/data/Project/ShotSense/artifacts/experiments/style_recipe_v3_manual/results/raw-a0133/original.crop.png",
+      "relative_path": "results/raw-a0133/original.crop.png",
+      "sha256": "646d50d02cb67e696de72d032242c2033de2afd7976443cb7a2b131a1431904a",
+      "dimensions_px": [
+        512,
+        512
+      ],
+      "opened_with": "tools.view_image",
+      "display_detail": "original",
+      "kind": "native512_crop"
+    },
+    {
+      "path": "/data/Project/ShotSense/artifacts/experiments/style_recipe_v3_manual/results/raw-a0133/strong_manual.crop.png",
+      "relative_path": "results/raw-a0133/strong_manual.crop.png",
+      "sha256": "0603e7a11bf2fb3be800f96ce2f974fa0c986a930e0ff783f2ce1f6001d26610",
+      "dimensions_px": [
+        512,
+        512
+      ],
+      "opened_with": "tools.view_image",
+      "display_detail": "original",
+      "kind": "native512_crop"
+    },
+    {
+      "path": "/data/Project/ShotSense/artifacts/experiments/style_recipe_v3_manual/results/raw-a0472/technical.sheet.jpg",
+      "relative_path": "results/raw-a0472/technical.sheet.jpg",
+      "sha256": "4757652d223462838064ff76f00a7d4ec3fdf0a5aa47cd9783a25943dcc88bc2",
+      "dimensions_px": [
+        1800,
+        1158
+      ],
+      "opened_with": "tools.view_image",
+      "display_detail": "high",
+      "kind": "overview_sheet"
+    },
+    {
+      "path": "/data/Project/ShotSense/artifacts/experiments/style_recipe_v3_manual/results/raw-a1603/technical.sheet.jpg",
+      "relative_path": "results/raw-a1603/technical.sheet.jpg",
+      "sha256": "a175f04c09b9fe051b1191dcc82a9251c7a5b172b038fe80bc636e0d6e7dec72",
+      "dimensions_px": [
+        1800,
+        1158
+      ],
+      "opened_with": "tools.view_image",
+      "display_detail": "high",
+      "kind": "overview_sheet"
+    },
+    {
+      "path": "/data/Project/ShotSense/artifacts/experiments/style_recipe_v3_manual/results/raw-a1603/clean_cinema.sheet.jpg",
+      "relative_path": "results/raw-a1603/clean_cinema.sheet.jpg",
+      "sha256": "5cb92054e709d231cb0a074636e7008f75d77d410e032d178408927840bebca6",
+      "dimensions_px": [
+        1800,
+        1158
+      ],
+      "opened_with": "tools.view_image",
+      "display_detail": "high",
+      "kind": "overview_sheet"
+    },
+    {
+      "path": "/data/Project/ShotSense/artifacts/experiments/style_recipe_v3_manual/results/raw-a1603/original.crop.png",
+      "relative_path": "results/raw-a1603/original.crop.png",
+      "sha256": "1f9ad879cd1e5399cd464a76b5c7ea48b84f03293eb1364564df05b218ceca9c",
+      "dimensions_px": [
+        512,
+        512
+      ],
+      "opened_with": "tools.view_image",
+      "display_detail": "original",
+      "kind": "native512_crop"
+    },
+    {
+      "path": "/data/Project/ShotSense/artifacts/experiments/style_recipe_v3_manual/results/raw-a1603/strong_manual.crop.png",
+      "relative_path": "results/raw-a1603/strong_manual.crop.png",
+      "sha256": "60f7a0302bd9d82461c3d2592836055c75bae02f3861638ac073193fcc53f1e9",
+      "dimensions_px": [
+        512,
+        512
+      ],
+      "opened_with": "tools.view_image",
+      "display_detail": "original",
+      "kind": "native512_crop"
+    },
+    {
+      "path": "/data/Project/ShotSense/artifacts/experiments/style_recipe_v3_manual/results/raw-a3663/technical.sheet.jpg",
+      "relative_path": "results/raw-a3663/technical.sheet.jpg",
+      "sha256": "bf0da83d41cf0ca5f72739771ed4687b89f1e73373df3bb804d0ca82f191ddd6",
+      "dimensions_px": [
+        1800,
+        1158
+      ],
+      "opened_with": "tools.view_image",
+      "display_detail": "high",
+      "kind": "overview_sheet"
+    },
+    {
+      "path": "/data/Project/ShotSense/artifacts/experiments/style_recipe_v3_manual/results/raw-a3746/technical.sheet.jpg",
+      "relative_path": "results/raw-a3746/technical.sheet.jpg",
+      "sha256": "7b514f28dc44f32ac639fd40b5817dc162b100fa563657d2af32865f0970c3a8",
+      "dimensions_px": [
+        1800,
+        1158
+      ],
+      "opened_with": "tools.view_image",
+      "display_detail": "high",
+      "kind": "overview_sheet"
+    },
+    {
+      "path": "/data/Project/ShotSense/artifacts/experiments/style_recipe_v3_manual/results/raw-a3746/clean_cinema.sheet.jpg",
+      "relative_path": "results/raw-a3746/clean_cinema.sheet.jpg",
+      "sha256": "cd3b0fccfae810562bcb2eef9482db39a71bc4b986e1269b9b3772b7556d1b2a",
+      "dimensions_px": [
+        1800,
+        1158
+      ],
+      "opened_with": "tools.view_image",
+      "display_detail": "high",
+      "kind": "overview_sheet"
+    },
+    {
+      "path": "/data/Project/ShotSense/artifacts/experiments/style_recipe_v3_manual/results/raw-a3746/original.crop.png",
+      "relative_path": "results/raw-a3746/original.crop.png",
+      "sha256": "46e5804525426dd32ce4b6a7d7f3d25cedd4e9a8407ee8edeb06b2281f00b9bd",
+      "dimensions_px": [
+        512,
+        512
+      ],
+      "opened_with": "tools.view_image",
+      "display_detail": "original",
+      "kind": "native512_crop"
+    },
+    {
+      "path": "/data/Project/ShotSense/artifacts/experiments/style_recipe_v3_manual/results/raw-a3746/strong_manual.crop.png",
+      "relative_path": "results/raw-a3746/strong_manual.crop.png",
+      "sha256": "323858d8284bf77927ded6ebd44c70740e7f56653c0c328decfb299b46bd9b1a",
+      "dimensions_px": [
+        512,
+        512
+      ],
+      "opened_with": "tools.view_image",
+      "display_detail": "original",
+      "kind": "native512_crop"
+    },
+    {
+      "path": "/data/Project/ShotSense/artifacts/experiments/style_recipe_v3_manual/results/raw-a0072/technical.sheet.jpg",
+      "relative_path": "results/raw-a0072/technical.sheet.jpg",
+      "sha256": "15f398b3d97c428ff4eace888dbd8ff41bd86e9f26ee1ceedf02a71214c392b4",
+      "dimensions_px": [
+        1800,
+        1158
+      ],
+      "opened_with": "tools.view_image",
+      "display_detail": "high",
+      "kind": "overview_sheet"
+    },
+    {
+      "path": "/data/Project/ShotSense/artifacts/experiments/style_recipe_v3_manual/results/raw-a0072/clean_cinema.sheet.jpg",
+      "relative_path": "results/raw-a0072/clean_cinema.sheet.jpg",
+      "sha256": "9b9702faa386333b0389e5e89a4d301bfe93afba8d1a2226651ea155a5feb404",
+      "dimensions_px": [
+        1800,
+        1158
+      ],
+      "opened_with": "tools.view_image",
+      "display_detail": "high",
+      "kind": "overview_sheet"
+    },
+    {
+      "path": "/data/Project/ShotSense/artifacts/experiments/style_recipe_v3_manual/results/raw-a0072/original.crop.png",
+      "relative_path": "results/raw-a0072/original.crop.png",
+      "sha256": "fc6126b5572e5971dbb71771647197b3188bc8a9ef7c671738f2d400454ed8e3",
+      "dimensions_px": [
+        512,
+        512
+      ],
+      "opened_with": "tools.view_image",
+      "display_detail": "original",
+      "kind": "native512_crop"
+    },
+    {
+      "path": "/data/Project/ShotSense/artifacts/experiments/style_recipe_v3_manual/results/raw-a0072/strong_manual.crop.png",
+      "relative_path": "results/raw-a0072/strong_manual.crop.png",
+      "sha256": "75536172af6aff12b886ae6d74ffc63f33c67ab3c5e50cb443fa42711635e027",
+      "dimensions_px": [
+        512,
+        512
+      ],
+      "opened_with": "tools.view_image",
+      "display_detail": "original",
+      "kind": "native512_crop"
+    },
+    {
+      "path": "/data/Project/ShotSense/artifacts/experiments/style_recipe_v3_manual/results/raw-a2009/technical.sheet.jpg",
+      "relative_path": "results/raw-a2009/technical.sheet.jpg",
+      "sha256": "14d17aaf89c79cb79c16505d60a27b44145a33a5bd03baaa06b13cc6b2a0e3e4",
+      "dimensions_px": [
+        1800,
+        1158
+      ],
+      "opened_with": "tools.view_image",
+      "display_detail": "high",
+      "kind": "overview_sheet"
+    },
+    {
+      "path": "/data/Project/ShotSense/artifacts/experiments/style_recipe_v3_manual/results/raw-a2009/clean_cinema.sheet.jpg",
+      "relative_path": "results/raw-a2009/clean_cinema.sheet.jpg",
+      "sha256": "15a26e9e5c010a84d8eb23a723d668eeeb6b8bd132d96fc4053758180676fc6f",
+      "dimensions_px": [
+        1800,
+        1158
+      ],
+      "opened_with": "tools.view_image",
+      "display_detail": "high",
+      "kind": "overview_sheet"
+    },
+    {
+      "path": "/data/Project/ShotSense/artifacts/experiments/style_recipe_v3_manual/results/raw-a2009/original.crop.png",
+      "relative_path": "results/raw-a2009/original.crop.png",
+      "sha256": "acdd8d2c6fb3d94099436d54b137bca2411c09c15ccbf4bb2423e6779c57fa05",
+      "dimensions_px": [
+        512,
+        512
+      ],
+      "opened_with": "tools.view_image",
+      "display_detail": "original",
+      "kind": "native512_crop"
+    },
+    {
+      "path": "/data/Project/ShotSense/artifacts/experiments/style_recipe_v3_manual/results/raw-a2009/strong_manual.crop.png",
+      "relative_path": "results/raw-a2009/strong_manual.crop.png",
+      "sha256": "4689b581fd52be91f762d4ab0a4f9809e7bb2c13b4e14a35b2dc96cc7fc5c9c3",
+      "dimensions_px": [
+        512,
+        512
+      ],
+      "opened_with": "tools.view_image",
+      "display_detail": "original",
+      "kind": "native512_crop"
+    },
+    {
+      "path": "/data/Project/ShotSense/artifacts/experiments/style_recipe_v3_manual/results/raw-a1305/technical.sheet.jpg",
+      "relative_path": "results/raw-a1305/technical.sheet.jpg",
+      "sha256": "aed8f9ad0eac0c00df54aa187f9a059bf99a5ea056006efe115e4865da571110",
+      "dimensions_px": [
+        1800,
+        1158
+      ],
+      "opened_with": "tools.view_image",
+      "display_detail": "high",
+      "kind": "overview_sheet"
+    },
+    {
+      "path": "/data/Project/ShotSense/artifacts/experiments/style_recipe_v3_manual/results/raw-a1788/technical.sheet.jpg",
+      "relative_path": "results/raw-a1788/technical.sheet.jpg",
+      "sha256": "83460a004032360b1e33a4d44a088ffd23db2f64e0bdb20d6bd13db33c290b4d",
+      "dimensions_px": [
+        1800,
+        1158
+      ],
+      "opened_with": "tools.view_image",
+      "display_detail": "high",
+      "kind": "overview_sheet"
+    },
+    {
+      "path": "/data/Project/ShotSense/artifacts/experiments/style_recipe_v3_manual/results/raw-a1417/technical.sheet.jpg",
+      "relative_path": "results/raw-a1417/technical.sheet.jpg",
+      "sha256": "ab627d322a4fe0a05fe56133d3ef16976559b19b802e3d08e8c81df5bbda16d7",
+      "dimensions_px": [
+        1800,
+        1158
+      ],
+      "opened_with": "tools.view_image",
+      "display_detail": "high",
+      "kind": "overview_sheet"
+    },
+    {
+      "path": "/data/Project/ShotSense/artifacts/experiments/style_recipe_v3_manual/results/raw-a2754/technical.sheet.jpg",
+      "relative_path": "results/raw-a2754/technical.sheet.jpg",
+      "sha256": "3900e44a681a26f8ee7c55677f207330142d50bc83923ede821d504c08508fc8",
+      "dimensions_px": [
+        1800,
+        1158
+      ],
+      "opened_with": "tools.view_image",
+      "display_detail": "high",
+      "kind": "overview_sheet"
+    },
+    {
+      "path": "/data/Project/ShotSense/artifacts/experiments/style_recipe_v3_manual/results/raw-a4485/technical.sheet.jpg",
+      "relative_path": "results/raw-a4485/technical.sheet.jpg",
+      "sha256": "dd2fc678b4ee3087e351463c9053c5b01431b222f2808c6e13098a8a895136a5",
+      "dimensions_px": [
+        1800,
+        1158
+      ],
+      "opened_with": "tools.view_image",
+      "display_detail": "high",
+      "kind": "overview_sheet"
+    },
+    {
+      "path": "/data/Project/ShotSense/artifacts/experiments/style_recipe_v3_manual/results/raw-a4485/warm.sheet.jpg",
+      "relative_path": "results/raw-a4485/warm.sheet.jpg",
+      "sha256": "99d604c27f9d16a6f10c172bab45bac5c31567266672b55b27793865d94ac1b6",
+      "dimensions_px": [
+        1800,
+        1158
+      ],
+      "opened_with": "tools.view_image",
+      "display_detail": "high",
+      "kind": "overview_sheet"
+    },
+    {
+      "path": "/data/Project/ShotSense/artifacts/experiments/style_recipe_v3_manual/results/raw-a4485/original.crop.png",
+      "relative_path": "results/raw-a4485/original.crop.png",
+      "sha256": "db9ec57e53e483936730278707fa0003984549e088d32d1973c7e549178b1ad4",
+      "dimensions_px": [
+        512,
+        512
+      ],
+      "opened_with": "tools.view_image",
+      "display_detail": "original",
+      "kind": "native512_crop"
+    },
+    {
+      "path": "/data/Project/ShotSense/artifacts/experiments/style_recipe_v3_manual/results/raw-a4485/strong_manual.crop.png",
+      "relative_path": "results/raw-a4485/strong_manual.crop.png",
+      "sha256": "220e5a6edc1b4389e3f1df26a996e515d46717351d4f932d80d95d8073fdf537",
+      "dimensions_px": [
+        512,
+        512
+      ],
+      "opened_with": "tools.view_image",
+      "display_detail": "original",
+      "kind": "native512_crop"
+    }
+  ]
+}

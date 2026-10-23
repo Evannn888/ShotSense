@@ -1,0 +1,172 @@
+{
+  "status": "complete",
+  "version": "raw-fixed-baseline-v1",
+  "id": "raw-a0072",
+  "category": "indoor_city",
+  "split": "train",
+  "camera": {
+    "make": "Canon",
+    "model": "Canon EOS DIGITAL REBEL XTi",
+    "camera_whitebalance": [
+      2.566405773162842,
+      1.0,
+      1.406250238418579,
+      0.0
+    ]
+  },
+  "raw_path": "data/raw/dngs/a0072-IMG_5048.dng",
+  "raw_sha256": "0e6e4f8b0268c20d6d0f00f13f68b1ffb2bff14810bf2441b3837462532d86ae",
+  "base_path": "baselines/raw-a0072/base.png",
+  "base_sha256": "8ff457481ed2e16b9651c6b899be8096952a0e1f0f2a792c0ab36c6313e2caf5",
+  "preview_path": "baselines/raw-a0072/base.preview.jpg",
+  "preview_sha256": "a5e7e087873ff62f14e72e7395a29b8be0108f274f92bd6de6584b9cc4582423",
+  "preview_size": [
+    853,
+    1280
+  ],
+  "preview_icc_sha256": "8996fa5c67d33b36d1a5ac6ad52cc1da8d7b6423996ddbe2036eab3af895ea20",
+  "preview_encoding": {
+    "max_edge": 1280,
+    "quality": 95,
+    "subsampling": 0,
+    "resampling": "LANCZOS",
+    "profile": "sRGB ICC",
+    "upsample": false
+  },
+  "prophoto16_pixel_sha256": "b55317392f8cc98eb5d010dcedc91f41937dcdfcc0c48969e984e4661cafabcb",
+  "prophoto16_shape": [
+    3906,
+    2602,
+    3
+  ],
+  "prophoto16_dtype": "<u2",
+  "prophoto16_saved": false,
+  "srgb8_pixel_sha256": "c8125b95c8fa3cd3e46a3c10807ef4a7caa1b23e0ad705fd00ad4df8ba7e413a",
+  "srgb8_shape": [
+    3906,
+    2602,
+    3
+  ],
+  "srgb8_dtype": "|u1",
+  "size": [
+    2602,
+    3906
+  ],
+  "pixel_hash_order": "C-contiguous array bytes; dtype endianness recorded",
+  "PIPELINE_CONFIG": {
+    "version": "linear-libraw-d50-v1",
+    "dependencies": {
+      "rawpy": "0.27.0",
+      "libraw": [
+        0,
+        22,
+        1
+      ],
+      "colour-science": "0.4.4",
+      "numpy": "1.26.4"
+    },
+    "common_raw_params": {
+      "demosaic_algorithm": "AHD",
+      "half_size": false,
+      "four_color_rgb": false,
+      "dcb_iterations": 0,
+      "dcb_enhance": false,
+      "fbdd_noise_reduction": "Off",
+      "noise_thr": null,
+      "median_filter_passes": 0,
+      "use_camera_wb": true,
+      "use_auto_wb": false,
+      "user_wb": null,
+      "user_flip": null,
+      "user_black": null,
+      "user_cblack": null,
+      "user_sat": null,
+      "no_auto_bright": true,
+      "auto_bright_thr": 0.01,
+      "adjust_maximum_thr": 0.0,
+      "bright": 1.0,
+      "highlight_mode": "Clip",
+      "exp_shift": null,
+      "exp_preserve_highlights": 0.0,
+      "no_auto_scale": false,
+      "chromatic_aberration": [
+        1.0,
+        1.0
+      ],
+      "bad_pixels_path": null
+    },
+    "outputs": {
+      "prophoto16": {
+        "output_color": "ProPhoto",
+        "output_bps": 16,
+        "gamma": [
+          1.0,
+          1.0
+        ]
+      },
+      "srgb8": {
+        "output_color": "sRGB",
+        "output_bps": 8,
+        "gamma": [
+          2.4,
+          12.92
+        ]
+      }
+    },
+    "matrix_source_libraw": "0.22.1",
+    "prophoto_to_xyz_d50": [
+      [
+        0.7977404241168965,
+        0.13517615785022608,
+        0.03130657220840635
+      ],
+      [
+        0.2880713012147518,
+        0.7118663544053732,
+        6.47849258548094e-05
+      ],
+      [
+        3.917905568725097e-06,
+        2.425260324700474e-05,
+        0.8250216544760873
+      ]
+    ],
+    "lab_illuminant_xy": [
+      0.3457,
+      0.3585
+    ],
+    "apply_cctf_decoding": false,
+    "chromatic_adaptation_transform": null,
+    "missing_camera_wb": "reject"
+  },
+  "pipeline_config_sha256": "2a238ec9479febf44bb0de0b5090ff85cb3170e9d7b268aca6443bb8b9bbbe93",
+  "pipeline_version": "linear-libraw-d50-v1",
+  "production_code_sha256": {
+    "artifacts/experiments/style_lut_comparison_v3_raw/prepare_raw.py": "58e77dcd101e21b6c86a4ac448a006d083938e44b2d3b3d2870208b57a1da67f",
+    "src/color_pipeline.py": "eb6b8bb26c0848487472ebde282f1767d8951e245ce489d65438e267593500ed",
+    "src/photo_engine.py": "24876de270047da0a9fd48487df886a55a6dd2cf5ed6fa7d7da563be3166291e"
+  },
+  "preparation_freeze_sha256": "df43cadc0e00953399725d9397b92088bb6b70ee6b7d11dd5731efcd2c70c185",
+  "raw_source_unchanged": true,
+  "png_exact_roundtrip": true,
+  "srgb_marker": true,
+  "production_develop_calls": 1,
+  "development_contract": "Production helper: one rawpy context, linear ProPhoto16 and display-sRGB8 postprocess; same camera WB and geometry, no expert WB/parameters/reference pixels",
+  "camera_wb_validation": "Production helper rejects absent/invalid camera WB; no fallback, no extra rawpy context",
+  "source_kind": "raw_baseline",
+  "base_label": "未修 RAW 的固定基础显影",
+  "timing": {
+    "develop_seconds": 1.148051248000229,
+    "png_encode_verify_seconds": 2.7780299320002086,
+    "preview_encode_verify_seconds": 0.09962974700010818,
+    "total_seconds": 4.092391528999542
+  },
+  "thread_environment": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1",
+    "BLIS_NUM_THREADS": "1"
+  }
+}

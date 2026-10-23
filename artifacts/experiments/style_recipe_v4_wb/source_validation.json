@@ -1,0 +1,522 @@
+{
+  "status": "passed_before_WB_inference",
+  "training": {
+    "split_count": 13,
+    "selected_count": 8,
+    "all_selected_train": true,
+    "refs": [
+      {
+        "path": "data/processed/splits.json",
+        "sha256": "5daf75979d66fbba393f667fbc0f6661902e838a6065d8f80402214a8461b73b"
+      },
+      {
+        "path": "data/processed/model_vnext/splits.json",
+        "sha256": "a409c9fde89d6ea3117decfd2b41fd4ead115361b16589ab76cef8287c4a1a07"
+      },
+      {
+        "path": "artifacts/experiments/model_vnext/control-seed42/split_manifest.json",
+        "sha256": "a409c9fde89d6ea3117decfd2b41fd4ead115361b16589ab76cef8287c4a1a07"
+      },
+      {
+        "path": "artifacts/experiments/model_vnext/finetune-seed42/split_manifest.json",
+        "sha256": "a409c9fde89d6ea3117decfd2b41fd4ead115361b16589ab76cef8287c4a1a07"
+      },
+      {
+        "path": "artifacts/experiments/model_vnext/finetune-seed42-interrupted-cpu/split_manifest.json",
+        "sha256": "a409c9fde89d6ea3117decfd2b41fd4ead115361b16589ab76cef8287c4a1a07"
+      },
+      {
+        "path": "artifacts/experiments/model_vnext/finetune-seed43/split_manifest.json",
+        "sha256": "a409c9fde89d6ea3117decfd2b41fd4ead115361b16589ab76cef8287c4a1a07"
+      },
+      {
+        "path": "artifacts/experiments/model_vnext/finetune-seed44/split_manifest.json",
+        "sha256": "a409c9fde89d6ea3117decfd2b41fd4ead115361b16589ab76cef8287c4a1a07"
+      },
+      {
+        "path": "artifacts/experiments/model_vnext/head-h1-seed43/split_manifest.json",
+        "sha256": "a409c9fde89d6ea3117decfd2b41fd4ead115361b16589ab76cef8287c4a1a07"
+      },
+      {
+        "path": "artifacts/experiments/model_vnext/head-h1-seed44/split_manifest.json",
+        "sha256": "a409c9fde89d6ea3117decfd2b41fd4ead115361b16589ab76cef8287c4a1a07"
+      },
+      {
+        "path": "artifacts/experiments/model_vnext/head-h2-seed42/split_manifest.json",
+        "sha256": "a409c9fde89d6ea3117decfd2b41fd4ead115361b16589ab76cef8287c4a1a07"
+      },
+      {
+        "path": "artifacts/experiments/model_vnext/head-h3-seed42/split_manifest.json",
+        "sha256": "a409c9fde89d6ea3117decfd2b41fd4ead115361b16589ab76cef8287c4a1a07"
+      },
+      {
+        "path": "artifacts/experiments/model_vnext/head-h4-seed42/split_manifest.json",
+        "sha256": "a409c9fde89d6ea3117decfd2b41fd4ead115361b16589ab76cef8287c4a1a07"
+      },
+      {
+        "path": "artifacts/experiments/model_vnext/letterbox-seed42/split_manifest.json",
+        "sha256": "697f284bc2ccea31fb272c720fc9e55caec2ecd7b26d606ea0e1b5d838b2fd18"
+      }
+    ]
+  },
+  "wb_inference_performed": false,
+  "scene_inference_performed": false,
+  "photos": [
+    {
+      "status": "exact_prior_source_bound_evidence_validated",
+      "source": {
+        "id": "raw-a2009",
+        "source_id": "a2009-jn_20080129_las_vegas_0123.dng",
+        "split": "train",
+        "path": "artifacts/experiments/style_lut_comparison_v3_raw/baselines/raw-a2009/base.png",
+        "file_sha256": "1b90c5d1bb61cf2d5f6e407169e47f2cac378390a37391278279d90eb8d331a6",
+        "decoded_pixel_sha256": "755211d160499e24ff8e72823d8b1406db24ac41faeb03934a57c28f1595cdc3",
+        "size": [
+          2348,
+          3522
+        ],
+        "raw_path": "data/raw/dngs/a2009-jn_20080129_Las_Vegas_0123.dng",
+        "raw_sha256": "01000c686d0dcc32410055b5958613579fabe9112265fcd6ab6eb9268cc3a09d"
+      },
+      "scene_evidence_path": "artifacts/experiments/style_recipe_v2_scene/results/raw-a2009/scene_evidence.json",
+      "scene_evidence_sha256": "102517812ee45b796d6b101ff6fc5f6911e3ac7c4154783a5858f32fb039b19d",
+      "scene_cache_key": "67dcd199efce0d0ed91bf47d4996561540130472ecf63f03efcde38fbf210c34",
+      "scene_parent_freeze_sha256": "2f5ff851455089781332beba7c4f1bb088c0cc066b5fa8ca06ef05d666952a63",
+      "scene_parent_receipt_sha256": "4e8b5d8810237e76a42dc063d864005f6c76872f89f314d53e292916009e11fc",
+      "actual_result_key": "evidence",
+      "recognizer": {
+        "version": "scene-aware-natural-v2",
+        "model": "MobileCLIP2-S0",
+        "model_sha256": "3719246574ad6edba0f5c700ed2cea82210d1318f29689355c3db2e165946a90",
+        "text_sha256": "9c08adcf7174338c0d6dcda27d7f8887c7a92c69b11a4048768564f18b40cee7",
+        "scene_code_sha256": "89cb9750c864947242ebaf0d074ed6995ad07e84ed81c112c2853f3cfcb100fb",
+        "decoder_code_sha256": "13669725f519a9f69398bd4d507688d1debd7c0c384f571b08610202f14ddc9b",
+        "technical_code_sha256": "720007338bb9a67c0ffd89793dadd4451a054fa9aa5fa3e2b52dc89df68df6e5",
+        "preprocessing": {
+          "source": "exact decoded native baseline uint8 encoded sRGB; no style/WB/extra resize",
+          "center_crop": "short side256 bicubic, round-centered256x256 crop",
+          "full_frame": "Pillow ImageOps.pad256x256 bicubic gray127 centered",
+          "tensor": "float32 NCHW /255; no extra normalization; normalized512D embedding",
+          "scores": "cosine against frozen15x512 text vectors; not probabilities/intent"
+        },
+        "runtime": {
+          "python": "3.9.25",
+          "platform": "Linux-7.0.0-38-generic-x86_64-with-glibc2.43",
+          "packages": {
+            "numpy": "1.26.4",
+            "Pillow": "11.3.0",
+            "onnxruntime": "1.19.2",
+            "opencv-python-headless": "4.11.0.86",
+            "torch": "2.8.0+cu128",
+            "colour-science": "0.4.4"
+          },
+          "provider": "CPUExecutionProvider",
+          "ort_intra_op_threads": 1,
+          "ort_inter_op_threads": 1,
+          "workers": 2,
+          "library_threads": 1
+        }
+      },
+      "score_structure": "two views x (8 subjects +7 lighting), finite [-1,1] cosines; no recalibration"
+    },
+    {
+      "status": "exact_prior_source_bound_evidence_validated",
+      "source": {
+        "id": "raw-a3663",
+        "source_id": "a3663-dvf_087.dng",
+        "split": "train",
+        "path": "artifacts/experiments/style_lut_comparison_v3_raw/baselines/raw-a3663/base.png",
+        "file_sha256": "031c579cc8e70dc7a8086591125d9b5e334fafbcae6c47438705d24b7073ad26",
+        "decoded_pixel_sha256": "3c653c01b27987eeff4a9d2eb08850ed63f6bef8ae96ceb54c097622f3e907c5",
+        "size": [
+          3920,
+          2638
+        ],
+        "raw_path": "data/raw/dngs/a3663-dvf_087.dng",
+        "raw_sha256": "2080b052adcfe9a029f76e3a1c8d180bc30314f2b6387f716bb0d27040341eac"
+      },
+      "scene_evidence_path": "artifacts/experiments/style_recipe_v2_scene/results/raw-a3663/scene_evidence.json",
+      "scene_evidence_sha256": "fb79af9b9f21b335d7a393ddc1d1b81a56e1ef5ccdfab0b7e252661d0b81de29",
+      "scene_cache_key": "85dbb8a2660f24407305992f803105b59b8a8b0c3370fd837e2b50db30b7d5a0",
+      "scene_parent_freeze_sha256": "2f5ff851455089781332beba7c4f1bb088c0cc066b5fa8ca06ef05d666952a63",
+      "scene_parent_receipt_sha256": "4e8b5d8810237e76a42dc063d864005f6c76872f89f314d53e292916009e11fc",
+      "actual_result_key": "evidence",
+      "recognizer": {
+        "version": "scene-aware-natural-v2",
+        "model": "MobileCLIP2-S0",
+        "model_sha256": "3719246574ad6edba0f5c700ed2cea82210d1318f29689355c3db2e165946a90",
+        "text_sha256": "9c08adcf7174338c0d6dcda27d7f8887c7a92c69b11a4048768564f18b40cee7",
+        "scene_code_sha256": "89cb9750c864947242ebaf0d074ed6995ad07e84ed81c112c2853f3cfcb100fb",
+        "decoder_code_sha256": "13669725f519a9f69398bd4d507688d1debd7c0c384f571b08610202f14ddc9b",
+        "technical_code_sha256": "720007338bb9a67c0ffd89793dadd4451a054fa9aa5fa3e2b52dc89df68df6e5",
+        "preprocessing": {
+          "source": "exact decoded native baseline uint8 encoded sRGB; no style/WB/extra resize",
+          "center_crop": "short side256 bicubic, round-centered256x256 crop",
+          "full_frame": "Pillow ImageOps.pad256x256 bicubic gray127 centered",
+          "tensor": "float32 NCHW /255; no extra normalization; normalized512D embedding",
+          "scores": "cosine against frozen15x512 text vectors; not probabilities/intent"
+        },
+        "runtime": {
+          "python": "3.9.25",
+          "platform": "Linux-7.0.0-38-generic-x86_64-with-glibc2.43",
+          "packages": {
+            "numpy": "1.26.4",
+            "Pillow": "11.3.0",
+            "onnxruntime": "1.19.2",
+            "opencv-python-headless": "4.11.0.86",
+            "torch": "2.8.0+cu128",
+            "colour-science": "0.4.4"
+          },
+          "provider": "CPUExecutionProvider",
+          "ort_intra_op_threads": 1,
+          "ort_inter_op_threads": 1,
+          "workers": 2,
+          "library_threads": 1
+        }
+      },
+      "score_structure": "two views x (8 subjects +7 lighting), finite [-1,1] cosines; no recalibration"
+    },
+    {
+      "status": "exact_prior_source_bound_evidence_validated",
+      "source": {
+        "id": "raw-a4485",
+        "source_id": "a4485-_dsc0026.dng",
+        "split": "train",
+        "path": "artifacts/experiments/style_lut_comparison_v3_raw/baselines/raw-a4485/base.png",
+        "file_sha256": "84b10282b37ee6aee0a53206d98548ac449d774fdf75ddda43de6e5f685561c4",
+        "decoded_pixel_sha256": "f6e02e37214427d04cf29266cbfe9a759aa06ab5c57c95a3b8cb83e446514567",
+        "size": [
+          2014,
+          3040
+        ],
+        "raw_path": "data/raw/dngs/a4485-_DSC0026.dng",
+        "raw_sha256": "477c593ece42ef558dea66583e43f59e6f36876c864fbcfe01817a5fc6f4b2b4"
+      },
+      "scene_evidence_path": "artifacts/experiments/style_recipe_v2_scene/results/raw-a4485/scene_evidence.json",
+      "scene_evidence_sha256": "38f735deb7f5321a60d74e46426aeca4011c9f819e72922d67912f60c186341d",
+      "scene_cache_key": "885741b04df972fd3263b464a404995a5eb61109f60a5cda26b8f226f4f74369",
+      "scene_parent_freeze_sha256": "2f5ff851455089781332beba7c4f1bb088c0cc066b5fa8ca06ef05d666952a63",
+      "scene_parent_receipt_sha256": "4e8b5d8810237e76a42dc063d864005f6c76872f89f314d53e292916009e11fc",
+      "actual_result_key": "evidence",
+      "recognizer": {
+        "version": "scene-aware-natural-v2",
+        "model": "MobileCLIP2-S0",
+        "model_sha256": "3719246574ad6edba0f5c700ed2cea82210d1318f29689355c3db2e165946a90",
+        "text_sha256": "9c08adcf7174338c0d6dcda27d7f8887c7a92c69b11a4048768564f18b40cee7",
+        "scene_code_sha256": "89cb9750c864947242ebaf0d074ed6995ad07e84ed81c112c2853f3cfcb100fb",
+        "decoder_code_sha256": "13669725f519a9f69398bd4d507688d1debd7c0c384f571b08610202f14ddc9b",
+        "technical_code_sha256": "720007338bb9a67c0ffd89793dadd4451a054fa9aa5fa3e2b52dc89df68df6e5",
+        "preprocessing": {
+          "source": "exact decoded native baseline uint8 encoded sRGB; no style/WB/extra resize",
+          "center_crop": "short side256 bicubic, round-centered256x256 crop",
+          "full_frame": "Pillow ImageOps.pad256x256 bicubic gray127 centered",
+          "tensor": "float32 NCHW /255; no extra normalization; normalized512D embedding",
+          "scores": "cosine against frozen15x512 text vectors; not probabilities/intent"
+        },
+        "runtime": {
+          "python": "3.9.25",
+          "platform": "Linux-7.0.0-38-generic-x86_64-with-glibc2.43",
+          "packages": {
+            "numpy": "1.26.4",
+            "Pillow": "11.3.0",
+            "onnxruntime": "1.19.2",
+            "opencv-python-headless": "4.11.0.86",
+            "torch": "2.8.0+cu128",
+            "colour-science": "0.4.4"
+          },
+          "provider": "CPUExecutionProvider",
+          "ort_intra_op_threads": 1,
+          "ort_inter_op_threads": 1,
+          "workers": 2,
+          "library_threads": 1
+        }
+      },
+      "score_structure": "two views x (8 subjects +7 lighting), finite [-1,1] cosines; no recalibration"
+    },
+    {
+      "status": "exact_prior_source_bound_evidence_validated",
+      "source": {
+        "id": "raw-a3746",
+        "source_id": "a3746-_i2e5991.dng",
+        "split": "train",
+        "path": "artifacts/experiments/style_lut_comparison_v3_raw/baselines/raw-a3746/base.png",
+        "file_sha256": "7f27effab36073d9d64d6cb39915acc1d38ece889ff1285686024ca93bf68637",
+        "decoded_pixel_sha256": "d0fbc31619e325f9d9bc0903f24999c2485c21402f22aadb08145d4748cd3111",
+        "size": [
+          2348,
+          3522
+        ],
+        "raw_path": "data/raw/dngs/a3746-_I2E5991.dng",
+        "raw_sha256": "c392f981ef8e7c8a79f50670b3d079ea82d9993a32de83d0a51ba78d60ea4ed7"
+      },
+      "scene_evidence_path": "artifacts/experiments/style_recipe_v2_scene/results/raw-a3746/scene_evidence.json",
+      "scene_evidence_sha256": "c86d4db3b4986f19f2a0174b6e765cb943fce5d3d832c90a01c892593014c4a1",
+      "scene_cache_key": "a4894123953a688bd9e39261c8113de45974d72ada3eb507c0cd23f321844924",
+      "scene_parent_freeze_sha256": "2f5ff851455089781332beba7c4f1bb088c0cc066b5fa8ca06ef05d666952a63",
+      "scene_parent_receipt_sha256": "4e8b5d8810237e76a42dc063d864005f6c76872f89f314d53e292916009e11fc",
+      "actual_result_key": "evidence",
+      "recognizer": {
+        "version": "scene-aware-natural-v2",
+        "model": "MobileCLIP2-S0",
+        "model_sha256": "3719246574ad6edba0f5c700ed2cea82210d1318f29689355c3db2e165946a90",
+        "text_sha256": "9c08adcf7174338c0d6dcda27d7f8887c7a92c69b11a4048768564f18b40cee7",
+        "scene_code_sha256": "89cb9750c864947242ebaf0d074ed6995ad07e84ed81c112c2853f3cfcb100fb",
+        "decoder_code_sha256": "13669725f519a9f69398bd4d507688d1debd7c0c384f571b08610202f14ddc9b",
+        "technical_code_sha256": "720007338bb9a67c0ffd89793dadd4451a054fa9aa5fa3e2b52dc89df68df6e5",
+        "preprocessing": {
+          "source": "exact decoded native baseline uint8 encoded sRGB; no style/WB/extra resize",
+          "center_crop": "short side256 bicubic, round-centered256x256 crop",
+          "full_frame": "Pillow ImageOps.pad256x256 bicubic gray127 centered",
+          "tensor": "float32 NCHW /255; no extra normalization; normalized512D embedding",
+          "scores": "cosine against frozen15x512 text vectors; not probabilities/intent"
+        },
+        "runtime": {
+          "python": "3.9.25",
+          "platform": "Linux-7.0.0-38-generic-x86_64-with-glibc2.43",
+          "packages": {
+            "numpy": "1.26.4",
+            "Pillow": "11.3.0",
+            "onnxruntime": "1.19.2",
+            "opencv-python-headless": "4.11.0.86",
+            "torch": "2.8.0+cu128",
+            "colour-science": "0.4.4"
+          },
+          "provider": "CPUExecutionProvider",
+          "ort_intra_op_threads": 1,
+          "ort_inter_op_threads": 1,
+          "workers": 2,
+          "library_threads": 1
+        }
+      },
+      "score_structure": "two views x (8 subjects +7 lighting), finite [-1,1] cosines; no recalibration"
+    },
+    {
+      "status": "exact_prior_source_bound_evidence_validated",
+      "source": {
+        "id": "raw-a0903",
+        "source_id": "a0903-_dsc0025.dng",
+        "split": "train",
+        "path": "artifacts/experiments/style_lut_comparison_v3_raw/baselines/raw-a0903/base.png",
+        "file_sha256": "54e4511d44e9263f0a5f71daefb4c96069d1d3853e1f8421f7af2920219c4373",
+        "decoded_pixel_sha256": "13f14d772b52f6b38db1780c0770145b9c115653b07b9f68877e4e2d25d2dc3d",
+        "size": [
+          3040,
+          2014
+        ],
+        "raw_path": "data/raw/dngs/a0903-_DSC0025.dng",
+        "raw_sha256": "827aa93a44a17f22d2c36fd2eda9c257c2e8de619853150b83e9a97995cc3b00"
+      },
+      "scene_evidence_path": "artifacts/experiments/style_recipe_v2_scene/results/raw-a0903/scene_evidence.json",
+      "scene_evidence_sha256": "b2a3faa2779b53acb9df14f7ea6ab62f92552ace185d18e78f303546475d9889",
+      "scene_cache_key": "0f75ef7ff08085dfb691f74b93b94788a1b412e43fb66f28130b5dec7ec39f9c",
+      "scene_parent_freeze_sha256": "2f5ff851455089781332beba7c4f1bb088c0cc066b5fa8ca06ef05d666952a63",
+      "scene_parent_receipt_sha256": "4e8b5d8810237e76a42dc063d864005f6c76872f89f314d53e292916009e11fc",
+      "actual_result_key": "evidence",
+      "recognizer": {
+        "version": "scene-aware-natural-v2",
+        "model": "MobileCLIP2-S0",
+        "model_sha256": "3719246574ad6edba0f5c700ed2cea82210d1318f29689355c3db2e165946a90",
+        "text_sha256": "9c08adcf7174338c0d6dcda27d7f8887c7a92c69b11a4048768564f18b40cee7",
+        "scene_code_sha256": "89cb9750c864947242ebaf0d074ed6995ad07e84ed81c112c2853f3cfcb100fb",
+        "decoder_code_sha256": "13669725f519a9f69398bd4d507688d1debd7c0c384f571b08610202f14ddc9b",
+        "technical_code_sha256": "720007338bb9a67c0ffd89793dadd4451a054fa9aa5fa3e2b52dc89df68df6e5",
+        "preprocessing": {
+          "source": "exact decoded native baseline uint8 encoded sRGB; no style/WB/extra resize",
+          "center_crop": "short side256 bicubic, round-centered256x256 crop",
+          "full_frame": "Pillow ImageOps.pad256x256 bicubic gray127 centered",
+          "tensor": "float32 NCHW /255; no extra normalization; normalized512D embedding",
+          "scores": "cosine against frozen15x512 text vectors; not probabilities/intent"
+        },
+        "runtime": {
+          "python": "3.9.25",
+          "platform": "Linux-7.0.0-38-generic-x86_64-with-glibc2.43",
+          "packages": {
+            "numpy": "1.26.4",
+            "Pillow": "11.3.0",
+            "onnxruntime": "1.19.2",
+            "opencv-python-headless": "4.11.0.86",
+            "torch": "2.8.0+cu128",
+            "colour-science": "0.4.4"
+          },
+          "provider": "CPUExecutionProvider",
+          "ort_intra_op_threads": 1,
+          "ort_inter_op_threads": 1,
+          "workers": 2,
+          "library_threads": 1
+        }
+      },
+      "score_structure": "two views x (8 subjects +7 lighting), finite [-1,1] cosines; no recalibration"
+    },
+    {
+      "status": "exact_prior_source_bound_evidence_validated",
+      "source": {
+        "id": "raw-a0104",
+        "source_id": "a0104-dvf_003.dng",
+        "split": "train",
+        "path": "artifacts/experiments/style_lut_comparison_v3_raw/baselines/raw-a0104/base.png",
+        "file_sha256": "4a009a7c058120628de748f845586683ba1166bc568720c7487a886f5bf5ffcc",
+        "decoded_pixel_sha256": "5f52aafa6649215403acb172b259c123cfbc1b99ececcec818af2071023c21ca",
+        "size": [
+          2920,
+          4386
+        ],
+        "raw_path": "data/raw/dngs/a0104-dvf_003.dng",
+        "raw_sha256": "dcc8d1c1b682f3cb78dfd1b719560e793f5acd26741fc297ef56bb4725cfa420"
+      },
+      "scene_evidence_path": "artifacts/experiments/style_recipe_v2_scene/results/raw-a0104/scene_evidence.json",
+      "scene_evidence_sha256": "39f9de6effb2852240f58b594973f2c93210601706968aa3d3bebaf7f377c2b4",
+      "scene_cache_key": "ece0d49dfc7e2129f400c182d61fb5a581affd1b136715bcaa8fdabd8a9118f7",
+      "scene_parent_freeze_sha256": "2f5ff851455089781332beba7c4f1bb088c0cc066b5fa8ca06ef05d666952a63",
+      "scene_parent_receipt_sha256": "4e8b5d8810237e76a42dc063d864005f6c76872f89f314d53e292916009e11fc",
+      "actual_result_key": "evidence",
+      "recognizer": {
+        "version": "scene-aware-natural-v2",
+        "model": "MobileCLIP2-S0",
+        "model_sha256": "3719246574ad6edba0f5c700ed2cea82210d1318f29689355c3db2e165946a90",
+        "text_sha256": "9c08adcf7174338c0d6dcda27d7f8887c7a92c69b11a4048768564f18b40cee7",
+        "scene_code_sha256": "89cb9750c864947242ebaf0d074ed6995ad07e84ed81c112c2853f3cfcb100fb",
+        "decoder_code_sha256": "13669725f519a9f69398bd4d507688d1debd7c0c384f571b08610202f14ddc9b",
+        "technical_code_sha256": "720007338bb9a67c0ffd89793dadd4451a054fa9aa5fa3e2b52dc89df68df6e5",
+        "preprocessing": {
+          "source": "exact decoded native baseline uint8 encoded sRGB; no style/WB/extra resize",
+          "center_crop": "short side256 bicubic, round-centered256x256 crop",
+          "full_frame": "Pillow ImageOps.pad256x256 bicubic gray127 centered",
+          "tensor": "float32 NCHW /255; no extra normalization; normalized512D embedding",
+          "scores": "cosine against frozen15x512 text vectors; not probabilities/intent"
+        },
+        "runtime": {
+          "python": "3.9.25",
+          "platform": "Linux-7.0.0-38-generic-x86_64-with-glibc2.43",
+          "packages": {
+            "numpy": "1.26.4",
+            "Pillow": "11.3.0",
+            "onnxruntime": "1.19.2",
+            "opencv-python-headless": "4.11.0.86",
+            "torch": "2.8.0+cu128",
+            "colour-science": "0.4.4"
+          },
+          "provider": "CPUExecutionProvider",
+          "ort_intra_op_threads": 1,
+          "ort_inter_op_threads": 1,
+          "workers": 2,
+          "library_threads": 1
+        }
+      },
+      "score_structure": "two views x (8 subjects +7 lighting), finite [-1,1] cosines; no recalibration"
+    },
+    {
+      "status": "exact_prior_source_bound_evidence_validated",
+      "source": {
+        "id": "raw-a0133",
+        "source_id": "a0133-050724_185320__i2e5160.dng",
+        "split": "train",
+        "path": "artifacts/experiments/style_lut_comparison_v3_raw/baselines/raw-a0133/base.png",
+        "file_sha256": "0195822efe59b2d1aaa4de99264febf2a03c1afd8a4a0782d69cb44372d2edac",
+        "decoded_pixel_sha256": "5d83f81dad6e47fb70982159c4c0b9ce440c0325e632dfe456dc56a4162bc8b8",
+        "size": [
+          3522,
+          2348
+        ],
+        "raw_path": "data/raw/dngs/a0133-050724_185320__I2E5160.dng",
+        "raw_sha256": "2a4b774552ea98e32d3f22832e5028973dca1110b66509b95d4c8d1d5f77b67b"
+      },
+      "scene_evidence_path": "artifacts/experiments/style_recipe_v2_scene/results/raw-a0133/scene_evidence.json",
+      "scene_evidence_sha256": "cf78cd59fb82a5654178e34276154652c9c1d5ad3634ce8080f7a80529ad20fa",
+      "scene_cache_key": "1ad39d1d1b586b74effbd7b5ec65ac6578839df5053508cc502002d036d2826d",
+      "scene_parent_freeze_sha256": "2f5ff851455089781332beba7c4f1bb088c0cc066b5fa8ca06ef05d666952a63",
+      "scene_parent_receipt_sha256": "4e8b5d8810237e76a42dc063d864005f6c76872f89f314d53e292916009e11fc",
+      "actual_result_key": "evidence",
+      "recognizer": {
+        "version": "scene-aware-natural-v2",
+        "model": "MobileCLIP2-S0",
+        "model_sha256": "3719246574ad6edba0f5c700ed2cea82210d1318f29689355c3db2e165946a90",
+        "text_sha256": "9c08adcf7174338c0d6dcda27d7f8887c7a92c69b11a4048768564f18b40cee7",
+        "scene_code_sha256": "89cb9750c864947242ebaf0d074ed6995ad07e84ed81c112c2853f3cfcb100fb",
+        "decoder_code_sha256": "13669725f519a9f69398bd4d507688d1debd7c0c384f571b08610202f14ddc9b",
+        "technical_code_sha256": "720007338bb9a67c0ffd89793dadd4451a054fa9aa5fa3e2b52dc89df68df6e5",
+        "preprocessing": {
+          "source": "exact decoded native baseline uint8 encoded sRGB; no style/WB/extra resize",
+          "center_crop": "short side256 bicubic, round-centered256x256 crop",
+          "full_frame": "Pillow ImageOps.pad256x256 bicubic gray127 centered",
+          "tensor": "float32 NCHW /255; no extra normalization; normalized512D embedding",
+          "scores": "cosine against frozen15x512 text vectors; not probabilities/intent"
+        },
+        "runtime": {
+          "python": "3.9.25",
+          "platform": "Linux-7.0.0-38-generic-x86_64-with-glibc2.43",
+          "packages": {
+            "numpy": "1.26.4",
+            "Pillow": "11.3.0",
+            "onnxruntime": "1.19.2",
+            "opencv-python-headless": "4.11.0.86",
+            "torch": "2.8.0+cu128",
+            "colour-science": "0.4.4"
+          },
+          "provider": "CPUExecutionProvider",
+          "ort_intra_op_threads": 1,
+          "ort_inter_op_threads": 1,
+          "workers": 2,
+          "library_threads": 1
+        }
+      },
+      "score_structure": "two views x (8 subjects +7 lighting), finite [-1,1] cosines; no recalibration"
+    },
+    {
+      "status": "exact_prior_source_bound_evidence_validated",
+      "source": {
+        "id": "raw-a2375",
+        "source_id": "a2375-img_4979.dng",
+        "split": "train",
+        "path": "artifacts/experiments/style_lut_comparison_v3_raw/baselines/raw-a2375/base.png",
+        "file_sha256": "a1ccde72b9397d0d5bd7bc56b97a52db54d54a84750c6d3b0d383883a4080f7f",
+        "decoded_pixel_sha256": "a380290ad2a52104f4f5469bc65e914c54ff8b36ce27bc105aceddfe75f8db4b",
+        "size": [
+          2856,
+          4290
+        ],
+        "raw_path": "data/raw/dngs/a2375-IMG_4979.dng",
+        "raw_sha256": "f32cf7df9b973bbaa7392693a08194c9e2fc1ecad2268bf2a6a91bb1b94583fc"
+      },
+      "scene_evidence_path": "artifacts/experiments/style_recipe_v2_scene/results/raw-a2375/scene_evidence.json",
+      "scene_evidence_sha256": "f3e417d9aceafab39987baafd7284d72d3166d1276753b942b51b1701a81aa36",
+      "scene_cache_key": "08b5ae34210f7e5dbc433fb08502abd7ac5ff98722e00d865ea2589f30c8355f",
+      "scene_parent_freeze_sha256": "2f5ff851455089781332beba7c4f1bb088c0cc066b5fa8ca06ef05d666952a63",
+      "scene_parent_receipt_sha256": "4e8b5d8810237e76a42dc063d864005f6c76872f89f314d53e292916009e11fc",
+      "actual_result_key": "evidence",
+      "recognizer": {
+        "version": "scene-aware-natural-v2",
+        "model": "MobileCLIP2-S0",
+        "model_sha256": "3719246574ad6edba0f5c700ed2cea82210d1318f29689355c3db2e165946a90",
+        "text_sha256": "9c08adcf7174338c0d6dcda27d7f8887c7a92c69b11a4048768564f18b40cee7",
+        "scene_code_sha256": "89cb9750c864947242ebaf0d074ed6995ad07e84ed81c112c2853f3cfcb100fb",
+        "decoder_code_sha256": "13669725f519a9f69398bd4d507688d1debd7c0c384f571b08610202f14ddc9b",
+        "technical_code_sha256": "720007338bb9a67c0ffd89793dadd4451a054fa9aa5fa3e2b52dc89df68df6e5",
+        "preprocessing": {
+          "source": "exact decoded native baseline uint8 encoded sRGB; no style/WB/extra resize",
+          "center_crop": "short side256 bicubic, round-centered256x256 crop",
+          "full_frame": "Pillow ImageOps.pad256x256 bicubic gray127 centered",
+          "tensor": "float32 NCHW /255; no extra normalization; normalized512D embedding",
+          "scores": "cosine against frozen15x512 text vectors; not probabilities/intent"
+        },
+        "runtime": {
+          "python": "3.9.25",
+          "platform": "Linux-7.0.0-38-generic-x86_64-with-glibc2.43",
+          "packages": {
+            "numpy": "1.26.4",
+            "Pillow": "11.3.0",
+            "onnxruntime": "1.19.2",
+            "opencv-python-headless": "4.11.0.86",
+            "torch": "2.8.0+cu128",
+            "colour-science": "0.4.4"
+          },
+          "provider": "CPUExecutionProvider",
+          "ort_intra_op_threads": 1,
+          "ort_inter_op_threads": 1,
+          "workers": 2,
+          "library_threads": 1
+        }
+      },
+      "score_structure": "two views x (8 subjects +7 lighting), finite [-1,1] cosines; no recalibration"
+    }
+  ]
+}

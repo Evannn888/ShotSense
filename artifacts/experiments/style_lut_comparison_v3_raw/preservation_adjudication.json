@@ -1,0 +1,29 @@
+{
+  "status": "all_static_photo_code_source_checks_pass_with_proven_append_only_runtime_log_exception",
+  "original_audit_status": "failed",
+  "original_audit_sha256": "c6fbbb30cc3b09badff4f56cbc7ebe1145ae68eaccbb21eb570467c5a0cd26c4",
+  "checks": 9880,
+  "original_failures_retained": [
+    {
+      "check": "v1_preserved_files SHA256",
+      "path": "artifacts/experiments/style_lut_comparison_v1/gallery_server_approved.log",
+      "actual": "9b31c2f9be2d61d061bde3f1cb4c9700b6b15c759d6254970e942e0aa731f468",
+      "expected": "52b1efed161b598d54f1e80146f86984c5d6858e74cc780113dfe01a9230d8a9"
+    },
+    {
+      "check": "after v1_preserved_files SHA256",
+      "path": "artifacts/experiments/style_lut_comparison_v1/gallery_server_approved.log",
+      "actual": "9b31c2f9be2d61d061bde3f1cb4c9700b6b15c759d6254970e942e0aa731f468",
+      "expected": "52b1efed161b598d54f1e80146f86984c5d6858e74cc780113dfe01a9230d8a9"
+    }
+  ],
+  "allowed_exact_path": "artifacts/experiments/style_lut_comparison_v1/gallery_server_approved.log",
+  "original_log_prefix_bytes": 6771,
+  "original_log_prefix_sha256": "52b1efed161b598d54f1e80146f86984c5d6858e74cc780113dfe01a9230d8a9",
+  "current_log_bytes": 12873,
+  "current_log_sha256": "9b31c2f9be2d61d061bde3f1cb4c9700b6b15c759d6254970e942e0aa731f468",
+  "append_only_proven": true,
+  "rationale": "The preexisting v1 HTTP server continues to append user preview GET/304 access records. Exact frozen prefix is intact; no static output, source image or executable changed. Original failed audit/manifest are retained unchanged.",
+  "native_outputs_verified": 384,
+  "no_other_failures": true
+}

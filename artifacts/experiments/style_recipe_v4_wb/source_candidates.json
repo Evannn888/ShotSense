@@ -1,0 +1,1504 @@
+{
+  "status": "fixed_raw_baselines_ready",
+  "created_local_date": "2026-10-23",
+  "photo_count": 8,
+  "raw_inventory_count": 5000,
+  "strict_train_intersection_count": 3318,
+  "historical_safe_cache_pool_count": 79,
+  "split_manifests": [
+    {
+      "path": "data/processed/splits.json",
+      "sha256": "5daf75979d66fbba393f667fbc0f6661902e838a6065d8f80402214a8461b73b"
+    },
+    {
+      "path": "data/processed/model_vnext/splits.json",
+      "sha256": "a409c9fde89d6ea3117decfd2b41fd4ead115361b16589ab76cef8287c4a1a07"
+    },
+    {
+      "path": "artifacts/experiments/model_vnext/control-seed42/split_manifest.json",
+      "sha256": "a409c9fde89d6ea3117decfd2b41fd4ead115361b16589ab76cef8287c4a1a07"
+    },
+    {
+      "path": "artifacts/experiments/model_vnext/finetune-seed42/split_manifest.json",
+      "sha256": "a409c9fde89d6ea3117decfd2b41fd4ead115361b16589ab76cef8287c4a1a07"
+    },
+    {
+      "path": "artifacts/experiments/model_vnext/finetune-seed42-interrupted-cpu/split_manifest.json",
+      "sha256": "a409c9fde89d6ea3117decfd2b41fd4ead115361b16589ab76cef8287c4a1a07"
+    },
+    {
+      "path": "artifacts/experiments/model_vnext/finetune-seed43/split_manifest.json",
+      "sha256": "a409c9fde89d6ea3117decfd2b41fd4ead115361b16589ab76cef8287c4a1a07"
+    },
+    {
+      "path": "artifacts/experiments/model_vnext/finetune-seed44/split_manifest.json",
+      "sha256": "a409c9fde89d6ea3117decfd2b41fd4ead115361b16589ab76cef8287c4a1a07"
+    },
+    {
+      "path": "artifacts/experiments/model_vnext/head-h1-seed43/split_manifest.json",
+      "sha256": "a409c9fde89d6ea3117decfd2b41fd4ead115361b16589ab76cef8287c4a1a07"
+    },
+    {
+      "path": "artifacts/experiments/model_vnext/head-h1-seed44/split_manifest.json",
+      "sha256": "a409c9fde89d6ea3117decfd2b41fd4ead115361b16589ab76cef8287c4a1a07"
+    },
+    {
+      "path": "artifacts/experiments/model_vnext/head-h2-seed42/split_manifest.json",
+      "sha256": "a409c9fde89d6ea3117decfd2b41fd4ead115361b16589ab76cef8287c4a1a07"
+    },
+    {
+      "path": "artifacts/experiments/model_vnext/head-h3-seed42/split_manifest.json",
+      "sha256": "a409c9fde89d6ea3117decfd2b41fd4ead115361b16589ab76cef8287c4a1a07"
+    },
+    {
+      "path": "artifacts/experiments/model_vnext/head-h4-seed42/split_manifest.json",
+      "sha256": "a409c9fde89d6ea3117decfd2b41fd4ead115361b16589ab76cef8287c4a1a07"
+    },
+    {
+      "path": "artifacts/experiments/model_vnext/letterbox-seed42/split_manifest.json",
+      "sha256": "697f284bc2ccea31fb272c720fc9e55caec2ecd7b26d606ea0e1b5d838b2fd18"
+    }
+  ],
+  "category_counts": {
+    "backlight_highcontrast": 1,
+    "indoor_city": 1,
+    "landscape_plants": 2,
+    "night_dimintent": 1,
+    "portrait_skin": 3
+  },
+  "source_selection_rule": "Historical source input IDs intersected with TRAIN from all13 manifests before opening any224cache or RAW metadata. No val/test/heldout image accessed. No expert pixels or Catalog opened.",
+  "source_only_cache_contract": {
+    "path": "data/processed/manifest.json",
+    "sha256": "2e756527fc55b7627b539cfe1ace0e881c5c919b07fde988530b8f52d29b75b2",
+    "size": [
+      224,
+      224
+    ],
+    "camera_wb": true,
+    "auto_wb": false,
+    "no_auto_bright": true,
+    "demosaic": "AHD",
+    "srgb_gamma": [
+      2.4,
+      12.92
+    ],
+    "purpose": "Theme/scene/problem screening only, not LUT input or native QA"
+  },
+  "photo_count_controls": "A few existing good/intentionally dark cases retained; no deliberate degradation to make styles win.",
+  "contact_sheets": [
+    "/data/Project/ShotSense/artifacts/experiments/style_lut_comparison_v3_raw/source_review/selected224-01.jpg",
+    "/data/Project/ShotSense/artifacts/experiments/style_lut_comparison_v3_raw/source_review/selected224-02.jpg",
+    "/data/Project/ShotSense/artifacts/experiments/style_lut_comparison_v3_raw/source_review/selected224-03.jpg",
+    "/data/Project/ShotSense/artifacts/experiments/style_lut_comparison_v3_raw/source_review/selected224-04.jpg"
+  ],
+  "photos": [
+    {
+      "id": "raw-a2009",
+      "raw_id": "a2009-jn_20080129_las_vegas_0123.dng",
+      "source_id": "a2009-jn_20080129_las_vegas_0123.dng",
+      "raw_filename": "a2009-jn_20080129_Las_Vegas_0123.dng",
+      "raw_path": "data/raw/dngs/a2009-jn_20080129_Las_Vegas_0123.dng",
+      "source_path": "data/raw/dngs/a2009-jn_20080129_Las_Vegas_0123.dng",
+      "path": "artifacts/experiments/style_lut_comparison_v3_raw/baselines/raw-a2009/base.png",
+      "raw_sha256": "01000c686d0dcc32410055b5958613579fabe9112265fcd6ab6eb9268cc3a09d",
+      "sha256": "1b90c5d1bb61cf2d5f6e407169e47f2cac378390a37391278279d90eb8d331a6",
+      "bytes": 11914794,
+      "split": "train",
+      "development_role": "reused historical development RAW; strict TRAIN in every listed split",
+      "category": "indoor_city",
+      "subject_zh": "暖灯酒店室内",
+      "source_only_assessment": "needs_or_uncertain",
+      "source_only_notes": "普通酒店床、窗帘、暖灯，整体明显暖色但不能视作已知错误白平衡。",
+      "source_only_review_basis": "Viewed existing224px fixed RAW-derived sRGB cache only; no expert images, Catalog, new RAW development or style output used for selection.",
+      "cache_path": "data/processed/images/a2009-jn_20080129_las_vegas_0123.jpg",
+      "cache_sha256": "57ba90c3c903b58f0941080d622441c0790f213d34c8db1c7e507be408cd55fb",
+      "cache_dimensions_px": [
+        224,
+        224
+      ],
+      "raw_metadata": {
+        "raw_height": 2360,
+        "raw_width": 3596,
+        "height": 2348,
+        "width": 3522,
+        "top_margin": 12,
+        "left_margin": 74,
+        "iheight": 2348,
+        "iwidth": 3522,
+        "pixel_aspect": 1.0,
+        "flip": 6,
+        "crop_left_margin": 84,
+        "crop_top_margin": 20,
+        "crop_width": 3504,
+        "crop_height": 2335
+      },
+      "sensor_dimensions_px": [
+        3596,
+        2360
+      ],
+      "visible_area_dimensions_px": [
+        3522,
+        2348
+      ],
+      "estimated_oriented_output_dimensions_px": [
+        2348,
+        3522
+      ],
+      "dimensions_status": "LibRaw metadata only; exact final basic-render geometry must be verified at development.",
+      "camera": {
+        "make": "Canon",
+        "model": "Canon EOS 30D",
+        "camera_whitebalance": [
+          1.6258920431137085,
+          1.0,
+          2.2000021934509277,
+          0.0
+        ]
+      },
+      "artist": "Jason Nadler",
+      "copyright_header": null,
+      "source_url": "https://data.csail.mit.edu/graphics/fivek/img/dng/a2009-jn_20080129_Las_Vegas_0123.dng",
+      "page_url": "https://data.csail.mit.edu/graphics/fivek/",
+      "source_platform": "MIT-Adobe FiveK original DNG",
+      "source_variant": "Fixed production LibRaw development from the DNG: camera WB, no auto-brightening, native geometry, display sRGB8; no expert edits or style",
+      "license": "FiveK research-only terms; per-file Adobe vs Adobe+MIT mapping not locally verified",
+      "license_url": "https://data.csail.mit.edu/graphics/fivek/#license",
+      "license_uncertainty": "Both saved licenses allow own research purposes and exclude commercial advantage; the source-to-legal-file-list mapping was not locally available/verified. Do not infer CC/free-commercial or photographer identity.",
+      "license_evidence": [
+        "artifacts/experiments/dataset_research_scene_v2/sources/fivek_official.html: License section",
+        "data/external/fivek_expert_c_pilot_v1/LicenseAdobe.txt",
+        "data/external/fivek_expert_c_pilot_v1/LicenseAdobeMIT.txt"
+      ],
+      "roi_center": [
+        0.58,
+        0.49
+      ],
+      "roi_reason": "warm wall window and bed",
+      "roi_status": "root reviewed actual1280 fixed native-base preview before any candidate output",
+      "official_source_attributes": {
+        "subject": "man-made object",
+        "light": "artificial",
+        "location": "indoors",
+        "time": "unknown"
+      },
+      "history_evidence": [
+        "artifacts/experiments/scene_policy_connection_v1/input_baseline.json photos[id] source input record",
+        "artifacts/experiments/fivek_paired_targets_v1/selection.json photos[source_id] original RAW/cache hashes, split=train"
+      ],
+      "strict_split_membership": [
+        {
+          "path": "data/processed/splits.json",
+          "split": "train"
+        },
+        {
+          "path": "data/processed/model_vnext/splits.json",
+          "split": "train"
+        },
+        {
+          "path": "artifacts/experiments/model_vnext/control-seed42/split_manifest.json",
+          "split": "train"
+        },
+        {
+          "path": "artifacts/experiments/model_vnext/finetune-seed42/split_manifest.json",
+          "split": "train"
+        },
+        {
+          "path": "artifacts/experiments/model_vnext/finetune-seed42-interrupted-cpu/split_manifest.json",
+          "split": "train"
+        },
+        {
+          "path": "artifacts/experiments/model_vnext/finetune-seed43/split_manifest.json",
+          "split": "train"
+        },
+        {
+          "path": "artifacts/experiments/model_vnext/finetune-seed44/split_manifest.json",
+          "split": "train"
+        },
+        {
+          "path": "artifacts/experiments/model_vnext/head-h1-seed43/split_manifest.json",
+          "split": "train"
+        },
+        {
+          "path": "artifacts/experiments/model_vnext/head-h1-seed44/split_manifest.json",
+          "split": "train"
+        },
+        {
+          "path": "artifacts/experiments/model_vnext/head-h2-seed42/split_manifest.json",
+          "split": "train"
+        },
+        {
+          "path": "artifacts/experiments/model_vnext/head-h3-seed42/split_manifest.json",
+          "split": "train"
+        },
+        {
+          "path": "artifacts/experiments/model_vnext/head-h4-seed42/split_manifest.json",
+          "split": "train"
+        },
+        {
+          "path": "artifacts/experiments/model_vnext/letterbox-seed42/split_manifest.json",
+          "split": "train"
+        }
+      ],
+      "limitations": [
+        "Reused training/development source; not new heldout or independent human preference acceptance.",
+        "No perturbation, fabricated underexposure or simulated cast added.",
+        "Basic RAW display depends on fixed demosaic/camera WB/tone configuration; RAW is not an unambiguous finished appearance."
+      ],
+      "absolute_path": "/data/Project/ShotSense/artifacts/experiments/style_lut_comparison_v3_raw/baselines/raw-a2009/base.png",
+      "source_dimensions_px": [
+        2348,
+        3522
+      ],
+      "actual_dimensions_px": [
+        2348,
+        3522
+      ],
+      "decoded_dimensions_px": [
+        2348,
+        3522
+      ],
+      "source_kind": "raw_baseline",
+      "base_label": "未修 RAW 的固定基础显影",
+      "baseline_record_path": "artifacts/experiments/style_lut_comparison_v3_raw/baselines/raw-a2009/record.json",
+      "baseline_srgb8_pixel_sha256": "755211d160499e24ff8e72823d8b1406db24ac41faeb03934a57c28f1595cdc3",
+      "baseline_prophoto16_pixel_sha256": "ca7430edb362296db6dd57e8cb75c0eff4f9224db813b5b79fda4170f4727a82",
+      "roi_source_review_note": "酒店全图很黄；只叠暖LUT可能进一步加黄，保留失败。"
+    },
+    {
+      "id": "raw-a3663",
+      "raw_id": "a3663-dvf_087.dng",
+      "source_id": "a3663-dvf_087.dng",
+      "raw_filename": "a3663-dvf_087.dng",
+      "raw_path": "data/raw/dngs/a3663-dvf_087.dng",
+      "source_path": "data/raw/dngs/a3663-dvf_087.dng",
+      "path": "artifacts/experiments/style_lut_comparison_v3_raw/baselines/raw-a3663/base.png",
+      "raw_sha256": "2080b052adcfe9a029f76e3a1c8d180bc30314f2b6387f716bb0d27040341eac",
+      "sha256": "031c579cc8e70dc7a8086591125d9b5e334fafbcae6c47438705d24b7073ad26",
+      "bytes": 12183944,
+      "split": "train",
+      "development_role": "reused historical development RAW; strict TRAIN in every listed split",
+      "category": "portrait_skin",
+      "subject_zh": "窗边室内人物",
+      "source_only_assessment": "needs_or_uncertain",
+      "source_only_notes": "靠明亮彩窗的人物，脸暗和窗亮并存。",
+      "source_only_review_basis": "Viewed existing224px fixed RAW-derived sRGB cache only; no expert images, Catalog, new RAW development or style output used for selection.",
+      "cache_path": "data/processed/images/a3663-dvf_087.jpg",
+      "cache_sha256": "6e27056e0def5e2e8e8c89d67af5852c3536ffc943a6230eb79dd1ff1b8cbdf8",
+      "cache_dimensions_px": [
+        224,
+        224
+      ],
+      "raw_metadata": {
+        "raw_height": 2638,
+        "raw_width": 3920,
+        "height": 2638,
+        "width": 3920,
+        "top_margin": 0,
+        "left_margin": 0,
+        "iheight": 2638,
+        "iwidth": 3920,
+        "pixel_aspect": 1.0,
+        "flip": 0,
+        "crop_left_margin": 2,
+        "crop_top_margin": 2,
+        "crop_width": 3916,
+        "crop_height": 2634
+      },
+      "sensor_dimensions_px": [
+        3920,
+        2638
+      ],
+      "visible_area_dimensions_px": [
+        3920,
+        2638
+      ],
+      "estimated_oriented_output_dimensions_px": [
+        3920,
+        2638
+      ],
+      "dimensions_status": "LibRaw metadata only; exact final basic-render geometry must be verified at development.",
+      "camera": {
+        "make": "Leica Camera AG",
+        "model": "M8 Digital Camera",
+        "camera_whitebalance": [
+          1.4473267793655396,
+          1.0,
+          1.1473389863967896,
+          0.0
+        ]
+      },
+      "artist": "Individual source photographer not identified in local DNG header",
+      "copyright_header": null,
+      "source_url": "https://data.csail.mit.edu/graphics/fivek/img/dng/a3663-dvf_087.dng",
+      "page_url": "https://data.csail.mit.edu/graphics/fivek/",
+      "source_platform": "MIT-Adobe FiveK original DNG",
+      "source_variant": "Fixed production LibRaw development from the DNG: camera WB, no auto-brightening, native geometry, display sRGB8; no expert edits or style",
+      "license": "FiveK research-only terms; per-file Adobe vs Adobe+MIT mapping not locally verified",
+      "license_url": "https://data.csail.mit.edu/graphics/fivek/#license",
+      "license_uncertainty": "Both saved licenses allow own research purposes and exclude commercial advantage; the source-to-legal-file-list mapping was not locally available/verified. Do not infer CC/free-commercial or photographer identity.",
+      "license_evidence": [
+        "artifacts/experiments/dataset_research_scene_v2/sources/fivek_official.html: License section",
+        "data/external/fivek_expert_c_pilot_v1/LicenseAdobe.txt",
+        "data/external/fivek_expert_c_pilot_v1/LicenseAdobeMIT.txt"
+      ],
+      "roi_center": [
+        0.51,
+        0.5
+      ],
+      "roi_reason": "window-lit face and skin",
+      "roi_status": "root reviewed actual1280 fixed native-base preview before any candidate output",
+      "official_source_attributes": {
+        "subject": "person(s)",
+        "light": "mixed",
+        "location": "indoors",
+        "time": "day"
+      },
+      "history_evidence": [
+        "artifacts/experiments/scene_policy_connection_v1/input_baseline.json photos[id] source input record",
+        "artifacts/experiments/fivek_paired_targets_v1/selection.json photos[source_id] original RAW/cache hashes, split=train"
+      ],
+      "strict_split_membership": [
+        {
+          "path": "data/processed/splits.json",
+          "split": "train"
+        },
+        {
+          "path": "data/processed/model_vnext/splits.json",
+          "split": "train"
+        },
+        {
+          "path": "artifacts/experiments/model_vnext/control-seed42/split_manifest.json",
+          "split": "train"
+        },
+        {
+          "path": "artifacts/experiments/model_vnext/finetune-seed42/split_manifest.json",
+          "split": "train"
+        },
+        {
+          "path": "artifacts/experiments/model_vnext/finetune-seed42-interrupted-cpu/split_manifest.json",
+          "split": "train"
+        },
+        {
+          "path": "artifacts/experiments/model_vnext/finetune-seed43/split_manifest.json",
+          "split": "train"
+        },
+        {
+          "path": "artifacts/experiments/model_vnext/finetune-seed44/split_manifest.json",
+          "split": "train"
+        },
+        {
+          "path": "artifacts/experiments/model_vnext/head-h1-seed43/split_manifest.json",
+          "split": "train"
+        },
+        {
+          "path": "artifacts/experiments/model_vnext/head-h1-seed44/split_manifest.json",
+          "split": "train"
+        },
+        {
+          "path": "artifacts/experiments/model_vnext/head-h2-seed42/split_manifest.json",
+          "split": "train"
+        },
+        {
+          "path": "artifacts/experiments/model_vnext/head-h3-seed42/split_manifest.json",
+          "split": "train"
+        },
+        {
+          "path": "artifacts/experiments/model_vnext/head-h4-seed42/split_manifest.json",
+          "split": "train"
+        },
+        {
+          "path": "artifacts/experiments/model_vnext/letterbox-seed42/split_manifest.json",
+          "split": "train"
+        }
+      ],
+      "limitations": [
+        "Reused training/development source; not new heldout or independent human preference acceptance.",
+        "No perturbation, fabricated underexposure or simulated cast added.",
+        "Basic RAW display depends on fixed demosaic/camera WB/tone configuration; RAW is not an unambiguous finished appearance."
+      ],
+      "absolute_path": "/data/Project/ShotSense/artifacts/experiments/style_lut_comparison_v3_raw/baselines/raw-a3663/base.png",
+      "source_dimensions_px": [
+        3920,
+        2638
+      ],
+      "actual_dimensions_px": [
+        3920,
+        2638
+      ],
+      "decoded_dimensions_px": [
+        3920,
+        2638
+      ],
+      "source_kind": "raw_baseline",
+      "base_label": "未修 RAW 的固定基础显影",
+      "baseline_record_path": "artifacts/experiments/style_lut_comparison_v3_raw/baselines/raw-a3663/record.json",
+      "baseline_srgb8_pixel_sha256": "3c653c01b27987eeff4a9d2eb08850ed63f6bef8ae96ceb54c097622f3e907c5",
+      "baseline_prophoto16_pixel_sha256": "bf1c27563387decf2db732954dd3a49ca4cc435b5fa19e9f66cb8bc8ee638483",
+      "roi_source_review_note": "亮窗已经有截断，主体柔暗；现有sRGB后处理不能恢复窗外信息。"
+    },
+    {
+      "id": "raw-a4485",
+      "raw_id": "a4485-_dsc0026.dng",
+      "source_id": "a4485-_dsc0026.dng",
+      "raw_filename": "a4485-_DSC0026.dng",
+      "raw_path": "data/raw/dngs/a4485-_DSC0026.dng",
+      "source_path": "data/raw/dngs/a4485-_DSC0026.dng",
+      "path": "artifacts/experiments/style_lut_comparison_v3_raw/baselines/raw-a4485/base.png",
+      "raw_sha256": "477c593ece42ef558dea66583e43f59e6f36876c864fbcfe01817a5fc6f4b2b4",
+      "sha256": "84b10282b37ee6aee0a53206d98548ac449d774fdf75ddda43de6e5f685561c4",
+      "bytes": 6974402,
+      "split": "train",
+      "development_role": "reused historical development RAW; strict TRAIN in every listed split",
+      "category": "backlight_highcontrast",
+      "subject_zh": "落日逆光骑车人",
+      "source_only_assessment": "intentional_control",
+      "source_only_notes": "强落日与人物剪影，作为本就有明确光影意图的保留对照。",
+      "source_only_review_basis": "Viewed existing224px fixed RAW-derived sRGB cache only; no expert images, Catalog, new RAW development or style output used for selection.",
+      "cache_path": "data/processed/images/a4485-_dsc0026.jpg",
+      "cache_sha256": "57500f46c27e234debc3da60adb4aa426d3c06d530512170677e1b6ee897a1fe",
+      "cache_dimensions_px": [
+        224,
+        224
+      ],
+      "raw_metadata": {
+        "raw_height": 2014,
+        "raw_width": 3040,
+        "height": 2014,
+        "width": 3040,
+        "top_margin": 0,
+        "left_margin": 0,
+        "iheight": 2014,
+        "iwidth": 3040,
+        "pixel_aspect": 1.0,
+        "flip": 6,
+        "crop_left_margin": 16,
+        "crop_top_margin": 8,
+        "crop_width": 3007,
+        "crop_height": 1999
+      },
+      "sensor_dimensions_px": [
+        3040,
+        2014
+      ],
+      "visible_area_dimensions_px": [
+        3040,
+        2014
+      ],
+      "estimated_oriented_output_dimensions_px": [
+        2014,
+        3040
+      ],
+      "dimensions_status": "LibRaw metadata only; exact final basic-render geometry must be verified at development.",
+      "camera": {
+        "make": "NIKON CORPORATION",
+        "model": "NIKON D70s",
+        "camera_whitebalance": [
+          2.070312023162842,
+          1.0,
+          1.5898429155349731,
+          0.0
+        ]
+      },
+      "artist": "Individual source photographer not identified in local DNG header",
+      "copyright_header": null,
+      "source_url": "https://data.csail.mit.edu/graphics/fivek/img/dng/a4485-_DSC0026.dng",
+      "page_url": "https://data.csail.mit.edu/graphics/fivek/",
+      "source_platform": "MIT-Adobe FiveK original DNG",
+      "source_variant": "Fixed production LibRaw development from the DNG: camera WB, no auto-brightening, native geometry, display sRGB8; no expert edits or style",
+      "license": "FiveK research-only terms; per-file Adobe vs Adobe+MIT mapping not locally verified",
+      "license_url": "https://data.csail.mit.edu/graphics/fivek/#license",
+      "license_uncertainty": "Both saved licenses allow own research purposes and exclude commercial advantage; the source-to-legal-file-list mapping was not locally available/verified. Do not infer CC/free-commercial or photographer identity.",
+      "license_evidence": [
+        "artifacts/experiments/dataset_research_scene_v2/sources/fivek_official.html: License section",
+        "data/external/fivek_expert_c_pilot_v1/LicenseAdobe.txt",
+        "data/external/fivek_expert_c_pilot_v1/LicenseAdobeMIT.txt"
+      ],
+      "roi_center": [
+        0.49,
+        0.52
+      ],
+      "roi_reason": "silhouette edge and sunset highlight",
+      "roi_status": "root reviewed actual1280 fixed native-base preview before any candidate output",
+      "official_source_attributes": {
+        "subject": "person(s)",
+        "light": "sun or sky",
+        "location": "outdoors",
+        "time": "dawn or dusk"
+      },
+      "history_evidence": [
+        "artifacts/experiments/scene_policy_connection_v1/input_baseline.json photos[id] source input record",
+        "artifacts/experiments/fivek_paired_targets_v1/selection.json photos[source_id] original RAW/cache hashes, split=train"
+      ],
+      "strict_split_membership": [
+        {
+          "path": "data/processed/splits.json",
+          "split": "train"
+        },
+        {
+          "path": "data/processed/model_vnext/splits.json",
+          "split": "train"
+        },
+        {
+          "path": "artifacts/experiments/model_vnext/control-seed42/split_manifest.json",
+          "split": "train"
+        },
+        {
+          "path": "artifacts/experiments/model_vnext/finetune-seed42/split_manifest.json",
+          "split": "train"
+        },
+        {
+          "path": "artifacts/experiments/model_vnext/finetune-seed42-interrupted-cpu/split_manifest.json",
+          "split": "train"
+        },
+        {
+          "path": "artifacts/experiments/model_vnext/finetune-seed43/split_manifest.json",
+          "split": "train"
+        },
+        {
+          "path": "artifacts/experiments/model_vnext/finetune-seed44/split_manifest.json",
+          "split": "train"
+        },
+        {
+          "path": "artifacts/experiments/model_vnext/head-h1-seed43/split_manifest.json",
+          "split": "train"
+        },
+        {
+          "path": "artifacts/experiments/model_vnext/head-h1-seed44/split_manifest.json",
+          "split": "train"
+        },
+        {
+          "path": "artifacts/experiments/model_vnext/head-h2-seed42/split_manifest.json",
+          "split": "train"
+        },
+        {
+          "path": "artifacts/experiments/model_vnext/head-h3-seed42/split_manifest.json",
+          "split": "train"
+        },
+        {
+          "path": "artifacts/experiments/model_vnext/head-h4-seed42/split_manifest.json",
+          "split": "train"
+        },
+        {
+          "path": "artifacts/experiments/model_vnext/letterbox-seed42/split_manifest.json",
+          "split": "train"
+        }
+      ],
+      "limitations": [
+        "Reused training/development source; not new heldout or independent human preference acceptance.",
+        "No perturbation, fabricated underexposure or simulated cast added.",
+        "Basic RAW display depends on fixed demosaic/camera WB/tone configuration; RAW is not an unambiguous finished appearance."
+      ],
+      "absolute_path": "/data/Project/ShotSense/artifacts/experiments/style_lut_comparison_v3_raw/baselines/raw-a4485/base.png",
+      "source_dimensions_px": [
+        2014,
+        3040
+      ],
+      "actual_dimensions_px": [
+        2014,
+        3040
+      ],
+      "decoded_dimensions_px": [
+        2014,
+        3040
+      ],
+      "source_kind": "raw_baseline",
+      "base_label": "未修 RAW 的固定基础显影",
+      "baseline_record_path": "artifacts/experiments/style_lut_comparison_v3_raw/baselines/raw-a4485/record.json",
+      "baseline_srgb8_pixel_sha256": "f6e02e37214427d04cf29266cbfe9a759aa06ab5c57c95a3b8cb83e446514567",
+      "baseline_prophoto16_pixel_sha256": "11e3544c05666d12ea3d2083798a3e92a5f5fddf24d81b165118e179995db535",
+      "roi_source_review_note": "夕阳剪影是意图控制，不能强行提亮成人像。"
+    },
+    {
+      "id": "raw-a3746",
+      "raw_id": "a3746-_i2e5991.dng",
+      "source_id": "a3746-_i2e5991.dng",
+      "raw_filename": "a3746-_I2E5991.dng",
+      "raw_path": "data/raw/dngs/a3746-_I2E5991.dng",
+      "source_path": "data/raw/dngs/a3746-_I2E5991.dng",
+      "path": "artifacts/experiments/style_lut_comparison_v3_raw/baselines/raw-a3746/base.png",
+      "raw_sha256": "c392f981ef8e7c8a79f50670b3d079ea82d9993a32de83d0a51ba78d60ea4ed7",
+      "sha256": "7f27effab36073d9d64d6cb39915acc1d38ece889ff1285686024ca93bf68637",
+      "bytes": 14057616,
+      "split": "train",
+      "development_role": "reused historical development RAW; strict TRAIN in every listed split",
+      "category": "portrait_skin",
+      "subject_zh": "烛光弱光人物",
+      "source_only_assessment": "intentional_control",
+      "source_only_notes": "生日烛光低调人物；暖色与暗氛围应保留，作为意图对照。",
+      "source_only_review_basis": "Viewed existing224px fixed RAW-derived sRGB cache only; no expert images, Catalog, new RAW development or style output used for selection.",
+      "cache_path": "data/processed/images/a3746-_i2e5991.jpg",
+      "cache_sha256": "551af0d8de039952e8a5c88957617a16dbc2397c33cf9087879309c3397ed36e",
+      "cache_dimensions_px": [
+        224,
+        224
+      ],
+      "raw_metadata": {
+        "raw_height": 2360,
+        "raw_width": 3596,
+        "height": 2348,
+        "width": 3522,
+        "top_margin": 12,
+        "left_margin": 74,
+        "iheight": 2348,
+        "iwidth": 3522,
+        "pixel_aspect": 1.0,
+        "flip": 5,
+        "crop_left_margin": 84,
+        "crop_top_margin": 20,
+        "crop_width": 3504,
+        "crop_height": 2335
+      },
+      "sensor_dimensions_px": [
+        3596,
+        2360
+      ],
+      "visible_area_dimensions_px": [
+        3522,
+        2348
+      ],
+      "estimated_oriented_output_dimensions_px": [
+        2348,
+        3522
+      ],
+      "dimensions_status": "LibRaw metadata only; exact final basic-render geometry must be verified at development.",
+      "camera": {
+        "make": "Canon",
+        "model": "Canon EOS-1D Mark II",
+        "camera_whitebalance": [
+          1.2685106992721558,
+          1.0,
+          1.4963384866714478,
+          0.0
+        ]
+      },
+      "artist": "Individual source photographer not identified in local DNG header",
+      "copyright_header": null,
+      "source_url": "https://data.csail.mit.edu/graphics/fivek/img/dng/a3746-_I2E5991.dng",
+      "page_url": "https://data.csail.mit.edu/graphics/fivek/",
+      "source_platform": "MIT-Adobe FiveK original DNG",
+      "source_variant": "Fixed production LibRaw development from the DNG: camera WB, no auto-brightening, native geometry, display sRGB8; no expert edits or style",
+      "license": "FiveK research-only terms; per-file Adobe vs Adobe+MIT mapping not locally verified",
+      "license_url": "https://data.csail.mit.edu/graphics/fivek/#license",
+      "license_uncertainty": "Both saved licenses allow own research purposes and exclude commercial advantage; the source-to-legal-file-list mapping was not locally available/verified. Do not infer CC/free-commercial or photographer identity.",
+      "license_evidence": [
+        "artifacts/experiments/dataset_research_scene_v2/sources/fivek_official.html: License section",
+        "data/external/fivek_expert_c_pilot_v1/LicenseAdobe.txt",
+        "data/external/fivek_expert_c_pilot_v1/LicenseAdobeMIT.txt"
+      ],
+      "roi_center": [
+        0.43,
+        0.4
+      ],
+      "roi_reason": "candle-lit face and highlight edge",
+      "roi_status": "root reviewed actual1280 fixed native-base preview before any candidate output",
+      "official_source_attributes": {
+        "subject": "person(s)",
+        "light": "mixed",
+        "location": "indoors",
+        "time": "night"
+      },
+      "history_evidence": [
+        "artifacts/experiments/scene_policy_connection_v1/input_baseline.json photos[id] source input record",
+        "artifacts/experiments/fivek_paired_targets_v1/selection.json photos[source_id] original RAW/cache hashes, split=train"
+      ],
+      "strict_split_membership": [
+        {
+          "path": "data/processed/splits.json",
+          "split": "train"
+        },
+        {
+          "path": "data/processed/model_vnext/splits.json",
+          "split": "train"
+        },
+        {
+          "path": "artifacts/experiments/model_vnext/control-seed42/split_manifest.json",
+          "split": "train"
+        },
+        {
+          "path": "artifacts/experiments/model_vnext/finetune-seed42/split_manifest.json",
+          "split": "train"
+        },
+        {
+          "path": "artifacts/experiments/model_vnext/finetune-seed42-interrupted-cpu/split_manifest.json",
+          "split": "train"
+        },
+        {
+          "path": "artifacts/experiments/model_vnext/finetune-seed43/split_manifest.json",
+          "split": "train"
+        },
+        {
+          "path": "artifacts/experiments/model_vnext/finetune-seed44/split_manifest.json",
+          "split": "train"
+        },
+        {
+          "path": "artifacts/experiments/model_vnext/head-h1-seed43/split_manifest.json",
+          "split": "train"
+        },
+        {
+          "path": "artifacts/experiments/model_vnext/head-h1-seed44/split_manifest.json",
+          "split": "train"
+        },
+        {
+          "path": "artifacts/experiments/model_vnext/head-h2-seed42/split_manifest.json",
+          "split": "train"
+        },
+        {
+          "path": "artifacts/experiments/model_vnext/head-h3-seed42/split_manifest.json",
+          "split": "train"
+        },
+        {
+          "path": "artifacts/experiments/model_vnext/head-h4-seed42/split_manifest.json",
+          "split": "train"
+        },
+        {
+          "path": "artifacts/experiments/model_vnext/letterbox-seed42/split_manifest.json",
+          "split": "train"
+        }
+      ],
+      "limitations": [
+        "Reused training/development source; not new heldout or independent human preference acceptance.",
+        "No perturbation, fabricated underexposure or simulated cast added.",
+        "Basic RAW display depends on fixed demosaic/camera WB/tone configuration; RAW is not an unambiguous finished appearance."
+      ],
+      "absolute_path": "/data/Project/ShotSense/artifacts/experiments/style_lut_comparison_v3_raw/baselines/raw-a3746/base.png",
+      "source_dimensions_px": [
+        2348,
+        3522
+      ],
+      "actual_dimensions_px": [
+        2348,
+        3522
+      ],
+      "decoded_dimensions_px": [
+        2348,
+        3522
+      ],
+      "source_kind": "raw_baseline",
+      "base_label": "未修 RAW 的固定基础显影",
+      "baseline_record_path": "artifacts/experiments/style_lut_comparison_v3_raw/baselines/raw-a3746/record.json",
+      "baseline_srgb8_pixel_sha256": "d0fbc31619e325f9d9bc0903f24999c2485c21402f22aadb08145d4748cd3111",
+      "baseline_prophoto16_pixel_sha256": "8e31b3ee4d0daffef8542fc77cfef366690ea37200655cbcbfce125764a0eb67",
+      "roi_source_review_note": "烛光应保留暖色和暗背景，不应强行中和或提成日景。"
+    },
+    {
+      "id": "raw-a0903",
+      "raw_id": "a0903-_dsc0025.dng",
+      "source_id": "a0903-_dsc0025.dng",
+      "raw_filename": "a0903-_DSC0025.dng",
+      "raw_path": "data/raw/dngs/a0903-_DSC0025.dng",
+      "source_path": "data/raw/dngs/a0903-_DSC0025.dng",
+      "path": "artifacts/experiments/style_lut_comparison_v3_raw/baselines/raw-a0903/base.png",
+      "raw_sha256": "827aa93a44a17f22d2c36fd2eda9c257c2e8de619853150b83e9a97995cc3b00",
+      "sha256": "54e4511d44e9263f0a5f71daefb4c96069d1d3853e1f8421f7af2920219c4373",
+      "bytes": 7678046,
+      "split": "train",
+      "development_role": "reused historical development RAW; strict TRAIN in every listed split",
+      "category": "landscape_plants",
+      "subject_zh": "雾天湖边树林",
+      "source_only_assessment": "intentional_or_uncertain",
+      "source_only_notes": "雾湖、树林与暗前景，气氛本身低对比，不强行去雾。",
+      "source_only_review_basis": "Viewed existing224px fixed RAW-derived sRGB cache only; no expert images, Catalog, new RAW development or style output used for selection.",
+      "cache_path": "data/processed/images/a0903-_dsc0025.jpg",
+      "cache_sha256": "ca42221fb1f8ca334fcf8fd43c81ebc5532e442cdf5dbec0c5ace1682bd2eab6",
+      "cache_dimensions_px": [
+        224,
+        224
+      ],
+      "raw_metadata": {
+        "raw_height": 2014,
+        "raw_width": 3040,
+        "height": 2014,
+        "width": 3040,
+        "top_margin": 0,
+        "left_margin": 0,
+        "iheight": 2014,
+        "iwidth": 3040,
+        "pixel_aspect": 1.0,
+        "flip": 0,
+        "crop_left_margin": 16,
+        "crop_top_margin": 8,
+        "crop_width": 3007,
+        "crop_height": 1999
+      },
+      "sensor_dimensions_px": [
+        3040,
+        2014
+      ],
+      "visible_area_dimensions_px": [
+        3040,
+        2014
+      ],
+      "estimated_oriented_output_dimensions_px": [
+        3040,
+        2014
+      ],
+      "dimensions_status": "LibRaw metadata only; exact final basic-render geometry must be verified at development.",
+      "camera": {
+        "make": "NIKON CORPORATION",
+        "model": "NIKON D70s",
+        "camera_whitebalance": [
+          2.3877005577087402,
+          1.0,
+          1.38235342502594,
+          0.0
+        ]
+      },
+      "artist": "Individual source photographer not identified in local DNG header",
+      "copyright_header": null,
+      "source_url": "https://data.csail.mit.edu/graphics/fivek/img/dng/a0903-_DSC0025.dng",
+      "page_url": "https://data.csail.mit.edu/graphics/fivek/",
+      "source_platform": "MIT-Adobe FiveK original DNG",
+      "source_variant": "Fixed production LibRaw development from the DNG: camera WB, no auto-brightening, native geometry, display sRGB8; no expert edits or style",
+      "license": "FiveK research-only terms; per-file Adobe vs Adobe+MIT mapping not locally verified",
+      "license_url": "https://data.csail.mit.edu/graphics/fivek/#license",
+      "license_uncertainty": "Both saved licenses allow own research purposes and exclude commercial advantage; the source-to-legal-file-list mapping was not locally available/verified. Do not infer CC/free-commercial or photographer identity.",
+      "license_evidence": [
+        "artifacts/experiments/dataset_research_scene_v2/sources/fivek_official.html: License section",
+        "data/external/fivek_expert_c_pilot_v1/LicenseAdobe.txt",
+        "data/external/fivek_expert_c_pilot_v1/LicenseAdobeMIT.txt"
+      ],
+      "roi_center": [
+        0.48,
+        0.6
+      ],
+      "roi_reason": "fog lake and dark trees",
+      "roi_status": "root reviewed actual1280 fixed native-base preview before any candidate output",
+      "official_source_attributes": {
+        "subject": "nature",
+        "light": "sun or sky",
+        "location": "outdoors",
+        "time": "dawn or dusk"
+      },
+      "history_evidence": [
+        "artifacts/experiments/scene_policy_connection_v1/input_baseline.json photos[id] source input record",
+        "artifacts/experiments/fivek_paired_targets_v1/selection.json photos[source_id] original RAW/cache hashes, split=train"
+      ],
+      "strict_split_membership": [
+        {
+          "path": "data/processed/splits.json",
+          "split": "train"
+        },
+        {
+          "path": "data/processed/model_vnext/splits.json",
+          "split": "train"
+        },
+        {
+          "path": "artifacts/experiments/model_vnext/control-seed42/split_manifest.json",
+          "split": "train"
+        },
+        {
+          "path": "artifacts/experiments/model_vnext/finetune-seed42/split_manifest.json",
+          "split": "train"
+        },
+        {
+          "path": "artifacts/experiments/model_vnext/finetune-seed42-interrupted-cpu/split_manifest.json",
+          "split": "train"
+        },
+        {
+          "path": "artifacts/experiments/model_vnext/finetune-seed43/split_manifest.json",
+          "split": "train"
+        },
+        {
+          "path": "artifacts/experiments/model_vnext/finetune-seed44/split_manifest.json",
+          "split": "train"
+        },
+        {
+          "path": "artifacts/experiments/model_vnext/head-h1-seed43/split_manifest.json",
+          "split": "train"
+        },
+        {
+          "path": "artifacts/experiments/model_vnext/head-h1-seed44/split_manifest.json",
+          "split": "train"
+        },
+        {
+          "path": "artifacts/experiments/model_vnext/head-h2-seed42/split_manifest.json",
+          "split": "train"
+        },
+        {
+          "path": "artifacts/experiments/model_vnext/head-h3-seed42/split_manifest.json",
+          "split": "train"
+        },
+        {
+          "path": "artifacts/experiments/model_vnext/head-h4-seed42/split_manifest.json",
+          "split": "train"
+        },
+        {
+          "path": "artifacts/experiments/model_vnext/letterbox-seed42/split_manifest.json",
+          "split": "train"
+        }
+      ],
+      "limitations": [
+        "Reused training/development source; not new heldout or independent human preference acceptance.",
+        "No perturbation, fabricated underexposure or simulated cast added.",
+        "Basic RAW display depends on fixed demosaic/camera WB/tone configuration; RAW is not an unambiguous finished appearance."
+      ],
+      "absolute_path": "/data/Project/ShotSense/artifacts/experiments/style_lut_comparison_v3_raw/baselines/raw-a0903/base.png",
+      "source_dimensions_px": [
+        3040,
+        2014
+      ],
+      "actual_dimensions_px": [
+        3040,
+        2014
+      ],
+      "decoded_dimensions_px": [
+        3040,
+        2014
+      ],
+      "source_kind": "raw_baseline",
+      "base_label": "未修 RAW 的固定基础显影",
+      "baseline_record_path": "artifacts/experiments/style_lut_comparison_v3_raw/baselines/raw-a0903/record.json",
+      "baseline_srgb8_pixel_sha256": "13f14d772b52f6b38db1780c0770145b9c115653b07b9f68877e4e2d25d2dc3d",
+      "baseline_prophoto16_pixel_sha256": "d1b5bb421a220f165b49f72f9a7b3842de526ebd77ad470e9a0ccd12bbf67766",
+      "roi_source_review_note": "雾湖低对比蓝灰是场景意图，不能只追高反差。"
+    },
+    {
+      "id": "raw-a0104",
+      "raw_id": "a0104-dvf_003.dng",
+      "source_id": "a0104-dvf_003.dng",
+      "raw_filename": "a0104-dvf_003.dng",
+      "raw_path": "data/raw/dngs/a0104-dvf_003.dng",
+      "source_path": "data/raw/dngs/a0104-dvf_003.dng",
+      "path": "artifacts/experiments/style_lut_comparison_v3_raw/baselines/raw-a0104/base.png",
+      "raw_sha256": "dcc8d1c1b682f3cb78dfd1b719560e793f5acd26741fc297ef56bb4725cfa420",
+      "sha256": "4a009a7c058120628de748f845586683ba1166bc568720c7487a886f5bf5ffcc",
+      "bytes": 20522540,
+      "split": "train",
+      "development_role": "reused historical development RAW; strict TRAIN in every listed split",
+      "category": "night_dimintent",
+      "subject_zh": "夜间城市人群",
+      "source_only_assessment": "intentional_or_uncertain",
+      "source_only_notes": "都市夜景人群、霓虹和灯牌，普通现场照片。",
+      "source_only_review_basis": "Viewed existing224px fixed RAW-derived sRGB cache only; no expert images, Catalog, new RAW development or style output used for selection.",
+      "cache_path": "data/processed/images/a0104-dvf_003.jpg",
+      "cache_sha256": "34d9d70068c07eeab3820d406d89bcff2d4aa31ae568ad9f7f9179faad6fc1ea",
+      "cache_dimensions_px": [
+        224,
+        224
+      ],
+      "raw_metadata": {
+        "raw_height": 2954,
+        "raw_width": 4476,
+        "height": 2920,
+        "width": 4386,
+        "top_margin": 34,
+        "left_margin": 90,
+        "iheight": 2920,
+        "iwidth": 4386,
+        "pixel_aspect": 1.0,
+        "flip": 5,
+        "crop_left_margin": 100,
+        "crop_top_margin": 40,
+        "crop_width": 4368,
+        "crop_height": 2911
+      },
+      "sensor_dimensions_px": [
+        4476,
+        2954
+      ],
+      "visible_area_dimensions_px": [
+        4386,
+        2920
+      ],
+      "estimated_oriented_output_dimensions_px": [
+        2920,
+        4386
+      ],
+      "dimensions_status": "LibRaw metadata only; exact final basic-render geometry must be verified at development.",
+      "camera": {
+        "make": "Canon",
+        "model": "Canon EOS 5D",
+        "camera_whitebalance": [
+          1.8857427835464478,
+          1.0,
+          1.4863280057907104,
+          0.0
+        ]
+      },
+      "artist": "Individual source photographer not identified in local DNG header",
+      "copyright_header": null,
+      "source_url": "https://data.csail.mit.edu/graphics/fivek/img/dng/a0104-dvf_003.dng",
+      "page_url": "https://data.csail.mit.edu/graphics/fivek/",
+      "source_platform": "MIT-Adobe FiveK original DNG",
+      "source_variant": "Fixed production LibRaw development from the DNG: camera WB, no auto-brightening, native geometry, display sRGB8; no expert edits or style",
+      "license": "FiveK research-only terms; per-file Adobe vs Adobe+MIT mapping not locally verified",
+      "license_url": "https://data.csail.mit.edu/graphics/fivek/#license",
+      "license_uncertainty": "Both saved licenses allow own research purposes and exclude commercial advantage; the source-to-legal-file-list mapping was not locally available/verified. Do not infer CC/free-commercial or photographer identity.",
+      "license_evidence": [
+        "artifacts/experiments/dataset_research_scene_v2/sources/fivek_official.html: License section",
+        "data/external/fivek_expert_c_pilot_v1/LicenseAdobe.txt",
+        "data/external/fivek_expert_c_pilot_v1/LicenseAdobeMIT.txt"
+      ],
+      "roi_center": [
+        0.5,
+        0.62
+      ],
+      "roi_reason": "people and bright signs",
+      "roi_status": "root reviewed actual1280 fixed native-base preview before any candidate output",
+      "official_source_attributes": {
+        "subject": "person(s)",
+        "light": "artificial",
+        "location": "outdoors",
+        "time": "night"
+      },
+      "history_evidence": [
+        "artifacts/experiments/scene_policy_connection_v1/input_baseline.json photos[id] source input record",
+        "artifacts/experiments/fivek_paired_targets_v1/selection.json photos[source_id] original RAW/cache hashes, split=train"
+      ],
+      "strict_split_membership": [
+        {
+          "path": "data/processed/splits.json",
+          "split": "train"
+        },
+        {
+          "path": "data/processed/model_vnext/splits.json",
+          "split": "train"
+        },
+        {
+          "path": "artifacts/experiments/model_vnext/control-seed42/split_manifest.json",
+          "split": "train"
+        },
+        {
+          "path": "artifacts/experiments/model_vnext/finetune-seed42/split_manifest.json",
+          "split": "train"
+        },
+        {
+          "path": "artifacts/experiments/model_vnext/finetune-seed42-interrupted-cpu/split_manifest.json",
+          "split": "train"
+        },
+        {
+          "path": "artifacts/experiments/model_vnext/finetune-seed43/split_manifest.json",
+          "split": "train"
+        },
+        {
+          "path": "artifacts/experiments/model_vnext/finetune-seed44/split_manifest.json",
+          "split": "train"
+        },
+        {
+          "path": "artifacts/experiments/model_vnext/head-h1-seed43/split_manifest.json",
+          "split": "train"
+        },
+        {
+          "path": "artifacts/experiments/model_vnext/head-h1-seed44/split_manifest.json",
+          "split": "train"
+        },
+        {
+          "path": "artifacts/experiments/model_vnext/head-h2-seed42/split_manifest.json",
+          "split": "train"
+        },
+        {
+          "path": "artifacts/experiments/model_vnext/head-h3-seed42/split_manifest.json",
+          "split": "train"
+        },
+        {
+          "path": "artifacts/experiments/model_vnext/head-h4-seed42/split_manifest.json",
+          "split": "train"
+        },
+        {
+          "path": "artifacts/experiments/model_vnext/letterbox-seed42/split_manifest.json",
+          "split": "train"
+        }
+      ],
+      "limitations": [
+        "Reused training/development source; not new heldout or independent human preference acceptance.",
+        "No perturbation, fabricated underexposure or simulated cast added.",
+        "Basic RAW display depends on fixed demosaic/camera WB/tone configuration; RAW is not an unambiguous finished appearance."
+      ],
+      "absolute_path": "/data/Project/ShotSense/artifacts/experiments/style_lut_comparison_v3_raw/baselines/raw-a0104/base.png",
+      "source_dimensions_px": [
+        2920,
+        4386
+      ],
+      "actual_dimensions_px": [
+        2920,
+        4386
+      ],
+      "decoded_dimensions_px": [
+        2920,
+        4386
+      ],
+      "source_kind": "raw_baseline",
+      "base_label": "未修 RAW 的固定基础显影",
+      "baseline_record_path": "artifacts/experiments/style_lut_comparison_v3_raw/baselines/raw-a0104/record.json",
+      "baseline_srgb8_pixel_sha256": "5f52aafa6649215403acb172b259c123cfbc1b99ececcec818af2071023c21ca",
+      "baseline_prophoto16_pixel_sha256": "6609038b68e0d56795bacaee73a6823e4e6c60261d72166e3c4336bd8b3b1011",
+      "roi_source_review_note": "夜街人群暗、招牌亮；保留夜景气氛并看人脸。"
+    },
+    {
+      "id": "raw-a0133",
+      "raw_id": "a0133-050724_185320__i2e5160.dng",
+      "source_id": "a0133-050724_185320__i2e5160.dng",
+      "raw_filename": "a0133-050724_185320__I2E5160.dng",
+      "raw_path": "data/raw/dngs/a0133-050724_185320__I2E5160.dng",
+      "source_path": "data/raw/dngs/a0133-050724_185320__I2E5160.dng",
+      "path": "artifacts/experiments/style_lut_comparison_v3_raw/baselines/raw-a0133/base.png",
+      "raw_sha256": "2a4b774552ea98e32d3f22832e5028973dca1110b66509b95d4c8d1d5f77b67b",
+      "sha256": "0195822efe59b2d1aaa4de99264febf2a03c1afd8a4a0782d69cb44372d2edac",
+      "bytes": 10506003,
+      "split": "train",
+      "development_role": "reused historical development RAW; strict TRAIN in every listed split",
+      "category": "portrait_skin",
+      "subject_zh": "室内幼童",
+      "source_only_assessment": "needs_or_uncertain",
+      "source_only_notes": "轻暗的室内幼童，肤色/白衣可检查；不是专业棚拍成片。",
+      "source_only_review_basis": "Viewed existing224px fixed RAW-derived sRGB cache only; no expert images, Catalog, new RAW development or style output used for selection.",
+      "cache_path": "data/processed/images/a0133-050724_185320__i2e5160.jpg",
+      "cache_sha256": "17aa689b05f46d88d6415378c9302e51640fe8050ab8951bd2e0e3fe3ea142b7",
+      "cache_dimensions_px": [
+        224,
+        224
+      ],
+      "raw_metadata": {
+        "raw_height": 2360,
+        "raw_width": 3596,
+        "height": 2348,
+        "width": 3522,
+        "top_margin": 12,
+        "left_margin": 74,
+        "iheight": 2348,
+        "iwidth": 3522,
+        "pixel_aspect": 1.0,
+        "flip": 0,
+        "crop_left_margin": 84,
+        "crop_top_margin": 20,
+        "crop_width": 3504,
+        "crop_height": 2335
+      },
+      "sensor_dimensions_px": [
+        3596,
+        2360
+      ],
+      "visible_area_dimensions_px": [
+        3522,
+        2348
+      ],
+      "estimated_oriented_output_dimensions_px": [
+        3522,
+        2348
+      ],
+      "dimensions_status": "LibRaw metadata only; exact final basic-render geometry must be verified at development.",
+      "camera": {
+        "make": "Canon",
+        "model": "Canon EOS-1D Mark II",
+        "camera_whitebalance": [
+          1.8476568460464478,
+          1.0,
+          1.3222651481628418,
+          0.0
+        ]
+      },
+      "artist": "Individual source photographer not identified in local DNG header",
+      "copyright_header": null,
+      "source_url": "https://data.csail.mit.edu/graphics/fivek/img/dng/a0133-050724_185320__I2E5160.dng",
+      "page_url": "https://data.csail.mit.edu/graphics/fivek/",
+      "source_platform": "MIT-Adobe FiveK original DNG",
+      "source_variant": "Fixed production LibRaw development from the DNG: camera WB, no auto-brightening, native geometry, display sRGB8; no expert edits or style",
+      "license": "FiveK research-only terms; per-file Adobe vs Adobe+MIT mapping not locally verified",
+      "license_url": "https://data.csail.mit.edu/graphics/fivek/#license",
+      "license_uncertainty": "Both saved licenses allow own research purposes and exclude commercial advantage; the source-to-legal-file-list mapping was not locally available/verified. Do not infer CC/free-commercial or photographer identity.",
+      "license_evidence": [
+        "artifacts/experiments/dataset_research_scene_v2/sources/fivek_official.html: License section",
+        "data/external/fivek_expert_c_pilot_v1/LicenseAdobe.txt",
+        "data/external/fivek_expert_c_pilot_v1/LicenseAdobeMIT.txt"
+      ],
+      "roi_center": [
+        0.49,
+        0.3
+      ],
+      "roi_reason": "face and white shirt",
+      "roi_status": "root reviewed actual1280 fixed native-base preview before any candidate output",
+      "official_source_attributes": {
+        "subject": "person(s)",
+        "light": "sun or sky",
+        "location": "indoors",
+        "time": "day"
+      },
+      "history_evidence": [
+        "artifacts/experiments/scene_policy_connection_v1/input_baseline.json photos[id] source input record",
+        "artifacts/experiments/fivek_paired_targets_v1/selection.json photos[source_id] original RAW/cache hashes, split=train"
+      ],
+      "strict_split_membership": [
+        {
+          "path": "data/processed/splits.json",
+          "split": "train"
+        },
+        {
+          "path": "data/processed/model_vnext/splits.json",
+          "split": "train"
+        },
+        {
+          "path": "artifacts/experiments/model_vnext/control-seed42/split_manifest.json",
+          "split": "train"
+        },
+        {
+          "path": "artifacts/experiments/model_vnext/finetune-seed42/split_manifest.json",
+          "split": "train"
+        },
+        {
+          "path": "artifacts/experiments/model_vnext/finetune-seed42-interrupted-cpu/split_manifest.json",
+          "split": "train"
+        },
+        {
+          "path": "artifacts/experiments/model_vnext/finetune-seed43/split_manifest.json",
+          "split": "train"
+        },
+        {
+          "path": "artifacts/experiments/model_vnext/finetune-seed44/split_manifest.json",
+          "split": "train"
+        },
+        {
+          "path": "artifacts/experiments/model_vnext/head-h1-seed43/split_manifest.json",
+          "split": "train"
+        },
+        {
+          "path": "artifacts/experiments/model_vnext/head-h1-seed44/split_manifest.json",
+          "split": "train"
+        },
+        {
+          "path": "artifacts/experiments/model_vnext/head-h2-seed42/split_manifest.json",
+          "split": "train"
+        },
+        {
+          "path": "artifacts/experiments/model_vnext/head-h3-seed42/split_manifest.json",
+          "split": "train"
+        },
+        {
+          "path": "artifacts/experiments/model_vnext/head-h4-seed42/split_manifest.json",
+          "split": "train"
+        },
+        {
+          "path": "artifacts/experiments/model_vnext/letterbox-seed42/split_manifest.json",
+          "split": "train"
+        }
+      ],
+      "limitations": [
+        "Reused training/development source; not new heldout or independent human preference acceptance.",
+        "No perturbation, fabricated underexposure or simulated cast added.",
+        "Basic RAW display depends on fixed demosaic/camera WB/tone configuration; RAW is not an unambiguous finished appearance."
+      ],
+      "absolute_path": "/data/Project/ShotSense/artifacts/experiments/style_lut_comparison_v3_raw/baselines/raw-a0133/base.png",
+      "source_dimensions_px": [
+        3522,
+        2348
+      ],
+      "actual_dimensions_px": [
+        3522,
+        2348
+      ],
+      "decoded_dimensions_px": [
+        3522,
+        2348
+      ],
+      "source_kind": "raw_baseline",
+      "base_label": "未修 RAW 的固定基础显影",
+      "baseline_record_path": "artifacts/experiments/style_lut_comparison_v3_raw/baselines/raw-a0133/record.json",
+      "baseline_srgb8_pixel_sha256": "5d83f81dad6e47fb70982159c4c0b9ce440c0325e632dfe456dc56a4162bc8b8",
+      "baseline_prophoto16_pixel_sha256": "b0646dbc5cf1923e85e723f7bec272d95e42fac2ce43c936f4d9a2417d32812e",
+      "roi_source_review_note": "幼童肤色/白衣略暗偏灰，有可读纹理；无需人为制造坏底图。"
+    },
+    {
+      "id": "raw-a2375",
+      "raw_id": "a2375-img_4979.dng",
+      "source_id": "a2375-img_4979.dng",
+      "raw_filename": "a2375-IMG_4979.dng",
+      "raw_path": "data/raw/dngs/a2375-IMG_4979.dng",
+      "source_path": "data/raw/dngs/a2375-IMG_4979.dng",
+      "path": "artifacts/experiments/style_lut_comparison_v3_raw/baselines/raw-a2375/base.png",
+      "raw_sha256": "f32cf7df9b973bbaa7392693a08194c9e2fc1ecad2268bf2a6a91bb1b94583fc",
+      "sha256": "a1ccde72b9397d0d5bd7bc56b97a52db54d54a84750c6d3b0d383883a4080f7f",
+      "bytes": 15821139,
+      "split": "train",
+      "development_role": "reused historical development RAW; strict TRAIN in every listed split",
+      "category": "landscape_plants",
+      "subject_zh": "阴影中白花绿叶",
+      "source_only_assessment": "needs_or_uncertain",
+      "source_only_notes": "白花处在较暗绿叶前，可检查白花色染和暗部层次。",
+      "source_only_review_basis": "Viewed existing224px fixed RAW-derived sRGB cache only; no expert images, Catalog, new RAW development or style output used for selection.",
+      "cache_path": "data/processed/images/a2375-img_4979.jpg",
+      "cache_sha256": "78f749b7e6b126ab68331a0fd768d45730e3307824224b5010ca5aa8c696a970",
+      "cache_dimensions_px": [
+        224,
+        224
+      ],
+      "raw_metadata": {
+        "raw_height": 2876,
+        "raw_width": 4312,
+        "height": 2856,
+        "width": 4290,
+        "top_margin": 18,
+        "left_margin": 22,
+        "iheight": 2856,
+        "iwidth": 4290,
+        "pixel_aspect": 1.0,
+        "flip": 6,
+        "crop_left_margin": 32,
+        "crop_top_margin": 24,
+        "crop_width": 4272,
+        "crop_height": 2847
+      },
+      "sensor_dimensions_px": [
+        4312,
+        2876
+      ],
+      "visible_area_dimensions_px": [
+        4290,
+        2856
+      ],
+      "estimated_oriented_output_dimensions_px": [
+        2856,
+        4290
+      ],
+      "dimensions_status": "LibRaw metadata only; exact final basic-render geometry must be verified at development.",
+      "camera": {
+        "make": "Canon",
+        "model": "Canon EOS DIGITAL REBEL XSi",
+        "camera_whitebalance": [
+          2.0986316204071045,
+          1.0,
+          1.5195305347442627,
+          0.0
+        ]
+      },
+      "artist": "Individual source photographer not identified in local DNG header",
+      "copyright_header": null,
+      "source_url": "https://data.csail.mit.edu/graphics/fivek/img/dng/a2375-IMG_4979.dng",
+      "page_url": "https://data.csail.mit.edu/graphics/fivek/",
+      "source_platform": "MIT-Adobe FiveK original DNG",
+      "source_variant": "Fixed production LibRaw development from the DNG: camera WB, no auto-brightening, native geometry, display sRGB8; no expert edits or style",
+      "license": "FiveK research-only terms; per-file Adobe vs Adobe+MIT mapping not locally verified",
+      "license_url": "https://data.csail.mit.edu/graphics/fivek/#license",
+      "license_uncertainty": "Both saved licenses allow own research purposes and exclude commercial advantage; the source-to-legal-file-list mapping was not locally available/verified. Do not infer CC/free-commercial or photographer identity.",
+      "license_evidence": [
+        "artifacts/experiments/dataset_research_scene_v2/sources/fivek_official.html: License section",
+        "data/external/fivek_expert_c_pilot_v1/LicenseAdobe.txt",
+        "data/external/fivek_expert_c_pilot_v1/LicenseAdobeMIT.txt"
+      ],
+      "roi_center": [
+        0.58,
+        0.54
+      ],
+      "roi_reason": "white petals and dark foliage",
+      "roi_status": "root reviewed actual1280 fixed native-base preview before any candidate output",
+      "official_source_attributes": {
+        "subject": "nature",
+        "light": "sun or sky",
+        "location": "outdoors",
+        "time": "day"
+      },
+      "history_evidence": [
+        "artifacts/experiments/scene_policy_connection_v1/input_baseline.json photos[id] source input record",
+        "artifacts/experiments/fivek_paired_targets_v1/selection.json photos[source_id] original RAW/cache hashes, split=train"
+      ],
+      "strict_split_membership": [
+        {
+          "path": "data/processed/splits.json",
+          "split": "train"
+        },
+        {
+          "path": "data/processed/model_vnext/splits.json",
+          "split": "train"
+        },
+        {
+          "path": "artifacts/experiments/model_vnext/control-seed42/split_manifest.json",
+          "split": "train"
+        },
+        {
+          "path": "artifacts/experiments/model_vnext/finetune-seed42/split_manifest.json",
+          "split": "train"
+        },
+        {
+          "path": "artifacts/experiments/model_vnext/finetune-seed42-interrupted-cpu/split_manifest.json",
+          "split": "train"
+        },
+        {
+          "path": "artifacts/experiments/model_vnext/finetune-seed43/split_manifest.json",
+          "split": "train"
+        },
+        {
+          "path": "artifacts/experiments/model_vnext/finetune-seed44/split_manifest.json",
+          "split": "train"
+        },
+        {
+          "path": "artifacts/experiments/model_vnext/head-h1-seed43/split_manifest.json",
+          "split": "train"
+        },
+        {
+          "path": "artifacts/experiments/model_vnext/head-h1-seed44/split_manifest.json",
+          "split": "train"
+        },
+        {
+          "path": "artifacts/experiments/model_vnext/head-h2-seed42/split_manifest.json",
+          "split": "train"
+        },
+        {
+          "path": "artifacts/experiments/model_vnext/head-h3-seed42/split_manifest.json",
+          "split": "train"
+        },
+        {
+          "path": "artifacts/experiments/model_vnext/head-h4-seed42/split_manifest.json",
+          "split": "train"
+        },
+        {
+          "path": "artifacts/experiments/model_vnext/letterbox-seed42/split_manifest.json",
+          "split": "train"
+        }
+      ],
+      "limitations": [
+        "Reused training/development source; not new heldout or independent human preference acceptance.",
+        "No perturbation, fabricated underexposure or simulated cast added.",
+        "Basic RAW display depends on fixed demosaic/camera WB/tone configuration; RAW is not an unambiguous finished appearance."
+      ],
+      "absolute_path": "/data/Project/ShotSense/artifacts/experiments/style_lut_comparison_v3_raw/baselines/raw-a2375/base.png",
+      "source_dimensions_px": [
+        2856,
+        4290
+      ],
+      "actual_dimensions_px": [
+        2856,
+        4290
+      ],
+      "decoded_dimensions_px": [
+        2856,
+        4290
+      ],
+      "source_kind": "raw_baseline",
+      "base_label": "未修 RAW 的固定基础显影",
+      "baseline_record_path": "artifacts/experiments/style_lut_comparison_v3_raw/baselines/raw-a2375/record.json",
+      "baseline_srgb8_pixel_sha256": "a380290ad2a52104f4f5469bc65e914c54ff8b36ce27bc105aceddfe75f8db4b",
+      "baseline_prophoto16_pixel_sha256": "360fde73367db4677fd6b7ef9549a9dd16d469e598c38cd747499284464d45b4",
+      "roi_source_review_note": "白花主体偏暗、背景更暗，检查花瓣层次。"
+    }
+  ],
+  "license_status": "Local official page and both original license texts read; per-file license-list mapping pending. Research use only according to saved terms; no commercial/public-promotion clearance claimed.",
+  "source_preservation": "Only selected RAW metadata/header reads plus SHA256 checks; no RAW RGB postprocess called; no source/data/Catalog modification.",
+  "source_manifest": "artifacts/experiments/style_lut_comparison_v3_raw/source_candidates_raw.json",
+  "source_manifest_sha256": "04456aacba3a3105fca6f40d226968e42060007a46df8dd4baa4b80e7656e534",
+  "preparation_freeze_sha256": "df43cadc0e00953399725d9397b92088bb6b70ee6b7d11dd5731efcd2c70c185",
+  "baseline_semantics": "RAW is developed with fixed physical/display settings; this is a controlled starting point, not literally unprocessed sensor data or a guaranteed aesthetically neutral rendering.",
+  "source_only_root_review": {
+    "reviewer": "root assistant",
+    "actual_viewed_contact_sheets": [
+      "source_review/native-base-01.jpg",
+      "source_review/native-base-02.jpg",
+      "source_review/native-base-03.jpg",
+      "source_review/native-base-04.jpg"
+    ],
+    "pre_roi_source_manifest": "artifacts/experiments/style_lut_comparison_v3_raw/source_candidates_pre_roi.json",
+    "pre_roi_source_manifest_sha256": "8d766b9974892d457fc1c3955b49890f5ef334722f33d082f68ad63b608c9885",
+    "only_changes": "ROI center/status/source-only review annotations; no source pixels or RAW/source selection change"
+  },
+  "selected_ids": [
+    "raw-a2009",
+    "raw-a3663",
+    "raw-a4485",
+    "raw-a3746",
+    "raw-a0903",
+    "raw-a0104",
+    "raw-a0133",
+    "raw-a2375"
+  ],
+  "parent_photo_count": 24,
+  "parent_source_manifest": "artifacts/experiments/style_recipe_v2_scene/source_candidates.json",
+  "parent_source_manifest_sha256": "1399025a4aace6e575da9d1eeb0c4069fae1ea00ed95e4ca524dda3b3c34fbc9",
+  "scope": "exact8 already reviewed TRAIN native RAW baselines; WB-only feasibility"
+}

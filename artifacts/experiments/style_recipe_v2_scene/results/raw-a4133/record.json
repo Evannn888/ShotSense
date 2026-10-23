@@ -1,0 +1,1573 @@
+{
+  "id": "raw-a4133",
+  "category": "indoor_city",
+  "source_path": "artifacts/experiments/style_lut_comparison_v3_raw/baselines/raw-a4133/base.png",
+  "source_sha256": "6dbea4f12a7a051d4dc9b09c67a0f3b5490f40860d3b29bc944681b1f8a62a10",
+  "decoded_pixel_sha256": "a3db6a30e07b1998a9d90c7501f9283192781a034407578c45bf4eb86cfdbbce",
+  "size": [
+    2844,
+    4284
+  ],
+  "icc_converted": false,
+  "roi_box": [
+    1166,
+    2057,
+    1678,
+    2569
+  ],
+  "roi_reason": "plates food and window-lit room",
+  "raw_path": "data/raw/dngs/a4133-dgw_020.dng",
+  "raw_sha256": "caded5fd4f45bcd790406707fa5099fa543a6266e40bae9ba898e984f12cba4b",
+  "split": "train",
+  "source_id": "a4133-dgw_020.dng",
+  "source_kind": "raw_baseline",
+  "outputs": [
+    {
+      "route": "original",
+      "native_path": "results/raw-a4133/original.png",
+      "preview_path": "results/raw-a4133/original.preview.jpg",
+      "crop_path": "results/raw-a4133/original.crop.png",
+      "file_sha256": "6dbea4f12a7a051d4dc9b09c67a0f3b5490f40860d3b29bc944681b1f8a62a10",
+      "pixel_sha256": "a3db6a30e07b1998a9d90c7501f9283192781a034407578c45bf4eb86cfdbbce",
+      "native_dimensions_verified": true,
+      "png_exact_roundtrip": true,
+      "srgb_marker": true,
+      "render_seconds_including_identity_probe": 0.0017022079991875216,
+      "endpoint_counts": {
+        "new_black_pixels": 0,
+        "new_full_pixels": 0,
+        "new_zero_channels": 0,
+        "new_full_channels": 0,
+        "changed_pixels": 0,
+        "pixel_count": 12183696
+      },
+      "metadata": {
+        "type": "source"
+      },
+      "reused_from_core": true,
+      "preview_file_sha256": "70b875c5c9964a9ee4dd770431fe9fd8c6f010bcb69571fe5017b87be2adb300",
+      "crop_file_sha256": "f7c6f58ed6e0e850d4041357dd16cbc1cf5a24518cfe9cacb5aa0ef5c3b5359c",
+      "reused_from_prior_trial": true,
+      "prior_trial_root": "artifacts/experiments/style_recipe_v1"
+    },
+    {
+      "route": "old_warm_film_70",
+      "native_path": "results/raw-a4133/old_warm_film_70.png",
+      "preview_path": "results/raw-a4133/old_warm_film_70.preview.jpg",
+      "crop_path": "results/raw-a4133/old_warm_film_70.crop.png",
+      "file_sha256": "0a3765b0370fb0a583a3cef22be988b95148ddc00469e92fde36491f39626f5b",
+      "pixel_sha256": "17ad4e86b69d24832329c1ab99b401d426d03945434a8d40832a7afebcb3886b",
+      "native_dimensions_verified": true,
+      "png_exact_roundtrip": true,
+      "srgb_marker": true,
+      "render_seconds_including_identity_probe": 6.11528666599952,
+      "endpoint_counts": {
+        "new_black_pixels": 0,
+        "new_full_pixels": 0,
+        "new_zero_channels": 109,
+        "new_full_channels": 0,
+        "changed_pixels": 11054285,
+        "pixel_count": 12183696
+      },
+      "metadata": {
+        "version": "film-style-v2",
+        "preset": "warm_film",
+        "plan_sha256": "1b175883bc40fae5ab7911324382b27c19c7552d877f5d989152398361d977b6",
+        "source_sha256": "a3db6a30e07b1998a9d90c7501f9283192781a034407578c45bf4eb86cfdbbce",
+        "source_size": [
+          2844,
+          4284
+        ],
+        "technical_base_sha256": null,
+        "technical_version": null,
+        "technical_strength": 0.0,
+        "style_strength": 0.7,
+        "base_sha256": "a3db6a30e07b1998a9d90c7501f9283192781a034407578c45bf4eb86cfdbbce",
+        "output_sha256": "17ad4e86b69d24832329c1ab99b401d426d03945434a8d40832a7afebcb3886b",
+        "composition": "source-to-technical blend, then selected look at style strength; both axes recomputed from source",
+        "source_color_profile": {
+          "classifier": "source-global-oklab-midtone-v1",
+          "midtone_pixel_count": 10710422,
+          "fraction_midtone_chroma_gt_0_025": 0.8459197,
+          "fraction_midtone_chroma_gt_0_060": 0.22200629,
+          "near_monochrome": false,
+          "meaning": "whole-image negative-control heuristic; if near monochrome, palette is suppressed for the whole image; low-chroma pixels in color images remain eligible for bounded grading"
+        },
+        "color_protection": {
+          "palette_tinted_low_chroma_pixels": 1839125,
+          "skin_color_heuristic_pixels": 3695954,
+          "near_monochrome_policy": "whole-image negative-control heuristic; low-chroma regions in color photos are eligible for palette grading",
+          "skin_protection_semantics": "soft color heuristic only; not face detection"
+        },
+        "endpoint_protection": {
+          "attempted_chromatic_255_values": 0,
+          "capped_chromatic_255_values": 0,
+          "attempted_new_black_pixels": 0,
+          "restored_new_black_pixels": 0
+        },
+        "protected_exact_gray_pixels": 0,
+        "identity": false,
+        "semantics": "Film-inspired deterministic display-sRGB palette and tone look; not a named-film simulation, face mask, or scene-aware correction."
+      },
+      "reused_from_core": true,
+      "preview_file_sha256": "80c764e6c71d1f820ffcefb632d94cd079d25125d32972e3fee6af694fc19de5",
+      "crop_file_sha256": "daf4f98ee4a70431fdb71fb47aa2df46f5a9df089b3288e09f77d5fd2ab20f89",
+      "reused_from_prior_trial": true,
+      "prior_trial_root": "artifacts/experiments/style_recipe_v1"
+    },
+    {
+      "route": "old_clean_film_70",
+      "native_path": "results/raw-a4133/old_clean_film_70.png",
+      "preview_path": "results/raw-a4133/old_clean_film_70.preview.jpg",
+      "crop_path": "results/raw-a4133/old_clean_film_70.crop.png",
+      "file_sha256": "7ad604a53f065bfac103051c029be7f97b4d8a044ce5c75b8002b9ca45630e23",
+      "pixel_sha256": "ad30da98dced8b9b40efbf1f932be45d1cdda91b197e5cf1e1e425cbbec39bc2",
+      "native_dimensions_verified": true,
+      "png_exact_roundtrip": true,
+      "srgb_marker": true,
+      "render_seconds_including_identity_probe": 6.0936851570004364,
+      "endpoint_counts": {
+        "new_black_pixels": 0,
+        "new_full_pixels": 0,
+        "new_zero_channels": 108,
+        "new_full_channels": 0,
+        "changed_pixels": 11053145,
+        "pixel_count": 12183696
+      },
+      "metadata": {
+        "version": "film-style-v2",
+        "preset": "clean_film",
+        "plan_sha256": "4d21abb4864354165f56fc288db470d9afd5b00296f0bf60363eb621f5a6462f",
+        "source_sha256": "a3db6a30e07b1998a9d90c7501f9283192781a034407578c45bf4eb86cfdbbce",
+        "source_size": [
+          2844,
+          4284
+        ],
+        "technical_base_sha256": null,
+        "technical_version": null,
+        "technical_strength": 0.0,
+        "style_strength": 0.7,
+        "base_sha256": "a3db6a30e07b1998a9d90c7501f9283192781a034407578c45bf4eb86cfdbbce",
+        "output_sha256": "ad30da98dced8b9b40efbf1f932be45d1cdda91b197e5cf1e1e425cbbec39bc2",
+        "composition": "source-to-technical blend, then selected look at style strength; both axes recomputed from source",
+        "source_color_profile": {
+          "classifier": "source-global-oklab-midtone-v1",
+          "midtone_pixel_count": 10710422,
+          "fraction_midtone_chroma_gt_0_025": 0.8459197,
+          "fraction_midtone_chroma_gt_0_060": 0.22200629,
+          "near_monochrome": false,
+          "meaning": "whole-image negative-control heuristic; if near monochrome, palette is suppressed for the whole image; low-chroma pixels in color images remain eligible for bounded grading"
+        },
+        "color_protection": {
+          "palette_tinted_low_chroma_pixels": 2007471,
+          "skin_color_heuristic_pixels": 3644643,
+          "near_monochrome_policy": "whole-image negative-control heuristic; low-chroma regions in color photos are eligible for palette grading",
+          "skin_protection_semantics": "soft color heuristic only; not face detection"
+        },
+        "endpoint_protection": {
+          "attempted_chromatic_255_values": 0,
+          "capped_chromatic_255_values": 0,
+          "attempted_new_black_pixels": 0,
+          "restored_new_black_pixels": 0
+        },
+        "protected_exact_gray_pixels": 0,
+        "identity": false,
+        "semantics": "Film-inspired deterministic display-sRGB palette and tone look; not a named-film simulation, face mask, or scene-aware correction."
+      },
+      "reused_from_core": true,
+      "preview_file_sha256": "868624ef2681683091598e22aaf6139fa56f0a13a6aa97c76478de9738d33769",
+      "crop_file_sha256": "4a0fb89584a516200b9a6723df79dacdcd5b4a4e3c666d7ebc72d4093e92c7ae",
+      "reused_from_prior_trial": true,
+      "prior_trial_root": "artifacts/experiments/style_recipe_v1"
+    },
+    {
+      "route": "old_teal_orange_70",
+      "native_path": "results/raw-a4133/old_teal_orange_70.png",
+      "preview_path": "results/raw-a4133/old_teal_orange_70.preview.jpg",
+      "crop_path": "results/raw-a4133/old_teal_orange_70.crop.png",
+      "file_sha256": "7003bc6c76b37a9c996bb174eb6b9609e72f16798e726d21b6782209609f1e88",
+      "pixel_sha256": "9b2803876fd7f8d9bf066f7699def4502ecd3898c4bc3b80faae631723fe400c",
+      "native_dimensions_verified": true,
+      "png_exact_roundtrip": true,
+      "srgb_marker": true,
+      "render_seconds_including_identity_probe": 6.245823079998445,
+      "endpoint_counts": {
+        "new_black_pixels": 0,
+        "new_full_pixels": 0,
+        "new_zero_channels": 107,
+        "new_full_channels": 0,
+        "changed_pixels": 10944452,
+        "pixel_count": 12183696
+      },
+      "metadata": {
+        "version": "film-style-v2",
+        "preset": "teal_orange",
+        "plan_sha256": "0c15d44fa8dba9b5814a260be704e49be7a1b7c5972a33e0f543fef4bc566280",
+        "source_sha256": "a3db6a30e07b1998a9d90c7501f9283192781a034407578c45bf4eb86cfdbbce",
+        "source_size": [
+          2844,
+          4284
+        ],
+        "technical_base_sha256": null,
+        "technical_version": null,
+        "technical_strength": 0.0,
+        "style_strength": 0.7,
+        "base_sha256": "a3db6a30e07b1998a9d90c7501f9283192781a034407578c45bf4eb86cfdbbce",
+        "output_sha256": "9b2803876fd7f8d9bf066f7699def4502ecd3898c4bc3b80faae631723fe400c",
+        "composition": "source-to-technical blend, then selected look at style strength; both axes recomputed from source",
+        "source_color_profile": {
+          "classifier": "source-global-oklab-midtone-v1",
+          "midtone_pixel_count": 10710422,
+          "fraction_midtone_chroma_gt_0_025": 0.8459197,
+          "fraction_midtone_chroma_gt_0_060": 0.22200629,
+          "near_monochrome": false,
+          "meaning": "whole-image negative-control heuristic; if near monochrome, palette is suppressed for the whole image; low-chroma pixels in color images remain eligible for bounded grading"
+        },
+        "color_protection": {
+          "palette_tinted_low_chroma_pixels": 2133321,
+          "skin_color_heuristic_pixels": 3597891,
+          "near_monochrome_policy": "whole-image negative-control heuristic; low-chroma regions in color photos are eligible for palette grading",
+          "skin_protection_semantics": "soft color heuristic only; not face detection"
+        },
+        "endpoint_protection": {
+          "attempted_chromatic_255_values": 0,
+          "capped_chromatic_255_values": 0,
+          "attempted_new_black_pixels": 0,
+          "restored_new_black_pixels": 0
+        },
+        "protected_exact_gray_pixels": 0,
+        "identity": false,
+        "semantics": "Film-inspired deterministic display-sRGB palette and tone look; not a named-film simulation, face mask, or scene-aware correction."
+      },
+      "reused_from_core": true,
+      "preview_file_sha256": "e36ea6e61eab4f183c4b1bbd31c94147f5f495f7c3dc93fcf712014542f7c3c6",
+      "crop_file_sha256": "4e68b05a7d8a742aaecb0b072bf243b043b482678bbc69a9128958af78b14f6f",
+      "reused_from_prior_trial": true,
+      "prior_trial_root": "artifacts/experiments/style_recipe_v1"
+    },
+    {
+      "route": "kodak_portra_400_70",
+      "native_path": "results/raw-a4133/kodak_portra_400_70.png",
+      "preview_path": "results/raw-a4133/kodak_portra_400_70.preview.jpg",
+      "crop_path": "results/raw-a4133/kodak_portra_400_70.crop.png",
+      "file_sha256": "3b0a4edd87cd6582a916fe3735c572817fc5d75246b4b1281d8f20e941225eff",
+      "pixel_sha256": "b3ee5f359a083f67b6c5a0e4d7b9cc27678d10539a8edc691115077b780b2d8f",
+      "native_dimensions_verified": true,
+      "png_exact_roundtrip": true,
+      "srgb_marker": true,
+      "render_seconds_including_identity_probe": 2.496451877999789,
+      "endpoint_counts": {
+        "new_black_pixels": 0,
+        "new_full_pixels": 24,
+        "new_zero_channels": 19,
+        "new_full_channels": 24,
+        "changed_pixels": 12179958,
+        "pixel_count": 12183696
+      },
+      "metadata": {
+        "asset": "kodak_portra_400",
+        "strength": 0.7,
+        "technical_strength": 0.0,
+        "interpolation": "trilinear",
+        "domain": "encoded sRGB assumed from author collection",
+        "faithful_endpoint": "no hidden endpoint or skin restoration"
+      },
+      "reused_from_core": true,
+      "preview_file_sha256": "8237c6601fabd08183d68dfd7fe4b68850ee77073668a38af7de1a0233d8f585",
+      "crop_file_sha256": "568855dd79a651539b3bd09d03f4ae9a1fa3aeea5a01e431c37e51cbe2dde439",
+      "reused_from_prior_trial": true,
+      "prior_trial_root": "artifacts/experiments/style_recipe_v1"
+    },
+    {
+      "route": "fuji_400h_70",
+      "native_path": "results/raw-a4133/fuji_400h_70.png",
+      "preview_path": "results/raw-a4133/fuji_400h_70.preview.jpg",
+      "crop_path": "results/raw-a4133/fuji_400h_70.crop.png",
+      "file_sha256": "f933707ee3710a9d6d24321e8ba9ed54ea6e12c97416965297388056d3c91de1",
+      "pixel_sha256": "621ee4672d9b0a6223dbbd19c64f5a70edb48ef6fe755af8aa65e74ab0c2efff",
+      "native_dimensions_verified": true,
+      "png_exact_roundtrip": true,
+      "srgb_marker": true,
+      "render_seconds_including_identity_probe": 2.4224322909994953,
+      "endpoint_counts": {
+        "new_black_pixels": 0,
+        "new_full_pixels": 0,
+        "new_zero_channels": 13,
+        "new_full_channels": 0,
+        "changed_pixels": 12183647,
+        "pixel_count": 12183696
+      },
+      "metadata": {
+        "asset": "fuji_400h",
+        "strength": 0.7,
+        "technical_strength": 0.0,
+        "interpolation": "trilinear",
+        "domain": "encoded sRGB assumed from author collection",
+        "faithful_endpoint": "no hidden endpoint or skin restoration"
+      },
+      "reused_from_core": true,
+      "preview_file_sha256": "2528ca8cab07db65f74b63d43e5809f260167f5b66123ab127e894a7ac02512b",
+      "crop_file_sha256": "b732f8e378615a35bf4613f004e4b798f2b4c00e8cc28de06298f9bee7b3ba8c",
+      "reused_from_prior_trial": true,
+      "prior_trial_root": "artifacts/experiments/style_recipe_v1"
+    },
+    {
+      "route": "technical_auto",
+      "native_path": "results/raw-a4133/technical_auto.png",
+      "preview_path": "results/raw-a4133/technical_auto.preview.jpg",
+      "crop_path": "results/raw-a4133/technical_auto.crop.png",
+      "file_sha256": "992fb8919715080c034d27f29be12316ac011313d08b9d073a23d8202a3b67e0",
+      "pixel_sha256": "8101ac61083c3862edb8c54e70f52241056cfb02c2fe295c76da880b319559d1",
+      "native_dimensions_verified": true,
+      "png_exact_roundtrip": true,
+      "srgb_marker": true,
+      "endpoint_counts": {
+        "new_black_pixels": 0,
+        "new_full_pixels": 0,
+        "new_zero_channels": 0,
+        "new_full_channels": 0,
+        "changed_pixels": 10170479,
+        "pixel_count": 12183696
+      },
+      "metadata": {
+        "technical": {
+          "version": "technical-base-v1.0.1",
+          "mode": "auto",
+          "dose": 0.07981253994835742,
+          "strength": 1.0,
+          "effective_dose": 0.07981253994835742,
+          "source_sha256": "a3db6a30e07b1998a9d90c7501f9283192781a034407578c45bf4eb86cfdbbce",
+          "output_sha256": "8101ac61083c3862edb8c54e70f52241056cfb02c2fe295c76da880b319559d1",
+          "rules_sha256": "63a13de8a2cddb51594a59f736bd47d75867e4d26f8b28e7460e6cd109b80a96",
+          "plan_sha256": "0ea4f6f691ff22fa69eb470a86d93760291c0edb97ac83b92c94d2c290578504",
+          "executor": {
+            "version": "global-tone-v1",
+            "source_sha256": "a3db6a30e07b1998a9d90c7501f9283192781a034407578c45bf4eb86cfdbbce",
+            "working_base_sha256": "a3db6a30e07b1998a9d90c7501f9283192781a034407578c45bf4eb86cfdbbce",
+            "output_sha256": "8101ac61083c3862edb8c54e70f52241056cfb02c2fe295c76da880b319559d1",
+            "size": [
+              2844,
+              4284
+            ],
+            "strength": 1.0,
+            "domain": "display-sRGB encoded channel values; weighted encoded-luma proxy, not physical EV",
+            "row_chunk": 128,
+            "quantization": "single uint8 round-to-nearest after common RGB gain",
+            "new_black_pixel_positions": 0,
+            "new_full_pixel_positions": 0,
+            "attempted_new_black_pixel_positions": 0,
+            "attempted_new_full_pixel_positions": 0,
+            "endpoint_guard_restored_positions": 0,
+            "source_relative_new_endpoint_fraction": 0.0,
+            "identity": false,
+            "identity_reference": "working_base",
+            "semantics": "Global monotone display-sRGB encoded-luma curve with common RGB gain and channel headroom; source identifies analyzed lineage, working_base identifies pixels transformed. Encoded-luma is not physical EV or recovered scene radiance."
+          },
+          "identity": false,
+          "semantics": "Fixed global encoded-sRGB readability lift; camera WB unchanged. Not face relighting, physical EV, highlight recovery, neutral correction or an artistic S curve."
+        },
+        "technical_plan": {
+          "version": "technical-base-v1.0.1",
+          "rules_sha256": "63a13de8a2cddb51594a59f736bd47d75867e4d26f8b28e7460e6cd109b80a96",
+          "executor_sha256": "d9dbe25b191198026290008d6553c4589173c4b82509bf84ab00b92a28a2f530",
+          "source": {
+            "sha256": "a3db6a30e07b1998a9d90c7501f9283192781a034407578c45bf4eb86cfdbbce",
+            "size": [
+              2844,
+              4284
+            ]
+          },
+          "mode": "auto",
+          "mode_semantics": "source_distribution_heuristic",
+          "requested_dose": 0.07981253994835742,
+          "dose": 0.07981253994835742,
+          "reasons": [
+            "broad_dim_midtones_source_heuristic",
+            "auto_without_scene_evidence_limited"
+          ],
+          "source_stats": {
+            "sample_size": [
+              237,
+              252
+            ],
+            "encoded_luma_q10_q50_q90": [
+              0.1358654096722603,
+              0.3226211965084076,
+              0.997195303440094
+            ],
+            "channel_range_p95_codes": 76.0,
+            "dark_fraction": 0.0008874154443774697,
+            "midtone_fraction": 0.7753331993838323,
+            "highlight_fraction": 0.1349206349206349,
+            "effective_fraction": 0.8641919496349876,
+            "effective_median": 0.28563374280929565
+          },
+          "normalized_evidence": null,
+          "scene_evidence": {
+            "kind": "not_supplied",
+            "cap": null,
+            "meaning": "No scene model is invoked."
+          },
+          "tone_plan": {
+            "version": "global-tone-v1",
+            "source": {
+              "sha256": "a3db6a30e07b1998a9d90c7501f9283192781a034407578c45bf4eb86cfdbbce",
+              "size": [
+                2844,
+                4284
+              ]
+            },
+            "domain": "display-sRGB encoded channel values; weighted encoded-luma proxy, not physical EV",
+            "curve": {
+              "x": [
+                0.0,
+                0.02,
+                0.08,
+                0.2,
+                0.38,
+                0.58,
+                0.78,
+                0.92,
+                1.0
+              ],
+              "y": [
+                0.0,
+                0.020478875239690143,
+                0.08255400127834744,
+                0.20478875239690145,
+                0.38518781509664324,
+                0.5831925015979342,
+                0.7807981253994836,
+                0.92,
+                1.0
+              ],
+              "interpolation": "piecewise-linear"
+            },
+            "suggestion": "bounded_readability_base",
+            "reasons": [
+              "broad_dim_midtones_source_heuristic",
+              "auto_without_scene_evidence_limited"
+            ]
+          },
+          "max_encoded_rgb_gain": 1.4,
+          "semantics": "Fixed global encoded-sRGB readability lift; camera WB unchanged. Not face relighting, physical EV, highlight recovery, neutral correction or an artistic S curve."
+        },
+        "style_strength": 0.0
+      },
+      "render_seconds": 2.223612914000114,
+      "reused_from_core": false,
+      "preview_file_sha256": "51dd964e053b19ea9b90a4a572e3356718cbe7b4055f331ed297ad20539b6ab7",
+      "crop_file_sha256": "3d51e67222a7b67c20b5a13974e951ee7287de8c262eb0f9d2637502b38b558c",
+      "reused_from_prior_trial": true,
+      "prior_trial_root": "artifacts/experiments/style_recipe_v1"
+    },
+    {
+      "route": "auto_portra400_70",
+      "native_path": "results/raw-a4133/auto_portra400_70.png",
+      "preview_path": "results/raw-a4133/auto_portra400_70.preview.jpg",
+      "crop_path": "results/raw-a4133/auto_portra400_70.crop.png",
+      "file_sha256": "ee39be0e1aae255ac12a13bab5d118722a18cc98cbd660348bb8193702ebad16",
+      "pixel_sha256": "e0be6031ad593a5aeb7402da4f1be81ffce0b24d49cc973ce4b8e7139619ea19",
+      "native_dimensions_verified": true,
+      "png_exact_roundtrip": true,
+      "srgb_marker": true,
+      "endpoint_counts": {
+        "new_black_pixels": 0,
+        "new_full_pixels": 67,
+        "new_zero_channels": 20,
+        "new_full_channels": 67,
+        "changed_pixels": 12179771,
+        "pixel_count": 12183696
+      },
+      "metadata": {
+        "technical_version": "technical-base-v1.0.1",
+        "technical_plan": {
+          "version": "technical-base-v1.0.1",
+          "rules_sha256": "63a13de8a2cddb51594a59f736bd47d75867e4d26f8b28e7460e6cd109b80a96",
+          "executor_sha256": "d9dbe25b191198026290008d6553c4589173c4b82509bf84ab00b92a28a2f530",
+          "source": {
+            "sha256": "a3db6a30e07b1998a9d90c7501f9283192781a034407578c45bf4eb86cfdbbce",
+            "size": [
+              2844,
+              4284
+            ]
+          },
+          "mode": "auto",
+          "mode_semantics": "source_distribution_heuristic",
+          "requested_dose": 0.07981253994835742,
+          "dose": 0.07981253994835742,
+          "reasons": [
+            "broad_dim_midtones_source_heuristic",
+            "auto_without_scene_evidence_limited"
+          ],
+          "source_stats": {
+            "sample_size": [
+              237,
+              252
+            ],
+            "encoded_luma_q10_q50_q90": [
+              0.1358654096722603,
+              0.3226211965084076,
+              0.997195303440094
+            ],
+            "channel_range_p95_codes": 76.0,
+            "dark_fraction": 0.0008874154443774697,
+            "midtone_fraction": 0.7753331993838323,
+            "highlight_fraction": 0.1349206349206349,
+            "effective_fraction": 0.8641919496349876,
+            "effective_median": 0.28563374280929565
+          },
+          "normalized_evidence": null,
+          "scene_evidence": {
+            "kind": "not_supplied",
+            "cap": null,
+            "meaning": "No scene model is invoked."
+          },
+          "tone_plan": {
+            "version": "global-tone-v1",
+            "source": {
+              "sha256": "a3db6a30e07b1998a9d90c7501f9283192781a034407578c45bf4eb86cfdbbce",
+              "size": [
+                2844,
+                4284
+              ]
+            },
+            "domain": "display-sRGB encoded channel values; weighted encoded-luma proxy, not physical EV",
+            "curve": {
+              "x": [
+                0.0,
+                0.02,
+                0.08,
+                0.2,
+                0.38,
+                0.58,
+                0.78,
+                0.92,
+                1.0
+              ],
+              "y": [
+                0.0,
+                0.020478875239690143,
+                0.08255400127834744,
+                0.20478875239690145,
+                0.38518781509664324,
+                0.5831925015979342,
+                0.7807981253994836,
+                0.92,
+                1.0
+              ],
+              "interpolation": "piecewise-linear"
+            },
+            "suggestion": "bounded_readability_base",
+            "reasons": [
+              "broad_dim_midtones_source_heuristic",
+              "auto_without_scene_evidence_limited"
+            ]
+          },
+          "max_encoded_rgb_gain": 1.4,
+          "semantics": "Fixed global encoded-sRGB readability lift; camera WB unchanged. Not face relighting, physical EV, highlight recovery, neutral correction or an artistic S curve."
+        },
+        "technical_strength": 1.0,
+        "technical_pixel_sha256": "8101ac61083c3862edb8c54e70f52241056cfb02c2fe295c76da880b319559d1",
+        "style_strength": 0.7,
+        "asset": "kodak_portra_400",
+        "composition": "source -> technical -> LUT blend",
+        "endpoint_policy": "technical guarded; faithful LUT endpoints measured without hidden restoration"
+      },
+      "render_seconds": 2.529070741000396,
+      "reused_from_core": false,
+      "preview_file_sha256": "c3b6e2700213dc19fe19c18da447a8e7385857b382715a4fb0a95e74a3f53950",
+      "crop_file_sha256": "7349390e44a9084ad990958dd95aeeccd7d4739f655fd2d4df7f1cee448a14d4",
+      "reused_from_prior_trial": true,
+      "prior_trial_root": "artifacts/experiments/style_recipe_v1"
+    },
+    {
+      "route": "scene_technical_auto",
+      "native_path": "results/raw-a4133/scene_technical_auto.png",
+      "preview_path": "results/raw-a4133/scene_technical_auto.preview.jpg",
+      "crop_path": "results/raw-a4133/scene_technical_auto.crop.png",
+      "file_sha256": "992fb8919715080c034d27f29be12316ac011313d08b9d073a23d8202a3b67e0",
+      "pixel_sha256": "8101ac61083c3862edb8c54e70f52241056cfb02c2fe295c76da880b319559d1",
+      "preview_file_sha256": "bbbc2ff74fe71edf1181340102e2fa7df352505f28913d5d20cb79118052315a",
+      "crop_file_sha256": "3d51e67222a7b67c20b5a13974e951ee7287de8c262eb0f9d2637502b38b558c",
+      "native_dimensions_verified": true,
+      "png_exact_roundtrip": true,
+      "srgb_marker": true,
+      "endpoint_counts": {
+        "new_black_pixels": 0,
+        "new_full_pixels": 0,
+        "new_zero_channels": 0,
+        "new_full_channels": 0,
+        "changed_pixels": 10170479,
+        "pixel_count": 12183696
+      },
+      "metadata": {
+        "scene_evidence_path": "results/raw-a4133/scene_evidence.json",
+        "scene_evidence_sha256": "ca87ed5a6a4339b7970e47750a07c89b837abd80579dfcf7704c7fd6b38f446b",
+        "scene_evidence_cache_key": "48be3610be986031f8c79cd8852be08004b6b0b560d13ffab4f7b3e5951cad92",
+        "technical_plan": {
+          "version": "technical-base-v1.0.1",
+          "rules_sha256": "63a13de8a2cddb51594a59f736bd47d75867e4d26f8b28e7460e6cd109b80a96",
+          "executor_sha256": "d9dbe25b191198026290008d6553c4589173c4b82509bf84ab00b92a28a2f530",
+          "source": {
+            "sha256": "a3db6a30e07b1998a9d90c7501f9283192781a034407578c45bf4eb86cfdbbce",
+            "size": [
+              2844,
+              4284
+            ]
+          },
+          "mode": "auto",
+          "mode_semantics": "source_distribution_heuristic",
+          "requested_dose": 0.07981253994835742,
+          "dose": 0.07981253994835742,
+          "reasons": [
+            "broad_dim_midtones_source_heuristic"
+          ],
+          "source_stats": {
+            "sample_size": [
+              237,
+              252
+            ],
+            "encoded_luma_q10_q50_q90": [
+              0.1358654096722603,
+              0.3226211965084076,
+              0.997195303440094
+            ],
+            "channel_range_p95_codes": 76.0,
+            "dark_fraction": 0.0008874154443774697,
+            "midtone_fraction": 0.7753331993838323,
+            "highlight_fraction": 0.1349206349206349,
+            "effective_fraction": 0.8641919496349876,
+            "effective_median": 0.28563374280929565
+          },
+          "normalized_evidence": {
+            "status": "available",
+            "views": {
+              "full_frame": {
+                "lighting": {
+                  "daylight": 0.10994068533182144,
+                  "overcast": 0.10219769179821014,
+                  "sunset_sunrise": 0.0825539231300354,
+                  "night": 0.12093351781368256,
+                  "indoor_artificial": 0.17417411506175995,
+                  "indoor_natural": 0.16102993488311768,
+                  "underexposed_daylight": 0.13648277521133423
+                }
+              },
+              "center_crop": {
+                "lighting": {
+                  "daylight": 0.1030932068824768,
+                  "overcast": 0.09357258677482605,
+                  "sunset_sunrise": 0.08909017592668533,
+                  "night": 0.11361977458000183,
+                  "indoor_artificial": 0.1501711755990982,
+                  "indoor_natural": 0.14566555619239807,
+                  "underexposed_daylight": 0.12196016311645508
+                }
+              }
+            }
+          },
+          "scene_evidence": {
+            "kind": "uncertain",
+            "cap": 0.45,
+            "top_labels": [
+              "indoor_artificial",
+              "indoor_artificial"
+            ],
+            "meaning": "Source cosine evidence limits dose; it is not exposure/intent ground truth."
+          },
+          "tone_plan": {
+            "version": "global-tone-v1",
+            "source": {
+              "sha256": "a3db6a30e07b1998a9d90c7501f9283192781a034407578c45bf4eb86cfdbbce",
+              "size": [
+                2844,
+                4284
+              ]
+            },
+            "domain": "display-sRGB encoded channel values; weighted encoded-luma proxy, not physical EV",
+            "curve": {
+              "x": [
+                0.0,
+                0.02,
+                0.08,
+                0.2,
+                0.38,
+                0.58,
+                0.78,
+                0.92,
+                1.0
+              ],
+              "y": [
+                0.0,
+                0.020478875239690143,
+                0.08255400127834744,
+                0.20478875239690145,
+                0.38518781509664324,
+                0.5831925015979342,
+                0.7807981253994836,
+                0.92,
+                1.0
+              ],
+              "interpolation": "piecewise-linear"
+            },
+            "suggestion": "bounded_readability_base",
+            "reasons": [
+              "broad_dim_midtones_source_heuristic"
+            ]
+          },
+          "max_encoded_rgb_gain": 1.4,
+          "semantics": "Fixed global encoded-sRGB readability lift; camera WB unchanged. Not face relighting, physical EV, highlight recovery, neutral correction or an artistic S curve."
+        },
+        "technical_version": "technical-base-v1.0.1",
+        "technical_strength": 1.0,
+        "technical_pixel_sha256": "8101ac61083c3862edb8c54e70f52241056cfb02c2fe295c76da880b319559d1",
+        "scene_semantics": "Source cosine constraints; not exposure/illuminant/intent truth",
+        "technical": {
+          "version": "technical-base-v1.0.1",
+          "mode": "auto",
+          "dose": 0.07981253994835742,
+          "strength": 1.0,
+          "effective_dose": 0.07981253994835742,
+          "source_sha256": "a3db6a30e07b1998a9d90c7501f9283192781a034407578c45bf4eb86cfdbbce",
+          "output_sha256": "8101ac61083c3862edb8c54e70f52241056cfb02c2fe295c76da880b319559d1",
+          "rules_sha256": "63a13de8a2cddb51594a59f736bd47d75867e4d26f8b28e7460e6cd109b80a96",
+          "plan_sha256": "f0119e65dd1dca841c521b48f157cdab79ee6603eb1458cdd66c0854e08f3e48",
+          "executor": {
+            "version": "global-tone-v1",
+            "source_sha256": "a3db6a30e07b1998a9d90c7501f9283192781a034407578c45bf4eb86cfdbbce",
+            "working_base_sha256": "a3db6a30e07b1998a9d90c7501f9283192781a034407578c45bf4eb86cfdbbce",
+            "output_sha256": "8101ac61083c3862edb8c54e70f52241056cfb02c2fe295c76da880b319559d1",
+            "size": [
+              2844,
+              4284
+            ],
+            "strength": 1.0,
+            "domain": "display-sRGB encoded channel values; weighted encoded-luma proxy, not physical EV",
+            "row_chunk": 128,
+            "quantization": "single uint8 round-to-nearest after common RGB gain",
+            "new_black_pixel_positions": 0,
+            "new_full_pixel_positions": 0,
+            "attempted_new_black_pixel_positions": 0,
+            "attempted_new_full_pixel_positions": 0,
+            "endpoint_guard_restored_positions": 0,
+            "source_relative_new_endpoint_fraction": 0.0,
+            "identity": false,
+            "identity_reference": "working_base",
+            "semantics": "Global monotone display-sRGB encoded-luma curve with common RGB gain and channel headroom; source identifies analyzed lineage, working_base identifies pixels transformed. Encoded-luma is not physical EV or recovered scene radiance."
+          },
+          "identity": false,
+          "semantics": "Fixed global encoded-sRGB readability lift; camera WB unchanged. Not face relighting, physical EV, highlight recovery, neutral correction or an artistic S curve."
+        },
+        "style_strength": 0.0
+      },
+      "render_seconds": 5.839286100999743,
+      "reused_from_core": false,
+      "reused_from_prior_trial": false
+    },
+    {
+      "route": "scene_portra400_70",
+      "native_path": "results/raw-a4133/scene_portra400_70.png",
+      "preview_path": "results/raw-a4133/scene_portra400_70.preview.jpg",
+      "crop_path": "results/raw-a4133/scene_portra400_70.crop.png",
+      "file_sha256": "ee39be0e1aae255ac12a13bab5d118722a18cc98cbd660348bb8193702ebad16",
+      "pixel_sha256": "e0be6031ad593a5aeb7402da4f1be81ffce0b24d49cc973ce4b8e7139619ea19",
+      "preview_file_sha256": "d3206e7244716362af5b572ed4112b8cce893bdb58845d086236f26e8e939fb3",
+      "crop_file_sha256": "7349390e44a9084ad990958dd95aeeccd7d4739f655fd2d4df7f1cee448a14d4",
+      "native_dimensions_verified": true,
+      "png_exact_roundtrip": true,
+      "srgb_marker": true,
+      "endpoint_counts": {
+        "new_black_pixels": 0,
+        "new_full_pixels": 67,
+        "new_zero_channels": 20,
+        "new_full_channels": 67,
+        "changed_pixels": 12179771,
+        "pixel_count": 12183696
+      },
+      "metadata": {
+        "scene_evidence_path": "results/raw-a4133/scene_evidence.json",
+        "scene_evidence_sha256": "ca87ed5a6a4339b7970e47750a07c89b837abd80579dfcf7704c7fd6b38f446b",
+        "scene_evidence_cache_key": "48be3610be986031f8c79cd8852be08004b6b0b560d13ffab4f7b3e5951cad92",
+        "technical_plan": {
+          "version": "technical-base-v1.0.1",
+          "rules_sha256": "63a13de8a2cddb51594a59f736bd47d75867e4d26f8b28e7460e6cd109b80a96",
+          "executor_sha256": "d9dbe25b191198026290008d6553c4589173c4b82509bf84ab00b92a28a2f530",
+          "source": {
+            "sha256": "a3db6a30e07b1998a9d90c7501f9283192781a034407578c45bf4eb86cfdbbce",
+            "size": [
+              2844,
+              4284
+            ]
+          },
+          "mode": "auto",
+          "mode_semantics": "source_distribution_heuristic",
+          "requested_dose": 0.07981253994835742,
+          "dose": 0.07981253994835742,
+          "reasons": [
+            "broad_dim_midtones_source_heuristic"
+          ],
+          "source_stats": {
+            "sample_size": [
+              237,
+              252
+            ],
+            "encoded_luma_q10_q50_q90": [
+              0.1358654096722603,
+              0.3226211965084076,
+              0.997195303440094
+            ],
+            "channel_range_p95_codes": 76.0,
+            "dark_fraction": 0.0008874154443774697,
+            "midtone_fraction": 0.7753331993838323,
+            "highlight_fraction": 0.1349206349206349,
+            "effective_fraction": 0.8641919496349876,
+            "effective_median": 0.28563374280929565
+          },
+          "normalized_evidence": {
+            "status": "available",
+            "views": {
+              "full_frame": {
+                "lighting": {
+                  "daylight": 0.10994068533182144,
+                  "overcast": 0.10219769179821014,
+                  "sunset_sunrise": 0.0825539231300354,
+                  "night": 0.12093351781368256,
+                  "indoor_artificial": 0.17417411506175995,
+                  "indoor_natural": 0.16102993488311768,
+                  "underexposed_daylight": 0.13648277521133423
+                }
+              },
+              "center_crop": {
+                "lighting": {
+                  "daylight": 0.1030932068824768,
+                  "overcast": 0.09357258677482605,
+                  "sunset_sunrise": 0.08909017592668533,
+                  "night": 0.11361977458000183,
+                  "indoor_artificial": 0.1501711755990982,
+                  "indoor_natural": 0.14566555619239807,
+                  "underexposed_daylight": 0.12196016311645508
+                }
+              }
+            }
+          },
+          "scene_evidence": {
+            "kind": "uncertain",
+            "cap": 0.45,
+            "top_labels": [
+              "indoor_artificial",
+              "indoor_artificial"
+            ],
+            "meaning": "Source cosine evidence limits dose; it is not exposure/intent ground truth."
+          },
+          "tone_plan": {
+            "version": "global-tone-v1",
+            "source": {
+              "sha256": "a3db6a30e07b1998a9d90c7501f9283192781a034407578c45bf4eb86cfdbbce",
+              "size": [
+                2844,
+                4284
+              ]
+            },
+            "domain": "display-sRGB encoded channel values; weighted encoded-luma proxy, not physical EV",
+            "curve": {
+              "x": [
+                0.0,
+                0.02,
+                0.08,
+                0.2,
+                0.38,
+                0.58,
+                0.78,
+                0.92,
+                1.0
+              ],
+              "y": [
+                0.0,
+                0.020478875239690143,
+                0.08255400127834744,
+                0.20478875239690145,
+                0.38518781509664324,
+                0.5831925015979342,
+                0.7807981253994836,
+                0.92,
+                1.0
+              ],
+              "interpolation": "piecewise-linear"
+            },
+            "suggestion": "bounded_readability_base",
+            "reasons": [
+              "broad_dim_midtones_source_heuristic"
+            ]
+          },
+          "max_encoded_rgb_gain": 1.4,
+          "semantics": "Fixed global encoded-sRGB readability lift; camera WB unchanged. Not face relighting, physical EV, highlight recovery, neutral correction or an artistic S curve."
+        },
+        "technical_version": "technical-base-v1.0.1",
+        "technical_strength": 1.0,
+        "technical_pixel_sha256": "8101ac61083c3862edb8c54e70f52241056cfb02c2fe295c76da880b319559d1",
+        "scene_semantics": "Source cosine constraints; not exposure/illuminant/intent truth",
+        "asset": "kodak_portra_400",
+        "style_strength": 0.7,
+        "composition": "source -> shared scene-auto technical -> Hald70",
+        "endpoint_policy": "technical guarded; faithful LUT endpoints measured without restoration"
+      },
+      "render_seconds": 2.5738833799987333,
+      "reused_from_core": false,
+      "reused_from_prior_trial": false,
+      "technical_endpoint_counts": {
+        "new_black_pixels": 0,
+        "new_full_pixels": 67,
+        "new_zero_channels": 20,
+        "new_full_channels": 67,
+        "changed_pixels": 12180174,
+        "pixel_count": 12183696
+      },
+      "technical_endpoint_reference_pixel_sha256": "8101ac61083c3862edb8c54e70f52241056cfb02c2fe295c76da880b319559d1"
+    },
+    {
+      "route": "scene_fuji400h_70",
+      "native_path": "results/raw-a4133/scene_fuji400h_70.png",
+      "preview_path": "results/raw-a4133/scene_fuji400h_70.preview.jpg",
+      "crop_path": "results/raw-a4133/scene_fuji400h_70.crop.png",
+      "file_sha256": "f11626ddcaa38dfbd75334579b8949d06017a4a89d500ac5d0d6578cee9d8fb7",
+      "pixel_sha256": "f736e12ffd4fc79551bd507438a1aaeb01900736a6d4babd902fcc952c0aa6c4",
+      "preview_file_sha256": "fc18b6c62fdaa4cbeb87cc84ca9dbaa99155a0c45a9c9f630e9c4ecbf920db43",
+      "crop_file_sha256": "634a4566caadc6d77c39f47a778f3c2fd64cc856b73769466917e570797278a7",
+      "native_dimensions_verified": true,
+      "png_exact_roundtrip": true,
+      "srgb_marker": true,
+      "endpoint_counts": {
+        "new_black_pixels": 0,
+        "new_full_pixels": 0,
+        "new_zero_channels": 13,
+        "new_full_channels": 0,
+        "changed_pixels": 12183618,
+        "pixel_count": 12183696
+      },
+      "metadata": {
+        "scene_evidence_path": "results/raw-a4133/scene_evidence.json",
+        "scene_evidence_sha256": "ca87ed5a6a4339b7970e47750a07c89b837abd80579dfcf7704c7fd6b38f446b",
+        "scene_evidence_cache_key": "48be3610be986031f8c79cd8852be08004b6b0b560d13ffab4f7b3e5951cad92",
+        "technical_plan": {
+          "version": "technical-base-v1.0.1",
+          "rules_sha256": "63a13de8a2cddb51594a59f736bd47d75867e4d26f8b28e7460e6cd109b80a96",
+          "executor_sha256": "d9dbe25b191198026290008d6553c4589173c4b82509bf84ab00b92a28a2f530",
+          "source": {
+            "sha256": "a3db6a30e07b1998a9d90c7501f9283192781a034407578c45bf4eb86cfdbbce",
+            "size": [
+              2844,
+              4284
+            ]
+          },
+          "mode": "auto",
+          "mode_semantics": "source_distribution_heuristic",
+          "requested_dose": 0.07981253994835742,
+          "dose": 0.07981253994835742,
+          "reasons": [
+            "broad_dim_midtones_source_heuristic"
+          ],
+          "source_stats": {
+            "sample_size": [
+              237,
+              252
+            ],
+            "encoded_luma_q10_q50_q90": [
+              0.1358654096722603,
+              0.3226211965084076,
+              0.997195303440094
+            ],
+            "channel_range_p95_codes": 76.0,
+            "dark_fraction": 0.0008874154443774697,
+            "midtone_fraction": 0.7753331993838323,
+            "highlight_fraction": 0.1349206349206349,
+            "effective_fraction": 0.8641919496349876,
+            "effective_median": 0.28563374280929565
+          },
+          "normalized_evidence": {
+            "status": "available",
+            "views": {
+              "full_frame": {
+                "lighting": {
+                  "daylight": 0.10994068533182144,
+                  "overcast": 0.10219769179821014,
+                  "sunset_sunrise": 0.0825539231300354,
+                  "night": 0.12093351781368256,
+                  "indoor_artificial": 0.17417411506175995,
+                  "indoor_natural": 0.16102993488311768,
+                  "underexposed_daylight": 0.13648277521133423
+                }
+              },
+              "center_crop": {
+                "lighting": {
+                  "daylight": 0.1030932068824768,
+                  "overcast": 0.09357258677482605,
+                  "sunset_sunrise": 0.08909017592668533,
+                  "night": 0.11361977458000183,
+                  "indoor_artificial": 0.1501711755990982,
+                  "indoor_natural": 0.14566555619239807,
+                  "underexposed_daylight": 0.12196016311645508
+                }
+              }
+            }
+          },
+          "scene_evidence": {
+            "kind": "uncertain",
+            "cap": 0.45,
+            "top_labels": [
+              "indoor_artificial",
+              "indoor_artificial"
+            ],
+            "meaning": "Source cosine evidence limits dose; it is not exposure/intent ground truth."
+          },
+          "tone_plan": {
+            "version": "global-tone-v1",
+            "source": {
+              "sha256": "a3db6a30e07b1998a9d90c7501f9283192781a034407578c45bf4eb86cfdbbce",
+              "size": [
+                2844,
+                4284
+              ]
+            },
+            "domain": "display-sRGB encoded channel values; weighted encoded-luma proxy, not physical EV",
+            "curve": {
+              "x": [
+                0.0,
+                0.02,
+                0.08,
+                0.2,
+                0.38,
+                0.58,
+                0.78,
+                0.92,
+                1.0
+              ],
+              "y": [
+                0.0,
+                0.020478875239690143,
+                0.08255400127834744,
+                0.20478875239690145,
+                0.38518781509664324,
+                0.5831925015979342,
+                0.7807981253994836,
+                0.92,
+                1.0
+              ],
+              "interpolation": "piecewise-linear"
+            },
+            "suggestion": "bounded_readability_base",
+            "reasons": [
+              "broad_dim_midtones_source_heuristic"
+            ]
+          },
+          "max_encoded_rgb_gain": 1.4,
+          "semantics": "Fixed global encoded-sRGB readability lift; camera WB unchanged. Not face relighting, physical EV, highlight recovery, neutral correction or an artistic S curve."
+        },
+        "technical_version": "technical-base-v1.0.1",
+        "technical_strength": 1.0,
+        "technical_pixel_sha256": "8101ac61083c3862edb8c54e70f52241056cfb02c2fe295c76da880b319559d1",
+        "scene_semantics": "Source cosine constraints; not exposure/illuminant/intent truth",
+        "asset": "fuji_400h",
+        "style_strength": 0.7,
+        "composition": "source -> shared scene-auto technical -> Hald70",
+        "endpoint_policy": "technical guarded; faithful LUT endpoints measured without restoration"
+      },
+      "render_seconds": 2.62716877999992,
+      "reused_from_core": false,
+      "reused_from_prior_trial": false,
+      "technical_endpoint_counts": {
+        "new_black_pixels": 0,
+        "new_full_pixels": 0,
+        "new_zero_channels": 13,
+        "new_full_channels": 0,
+        "changed_pixels": 12183643,
+        "pixel_count": 12183696
+      },
+      "technical_endpoint_reference_pixel_sha256": "8101ac61083c3862edb8c54e70f52241056cfb02c2fe295c76da880b319559d1"
+    },
+    {
+      "route": "scene_teal_70",
+      "native_path": "results/raw-a4133/scene_teal_70.png",
+      "preview_path": "results/raw-a4133/scene_teal_70.preview.jpg",
+      "crop_path": "results/raw-a4133/scene_teal_70.crop.png",
+      "file_sha256": "8dd8cf0746c10a311d79357b42fd24c0a1f8e841425da2a38db13d4863b83bff",
+      "pixel_sha256": "1e7dee21e7348d6eb1c1fb2f2f790c4565d3cce13d615f3fa410aba60a2448d4",
+      "preview_file_sha256": "029fc3ef4ac543d8aba3b7331ecfa22723cd9bbb45ec12fb3f7b9a051f5e1698",
+      "crop_file_sha256": "e38a9ddb3ab9c4c21ee7e6461f8802e2b09cf4eb5da7165607b7b84e8856886c",
+      "native_dimensions_verified": true,
+      "png_exact_roundtrip": true,
+      "srgb_marker": true,
+      "endpoint_counts": {
+        "new_black_pixels": 0,
+        "new_full_pixels": 0,
+        "new_zero_channels": 109,
+        "new_full_channels": 0,
+        "changed_pixels": 11043167,
+        "pixel_count": 12183696
+      },
+      "metadata": {
+        "scene_evidence_path": "results/raw-a4133/scene_evidence.json",
+        "scene_evidence_sha256": "ca87ed5a6a4339b7970e47750a07c89b837abd80579dfcf7704c7fd6b38f446b",
+        "scene_evidence_cache_key": "48be3610be986031f8c79cd8852be08004b6b0b560d13ffab4f7b3e5951cad92",
+        "technical_plan": {
+          "version": "technical-base-v1.0.1",
+          "rules_sha256": "63a13de8a2cddb51594a59f736bd47d75867e4d26f8b28e7460e6cd109b80a96",
+          "executor_sha256": "d9dbe25b191198026290008d6553c4589173c4b82509bf84ab00b92a28a2f530",
+          "source": {
+            "sha256": "a3db6a30e07b1998a9d90c7501f9283192781a034407578c45bf4eb86cfdbbce",
+            "size": [
+              2844,
+              4284
+            ]
+          },
+          "mode": "auto",
+          "mode_semantics": "source_distribution_heuristic",
+          "requested_dose": 0.07981253994835742,
+          "dose": 0.07981253994835742,
+          "reasons": [
+            "broad_dim_midtones_source_heuristic"
+          ],
+          "source_stats": {
+            "sample_size": [
+              237,
+              252
+            ],
+            "encoded_luma_q10_q50_q90": [
+              0.1358654096722603,
+              0.3226211965084076,
+              0.997195303440094
+            ],
+            "channel_range_p95_codes": 76.0,
+            "dark_fraction": 0.0008874154443774697,
+            "midtone_fraction": 0.7753331993838323,
+            "highlight_fraction": 0.1349206349206349,
+            "effective_fraction": 0.8641919496349876,
+            "effective_median": 0.28563374280929565
+          },
+          "normalized_evidence": {
+            "status": "available",
+            "views": {
+              "full_frame": {
+                "lighting": {
+                  "daylight": 0.10994068533182144,
+                  "overcast": 0.10219769179821014,
+                  "sunset_sunrise": 0.0825539231300354,
+                  "night": 0.12093351781368256,
+                  "indoor_artificial": 0.17417411506175995,
+                  "indoor_natural": 0.16102993488311768,
+                  "underexposed_daylight": 0.13648277521133423
+                }
+              },
+              "center_crop": {
+                "lighting": {
+                  "daylight": 0.1030932068824768,
+                  "overcast": 0.09357258677482605,
+                  "sunset_sunrise": 0.08909017592668533,
+                  "night": 0.11361977458000183,
+                  "indoor_artificial": 0.1501711755990982,
+                  "indoor_natural": 0.14566555619239807,
+                  "underexposed_daylight": 0.12196016311645508
+                }
+              }
+            }
+          },
+          "scene_evidence": {
+            "kind": "uncertain",
+            "cap": 0.45,
+            "top_labels": [
+              "indoor_artificial",
+              "indoor_artificial"
+            ],
+            "meaning": "Source cosine evidence limits dose; it is not exposure/intent ground truth."
+          },
+          "tone_plan": {
+            "version": "global-tone-v1",
+            "source": {
+              "sha256": "a3db6a30e07b1998a9d90c7501f9283192781a034407578c45bf4eb86cfdbbce",
+              "size": [
+                2844,
+                4284
+              ]
+            },
+            "domain": "display-sRGB encoded channel values; weighted encoded-luma proxy, not physical EV",
+            "curve": {
+              "x": [
+                0.0,
+                0.02,
+                0.08,
+                0.2,
+                0.38,
+                0.58,
+                0.78,
+                0.92,
+                1.0
+              ],
+              "y": [
+                0.0,
+                0.020478875239690143,
+                0.08255400127834744,
+                0.20478875239690145,
+                0.38518781509664324,
+                0.5831925015979342,
+                0.7807981253994836,
+                0.92,
+                1.0
+              ],
+              "interpolation": "piecewise-linear"
+            },
+            "suggestion": "bounded_readability_base",
+            "reasons": [
+              "broad_dim_midtones_source_heuristic"
+            ]
+          },
+          "max_encoded_rgb_gain": 1.4,
+          "semantics": "Fixed global encoded-sRGB readability lift; camera WB unchanged. Not face relighting, physical EV, highlight recovery, neutral correction or an artistic S curve."
+        },
+        "technical_version": "technical-base-v1.0.1",
+        "technical_strength": 1.0,
+        "technical_pixel_sha256": "8101ac61083c3862edb8c54e70f52241056cfb02c2fe295c76da880b319559d1",
+        "scene_semantics": "Source cosine constraints; not exposure/illuminant/intent truth",
+        "compose": {
+          "version": "film-style-v2",
+          "preset": "teal_orange",
+          "plan_sha256": "3632736eaced1a97610095cba45663a55a84eec007a4a2078d1a4f3bae60071f",
+          "source_sha256": "a3db6a30e07b1998a9d90c7501f9283192781a034407578c45bf4eb86cfdbbce",
+          "source_size": [
+            2844,
+            4284
+          ],
+          "technical_base_sha256": "8101ac61083c3862edb8c54e70f52241056cfb02c2fe295c76da880b319559d1",
+          "technical_version": "technical-base-v1.0.1",
+          "technical_strength": 1.0,
+          "style_strength": 0.7,
+          "base_sha256": "8101ac61083c3862edb8c54e70f52241056cfb02c2fe295c76da880b319559d1",
+          "output_sha256": "1e7dee21e7348d6eb1c1fb2f2f790c4565d3cce13d615f3fa410aba60a2448d4",
+          "composition": "source-to-technical blend, then selected look at style strength; both axes recomputed from source",
+          "source_color_profile": {
+            "classifier": "source-global-oklab-midtone-v1",
+            "midtone_pixel_count": 10710422,
+            "fraction_midtone_chroma_gt_0_025": 0.8459197,
+            "fraction_midtone_chroma_gt_0_060": 0.22200629,
+            "near_monochrome": false,
+            "meaning": "whole-image negative-control heuristic; if near monochrome, palette is suppressed for the whole image; low-chroma pixels in color images remain eligible for bounded grading"
+          },
+          "color_protection": {
+            "palette_tinted_low_chroma_pixels": 2104097,
+            "skin_color_heuristic_pixels": 3724329,
+            "near_monochrome_policy": "whole-image negative-control heuristic; low-chroma regions in color photos are eligible for palette grading",
+            "skin_protection_semantics": "soft color heuristic only; not face detection"
+          },
+          "endpoint_protection": {
+            "attempted_chromatic_255_values": 0,
+            "capped_chromatic_255_values": 0,
+            "attempted_new_black_pixels": 0,
+            "restored_new_black_pixels": 0
+          },
+          "protected_exact_gray_pixels": 0,
+          "identity": false,
+          "semantics": "Film-inspired deterministic display-sRGB palette and tone look; not a named-film simulation, face mask, or scene-aware correction."
+        },
+        "style_plan": {
+          "version": "film-style-v2",
+          "preset": "teal_orange",
+          "source": {
+            "sha256": "a3db6a30e07b1998a9d90c7501f9283192781a034407578c45bf4eb86cfdbbce",
+            "size": [
+              2844,
+              4284
+            ]
+          },
+          "technical_base": {
+            "sha256": "8101ac61083c3862edb8c54e70f52241056cfb02c2fe295c76da880b319559d1",
+            "version": "technical-base-v1.0.1",
+            "size": [
+              2844,
+              4284
+            ]
+          },
+          "source_color_profile": {
+            "classifier": "source-global-oklab-midtone-v1",
+            "midtone_pixel_count": 10710422,
+            "fraction_midtone_chroma_gt_0_025": 0.8459197,
+            "fraction_midtone_chroma_gt_0_060": 0.22200629,
+            "near_monochrome": false,
+            "meaning": "whole-image negative-control heuristic; if near monochrome, palette is suppressed for the whole image; low-chroma pixels in color images remain eligible for bounded grading"
+          },
+          "curve": {
+            "x": [
+              0.0,
+              0.015,
+              0.04,
+              0.1,
+              0.22,
+              0.42,
+              0.62,
+              0.8,
+              0.92,
+              0.98,
+              1.0
+            ],
+            "y": [
+              0.0,
+              0.008,
+              0.03,
+              0.086,
+              0.212,
+              0.445,
+              0.7,
+              0.866,
+              0.949,
+              0.988,
+              1.0
+            ],
+            "interpolation": "piecewise-linear"
+          },
+          "palette": {
+            "chroma": 0.18,
+            "shadow_a": -0.032,
+            "shadow_b": -0.029,
+            "mid_a": -0.004,
+            "mid_b": -0.002,
+            "highlight_a": 0.026,
+            "highlight_b": 0.044,
+            "hue_shift_deg": 1.0,
+            "green_center": 140.0,
+            "green_hue_shift_deg": 9.0,
+            "green_chroma": 0.1,
+            "blue_center": 235.0,
+            "blue_hue_shift_deg": -8.0,
+            "blue_chroma": 0.1,
+            "skin_protection": 0.84
+          },
+          "domain": "native uint8 display-sRGB RGB; encoded-luma curve and OKLab palette offsets",
+          "intent": "Explicit user-selected creative look; no automatic night/sunset scene gate. Skin-like protection is a color-only heuristic, not face detection. Whole-image near-monochrome protection allows restrained tint on low-chroma regions of color photographs.",
+          "processing": {
+            "row_chunk": 128,
+            "endpoint_policy": "preserve source black pixels and pure-white pixels; preserve grayscale palette neutrality for a whole-image near-monochrome source; prevent new chromatic 255 values"
+          }
+        },
+        "style_strength": 0.7
+      },
+      "render_seconds": 6.902752062000218,
+      "reused_from_core": false,
+      "reused_from_prior_trial": false,
+      "technical_endpoint_counts": {
+        "new_black_pixels": 0,
+        "new_full_pixels": 0,
+        "new_zero_channels": 109,
+        "new_full_channels": 0,
+        "changed_pixels": 10934638,
+        "pixel_count": 12183696
+      },
+      "technical_endpoint_reference_pixel_sha256": "8101ac61083c3862edb8c54e70f52241056cfb02c2fe295c76da880b319559d1"
+    }
+  ],
+  "technical_version": "technical-base-v1.0.1",
+  "scene_version": "scene-aware-natural-v2",
+  "prior_record_path": "artifacts/experiments/style_recipe_v1/results/raw-a4133/record.json",
+  "prior_record_sha256": "a59c56ec32b84116c6f8073d54c1278aa919e4ec0776dbaf94e7be5745ac75a4",
+  "scene_evidence_path": "results/raw-a4133/scene_evidence.json",
+  "scene_evidence_sha256": "ca87ed5a6a4339b7970e47750a07c89b837abd80579dfcf7704c7fd6b38f446b",
+  "scene_evidence_cache_key": "48be3610be986031f8c79cd8852be08004b6b0b560d13ffab4f7b3e5951cad92",
+  "technical_plans": {
+    "auto": {
+      "version": "technical-base-v1.0.1",
+      "rules_sha256": "63a13de8a2cddb51594a59f736bd47d75867e4d26f8b28e7460e6cd109b80a96",
+      "executor_sha256": "d9dbe25b191198026290008d6553c4589173c4b82509bf84ab00b92a28a2f530",
+      "source": {
+        "sha256": "a3db6a30e07b1998a9d90c7501f9283192781a034407578c45bf4eb86cfdbbce",
+        "size": [
+          2844,
+          4284
+        ]
+      },
+      "mode": "auto",
+      "mode_semantics": "source_distribution_heuristic",
+      "requested_dose": 0.07981253994835742,
+      "dose": 0.07981253994835742,
+      "reasons": [
+        "broad_dim_midtones_source_heuristic"
+      ],
+      "source_stats": {
+        "sample_size": [
+          237,
+          252
+        ],
+        "encoded_luma_q10_q50_q90": [
+          0.1358654096722603,
+          0.3226211965084076,
+          0.997195303440094
+        ],
+        "channel_range_p95_codes": 76.0,
+        "dark_fraction": 0.0008874154443774697,
+        "midtone_fraction": 0.7753331993838323,
+        "highlight_fraction": 0.1349206349206349,
+        "effective_fraction": 0.8641919496349876,
+        "effective_median": 0.28563374280929565
+      },
+      "normalized_evidence": {
+        "status": "available",
+        "views": {
+          "full_frame": {
+            "lighting": {
+              "daylight": 0.10994068533182144,
+              "overcast": 0.10219769179821014,
+              "sunset_sunrise": 0.0825539231300354,
+              "night": 0.12093351781368256,
+              "indoor_artificial": 0.17417411506175995,
+              "indoor_natural": 0.16102993488311768,
+              "underexposed_daylight": 0.13648277521133423
+            }
+          },
+          "center_crop": {
+            "lighting": {
+              "daylight": 0.1030932068824768,
+              "overcast": 0.09357258677482605,
+              "sunset_sunrise": 0.08909017592668533,
+              "night": 0.11361977458000183,
+              "indoor_artificial": 0.1501711755990982,
+              "indoor_natural": 0.14566555619239807,
+              "underexposed_daylight": 0.12196016311645508
+            }
+          }
+        }
+      },
+      "scene_evidence": {
+        "kind": "uncertain",
+        "cap": 0.45,
+        "top_labels": [
+          "indoor_artificial",
+          "indoor_artificial"
+        ],
+        "meaning": "Source cosine evidence limits dose; it is not exposure/intent ground truth."
+      },
+      "tone_plan": {
+        "version": "global-tone-v1",
+        "source": {
+          "sha256": "a3db6a30e07b1998a9d90c7501f9283192781a034407578c45bf4eb86cfdbbce",
+          "size": [
+            2844,
+            4284
+          ]
+        },
+        "domain": "display-sRGB encoded channel values; weighted encoded-luma proxy, not physical EV",
+        "curve": {
+          "x": [
+            0.0,
+            0.02,
+            0.08,
+            0.2,
+            0.38,
+            0.58,
+            0.78,
+            0.92,
+            1.0
+          ],
+          "y": [
+            0.0,
+            0.020478875239690143,
+            0.08255400127834744,
+            0.20478875239690145,
+            0.38518781509664324,
+            0.5831925015979342,
+            0.7807981253994836,
+            0.92,
+            1.0
+          ],
+          "interpolation": "piecewise-linear"
+        },
+        "suggestion": "bounded_readability_base",
+        "reasons": [
+          "broad_dim_midtones_source_heuristic"
+        ]
+      },
+      "max_encoded_rgb_gain": 1.4,
+      "semantics": "Fixed global encoded-sRGB readability lift; camera WB unchanged. Not face relighting, physical EV, highlight recovery, neutral correction or an artistic S curve."
+    }
+  },
+  "scene_summary": {
+    "kind": "uncertain",
+    "cap": 0.45,
+    "top_labels": [
+      "indoor_artificial",
+      "indoor_artificial"
+    ],
+    "meaning": "Source cosine evidence limits dose; it is not exposure/intent ground truth."
+  },
+  "zero_identity_checks": {
+    "technical_zero_is_source": true,
+    "technical_zero_png_roundtrip_exact": true,
+    "technical_zero_metadata": {
+      "version": "technical-base-v1.0.1",
+      "mode": "auto",
+      "dose": 0.07981253994835742,
+      "strength": 0.0,
+      "effective_dose": 0.0,
+      "source_sha256": "a3db6a30e07b1998a9d90c7501f9283192781a034407578c45bf4eb86cfdbbce",
+      "output_sha256": "a3db6a30e07b1998a9d90c7501f9283192781a034407578c45bf4eb86cfdbbce",
+      "rules_sha256": "63a13de8a2cddb51594a59f736bd47d75867e4d26f8b28e7460e6cd109b80a96",
+      "plan_sha256": "f0119e65dd1dca841c521b48f157cdab79ee6603eb1458cdd66c0854e08f3e48",
+      "executor": {
+        "version": "global-tone-v1",
+        "source_sha256": "a3db6a30e07b1998a9d90c7501f9283192781a034407578c45bf4eb86cfdbbce",
+        "working_base_sha256": "a3db6a30e07b1998a9d90c7501f9283192781a034407578c45bf4eb86cfdbbce",
+        "output_sha256": "a3db6a30e07b1998a9d90c7501f9283192781a034407578c45bf4eb86cfdbbce",
+        "size": [
+          2844,
+          4284
+        ],
+        "strength": 0.0,
+        "domain": "display-sRGB encoded channel values; weighted encoded-luma proxy, not physical EV",
+        "row_chunk": 128,
+        "quantization": "single uint8 round-to-nearest after common RGB gain",
+        "new_black_pixel_positions": 0,
+        "new_full_pixel_positions": 0,
+        "attempted_new_black_pixel_positions": 0,
+        "attempted_new_full_pixel_positions": 0,
+        "endpoint_guard_restored_positions": 0,
+        "source_relative_new_endpoint_fraction": 0.0,
+        "identity": true,
+        "identity_reference": "working_base",
+        "semantics": "Global monotone display-sRGB encoded-luma curve with common RGB gain and channel headroom; source identifies analyzed lineage, working_base identifies pixels transformed. Encoded-luma is not physical EV or recovered scene radiance."
+      },
+      "identity": true,
+      "semantics": "Fixed global encoded-sRGB readability lift; camera WB unchanged. Not face relighting, physical EV, highlight recovery, neutral correction or an artistic S curve."
+    },
+    "kodak_portra_400_zero_is_technical": true,
+    "fuji_400h_zero_is_technical": true,
+    "compose_zero_axes_is_source": true,
+    "compose_technical_only_is_base": true
+  },
+  "sheets": {
+    "technical": {
+      "overview": "results/raw-a4133/technical.sheet.jpg",
+      "detail": "results/raw-a4133/technical.detail.jpg",
+      "overview_sha256": "3351980bfd19ca3e6a0b4873c5ccdb50372a99ed4c9f1c279f3d61f50631d9ea",
+      "detail_sha256": "0c2fd4b4bfc53ff1b7be003cf49d2ddd98b060aec184aaa9ce8c964733f02f4d"
+    },
+    "warm": {
+      "overview": "results/raw-a4133/warm.sheet.jpg",
+      "detail": "results/raw-a4133/warm.detail.jpg",
+      "overview_sha256": "4e4751979cdc8e67cd8b7a3cf6759b2860e4e14155449016624f2b6fcc25933c",
+      "detail_sha256": "ef19d56deeb4294ccc758ede8a2dead2fe69dc02ae770e12d1792a60d2ef70ef"
+    },
+    "clean": {
+      "overview": "results/raw-a4133/clean.sheet.jpg",
+      "detail": "results/raw-a4133/clean.detail.jpg",
+      "overview_sha256": "d2a16e45d1eb15764044d925a490c24af71dfccc9f4f56d61856dd177ff44b71",
+      "detail_sha256": "0691d7623896ce2c19fa37d4778297895dffb953aed6d66981cd7d922e4e64a9"
+    },
+    "cinema": {
+      "overview": "results/raw-a4133/cinema.sheet.jpg",
+      "detail": "results/raw-a4133/cinema.detail.jpg",
+      "overview_sha256": "b8a0791d2aa67a851f43d5a74c4ef655c42e0216d7fd1ca04ea09ce0332023ff",
+      "detail_sha256": "9c40435931db23290051f9f2a589a1162149c10b8217bedad8d5d91c3d04d3a0"
+    }
+  },
+  "timing": {
+    "decode_seconds": 0.31316288700327277,
+    "scene_analysis_seconds": 0.2042271950012946,
+    "technical_analysis_apply_and_zero_seconds": 5.839286100999743,
+    "total_source_seconds": 40.31847152899718
+  }
+}

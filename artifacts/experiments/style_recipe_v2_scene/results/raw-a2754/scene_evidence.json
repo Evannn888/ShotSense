@@ -1,0 +1,155 @@
+{
+  "version": "scene-evidence-trial-v2.0.0",
+  "cache_key": "fe4324451e35b6cafc63c3c2bb12d3e57e91384798566e17dc9144f4f23bfb4d",
+  "cache_key_payload": {
+    "source": {
+      "id": "raw-a2754",
+      "source_id": "a2754-_dsc7455.dng",
+      "split": "train",
+      "path": "artifacts/experiments/style_lut_comparison_v3_raw/baselines/raw-a2754/base.png",
+      "file_sha256": "bfdad1e27a06ada1ba019a0d5f306cd8242547eed654c1ff7d01fd77e8088a35",
+      "decoded_pixel_sha256": "c1901a54963e6ec9ce67f8d6f9ed694e66dd427514a337debab3a0fa1eee46b7",
+      "size": [
+        2844,
+        4284
+      ],
+      "raw_path": "data/raw/dngs/a2754-_DSC7455.dng",
+      "raw_sha256": "04112e3c6ca6f7127121b6b3503577479d8e9f3e335c2906391b5ab4c5104ff7"
+    },
+    "recognizer": {
+      "version": "scene-aware-natural-v2",
+      "model": "MobileCLIP2-S0",
+      "model_sha256": "3719246574ad6edba0f5c700ed2cea82210d1318f29689355c3db2e165946a90",
+      "text_sha256": "9c08adcf7174338c0d6dcda27d7f8887c7a92c69b11a4048768564f18b40cee7",
+      "scene_code_sha256": "89cb9750c864947242ebaf0d074ed6995ad07e84ed81c112c2853f3cfcb100fb",
+      "decoder_code_sha256": "13669725f519a9f69398bd4d507688d1debd7c0c384f571b08610202f14ddc9b",
+      "technical_code_sha256": "720007338bb9a67c0ffd89793dadd4451a054fa9aa5fa3e2b52dc89df68df6e5",
+      "preprocessing": {
+        "source": "exact decoded native baseline uint8 encoded sRGB; no style/WB/extra resize",
+        "center_crop": "short side256 bicubic, round-centered256x256 crop",
+        "full_frame": "Pillow ImageOps.pad256x256 bicubic gray127 centered",
+        "tensor": "float32 NCHW /255; no extra normalization; normalized512D embedding",
+        "scores": "cosine against frozen15x512 text vectors; not probabilities/intent"
+      },
+      "runtime": {
+        "python": "3.9.25",
+        "platform": "Linux-7.0.0-38-generic-x86_64-with-glibc2.43",
+        "packages": {
+          "numpy": "1.26.4",
+          "Pillow": "11.3.0",
+          "onnxruntime": "1.19.2",
+          "opencv-python-headless": "4.11.0.86",
+          "torch": "2.8.0+cu128",
+          "colour-science": "0.4.4"
+        },
+        "provider": "CPUExecutionProvider",
+        "ort_intra_op_threads": 1,
+        "ort_inter_op_threads": 1,
+        "workers": 2,
+        "library_threads": 1
+      }
+    },
+    "freeze_sha256": "2f5ff851455089781332beba7c4f1bb088c0cc066b5fa8ca06ef05d666952a63"
+  },
+  "source": {
+    "id": "raw-a2754",
+    "source_id": "a2754-_dsc7455.dng",
+    "split": "train",
+    "path": "artifacts/experiments/style_lut_comparison_v3_raw/baselines/raw-a2754/base.png",
+    "file_sha256": "bfdad1e27a06ada1ba019a0d5f306cd8242547eed654c1ff7d01fd77e8088a35",
+    "decoded_pixel_sha256": "c1901a54963e6ec9ce67f8d6f9ed694e66dd427514a337debab3a0fa1eee46b7",
+    "size": [
+      2844,
+      4284
+    ],
+    "raw_path": "data/raw/dngs/a2754-_DSC7455.dng",
+    "raw_sha256": "04112e3c6ca6f7127121b6b3503577479d8e9f3e335c2906391b5ab4c5104ff7"
+  },
+  "recognizer": {
+    "version": "scene-aware-natural-v2",
+    "model": "MobileCLIP2-S0",
+    "model_sha256": "3719246574ad6edba0f5c700ed2cea82210d1318f29689355c3db2e165946a90",
+    "text_sha256": "9c08adcf7174338c0d6dcda27d7f8887c7a92c69b11a4048768564f18b40cee7",
+    "scene_code_sha256": "89cb9750c864947242ebaf0d074ed6995ad07e84ed81c112c2853f3cfcb100fb",
+    "decoder_code_sha256": "13669725f519a9f69398bd4d507688d1debd7c0c384f571b08610202f14ddc9b",
+    "technical_code_sha256": "720007338bb9a67c0ffd89793dadd4451a054fa9aa5fa3e2b52dc89df68df6e5",
+    "preprocessing": {
+      "source": "exact decoded native baseline uint8 encoded sRGB; no style/WB/extra resize",
+      "center_crop": "short side256 bicubic, round-centered256x256 crop",
+      "full_frame": "Pillow ImageOps.pad256x256 bicubic gray127 centered",
+      "tensor": "float32 NCHW /255; no extra normalization; normalized512D embedding",
+      "scores": "cosine against frozen15x512 text vectors; not probabilities/intent"
+    },
+    "runtime": {
+      "python": "3.9.25",
+      "platform": "Linux-7.0.0-38-generic-x86_64-with-glibc2.43",
+      "packages": {
+        "numpy": "1.26.4",
+        "Pillow": "11.3.0",
+        "onnxruntime": "1.19.2",
+        "opencv-python-headless": "4.11.0.86",
+        "torch": "2.8.0+cu128",
+        "colour-science": "0.4.4"
+      },
+      "provider": "CPUExecutionProvider",
+      "ort_intra_op_threads": 1,
+      "ort_inter_op_threads": 1,
+      "workers": 2,
+      "library_threads": 1
+    }
+  },
+  "freeze_sha256": "2f5ff851455089781332beba7c4f1bb088c0cc066b5fa8ca06ef05d666952a63",
+  "evidence": {
+    "status": "available",
+    "views": {
+      "center_crop": {
+        "subject": {
+          "people": 0.11159232258796692,
+          "natural_landscape": 0.05920633301138878,
+          "indoor_room": 0.17625072598457336,
+          "urban_architecture": 0.08301408588886261,
+          "animal_pet": 0.21192938089370728,
+          "food": 0.09713336825370789,
+          "object_still_life": 0.13313046097755432,
+          "document_graphic": 0.1061018705368042
+        },
+        "lighting": {
+          "daylight": 0.1597924828529358,
+          "overcast": 0.11147251725196838,
+          "sunset_sunrise": 0.11772491037845612,
+          "night": 0.14314216375350952,
+          "indoor_artificial": 0.18879958987236023,
+          "indoor_natural": 0.24895013868808746,
+          "underexposed_daylight": 0.185770183801651
+        }
+      },
+      "full_frame": {
+        "subject": {
+          "people": 0.13523128628730774,
+          "natural_landscape": 0.09209933131933212,
+          "indoor_room": 0.19060155749320984,
+          "urban_architecture": 0.08663088083267212,
+          "animal_pet": 0.22547414898872375,
+          "food": 0.10898211598396301,
+          "object_still_life": 0.14427003264427185,
+          "document_graphic": 0.11408184468746185
+        },
+        "lighting": {
+          "daylight": 0.1808052957057953,
+          "overcast": 0.14480194449424744,
+          "sunset_sunrise": 0.1015324592590332,
+          "night": 0.1325608491897583,
+          "indoor_artificial": 0.17808270454406738,
+          "indoor_natural": 0.24614441394805908,
+          "underexposed_daylight": 0.19234654307365417
+        }
+      }
+    },
+    "model": "MobileCLIP2-S0",
+    "model_sha256": "3719246574ad6edba0f5c700ed2cea82210d1318f29689355c3db2e165946a90",
+    "text_sha256": "9c08adcf7174338c0d6dcda27d7f8887c7a92c69b11a4048768564f18b40cee7",
+    "semantics": "Source-only cosine similarities; not calibrated probabilities, illuminant or artistic intent.",
+    "seconds": 0.20310718000109773
+  },
+  "analysis_wall_seconds": 0.20312128999648849
+}

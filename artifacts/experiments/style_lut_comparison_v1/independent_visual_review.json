@@ -1,0 +1,275 @@
+{
+  "reviewer": "asset_acquisition subagent; assistant visual second opinion",
+  "review_type": "open-label visual inspection; subjective assistant judgment, not independent human preference evidence",
+  "independence": {
+    "root_visual_review_read": false,
+    "heldout_images_inspected": false,
+    "changes_or_tuning_performed": false,
+    "limitations": "Source and route labels were visible. The seven reviewed images are development examples, many already have strong photographic rendering. Judgments do not measure generalization or physical-film fidelity. The reviewer never opened root_visual_review.json or heldout photo outputs."
+  },
+  "viewing_method": "Actually opened all listed full-frame family sheets and native 512-pixel detail sheets with tools.view_image; no metric-only inference.",
+  "overall": {
+    "clear_universal_improvement_over_originals": false,
+    "clear_universal_improvement_over_existing_recipes": false,
+    "promising_candidate": "kodak_portra_400_70 for warm portrait styling, particularly portrait_skin-07",
+    "recommendation": "Keep original available and retain image-specific choice. Continue real-photo screening before replacing current defaults. Mature LUT availability alone is not evidence of better output.",
+    "strength_tradeoff": "70% is usually safer in these examples. 100% makes yellow/orange or red skin shifts more obvious, deepens shadow areas, and increases color separation. Stronger visual change was not consistently preferable.",
+    "repeated_risks": [
+      "Portra 160 and Fuji 400H can turn warm lit skin mustard/yellow at 100%.",
+      "Superia Reala 100 can push skin pink/red, including forehead, cheeks, and lit indoor face.",
+      "Already stylized mixed-light photos can become more saturated without gaining useful tonal structure.",
+      "Cinema-group LUTs are slide-film looks; their presence in this group does not establish a cinematic improvement."
+    ],
+    "additional_landscape_finding": "Fuji 400H 70 gives a modest greener travel-photo improvement on landscape34988840. Mountain28787309 has no decisive win; Provia70 is a restrained moody alternative. Old warm repeatedly gives gray cloud an unwanted beige/yellow cast.",
+    "additional_night_finding": "Both night originals are already coherent dim photographs. Provia70 is a restrained optional alternative, not a clear improvement; current teal-orange can introduce green/teal shadows, while strong new LUTs introduce their own pink/cyan/density tradeoffs. No night-wide replacement recommendation."
+  },
+  "reviews": [
+    {
+      "source_id": "portrait_skin-06",
+      "inspected_images": [
+        "results/portrait_skin-06/warm.sheet.jpg",
+        "results/portrait_skin-06/clean.sheet.jpg",
+        "results/portrait_skin-06/cinema.sheet.jpg",
+        "results/portrait_skin-06/warm.detail.jpg",
+        "results/portrait_skin-06/clean.detail.jpg",
+        "results/portrait_skin-06/cinema.detail.jpg"
+      ],
+      "overall_preference": "original for a natural rendering; no clear need for correction",
+      "best_lut_route_if_a_lut_is_required": "fuji_400h_70",
+      "better_than_original": "No clear overall improvement; Fuji 400H 70 is a restrained warmer alternative, but the original already balances blue scarf, sky, and skin well.",
+      "families": {
+        "warm": {
+          "best_lut_route": "kodak_portra_160_70",
+          "versus_existing": "Preferable to old_warm_film_70 if the goal is to avoid its visible yellow/beige sky cast. The new route preserves a cooler sky while warming the face, but it is not a clear win over the original face rendering.",
+          "strength_tradeoff": "100% pushes eye sockets and cheek highlights more yellow and makes skin texture/color contrast more conspicuous. 70% is safer. Portra 400 increases reddish/pink facial color, especially at 100%."
+        },
+        "clean": {
+          "best_lut_route": "fuji_400h_70",
+          "versus_existing": "A quieter, less electric-blue scarf than old_clean_film_70; plausible alternative rather than an unambiguous replacement.",
+          "strength_tradeoff": "Fuji 400H 100 looks distinctly more yellow in the face. Reala 70 and especially 100 make forehead and cheeks pink/red, which I do not prefer here."
+        },
+        "cinema": {
+          "best_lut_route": "kodak_kodachrome_64_70",
+          "versus_existing": "Avoids some exaggerated blue/teal coloring in old_teal_orange_70, but moves the face pinker. The change does not establish a cinematic or aesthetic improvement.",
+          "strength_tradeoff": "100% increases cool/pink separation and the red around the eyes. Provia at 100% deepens the face shadows and reddish color further."
+        }
+      },
+      "visible_risks": {
+        "skin": "The native eye/cheek crops show yellow under-eye and cheek shifts for Portra 160/Fuji 400H 100, and red/pink shifts for Reala 100. Skin texture remains visible; color is the concern.",
+        "sky": "Old warm creates a beige/yellow sky that is absent from the original. Some LUTs make the already pale sky more neutral/white, so there is little evidence of recovered sky detail.",
+        "darks": "Hair and scarf shadow strands remain visible in the shown detail; stronger cinema routes appear darker and redder around the eyes. This is visual observation, not a clipping test."
+      }
+    },
+    {
+      "source_id": "portrait_skin-07",
+      "inspected_images": [
+        "results/portrait_skin-07/warm.sheet.jpg",
+        "results/portrait_skin-07/clean.sheet.jpg",
+        "results/portrait_skin-07/cinema.sheet.jpg",
+        "results/portrait_skin-07/warm.detail.jpg",
+        "results/portrait_skin-07/clean.detail.jpg",
+        "results/portrait_skin-07/cinema.detail.jpg"
+      ],
+      "overall_preference": "kodak_portra_400_70 as an optional warm portrait look; original remains preferable for neutral skin",
+      "best_lut_route_if_a_lut_is_required": "kodak_portra_400_70",
+      "better_than_original": "A modest subjective improvement for a warm portrait brief: stronger warm/cool separation and face definition without the obvious mustard cast of Portra 160 100. It is not a neutral correction or a universal win.",
+      "families": {
+        "warm": {
+          "best_lut_route": "kodak_portra_400_70",
+          "versus_existing": "A useful improvement over old_warm_film_70 for this warm portrait brief: the face and blue patterned dress retain clearer separation, and the background is less muddy/beige.",
+          "strength_tradeoff": "Portra 400 100 looks more orange/red and makes eye-socket shadows more pronounced. Portra 160 100 looks noticeably yellow in forehead, nose, and cheek; 70% is safer for both."
+        },
+        "clean": {
+          "best_lut_route": "fuji_superia_reala_100_70",
+          "versus_existing": "A soft rosy alternative, not clearly better than original or old_clean_film_70. Old clean provides a cooler brighter rendering, which may fit a clean brief better than either new candidate.",
+          "strength_tradeoff": "Reala 100 adds an obvious pink/red veil to skin. Fuji 400H 100 is yellow/orange; even 70% reads warm rather than clean."
+        },
+        "cinema": {
+          "best_lut_route": "fuji_provia_100f_70",
+          "versus_existing": "A warmer classic-portrait alternative with less teal eye-shadow/hair coloring than old_teal_orange_70. No clear cinematic improvement; Kodachrome 70 adds a lavender/pink background and rosy skin that may be liked subjectively.",
+          "strength_tradeoff": "100% increases red eye-socket and cheek color plus shadow depth. 70% is safer and maintains more of the original restrained portrait lighting."
+        }
+      },
+      "visible_risks": {
+        "skin": "Yellow/orange around the nose and under-eyes in Portra 160/Fuji 400H 100; rosy cheeks and red eye sockets in Reala/cinema 100. Native detail supports the preference for moderate strength.",
+        "sky": "No sky in this image; the neutral studio wall instead reveals beige, gray-blue, and lavender color casts.",
+        "darks": "Stronger routes darken hair, eyeliner, and shaded eye socket. Some hair texture remains; this inspection alone does not prove pixel-level clipping."
+      }
+    },
+    {
+      "source_id": "indoor_mixedlight-28830218",
+      "inspected_images": [
+        "results/indoor_mixedlight-28830218/warm.sheet.jpg",
+        "results/indoor_mixedlight-28830218/clean.sheet.jpg",
+        "results/indoor_mixedlight-28830218/cinema.sheet.jpg",
+        "results/indoor_mixedlight-28830218/warm.detail.jpg",
+        "results/indoor_mixedlight-28830218/clean.detail.jpg",
+        "results/indoor_mixedlight-28830218/cinema.detail.jpg"
+      ],
+      "overall_preference": "original",
+      "best_lut_route_if_a_lut_is_required": "kodak_kodachrome_64_70",
+      "better_than_original": "No. Original already has deliberate orange face lighting against blue/magenta surroundings. Added LUTs mostly intensify existing yellow/red skin and blue/magenta rather than resolve a visible problem.",
+      "families": {
+        "warm": {
+          "best_lut_route": "kodak_portra_160_70",
+          "versus_existing": "Neither candidate clearly improves old_warm_film_70 or original. Portra 160 70 is less extreme than 100 but still turns face/arm lighting yellower.",
+          "strength_tradeoff": "100% exaggerates yellow/orange face and arm plus purple/blue background. Portra 400 100 has very strong magenta/blue/yellow separation."
+        },
+        "clean": {
+          "best_lut_route": "fuji_400h_70",
+          "versus_existing": "No clear improvement over old_clean_film_70. Fuji 400H 70 remains close to the original while adding yellow; Reala instead turns forehead, cheek, and arm visibly red/pink.",
+          "strength_tradeoff": "100% amplifies the relevant cast: yellow for Fuji 400H, pink/red for Reala. Neither makes this already colored lighting look cleaner."
+        },
+        "cinema": {
+          "best_lut_route": "kodak_kodachrome_64_70",
+          "versus_existing": "Closest plausible optional LUT alternative; not clearly better than original or old_teal_orange_70. It slightly tempers the yellow compared with warm LUTs but adds red/pink to skin.",
+          "strength_tradeoff": "Provia 100 darkens the scene and increases orange/red face lighting. Kodachrome 100 increases red/pink too; 70% is less intrusive."
+        }
+      },
+      "visible_risks": {
+        "skin": "The native glasses/forehead crop makes the yellow shift of Portra/Fuji and pink/red shift of Reala/cinema routes obvious. The original is already warm from lighting, so more warming is not corrective.",
+        "sky": "No sky. Blue/purple walls and white monitor act as cast/contrast references; there is no sign that added saturation produces more useful information.",
+        "darks": "Hair, left curtain, right room corners and clothing shadows are already dark. Strong cinema routes appear darker; adding density risks hiding existing low-light detail. No claim of measured clipping from visual inspection."
+      }
+    },
+    {
+      "source_id": "landscape_flatlight-28787309",
+      "inspected_images": [
+        "results/landscape_flatlight-28787309/warm.sheet.jpg",
+        "results/landscape_flatlight-28787309/clean.sheet.jpg",
+        "results/landscape_flatlight-28787309/cinema.sheet.jpg",
+        "results/landscape_flatlight-28787309/clean.detail.jpg"
+      ],
+      "overall_preference": "original or fuji_provia_100f_70; no decisive aesthetic winner",
+      "best_lut_route_if_a_lut_is_required": "fuji_provia_100f_70",
+      "better_than_original": "A small subjective option for a more defined mountain/foreground mood, not a clear overall improvement. The original already has convincing gray mist and retains the atmospheric lighting.",
+      "families": {
+        "warm": {
+          "best_lut_route": "kodak_portra_160_70",
+          "versus_existing": "Preferable to old_warm_film_70 for a natural overcast mountain brief: it avoids the strong beige/yellow cloud and peak cast of old warm. Original remains more restrained.",
+          "strength_tradeoff": "100% makes slope shadows greener and brighter peak/cloud contrast more pronounced. 70% gives a quieter change. Portra 400 at 100% adds a slight pink tint in the pale sky."
+        },
+        "clean": {
+          "best_lut_route": "fuji_superia_reala_100_70",
+          "versus_existing": "Restrained alternative with less blue than old_clean_film_70. It is close to original; the native rock/mist crop does not show newly recovered detail. Fuji 400H is warmer/browner and slightly pinker in cloud.",
+          "strength_tradeoff": "70% is sufficient; 100% mostly strengthens the chosen cast and density rather than showing a clear detail benefit."
+        },
+        "cinema": {
+          "best_lut_route": "fuji_provia_100f_70",
+          "versus_existing": "A plausible modest improvement over old_teal_orange_70 for this moody mountain: fewer visibly warm clouds and less teal slope tint, while maintaining stronger depth. Kodachrome 70/100 adds lavender/pink sky and rock color that I do not prefer.",
+          "strength_tradeoff": "Provia 100 is more contrasty and denser in the low foreground than 70%; 70% keeps more of the subdued fog mood."
+        }
+      },
+      "visible_risks": {
+        "skin": "No visible people or skin; no skin conclusion.",
+        "sky": "Old warm changes gray cloud to beige/yellow. Kodachrome especially at 100% makes gray sky lavender. Bright cloud remains pale; native crop supports color/contrast changes rather than cloud detail recovery.",
+        "darks": "Stronger LUTs deepen the valley bottom and slope shadows. Rock texture remains visible in the inspected crop; no quantitative clipping conclusion."
+      }
+    },
+    {
+      "source_id": "landscape_flatlight-34988840",
+      "inspected_images": [
+        "results/landscape_flatlight-34988840/warm.sheet.jpg",
+        "results/landscape_flatlight-34988840/clean.sheet.jpg",
+        "results/landscape_flatlight-34988840/cinema.sheet.jpg",
+        "results/landscape_flatlight-34988840/cinema.detail.jpg"
+      ],
+      "overall_preference": "fuji_400h_70 for a slightly brighter, greener travel-photo rendering",
+      "best_lut_route_if_a_lut_is_required": "fuji_400h_70",
+      "better_than_original": "A modest subjective improvement: foliage reads greener and less gray/blue, while the cloudy sky avoids the strong yellow cast of old warm. Far hills remain hazy; this is a global palette option rather than solved flat lighting.",
+      "families": {
+        "warm": {
+          "best_lut_route": "kodak_portra_160_70",
+          "versus_existing": "Avoids old_warm_film_70 yellow sky, but does not convincingly read warm: hill foliage still shifts cyan. Prefer this candidate to the old warm sky cast, with caveat that neither is an obvious warm-brief success.",
+          "strength_tradeoff": "Portra 400 100 visibly increases cyan hills and foreground contrast; Portra 160 100 also looks more globally brightened and cyan than 70%. 70% is safer."
+        },
+        "clean": {
+          "best_lut_route": "fuji_400h_70",
+          "versus_existing": "Useful improvement over old_clean_film_70 for a natural-green travel brief: fewer electric/cyan blues and more verdant foreground. Fuji 400H 100 is also usable but adds a pale pink/yellow cloud tint and stronger green.",
+          "strength_tradeoff": "70% provides enough change without overcommitting the entire sky/foliage palette. Reala 70/100 is more restrained but remains a muted blue/gray option rather than an obvious clean improvement."
+        },
+        "cinema": {
+          "best_lut_route": "fuji_provia_100f_70",
+          "versus_existing": "No clear improvement over original or old_teal_orange_70. Provia retains more natural leaf/rock relationships than Kodachrome, but still adds cyan. Kodachrome shifts far hills lavender and weakens green separation.",
+          "strength_tradeoff": "100% Provia strengthens cyan and dark foliage density. Kodachrome 100 makes lavender/cool tint obvious in both sky and native forest crop. 70% is less intrusive."
+        }
+      },
+      "visible_risks": {
+        "skin": "No visible people or skin; no skin conclusion.",
+        "sky": "Old warm gives a yellow/beige sky; Kodachrome gives lavender. Several LUTs brighten the already light sky; these boards do not prove recovered cloud detail.",
+        "darks": "Native forest crop shows that apparent density/color changes are not new detail. Provia 100 and Kodachrome 100 can make tree regions darker/cooler; Fuji 400H 70 retains acceptable visual separation."
+      }
+    },
+    {
+      "source_id": "night_dimintent-11866546",
+      "inspected_images": [
+        "results/night_dimintent-11866546/warm.sheet.jpg",
+        "results/night_dimintent-11866546/clean.sheet.jpg",
+        "results/night_dimintent-11866546/cinema.sheet.jpg",
+        "results/night_dimintent-11866546/cinema.detail.jpg"
+      ],
+      "overall_preference": "original; fuji_provia_100f_70 is an optional denser, slightly earthier interpretation",
+      "best_lut_route_if_a_lut_is_required": "fuji_provia_100f_70",
+      "better_than_original": "No clear improvement. Original already has effective dark blue architecture, warm wet-road reflection and red signs. Most variants alter color density rather than add useful separation. The dim night atmosphere is intentional and should not automatically be brightened.",
+      "families": {
+        "warm": {
+          "best_lut_route": "kodak_portra_160_70",
+          "versus_existing": "A denser alternative with less globally golden road color than old_warm_film_70. Neither is clearly preferable to the original; Portra 160 makes shadow areas less blue/more green-black.",
+          "strength_tradeoff": "100% deepens dark architecture and car shapes while making lights/road reflections stand out harder. 70% is less intrusive. Portra 400 100 adds stronger blue/magenta separation."
+        },
+        "clean": {
+          "best_lut_route": "fuji_superia_reala_100_70",
+          "versus_existing": "A softer, more open-shadow alternative to old_clean_film_70 electric blue. It loses some deep-night density, so it is a tradeoff rather than a win. Fuji 400H 70 is a warm green-black interpretation, also not clearly cleaner.",
+          "strength_tradeoff": "Reala 100 makes dark buildings more gray/veiled and reflections more pink. Fuji 400H 100 makes its yellow/green cast and dark density more obvious. 70% is safer for either aesthetic."
+        },
+        "cinema": {
+          "best_lut_route": "fuji_provia_100f_70",
+          "versus_existing": "Keeps a less exaggerated teal cast than old_teal_orange_70, with restrained warm reflections. No decisive preference over original. Kodachrome 70/100 loses the blue night character in favor of pink/black.",
+          "strength_tradeoff": "Native car/road crop shows stronger dark density for Kodachrome 100. Provia 100 also deepens shadows and pink reflections more than 70%; the original remains the more balanced reference."
+        }
+      },
+      "visible_risks": {
+        "skin": "A distant person is present but skin is too small/dim here for a meaningful skin judgment.",
+        "sky": "Sky is not a useful visible reference in this street composition; judging color from sky would be unsupported.",
+        "darks": "The original already has low-detail intentional darkness. Native car/road crop shows that LUTs primarily change blue/green/pink density; strong Kodachrome darkens architecture and car surroundings substantially. This is not a measured clipping claim.",
+        "highlights": "White/pink car headlamp and wet-road reflection remain very bright across routes; LUTs do not visibly recover their detail. Stronger color shifts are aesthetic, not recovery."
+      }
+    },
+    {
+      "source_id": "night_dimintent-12944863",
+      "inspected_images": [
+        "results/night_dimintent-12944863/warm.sheet.jpg",
+        "results/night_dimintent-12944863/clean.sheet.jpg",
+        "results/night_dimintent-12944863/cinema.sheet.jpg",
+        "results/night_dimintent-12944863/cinema.detail.jpg"
+      ],
+      "overall_preference": "original or fuji_provia_100f_70; no clear need for correction",
+      "best_lut_route_if_a_lut_is_required": "fuji_provia_100f_70",
+      "better_than_original": "No clear overall improvement. Provia 70 is a modest warmer/redder night alternative that respects the blue sky and warm architectural light. Original already balances those colors and preserves the dim mood well.",
+      "families": {
+        "warm": {
+          "best_lut_route": "kodak_portra_160_70",
+          "versus_existing": "Both new candidates and old_warm_film_70 intensify an already golden scene. Portra 160 70 is a usable dense golden option, but original is more restrained. No convincing broad improvement over the old warm route.",
+          "strength_tradeoff": "100% increases golden/yellow street lights, orange building ribs, and dark building contrast. Portra 400 100 also makes the blue sky noticeably more cyan. 70% is safer."
+        },
+        "clean": {
+          "best_lut_route": "fuji_superia_reala_100_70",
+          "versus_existing": "A slightly softer and pinker optional look; it is not clearly cleaner than old_clean_film_70, which retains a cooler sky. Fuji 400H pushes yellow/gold lighting further and therefore is not a clean correction here.",
+          "strength_tradeoff": "Reala 100 adds conspicuous red/pink to the white ribs and street lights. Fuji 400H 100 is more yellow/orange. Prefer 70% only if choosing that style deliberately."
+        },
+        "cinema": {
+          "best_lut_route": "fuji_provia_100f_70",
+          "versus_existing": "Preferable to old_teal_orange_70 if avoiding teal/green foliage and building shadows is the goal. More neutral in those shadows, but not clearly better than original. Kodachrome adds a lavender sky and copper/red palette.",
+          "strength_tradeoff": "At 100%, Provia adds more orange/red and dark density; Kodachrome increases lavender/rose and darker shadows. 70% gives adequate separation without such a strong palette commitment."
+        }
+      },
+      "visible_risks": {
+        "skin": "The cyclist is small and mostly silhouetted; insufficient visible skin for a reliable skin-color judgment.",
+        "sky": "Kodachrome makes the blue evening sky paler/lavender. Portra 400/Provia at strong dose push it more cyan. Neither change is automatically an improvement over the original blue.",
+        "darks": "Native foliage/sign crop shows existing deep shadow in the source, plus strong teal/green shift in old teal-orange. New cinema routes deepen and warm it. Tree shapes remain, but this crop provides no evidence of shadow recovery.",
+        "highlights": "Lamp cores are bright in every route; stronger yellow/red is not restored highlight detail."
+      }
+    }
+  ],
+  "inspected_image_count": 34
+}

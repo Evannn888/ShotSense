@@ -1,0 +1,2864 @@
+{
+  "status": "passed",
+  "auditor": "independent_audit.py",
+  "audit_script_sha256": "04cb7748ad5e9855627aba385d48c021c2126f9b9f109b771986dae8dad7ded1",
+  "created_utc": "2026-10-23T06:46:02.732099+00:00",
+  "scope": "12 reused v4 development sources; no held-out image bytes accessed",
+  "run_receipt_sha256": "de631a331d66093db93da0a1415174f3ce27873fbd8da09158b44516f9c7ff07",
+  "before_source_manifest_sha256": "ed957fa895bcf72f48bfd3d4a7d76bae4ac9f0f6df4a6f1f530746613a8bfd07",
+  "source_candidates_sha256": "c4225a9da9f808b0b3646a9c06fe20be1681863f63f065b9b4d6872cfd9b4a21",
+  "freeze_sha256": "d3bb4a7ef660868683e8e93ed5c3f01794311e1d6954e00af5f4c1c49fcabd33",
+  "independence": "No renderer/LUT helper imports; counts independently recomputed from decoded PNGs",
+  "srgb_verification": "All native files must declare sRGB intent 0, 8-bit truecolor; no color transform performed during PNG audit",
+  "runtime": {
+    "python": "3.9.25",
+    "numpy": "1.26.4",
+    "pillow": "11.3.0"
+  },
+  "checks": 1918,
+  "photo_count": 12,
+  "native_outputs_checked": 192,
+  "runtime_source_checks": [
+    {
+      "path": "src/film_style.py",
+      "sha256": "11486b89ff116882cef6ce5d6ca86bb662dfd940d959ce6bfde5a748befe12dc",
+      "matches_before": true
+    },
+    {
+      "path": "src/adaptive_lut.py",
+      "sha256": "5c0f15ba762a92d1d267ca3350ee9084bfd2b49c12ad8cd4caa7b0411de117fe",
+      "matches_before": true
+    },
+    {
+      "path": "src/lut_natural.py",
+      "sha256": "f5cef48dd599ed6c5af1bf575106ffd12adcb3cc91e95de8b365a3f3020fdf51",
+      "matches_before": true
+    },
+    {
+      "path": "src/photo_input.py",
+      "sha256": "13669725f519a9f69398bd4d507688d1debd7c0c384f571b08610202f14ddc9b",
+      "matches_before": true
+    },
+    {
+      "path": "src/jpeg_inference.py",
+      "sha256": "969f6ef4ae05542f90f1477dc100623e30460e8c2bd4f732b81936acbf55f5f7",
+      "matches_before": true
+    },
+    {
+      "path": "src/photo_engine.py",
+      "sha256": "24876de270047da0a9fd48487df886a55a6dd2cf5ed6fa7d7da563be3166291e",
+      "matches_before": true
+    },
+    {
+      "path": "src/photo_delivery.py",
+      "sha256": "c7faa3ffe159ce585b8146de60ef778bb1ac12dbfb0635244e0e41323fe357f3",
+      "matches_before": true
+    },
+    {
+      "path": "app/streamlit_app.py",
+      "sha256": "7576938deadbb48009da2ded554a3354bd4ce705127fa62795add399894b9fa7",
+      "matches_before": true
+    },
+    {
+      "path": "tests/test_film_style.py",
+      "sha256": "79e2022ecb118854c45a6fe895fbdaeb80b3756da6d1c47995f894df5e79d82f",
+      "matches_before": true
+    },
+    {
+      "path": "requirements.lock.txt",
+      "sha256": "2e25fa64419b03f08af92f9f58b2330b3d9e8811b05a0d81b901433b645e55b0",
+      "matches_before": true
+    }
+  ],
+  "freeze_checks": [
+    {
+      "path": "artifacts/experiments/style_lut_comparison_v1/lut_engine.py",
+      "sha256": "3323e33fe6ed493441d87baee6bf0f6758eea7210048e68d9b8bb0a574a34290",
+      "matches_freeze": true
+    },
+    {
+      "path": "artifacts/experiments/style_lut_comparison_v1/test_lut_engine.py",
+      "sha256": "225467777b884ff0181e7d9212028a968ee7b31741265bf5333edd205475bc8b",
+      "matches_freeze": true
+    },
+    {
+      "path": "artifacts/experiments/style_lut_comparison_v1/render_comparison.py",
+      "sha256": "5d65344e87c9545311b5df7fbea2a98491fab5a4e330a86d0dc71f7e82465798",
+      "matches_freeze": true
+    },
+    {
+      "path": "artifacts/experiments/style_lut_comparison_v1/PROTOCOL.zh-CN.md",
+      "sha256": "b723dd25858639057ce5c56ca9d738dd37cdb0e98fe487c9a390ddb43fdbd84a",
+      "matches_freeze": true
+    },
+    {
+      "path": "artifacts/experiments/style_lut_comparison_v1/source_candidates.json",
+      "sha256": "c4225a9da9f808b0b3646a9c06fe20be1681863f63f065b9b4d6872cfd9b4a21",
+      "matches_freeze": true
+    },
+    {
+      "path": "artifacts/experiments/style_lut_comparison_v1/assets/manifest.json",
+      "sha256": "7aee544ea9649e99e9adc594cbbcc7abf27fc690502947db285e1e4edabe0d30",
+      "matches_freeze": true
+    },
+    {
+      "path": "artifacts/experiments/style_lut_comparison_v1/assets/UPSTREAM_README.md",
+      "sha256": "c4f1b532456b38e3ab21d6152f44aefa5302d7313ccf479f8c05af38543048f4",
+      "matches_freeze": true
+    },
+    {
+      "path": "src/film_style.py",
+      "sha256": "11486b89ff116882cef6ce5d6ca86bb662dfd940d959ce6bfde5a748befe12dc",
+      "matches_freeze": true
+    },
+    {
+      "path": "src/photo_input.py",
+      "sha256": "13669725f519a9f69398bd4d507688d1debd7c0c384f571b08610202f14ddc9b",
+      "matches_freeze": true
+    },
+    {
+      "path": "src/jpeg_inference.py",
+      "sha256": "969f6ef4ae05542f90f1477dc100623e30460e8c2bd4f732b81936acbf55f5f7",
+      "matches_freeze": true
+    },
+    {
+      "path": "src/photo_engine.py",
+      "sha256": "24876de270047da0a9fd48487df886a55a6dd2cf5ed6fa7d7da563be3166291e",
+      "matches_freeze": true
+    },
+    {
+      "path": "artifacts/experiments/style_lut_comparison_v1/assets/luts/negative_new/kodak_portra_160.png",
+      "sha256": "aa1e2343d81aa711a736b086007423b948c64406fc3c73f25f888f5e3c08e0eb",
+      "matches_freeze": true
+    },
+    {
+      "path": "artifacts/experiments/style_lut_comparison_v1/assets/luts/negative_new/kodak_portra_400.png",
+      "sha256": "1e55696363f4bb45222616e000e9e099a538fbb116605eea7b75852200d6d3f0",
+      "matches_freeze": true
+    },
+    {
+      "path": "artifacts/experiments/style_lut_comparison_v1/assets/luts/negative_new/fuji_400h.png",
+      "sha256": "089608a7a4b68c0ddaf2ec6bd4a5ff07726ef3d5ba5981ed39a485acea0503e1",
+      "matches_freeze": true
+    },
+    {
+      "path": "artifacts/experiments/style_lut_comparison_v1/assets/luts/negative_color/fuji_superia_reala_100.png",
+      "sha256": "19050e927641288b6d0de753c68e6c1283a531b74d20edb51d3a3fb0786f8981",
+      "matches_freeze": true
+    },
+    {
+      "path": "artifacts/experiments/style_lut_comparison_v1/assets/luts/colorslide/kodak_kodachrome_64.png",
+      "sha256": "3692b26b0778714e145e3a53ce893a4a9b7bfc8c5083a7afd0bd1a6bccc97968",
+      "matches_freeze": true
+    },
+    {
+      "path": "artifacts/experiments/style_lut_comparison_v1/assets/luts/colorslide/fuji_provia_100f.png",
+      "sha256": "f77063246c8f98860378b9c997df5cc567b11182036265267821c2088167214d",
+      "matches_freeze": true
+    },
+    {
+      "path": "data/color_lighting_fresh_v4/originals/portrait_skin-06_Jyothika Sahoo (standing on balcony with candid style portrait pose).png",
+      "sha256": "92379e496a56c69d266b59ad6639129ad527a43f8a0bf48ea7fa8ebcf9a55953",
+      "matches_freeze": true
+    },
+    {
+      "path": "data/color_lighting_fresh_v4/originals/portrait_skin-07_Not candid at all with Ms. Yuval Gargir.jpg",
+      "sha256": "5a715e151a821d04d28203e23440d52ed83b4816f4af56efdd8f1d9596fdaadb",
+      "matches_freeze": true
+    },
+    {
+      "path": "data/color_lighting_fresh_v4/alternate_indoor_backlight/indoor_mixed_04.jpg",
+      "sha256": "515695e2611f78b413bd801da942a7e56df2fd78516b8fe580c8c77c5d628e71",
+      "matches_freeze": true
+    },
+    {
+      "path": "data/color_lighting_fresh_v4/alternate_indoor_backlight/indoor_mixed_01.jpg",
+      "sha256": "6d31df7bd6ad472ba745411c06bb80232a4edf24026ba63d4dde0e4af50d8360",
+      "matches_freeze": true
+    },
+    {
+      "path": "data/color_lighting_fresh_v4/alternate_indoor_backlight/backlight_04.jpg",
+      "sha256": "e65b769d36fb5c10b298efbc9dd00bd9a6e95d65b4f67442eb54d9862a17697d",
+      "matches_freeze": true
+    },
+    {
+      "path": "data/color_lighting_fresh_v4/alternate_indoor_backlight/backlight_03.jpg",
+      "sha256": "b0e89af159d988a6e6406d53b47919c73071c49537c2e1a53e7f7de71c6c05a3",
+      "matches_freeze": true
+    },
+    {
+      "path": "data/color_lighting_fresh_v4/originals/landscape_flatlight-28787309.jpg",
+      "sha256": "fc3452d81c9d9a32b34e88b9619919d7b27ace9d3087b26563abc2d5ad9c3af5",
+      "matches_freeze": true
+    },
+    {
+      "path": "data/color_lighting_fresh_v4/originals/landscape_flatlight-34988840.jpg",
+      "sha256": "e632f540ce6d294565d5a35e5fbe4c874b196d6e9e1bcd3fb6a97b2fa6a9e506",
+      "matches_freeze": true
+    },
+    {
+      "path": "data/color_lighting_fresh_v4/originals/sunset_warmintent-27823667.jpg",
+      "sha256": "51525631d1051803dccd6750f188d6eab3cce3f3aae9b95e65623d06bc540f4b",
+      "matches_freeze": true
+    },
+    {
+      "path": "data/color_lighting_fresh_v4/originals/sunset_warmintent-37575352.jpg",
+      "sha256": "7d2b126f05b841e2c99e82c3ad04fafd2a4cd74455e1ca6e2e04eb3b488d5946",
+      "matches_freeze": true
+    },
+    {
+      "path": "data/color_lighting_fresh_v4/originals/night_dimintent-11866546.jpg",
+      "sha256": "03005d9401e1553f38cbfaddcde7e8dec6ff765e6bf35b9f97954fb4d7c83309",
+      "matches_freeze": true
+    },
+    {
+      "path": "data/color_lighting_fresh_v4/originals/night_dimintent-12944863.jpg",
+      "sha256": "1e4708ba4a63b91a6be38d0013d932e9f540dac6f16c01962bc4854567954645",
+      "matches_freeze": true
+    }
+  ],
+  "failures": [],
+  "photos": [
+    {
+      "id": "portrait_skin-06",
+      "outputs": [
+        {
+          "route": "original",
+          "file_sha256": "c6217eda082ad833a4baf08dc4232fb144d018a98e9f9f7cf00dcdf0a7375697",
+          "pixel_sha256": "b0c5ecff511da2b20365f14aa23b95af730eb83b8de7e20d045e0641923b5fd1",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 0,
+            "new_zero_channels": 0,
+            "new_full_channels": 0,
+            "changed_pixels": 0,
+            "pixel_count": 3818015
+          }
+        },
+        {
+          "route": "old_warm_film_70",
+          "file_sha256": "337f0da6c4001eb6079bc91769127fa2fad0aa51580efb953eec12e99c9e2d8c",
+          "pixel_sha256": "e2102852d1da6cc20994466859d2ff50fdf2014ea27539abca87f5db6efdbb3f",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 0,
+            "new_zero_channels": 316,
+            "new_full_channels": 0,
+            "changed_pixels": 3818015,
+            "pixel_count": 3818015
+          }
+        },
+        {
+          "route": "old_clean_film_70",
+          "file_sha256": "8c01fec54bc9463c2e139fb918df97d34c68a4f202e8b1ef86c4e9a2e50ae128",
+          "pixel_sha256": "b1d64ac2d3112ca77acd955d886ffdb0ba51768afeae6721dc2222c9e873adb5",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 0,
+            "new_zero_channels": 423,
+            "new_full_channels": 0,
+            "changed_pixels": 3817999,
+            "pixel_count": 3818015
+          }
+        },
+        {
+          "route": "old_teal_orange_70",
+          "file_sha256": "dbb32b4cfa3fcd5a0c4819a69dcb5c87a85e35ae5020f56d86aebabbd00ccee4",
+          "pixel_sha256": "d7d9c7811237f4ce7241431ac93a0e6fc91a8f9b0254b783735687023caf24d7",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 0,
+            "new_zero_channels": 424,
+            "new_full_channels": 0,
+            "changed_pixels": 3816663,
+            "pixel_count": 3818015
+          }
+        },
+        {
+          "route": "kodak_portra_160_70",
+          "file_sha256": "319d9c6a1888fb3eb6dbd563ecac5ced828fb4ff3aee8b68c03d12547ebcc153",
+          "pixel_sha256": "0b70f16ab171fc46a11dfb4e71ed54da277e380b773cdcdc594804bded5314bb",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 0,
+            "new_zero_channels": 24,
+            "new_full_channels": 0,
+            "changed_pixels": 3817219,
+            "pixel_count": 3818015
+          }
+        },
+        {
+          "route": "kodak_portra_160_100",
+          "file_sha256": "dc09ee75be738cd6e10303b2f06c563cfb379fce59ee7baa17dc47701076f6ca",
+          "pixel_sha256": "56859ac0a2442c4cdf8e72f27dea52641995acdec2c9be868225e1c26a3dd4a6",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 3,
+            "new_zero_channels": 2760,
+            "new_full_channels": 3,
+            "changed_pixels": 3817693,
+            "pixel_count": 3818015
+          }
+        },
+        {
+          "route": "kodak_portra_400_70",
+          "file_sha256": "f2871f4c60eaaad2fa26cb77803d59c5012e4c0dc88d7134ea360259c4abba72",
+          "pixel_sha256": "1560e278a645a0a67705367ef1fa5e5b761971df1056a9ecb1d6460a2d830c69",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 3,
+            "new_zero_channels": 47,
+            "new_full_channels": 3,
+            "changed_pixels": 3817937,
+            "pixel_count": 3818015
+          }
+        },
+        {
+          "route": "kodak_portra_400_100",
+          "file_sha256": "410e3ecd5253115bb74aec881302db4803c453002c58865df1e377cb9ce305b3",
+          "pixel_sha256": "025a340b423175667d39e3020ed5dea25ae5a808f0b521ff1a73b04756318065",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 130,
+            "new_zero_channels": 1582,
+            "new_full_channels": 130,
+            "changed_pixels": 3818003,
+            "pixel_count": 3818015
+          }
+        },
+        {
+          "route": "fuji_400h_70",
+          "file_sha256": "c0ccf61f7a006531e17d8db8e3d4b0702490abca640af857d6b8b55e33273db5",
+          "pixel_sha256": "6637fb1867bcf9d8ff652f7c3d3d85c90439e4bdbc58306318ff3848a4b5d083",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 0,
+            "new_zero_channels": 11,
+            "new_full_channels": 0,
+            "changed_pixels": 3817449,
+            "pixel_count": 3818015
+          }
+        },
+        {
+          "route": "fuji_400h_100",
+          "file_sha256": "603cbbbf2a6a305a98df0ccfe83c3b83343c6106024743b8669b682deaa78586",
+          "pixel_sha256": "0c546df5c1c9dd1fd2d10a4a8fc5bb11b3fb08106f76eb2eca8df114923bcc7f",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 0,
+            "new_zero_channels": 337,
+            "new_full_channels": 0,
+            "changed_pixels": 3817874,
+            "pixel_count": 3818015
+          }
+        },
+        {
+          "route": "fuji_superia_reala_100_70",
+          "file_sha256": "f334237046807b988b0c1d6fafaa497928837f1a5618cffb55ac051af0402469",
+          "pixel_sha256": "cde56c963ea9d7b50549dc2e5485914ae748585e9fc901b06f779d828eb34924",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 0,
+            "new_zero_channels": 0,
+            "new_full_channels": 0,
+            "changed_pixels": 3815139,
+            "pixel_count": 3818015
+          }
+        },
+        {
+          "route": "fuji_superia_reala_100_100",
+          "file_sha256": "cb1e2ac5ec7fc6c7e5066f97975d2291d5ffc50ebd9a331bad5f272395b1b71e",
+          "pixel_sha256": "360187b59e4a0f5df1e648d523dde7d5fe5601f0ea8c9b17d13366fe436709d8",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 0,
+            "new_zero_channels": 3,
+            "new_full_channels": 0,
+            "changed_pixels": 3816655,
+            "pixel_count": 3818015
+          }
+        },
+        {
+          "route": "kodak_kodachrome_64_70",
+          "file_sha256": "05448a0da753d4d40d933d656935965e25fef26e66a04f2771c1c07d05c17830",
+          "pixel_sha256": "cc0fc6da7421656cc648f1a7589682812fb5611ffab4d81934b986c1756cedba",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 0,
+            "new_zero_channels": 0,
+            "new_full_channels": 0,
+            "changed_pixels": 3818006,
+            "pixel_count": 3818015
+          }
+        },
+        {
+          "route": "kodak_kodachrome_64_100",
+          "file_sha256": "31be709f82d97c3694277f64d9ac8a87030fc9bc68ae49955e641baf64ca1350",
+          "pixel_sha256": "1010393cfa3099a726b505f612a98c8acc870dfa245bc35a5eed66ebfc49ce52",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 0,
+            "new_zero_channels": 0,
+            "new_full_channels": 0,
+            "changed_pixels": 3818012,
+            "pixel_count": 3818015
+          }
+        },
+        {
+          "route": "fuji_provia_100f_70",
+          "file_sha256": "62a268618513fcc83c712faeca4a077f89044479192f1dfc6011791e2769ff6f",
+          "pixel_sha256": "d771791f56440fa45bb952871f7942743429216ca1dcabc4a99b8448e67c760f",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 11,
+            "new_zero_channels": 9,
+            "new_full_channels": 11,
+            "changed_pixels": 3815721,
+            "pixel_count": 3818015
+          }
+        },
+        {
+          "route": "fuji_provia_100f_100",
+          "file_sha256": "7bc574123fa8eb897aea579ba861eac5102bc05cfb8b600cface119cf79d7cc7",
+          "pixel_sha256": "ee4b781a2aff9d35ab2e38e267355bbbf067d152ff8d9fd51dd9386ce05abb98",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 235,
+            "new_zero_channels": 11,
+            "new_full_channels": 235,
+            "changed_pixels": 3817285,
+            "pixel_count": 3818015
+          }
+        }
+      ],
+      "source_path": "data/color_lighting_fresh_v4/originals/portrait_skin-06_Jyothika Sahoo (standing on balcony with candid style portrait pose).png",
+      "source_sha256": "92379e496a56c69d266b59ad6639129ad527a43f8a0bf48ea7fa8ebcf9a55953",
+      "decoded_pixel_sha256": "b0c5ecff511da2b20365f14aa23b95af730eb83b8de7e20d045e0641923b5fd1",
+      "size": [
+        1867,
+        2045
+      ]
+    },
+    {
+      "id": "portrait_skin-07",
+      "outputs": [
+        {
+          "route": "original",
+          "file_sha256": "2405ffaa4b3fb64a818c43ea016c948dd37b9c6fe70aa435bf29ec87f6f50989",
+          "pixel_sha256": "2b3e8b42f7ac5830dcbb7bc4618ce5c841f57550477b88c71a476c8b70f84791",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 0,
+            "new_zero_channels": 0,
+            "new_full_channels": 0,
+            "changed_pixels": 0,
+            "pixel_count": 4250420
+          }
+        },
+        {
+          "route": "old_warm_film_70",
+          "file_sha256": "01ea7f05e4612af01940de295dcccb599a037e0a8c95ab52fc8189c802f6f095",
+          "pixel_sha256": "b67599ba517a97191ab0da1b93a7e3885ae271b0014a32f587afe7a4492281df",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 0,
+            "new_zero_channels": 0,
+            "new_full_channels": 0,
+            "changed_pixels": 4249844,
+            "pixel_count": 4250420
+          }
+        },
+        {
+          "route": "old_clean_film_70",
+          "file_sha256": "8515c91bfc450d9d35788a034fcfa4f20406c75bffc9504692694b9634820638",
+          "pixel_sha256": "a5e486290aa3134aabb6ea593ca08eae361c189765c92dbaca263689a3016914",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 0,
+            "new_zero_channels": 0,
+            "new_full_channels": 0,
+            "changed_pixels": 4250191,
+            "pixel_count": 4250420
+          }
+        },
+        {
+          "route": "old_teal_orange_70",
+          "file_sha256": "0f7420efbe38000a7f144e289115ab7b67e76de98bf9458b5615c78e309cd640",
+          "pixel_sha256": "425180f41cb2a87ae9a2db8b4a4c4af2375d9fdd1f077e6bfc1f115b236569e7",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 0,
+            "new_zero_channels": 0,
+            "new_full_channels": 0,
+            "changed_pixels": 4247642,
+            "pixel_count": 4250420
+          }
+        },
+        {
+          "route": "kodak_portra_160_70",
+          "file_sha256": "abb1b67ebc6ef50748c8c7b154f7f0a94296e919d5ac8accf486ceec82a61a5b",
+          "pixel_sha256": "dabf7c592893daa06ffff80565f136686766f5e4f57513d255fa62a3f2929b1e",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 0,
+            "new_zero_channels": 0,
+            "new_full_channels": 0,
+            "changed_pixels": 4250360,
+            "pixel_count": 4250420
+          }
+        },
+        {
+          "route": "kodak_portra_160_100",
+          "file_sha256": "8dd8e3b9c00c7ca8ada1386feaafc9b8f544e129a70825b11e7fc106a2c974e3",
+          "pixel_sha256": "8b53f5865d3e8c837797288f7499f8cf9c800c3fd12dbf165f057939c77eaea8",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 0,
+            "new_zero_channels": 0,
+            "new_full_channels": 0,
+            "changed_pixels": 4250360,
+            "pixel_count": 4250420
+          }
+        },
+        {
+          "route": "kodak_portra_400_70",
+          "file_sha256": "356be9c6d5d7f810c5c05bffce00bbe5e394ed386e99ff0873f5eca9b1a82ed7",
+          "pixel_sha256": "177c1126bb0edd3ec570f30d1e9672f443e0df9ab0b76df0540d69064c713c72",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 0,
+            "new_zero_channels": 0,
+            "new_full_channels": 0,
+            "changed_pixels": 4250393,
+            "pixel_count": 4250420
+          }
+        },
+        {
+          "route": "kodak_portra_400_100",
+          "file_sha256": "9683db8874fd6438eba01d4c80d8c87a16060ce56fa4956d8ff514b5a96b220e",
+          "pixel_sha256": "e6cd204739552bd320e7d3437932a199c3a505723f8543781411ac4860a5a9ad",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 0,
+            "new_zero_channels": 0,
+            "new_full_channels": 0,
+            "changed_pixels": 4250394,
+            "pixel_count": 4250420
+          }
+        },
+        {
+          "route": "fuji_400h_70",
+          "file_sha256": "e1b6a0f20c5d0bfd4ff8f56ed2c2da2d4c5d6161342850e52fe2c5e164bc52bb",
+          "pixel_sha256": "0889c150c5e706de4c72bf6ba00f1f796fb63251ad23e6c22b50df774af14f8c",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 0,
+            "new_zero_channels": 0,
+            "new_full_channels": 0,
+            "changed_pixels": 4250420,
+            "pixel_count": 4250420
+          }
+        },
+        {
+          "route": "fuji_400h_100",
+          "file_sha256": "237882ee2cd6d01a8f783dd0f7ee4c8adb7949c6432734bca72f704e1d497bdf",
+          "pixel_sha256": "fd617edb190b7e7ca222612712815b3abdf23f51303cefaaa443c5d1ae00bb0c",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 0,
+            "new_zero_channels": 0,
+            "new_full_channels": 0,
+            "changed_pixels": 4250420,
+            "pixel_count": 4250420
+          }
+        },
+        {
+          "route": "fuji_superia_reala_100_70",
+          "file_sha256": "b8ad0d15427091c5ae98741a38fa87a2d9f44e6444f930fe954036dc4434dea7",
+          "pixel_sha256": "90c27ea4fb6eb4f850a2d1af9595dd009aec72ff5a68f57c894fbd34f4df1743",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 0,
+            "new_zero_channels": 0,
+            "new_full_channels": 0,
+            "changed_pixels": 4247523,
+            "pixel_count": 4250420
+          }
+        },
+        {
+          "route": "fuji_superia_reala_100_100",
+          "file_sha256": "25a35be262e010e28d6eab7e2d9b5dc85f14cc06433284053bdeb75768333611",
+          "pixel_sha256": "0bc6deea9d43eb1400c1a24881cef8e1ccdd3fa976b642a7a7988452fbdc5d08",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 0,
+            "new_zero_channels": 0,
+            "new_full_channels": 0,
+            "changed_pixels": 4249041,
+            "pixel_count": 4250420
+          }
+        },
+        {
+          "route": "kodak_kodachrome_64_70",
+          "file_sha256": "fc0489ace51316f398616709740c9ddf53619d00c9c1412166e4044cffdbc272",
+          "pixel_sha256": "68f29debf4c0bd0d36cc4f2ac85ddb579fa9f32063424fa20346ce21df23f9e0",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 0,
+            "new_zero_channels": 0,
+            "new_full_channels": 0,
+            "changed_pixels": 4250420,
+            "pixel_count": 4250420
+          }
+        },
+        {
+          "route": "kodak_kodachrome_64_100",
+          "file_sha256": "1556d103168d43ead2fbef99ce9a3e7b49c958c0c12b12f9fe074e5fc9a95361",
+          "pixel_sha256": "2f234b257b14dc2aaeb05d270bbbea5db76856f4978e795948fdb35c7bc3cc1d",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 0,
+            "new_zero_channels": 0,
+            "new_full_channels": 0,
+            "changed_pixels": 4250420,
+            "pixel_count": 4250420
+          }
+        },
+        {
+          "route": "fuji_provia_100f_70",
+          "file_sha256": "ba468e83cb7d0c27a01e763c7baf389b562b46ff9f4fdd7e4d91571dbc92430d",
+          "pixel_sha256": "014b7b670120853ffe2b8c48ec56bbe31d4fe0059877ae925a6ffa89e6290d99",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 0,
+            "new_zero_channels": 0,
+            "new_full_channels": 0,
+            "changed_pixels": 4248864,
+            "pixel_count": 4250420
+          }
+        },
+        {
+          "route": "fuji_provia_100f_100",
+          "file_sha256": "41dfa41ed86574f1d16439664a2123f6c825273d281eb1e7753b7c7c468b0cb9",
+          "pixel_sha256": "7f938f2106f3c4cee800e47a827b42fff704daeabfa0ed6a059950bc63721e29",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 0,
+            "new_zero_channels": 0,
+            "new_full_channels": 0,
+            "changed_pixels": 4249654,
+            "pixel_count": 4250420
+          }
+        }
+      ],
+      "source_path": "data/color_lighting_fresh_v4/originals/portrait_skin-07_Not candid at all with Ms. Yuval Gargir.jpg",
+      "source_sha256": "5a715e151a821d04d28203e23440d52ed83b4816f4af56efdd8f1d9596fdaadb",
+      "decoded_pixel_sha256": "2b3e8b42f7ac5830dcbb7bc4618ce5c841f57550477b88c71a476c8b70f84791",
+      "size": [
+        1844,
+        2305
+      ]
+    },
+    {
+      "id": "indoor_mixedlight-28830218",
+      "outputs": [
+        {
+          "route": "original",
+          "file_sha256": "c404b22bcba9073aa7a4cda5e49c426a6fcf193d2d8b7f23f4ca67a22f0f22e0",
+          "pixel_sha256": "c8c0a491015bd4aad7c1aec6e5ab163201eb7736781a0c1b870015bfe90f44f4",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 0,
+            "new_zero_channels": 0,
+            "new_full_channels": 0,
+            "changed_pixels": 0,
+            "pixel_count": 8165500
+          }
+        },
+        {
+          "route": "old_warm_film_70",
+          "file_sha256": "d5b68f79fa9e683e0e3604b3beb3144a29292530a1f1db66d44084ff87d59fa9",
+          "pixel_sha256": "a23037abdd85b2b0414adb90588816777650a7f368971cab397d1229de693962",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 0,
+            "new_zero_channels": 20078,
+            "new_full_channels": 0,
+            "changed_pixels": 8165407,
+            "pixel_count": 8165500
+          }
+        },
+        {
+          "route": "old_clean_film_70",
+          "file_sha256": "8dba815153a89eb4159b5db37d4499a3f486415b2c022beae36820f985d07baf",
+          "pixel_sha256": "edebc7f3329b384c244f3468c0d0252126f155fc3f43f9719032d3ba00728567",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 0,
+            "new_zero_channels": 25621,
+            "new_full_channels": 0,
+            "changed_pixels": 8164655,
+            "pixel_count": 8165500
+          }
+        },
+        {
+          "route": "old_teal_orange_70",
+          "file_sha256": "86bbed065bc5c40b1f41a52dceaf002fda87c96060dc8a8114f1c2059d4aa692",
+          "pixel_sha256": "44f364c56752d585060f9eb110b3012ab14983af85715183403cd6050794ff21",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 0,
+            "new_zero_channels": 25650,
+            "new_full_channels": 0,
+            "changed_pixels": 8154921,
+            "pixel_count": 8165500
+          }
+        },
+        {
+          "route": "kodak_portra_160_70",
+          "file_sha256": "9fd7011d952ca19ca7554a869156dd771fb768c31fca68490805073d8c449349",
+          "pixel_sha256": "7052771346e8f6b21c5f047ebc0d6f776772aef5514d732387bc95db51f27ef1",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 259,
+            "new_zero_channels": 561,
+            "new_full_channels": 259,
+            "changed_pixels": 8165133,
+            "pixel_count": 8165500
+          }
+        },
+        {
+          "route": "kodak_portra_160_100",
+          "file_sha256": "e5b0adf0c43317c8ca3a6056e7d1770d85689f5702ee194e86c89b86ed13944e",
+          "pixel_sha256": "57af7cfc9865c96cdcc9f4d57eaf073ae8a04da0c830ec7fda7cd91b3e38c15a",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 2870,
+            "new_zero_channels": 98988,
+            "new_full_channels": 2870,
+            "changed_pixels": 8165314,
+            "pixel_count": 8165500
+          }
+        },
+        {
+          "route": "kodak_portra_400_70",
+          "file_sha256": "4392455684d735c0921ee7d7bfd68dc77a72743bfee2e57961a83c1bf1eefc64",
+          "pixel_sha256": "c410b2c242721b8fd9fc8a2f1597a4e5668bf24228a48041434793887e109c32",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 1907,
+            "new_zero_channels": 1193,
+            "new_full_channels": 1907,
+            "changed_pixels": 8165468,
+            "pixel_count": 8165500
+          }
+        },
+        {
+          "route": "kodak_portra_400_100",
+          "file_sha256": "96e80bb5de70b94334f0744497937c01ccdd24cf882d0dd834ec7aaa716838fe",
+          "pixel_sha256": "6c2527f8bb1545634664c9e4ddfd6d6bf1499aad4fc55a106e22b108c2cf1720",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 24431,
+            "new_zero_channels": 118319,
+            "new_full_channels": 24431,
+            "changed_pixels": 8165497,
+            "pixel_count": 8165500
+          }
+        },
+        {
+          "route": "fuji_400h_70",
+          "file_sha256": "e120f3673ad7fb1a6d0caf9851b7105977d7749a0eb78575a70988bd4bc775fb",
+          "pixel_sha256": "1e099615c087c7a9129ab0f349e9a2bb9de5f7219834b08dfef0a93219ddd476",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 0,
+            "new_zero_channels": 8,
+            "new_full_channels": 0,
+            "changed_pixels": 8163488,
+            "pixel_count": 8165500
+          }
+        },
+        {
+          "route": "fuji_400h_100",
+          "file_sha256": "34a30325b776e173a6a78b220e8200ffa9b6f6ac72f900f9cf031d8ca01c7077",
+          "pixel_sha256": "7750698ea719a58e5825255b5b4b11b3cc540819285cb281c035f3633bd565f7",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 0,
+            "new_zero_channels": 2371,
+            "new_full_channels": 0,
+            "changed_pixels": 8165127,
+            "pixel_count": 8165500
+          }
+        },
+        {
+          "route": "fuji_superia_reala_100_70",
+          "file_sha256": "2fd971410f56970284b5b640696c94743c0d7af50b9693148447ec7304489fd6",
+          "pixel_sha256": "867ecb298ac5c68b53f15fa0193ebce7ac5e5c948f102e8dc81f1f2c4e76a7cb",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 0,
+            "new_zero_channels": 0,
+            "new_full_channels": 0,
+            "changed_pixels": 8165189,
+            "pixel_count": 8165500
+          }
+        },
+        {
+          "route": "fuji_superia_reala_100_100",
+          "file_sha256": "9025c03ce88f25c26a2cb6cf42bd4e1f7f3c4c08d5eaed50499495485555d639",
+          "pixel_sha256": "07d856e3a03d8da9e48c76e212404b723f4f544237462ce8d6cb839dbed4d3fa",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 0,
+            "new_zero_channels": 6,
+            "new_full_channels": 0,
+            "changed_pixels": 8165366,
+            "pixel_count": 8165500
+          }
+        },
+        {
+          "route": "kodak_kodachrome_64_70",
+          "file_sha256": "9e65e44217046a54e77a0eb3629e077159a8094304bda76d07b339b881595ebe",
+          "pixel_sha256": "acc5871ad776e2f73c35474aa7757dea0227683368fe6a844e0de5b4856b8bf3",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 0,
+            "new_zero_channels": 0,
+            "new_full_channels": 0,
+            "changed_pixels": 8165401,
+            "pixel_count": 8165500
+          }
+        },
+        {
+          "route": "kodak_kodachrome_64_100",
+          "file_sha256": "d64e84ac19143a9067c631256cdb2b0c77bac3cd0497959518f1b374b12ce918",
+          "pixel_sha256": "92cbea5ba333888732e1ac98ee9754c1de9024b1be9cf68560394c20c9a6ae3e",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 0,
+            "new_zero_channels": 0,
+            "new_full_channels": 0,
+            "changed_pixels": 8165476,
+            "pixel_count": 8165500
+          }
+        },
+        {
+          "route": "fuji_provia_100f_70",
+          "file_sha256": "3bc197fa85efb27d3a2b912a6c4754083f90e00fa3fc0d1a6f0bc96edce3cfc0",
+          "pixel_sha256": "ba0adbe046339ce0f466c615c0aa2bca6f88af95593e7e54e6756c411860893d",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 4989,
+            "new_zero_channels": 1,
+            "new_full_channels": 4989,
+            "changed_pixels": 8164160,
+            "pixel_count": 8165500
+          }
+        },
+        {
+          "route": "fuji_provia_100f_100",
+          "file_sha256": "a016f309051b71020283e545ffff2fffedf25070cc7d294782529ca810d06d07",
+          "pixel_sha256": "bc49d30fd638fa3c34cb96a67464e38468d2941c271cbe5d9d63c15e7e12d483",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 93289,
+            "new_zero_channels": 3,
+            "new_full_channels": 93289,
+            "changed_pixels": 8164988,
+            "pixel_count": 8165500
+          }
+        }
+      ],
+      "source_path": "data/color_lighting_fresh_v4/alternate_indoor_backlight/indoor_mixed_04.jpg",
+      "source_sha256": "515695e2611f78b413bd801da942a7e56df2fd78516b8fe580c8c77c5d628e71",
+      "decoded_pixel_sha256": "c8c0a491015bd4aad7c1aec6e5ab163201eb7736781a0c1b870015bfe90f44f4",
+      "size": [
+        3500,
+        2333
+      ]
+    },
+    {
+      "id": "indoor_mixedlight-32608379",
+      "outputs": [
+        {
+          "route": "original",
+          "file_sha256": "b890f2898944991efa0700203aa623fdf474c842bf0edd8a28b096bfba2691b2",
+          "pixel_sha256": "079e4d242793dbef224a52755e0a8dc4eefdbbd2dff27d997c749f96881c6e4f",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 0,
+            "new_zero_channels": 0,
+            "new_full_channels": 0,
+            "changed_pixels": 0,
+            "pixel_count": 19169150
+          }
+        },
+        {
+          "route": "old_warm_film_70",
+          "file_sha256": "0fea47403e4bc34ca539e3b10eb7f2b6922366c77fb31cf994fd5a5a6537529e",
+          "pixel_sha256": "2b97df714bd22e8245bd51b790c883ceb2c045e6ca07816ec2d21f45af199a4d",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 0,
+            "new_zero_channels": 8100,
+            "new_full_channels": 0,
+            "changed_pixels": 19159728,
+            "pixel_count": 19169150
+          }
+        },
+        {
+          "route": "old_clean_film_70",
+          "file_sha256": "2f0f43fce14bca5f51c77b25f1f3bd1445c3f85f735cc2c33f1afb903757e1a3",
+          "pixel_sha256": "84ede5c2a736739b297f9472bfc6cac72a0bb20031676689c609d7fde79242ea",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 0,
+            "new_zero_channels": 1719,
+            "new_full_channels": 0,
+            "changed_pixels": 19165738,
+            "pixel_count": 19169150
+          }
+        },
+        {
+          "route": "old_teal_orange_70",
+          "file_sha256": "037ec3d648c979c3c1b40635b8e70ad214f93b7b7cba32c5fc8f55b01823091e",
+          "pixel_sha256": "bf31d30e7138c9944daa943cfeaf7090f1a5815982341ed6c4f7939450f381be",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 0,
+            "new_zero_channels": 1729,
+            "new_full_channels": 0,
+            "changed_pixels": 19152430,
+            "pixel_count": 19169150
+          }
+        },
+        {
+          "route": "kodak_portra_160_70",
+          "file_sha256": "2fdfc4f691ef25ee826c22d096eed203b9bb38ad483d5c4eec4bc0b31e8549d8",
+          "pixel_sha256": "d2fd9923a8d2193b7443c8319345d171c6bb5b3ed885051fa4ed04d8341975f3",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 0,
+            "new_zero_channels": 4637,
+            "new_full_channels": 0,
+            "changed_pixels": 19167827,
+            "pixel_count": 19169150
+          }
+        },
+        {
+          "route": "kodak_portra_160_100",
+          "file_sha256": "ac37e39369f62cf8fad10a77fc0f849740f34dcfb6f4a93decd62b2e49b8c79f",
+          "pixel_sha256": "9228abfb532886306a40c2e7cdb2ae6ba6fc98740295879df078d333e04a7df0",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 0,
+            "new_zero_channels": 117287,
+            "new_full_channels": 0,
+            "changed_pixels": 19168653,
+            "pixel_count": 19169150
+          }
+        },
+        {
+          "route": "kodak_portra_400_70",
+          "file_sha256": "d8791dba626d00500e841ad5cc3b870adf9c127d12749ee29526f3f8cabe85b7",
+          "pixel_sha256": "eef0570a1dfe7127852b6786f2abb2bcf57d44700d5cd7102ce55685dea4ce76",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 0,
+            "new_zero_channels": 184,
+            "new_full_channels": 0,
+            "changed_pixels": 19166909,
+            "pixel_count": 19169150
+          }
+        },
+        {
+          "route": "kodak_portra_400_100",
+          "file_sha256": "6a0f3117736ab941d2a321d1ea54e28c0af35dad3c5dad5a3ed68217c65cc893",
+          "pixel_sha256": "7a83f8fb55d0e03350bb0c5015f9a70e67ae7361282568bfae97025d926bdae9",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 0,
+            "new_zero_channels": 17363,
+            "new_full_channels": 0,
+            "changed_pixels": 19167894,
+            "pixel_count": 19169150
+          }
+        },
+        {
+          "route": "fuji_400h_70",
+          "file_sha256": "42d46ca94d804da968939e516b92aead986235b5cd6296d0c31b77c7e313906c",
+          "pixel_sha256": "fc7d96993089ad9d640cd4432e7b78662832990284242dbdddd2ff1fa3ce51e4",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 0,
+            "new_zero_channels": 416,
+            "new_full_channels": 0,
+            "changed_pixels": 19168770,
+            "pixel_count": 19169150
+          }
+        },
+        {
+          "route": "fuji_400h_100",
+          "file_sha256": "6ee5ba1d902fefb06646b2858412fff2962a7401edcbdef88d5b61d315d0534e",
+          "pixel_sha256": "da5bb7f93c904fee6a63f6cbeff54c7752458aece81531619bbbd92e34ba6c82",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 0,
+            "new_zero_channels": 19217,
+            "new_full_channels": 0,
+            "changed_pixels": 19169105,
+            "pixel_count": 19169150
+          }
+        },
+        {
+          "route": "fuji_superia_reala_100_70",
+          "file_sha256": "277f44b2af46c4377fde4d78ff7b25adb08eb006d379d156ce3c4855fceb2e04",
+          "pixel_sha256": "1200ce447a3ca89d2b3213522d75d6ae262aed5cbab3afd3837f966ca87511b5",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 0,
+            "new_zero_channels": 0,
+            "new_full_channels": 0,
+            "changed_pixels": 19169100,
+            "pixel_count": 19169150
+          }
+        },
+        {
+          "route": "fuji_superia_reala_100_100",
+          "file_sha256": "f838f47bc6375dda9257adb95c1b7e581662765438f84a3a8ed826a3cc3f64a2",
+          "pixel_sha256": "db11bd8a6634eee04d8e731da5c4376a21923f591c6d781f5529462265869ea6",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 0,
+            "new_zero_channels": 0,
+            "new_full_channels": 0,
+            "changed_pixels": 19169142,
+            "pixel_count": 19169150
+          }
+        },
+        {
+          "route": "kodak_kodachrome_64_70",
+          "file_sha256": "e4d4a87b355ba12c816c94d58a91f4e90b78a4887f86a464d4bc7fdf7daa340e",
+          "pixel_sha256": "d172d7df62f170ea4f61a70be0f43622bf2ee5bd9be3e472ef66744a4cd2dd41",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 0,
+            "new_zero_channels": 0,
+            "new_full_channels": 0,
+            "changed_pixels": 19169149,
+            "pixel_count": 19169150
+          }
+        },
+        {
+          "route": "kodak_kodachrome_64_100",
+          "file_sha256": "d2f2db4c4b0bea3d668760b52bf5e8085db034c2816d988b194227a085347770",
+          "pixel_sha256": "7d495f5ccb0c3190f083ab4e186bac4caed6ca2bee026de9b885f91d0eddbe77",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 0,
+            "new_zero_channels": 0,
+            "new_full_channels": 0,
+            "changed_pixels": 19169150,
+            "pixel_count": 19169150
+          }
+        },
+        {
+          "route": "fuji_provia_100f_70",
+          "file_sha256": "de93d90b30792998ca6f98d0f3fce11b5cac69b1e2050b90cdecefc95cf4bd56",
+          "pixel_sha256": "f97249519f8a369c5099f07c0127c8d4b1fb48e93e6a92001818233e6e5d3b50",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 0,
+            "new_zero_channels": 0,
+            "new_full_channels": 0,
+            "changed_pixels": 19115484,
+            "pixel_count": 19169150
+          }
+        },
+        {
+          "route": "fuji_provia_100f_100",
+          "file_sha256": "f4bd4a1f3ce0c76edf2783d40b90b05e9cf43b446f103eef305bde19a41c7d71",
+          "pixel_sha256": "4d63f84860d33dbdbaa9ac135a246be101317762ffd95ab54689b5365167c0ec",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 0,
+            "new_zero_channels": 0,
+            "new_full_channels": 0,
+            "changed_pixels": 19157247,
+            "pixel_count": 19169150
+          }
+        }
+      ],
+      "source_path": "data/color_lighting_fresh_v4/alternate_indoor_backlight/indoor_mixed_01.jpg",
+      "source_sha256": "6d31df7bd6ad472ba745411c06bb80232a4edf24026ba63d4dde0e4af50d8360",
+      "decoded_pixel_sha256": "079e4d242793dbef224a52755e0a8dc4eefdbbd2dff27d997c749f96881c6e4f",
+      "size": [
+        3575,
+        5362
+      ]
+    },
+    {
+      "id": "backlight_highcontrast-10352672",
+      "outputs": [
+        {
+          "route": "original",
+          "file_sha256": "57408c6d516ccc43a4465ae3beeb84f73eb588a2cfc91ae03917fd841904c383",
+          "pixel_sha256": "04b6a06bdbd0f54cbe7ed2fd3e9f4e8b22928244d483921eef61c3e6f000620e",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 0,
+            "new_zero_channels": 0,
+            "new_full_channels": 0,
+            "changed_pixels": 0,
+            "pixel_count": 20256000
+          }
+        },
+        {
+          "route": "old_warm_film_70",
+          "file_sha256": "eeea9e73c3400297078b96df7ead5fcd09e7d66d82454d5b669629e2016c1fb2",
+          "pixel_sha256": "471fb90528919684ab42d51d9d3a622f80a91fbc8533745179bd4833186ac128",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 0,
+            "new_zero_channels": 390,
+            "new_full_channels": 0,
+            "changed_pixels": 12532283,
+            "pixel_count": 20256000
+          }
+        },
+        {
+          "route": "old_clean_film_70",
+          "file_sha256": "a7fcc5adb83091cfe493625b0d30211f0604cc4b7bbe98271538e3e7d59f72b6",
+          "pixel_sha256": "7931b7ff39c44dc990eaaee5ca86020553f88e4454f3da5ab053ee1555d55ac3",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 0,
+            "new_zero_channels": 256,
+            "new_full_channels": 0,
+            "changed_pixels": 13685588,
+            "pixel_count": 20256000
+          }
+        },
+        {
+          "route": "old_teal_orange_70",
+          "file_sha256": "5dcf09e1c15642e9156e8946d75282066727714ae75f31a69ffbe352f55bd127",
+          "pixel_sha256": "1b4cfe37ed05c1d747ecae0e0a417b0e0ce545322912bc4ae109aade91687874",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 0,
+            "new_zero_channels": 412,
+            "new_full_channels": 0,
+            "changed_pixels": 13685604,
+            "pixel_count": 20256000
+          }
+        },
+        {
+          "route": "kodak_portra_160_70",
+          "file_sha256": "e44ec353424e6019db1b8e1aa215f1288fcc189cd38e99af906cc28a34939f1d",
+          "pixel_sha256": "e8bdd41d25dae58809363a0832819ff27ebb6fa6f47033c3d50f07f15a9f3972",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 0,
+            "new_zero_channels": 52,
+            "new_full_channels": 0,
+            "changed_pixels": 19978815,
+            "pixel_count": 20256000
+          }
+        },
+        {
+          "route": "kodak_portra_160_100",
+          "file_sha256": "a1d99783a1b53458cd7bdeb0cb1552ffba199c515608e60bb172b6167e51167b",
+          "pixel_sha256": "5e948fa92320797b2501edf8131bbe7f61a9f5a0e55e6007e1f8299d578bcc76",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 0,
+            "new_zero_channels": 2516,
+            "new_full_channels": 0,
+            "changed_pixels": 19979122,
+            "pixel_count": 20256000
+          }
+        },
+        {
+          "route": "kodak_portra_400_70",
+          "file_sha256": "7c7e8f9ec47efd62ec1ffaf6fc4659504db8a1852021adb110a440b30c211c6d",
+          "pixel_sha256": "2bec74653362f6d4a13fc153dc9d702018744b5b10bb2f88f6ef143c02943d27",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 0,
+            "new_zero_channels": 60,
+            "new_full_channels": 0,
+            "changed_pixels": 20255371,
+            "pixel_count": 20256000
+          }
+        },
+        {
+          "route": "kodak_portra_400_100",
+          "file_sha256": "9b255b4a16e549fd4e719ef490a6ebe8499c23e62bf5752f2b5ae479c79551c0",
+          "pixel_sha256": "4e223b27cd3a77530ddb818284436bcbee116e0155b9b095b859932ec68ef589",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 0,
+            "new_zero_channels": 1239,
+            "new_full_channels": 0,
+            "changed_pixels": 20255660,
+            "pixel_count": 20256000
+          }
+        },
+        {
+          "route": "fuji_400h_70",
+          "file_sha256": "5bd2908c8a17b7c5140ee7485ad8026b64289dad779b4ae63864c2e88e106def",
+          "pixel_sha256": "99499ad7a2db228808bba50feab4d6011b7ecf7fb087ad03e72ae037de6025ce",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 0,
+            "new_zero_channels": 72,
+            "new_full_channels": 0,
+            "changed_pixels": 20255850,
+            "pixel_count": 20256000
+          }
+        },
+        {
+          "route": "fuji_400h_100",
+          "file_sha256": "55c6551363ff2c53ee13a35349a07e1d8a15f5251d6d7ab273f67274f3758110",
+          "pixel_sha256": "167117a0f967cd87bd4df11f17e068ec11911bab8b452b9d18f32e91d951fc90",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 0,
+            "new_zero_channels": 953,
+            "new_full_channels": 0,
+            "changed_pixels": 20255946,
+            "pixel_count": 20256000
+          }
+        },
+        {
+          "route": "fuji_superia_reala_100_70",
+          "file_sha256": "c3ef3c6bfcfc0d843508f50f2a3c1192ea58d6e44c21561ac09401b4f69f1921",
+          "pixel_sha256": "643df9eba7df0d046256b95c52b9df72ad3e1846a94e7c9afd79a79d9ecef2cc",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 0,
+            "new_zero_channels": 0,
+            "new_full_channels": 0,
+            "changed_pixels": 20255999,
+            "pixel_count": 20256000
+          }
+        },
+        {
+          "route": "fuji_superia_reala_100_100",
+          "file_sha256": "7e80f6fa18e01d9b7cbb2f765afeade8d20482b8eee161d37bbaff25ad8771f0",
+          "pixel_sha256": "65383830cfe050b4cebd59cd24f2b06b87d5e7fe1ceb818603416b2c4a46fd8d",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 5,
+            "new_zero_channels": 0,
+            "new_full_channels": 5,
+            "changed_pixels": 20255999,
+            "pixel_count": 20256000
+          }
+        },
+        {
+          "route": "kodak_kodachrome_64_70",
+          "file_sha256": "c62c1a975b4ff889f559069e3fe2a93b722f775b39c5215313159565c086bae8",
+          "pixel_sha256": "cf77baea059bba53ea72f4035a432e4c195827aaf1cd447b548d6f860ac5ee17",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 0,
+            "new_zero_channels": 0,
+            "new_full_channels": 1,
+            "changed_pixels": 20256000,
+            "pixel_count": 20256000
+          }
+        },
+        {
+          "route": "kodak_kodachrome_64_100",
+          "file_sha256": "ad9d19fb5f7cce914b574b92371d878f08a5789d4d151953ff8f23fd58fadc8b",
+          "pixel_sha256": "0e6cb323979c892601d19dfeecf9162be71a75e2ffae09b8f71424f70af6a811",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 1,
+            "new_zero_channels": 0,
+            "new_full_channels": 2,
+            "changed_pixels": 20256000,
+            "pixel_count": 20256000
+          }
+        },
+        {
+          "route": "fuji_provia_100f_70",
+          "file_sha256": "8abe7e4191adb56a835110a7e3f8690787ce05eb7d78a5d23ec0a8a203b8e40f",
+          "pixel_sha256": "2c8299a0bd7f49f734f29356c696acc410d2bcd3c13df51d11bf117f593813d6",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 79,
+            "new_zero_channels": 0,
+            "new_full_channels": 79,
+            "changed_pixels": 20229435,
+            "pixel_count": 20256000
+          }
+        },
+        {
+          "route": "fuji_provia_100f_100",
+          "file_sha256": "dac07358d261177f71c687ae5c52146fa3f921da49daec7ed9c8d3207900f5ce",
+          "pixel_sha256": "0829a47e33dd8acf305a809175c6ef1bbb372c06fc9cf6ce395e4d7277cecd97",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 252,
+            "new_zero_channels": 0,
+            "new_full_channels": 252,
+            "changed_pixels": 20245811,
+            "pixel_count": 20256000
+          }
+        }
+      ],
+      "source_path": "data/color_lighting_fresh_v4/alternate_indoor_backlight/backlight_04.jpg",
+      "source_sha256": "e65b769d36fb5c10b298efbc9dd00bd9a6e95d65b4f67442eb54d9862a17697d",
+      "decoded_pixel_sha256": "04b6a06bdbd0f54cbe7ed2fd3e9f4e8b22928244d483921eef61c3e6f000620e",
+      "size": [
+        6000,
+        3376
+      ]
+    },
+    {
+      "id": "backlight_highcontrast-33661761",
+      "outputs": [
+        {
+          "route": "original",
+          "file_sha256": "622524a420974ff749450e70921f4ed3fa1c84f8ab6e13eba2845098f75e86f9",
+          "pixel_sha256": "cfc64856ba4c3ce5bf9b6060d3cdb6f8fec6e48c41cd5008cac0ff47c98e3206",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 0,
+            "new_zero_channels": 0,
+            "new_full_channels": 0,
+            "changed_pixels": 0,
+            "pixel_count": 10108160
+          }
+        },
+        {
+          "route": "old_warm_film_70",
+          "file_sha256": "c13a24f4b86150c5d1673ede2ff4488ef2bf02e04ff0797a55f8346b3d949f11",
+          "pixel_sha256": "0654bc3a93025f45ea41e0711880ec865afe4b58010952ce1db5551f6dd9d378",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 0,
+            "new_zero_channels": 0,
+            "new_full_channels": 0,
+            "changed_pixels": 7104090,
+            "pixel_count": 10108160
+          }
+        },
+        {
+          "route": "old_clean_film_70",
+          "file_sha256": "4d8f9a15b27204c983f43d4bc7b1b98dc4ddd90fd61c459c9e266450728bfe6b",
+          "pixel_sha256": "54c5405721896eb8de3f7a98b3a0c83844bdc6425c197f6f75f51972ea2a7baf",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 0,
+            "new_zero_channels": 0,
+            "new_full_channels": 0,
+            "changed_pixels": 7124313,
+            "pixel_count": 10108160
+          }
+        },
+        {
+          "route": "old_teal_orange_70",
+          "file_sha256": "df1cee69fbacbc6c74b58b0e70ac48f31984cfd16754f7c1ba079b7acb10da8f",
+          "pixel_sha256": "c67d4a639367e8b98459ffb80c5906526ea19f5706857760e8db7a64aafeb8d7",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 0,
+            "new_zero_channels": 0,
+            "new_full_channels": 0,
+            "changed_pixels": 7245863,
+            "pixel_count": 10108160
+          }
+        },
+        {
+          "route": "kodak_portra_160_70",
+          "file_sha256": "18ff16b36a217865591e4b38a66613fedc41bda0f882a545b2c26018577907cb",
+          "pixel_sha256": "0cbc2f65b8ecb5346c0a73e1039a156e0ba444a89c80ce7d4997e465fea76197",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 0,
+            "new_zero_channels": 0,
+            "new_full_channels": 0,
+            "changed_pixels": 10108120,
+            "pixel_count": 10108160
+          }
+        },
+        {
+          "route": "kodak_portra_160_100",
+          "file_sha256": "ba68a3f548af398dac3204006ba0765b10f3deecc1544c57ef7badb837caf1a0",
+          "pixel_sha256": "99289b5171b1761c7a2b5f15f2ba841d22ee952afef03ec71b35b05c8295d136",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 3,
+            "new_zero_channels": 0,
+            "new_full_channels": 3,
+            "changed_pixels": 10108138,
+            "pixel_count": 10108160
+          }
+        },
+        {
+          "route": "kodak_portra_400_70",
+          "file_sha256": "103cebffaec55667ca69a405446646cb33b35630c4e09dba29112eff7b1187fe",
+          "pixel_sha256": "97519e528314c12cd8cf53591340eb78269647e999b8938102cdcc4c194b93b4",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 0,
+            "new_zero_channels": 0,
+            "new_full_channels": 0,
+            "changed_pixels": 10108148,
+            "pixel_count": 10108160
+          }
+        },
+        {
+          "route": "kodak_portra_400_100",
+          "file_sha256": "9f8fbf368d18b18307e9e272d3255c90aef6f7ed0bed75f9356b548b65df8101",
+          "pixel_sha256": "5f5165a64392313758b4994aa141f93f96c8f9758024f427a1063ecced9e9a19",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 83,
+            "new_zero_channels": 0,
+            "new_full_channels": 83,
+            "changed_pixels": 10108160,
+            "pixel_count": 10108160
+          }
+        },
+        {
+          "route": "fuji_400h_70",
+          "file_sha256": "b0bb86bf26461c4d82fc33ef97235f44d4fedd2dffefb42be31fd891ffd2c7e3",
+          "pixel_sha256": "49bfc72a12a2f6c4b0445b15ac9b70804ee9e31cea18d8ddd481540e8e82632f",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 0,
+            "new_zero_channels": 0,
+            "new_full_channels": 0,
+            "changed_pixels": 10107984,
+            "pixel_count": 10108160
+          }
+        },
+        {
+          "route": "fuji_400h_100",
+          "file_sha256": "8b7a6f564fd1a7fb38c49db405bb3ae9254977691509ba8acd97fdcdc68f972a",
+          "pixel_sha256": "92ae03dacfe79891252ea8ca7f18c888badf735141a2a5ae6d94e444a5b4d9a6",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 0,
+            "new_zero_channels": 0,
+            "new_full_channels": 0,
+            "changed_pixels": 10108106,
+            "pixel_count": 10108160
+          }
+        },
+        {
+          "route": "fuji_superia_reala_100_70",
+          "file_sha256": "7fd992b55955dfaa808ea9b7a118af176849d4211bcade4062098abac81e3aae",
+          "pixel_sha256": "48b323c2d7a9a394365896bb2e87e430c6b31f0672ab82530e03b79c050a21ba",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 0,
+            "new_zero_channels": 0,
+            "new_full_channels": 0,
+            "changed_pixels": 10108158,
+            "pixel_count": 10108160
+          }
+        },
+        {
+          "route": "fuji_superia_reala_100_100",
+          "file_sha256": "4388cc0785c9b94d96d53d143029674c2c2f87e22d8a02683c9a35b0d07a91b8",
+          "pixel_sha256": "6dac8155207d6f7bfc8afd2ef8e8d3d74c3a7d220cda727f3451afcae504dda3",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 0,
+            "new_zero_channels": 0,
+            "new_full_channels": 0,
+            "changed_pixels": 10108159,
+            "pixel_count": 10108160
+          }
+        },
+        {
+          "route": "kodak_kodachrome_64_70",
+          "file_sha256": "3ae5cb70ec4f33228c55e804ba5a8a1c4b7642fcc1e553cb9a230ce61928ea70",
+          "pixel_sha256": "b8e927faaf591609d4e84b368c2e4e97cb865f3469925d3f9987f7b899e4dd4e",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 0,
+            "new_zero_channels": 0,
+            "new_full_channels": 0,
+            "changed_pixels": 10108160,
+            "pixel_count": 10108160
+          }
+        },
+        {
+          "route": "kodak_kodachrome_64_100",
+          "file_sha256": "f5b6a591f8bbf091fea78c178cc874c2465e11b0d658994482bfb88bea9c2e08",
+          "pixel_sha256": "156a65a989c8a2669608cbe0e7f76e8e9bf828b220851e066d168cf5dba279b4",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 0,
+            "new_zero_channels": 0,
+            "new_full_channels": 0,
+            "changed_pixels": 10108160,
+            "pixel_count": 10108160
+          }
+        },
+        {
+          "route": "fuji_provia_100f_70",
+          "file_sha256": "c198c0970877be84909e4434999e5d71003c26f22ade4e2e2fb9540efd7233a5",
+          "pixel_sha256": "3bbfbe2b46ede965615473f3933cf68d43e107cb9a92dde987af094943a21dab",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 161,
+            "new_zero_channels": 0,
+            "new_full_channels": 161,
+            "changed_pixels": 10108160,
+            "pixel_count": 10108160
+          }
+        },
+        {
+          "route": "fuji_provia_100f_100",
+          "file_sha256": "513cbc119e5de125f796c3d75a16fa3ddf9b1399327face631c78b734b111ee7",
+          "pixel_sha256": "f5a1b67a633f21f2ef0bc96a36b3b1d044366c5315814bdee957840bb04b29df",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 859,
+            "new_zero_channels": 0,
+            "new_full_channels": 859,
+            "changed_pixels": 10108160,
+            "pixel_count": 10108160
+          }
+        }
+      ],
+      "source_path": "data/color_lighting_fresh_v4/alternate_indoor_backlight/backlight_03.jpg",
+      "source_sha256": "b0e89af159d988a6e6406d53b47919c73071c49537c2e1a53e7f7de71c6c05a3",
+      "decoded_pixel_sha256": "cfc64856ba4c3ce5bf9b6060d3cdb6f8fec6e48c41cd5008cac0ff47c98e3206",
+      "size": [
+        4240,
+        2384
+      ]
+    },
+    {
+      "id": "landscape_flatlight-28787309",
+      "outputs": [
+        {
+          "route": "original",
+          "file_sha256": "da6266a92791b8f5ba8871fcb2b105529dd23e111bcaa9c14624f2f0c4bf1a44",
+          "pixel_sha256": "8228e788366be7450d12df724311775925906a78802c345e6767fbcadaff6251",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 0,
+            "new_zero_channels": 0,
+            "new_full_channels": 0,
+            "changed_pixels": 0,
+            "pixel_count": 15450112
+          }
+        },
+        {
+          "route": "old_warm_film_70",
+          "file_sha256": "61a461b0b306ce8e27dad78067760a9901608b093a1bc54581e6cacf798c6eb9",
+          "pixel_sha256": "ef1970b962e3be4e4a46e06c4c19b0db7097eeafdc25c701fc95be5f3dfdd950",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 0,
+            "new_zero_channels": 0,
+            "new_full_channels": 0,
+            "changed_pixels": 15450112,
+            "pixel_count": 15450112
+          }
+        },
+        {
+          "route": "old_clean_film_70",
+          "file_sha256": "e98b5f940a31e8e5f7274c52bf0f67270ca7ecaba71752ba6b73bed68533e03b",
+          "pixel_sha256": "c6a696d8a94b329bfdf144a2cd4ba1d9675eee84a8e4fe68daf09308f3473d4c",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 0,
+            "new_zero_channels": 0,
+            "new_full_channels": 0,
+            "changed_pixels": 15450112,
+            "pixel_count": 15450112
+          }
+        },
+        {
+          "route": "old_teal_orange_70",
+          "file_sha256": "7edfb08d0b0ff49353744b5836030371d5e28f2c1ef4c0f5b285eb5195cdc047",
+          "pixel_sha256": "dafe90a759b104f00aa12dd8067fba892a233525e9736ffa481469ae9b519e64",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 0,
+            "new_zero_channels": 0,
+            "new_full_channels": 0,
+            "changed_pixels": 15450112,
+            "pixel_count": 15450112
+          }
+        },
+        {
+          "route": "kodak_portra_160_70",
+          "file_sha256": "ba58185107ef8151141c5a1cdb517b1b3fff30ceeba3bb54bd6b275ad2637737",
+          "pixel_sha256": "1f350b037e9d6cbafb9464c779e1e5778d69d78549018090f6cfdd79dafbde5d",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 0,
+            "new_zero_channels": 0,
+            "new_full_channels": 0,
+            "changed_pixels": 15450112,
+            "pixel_count": 15450112
+          }
+        },
+        {
+          "route": "kodak_portra_160_100",
+          "file_sha256": "0b89a7625341fe187db8dad3f2b3f4abe94fe0e1ab1a661cccee50efd6d6a65b",
+          "pixel_sha256": "d1dddf2ecf098121fe9c0361a4e279f6afba49d70d7f0aab7071052b9ec0d6ff",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 0,
+            "new_zero_channels": 0,
+            "new_full_channels": 0,
+            "changed_pixels": 15450112,
+            "pixel_count": 15450112
+          }
+        },
+        {
+          "route": "kodak_portra_400_70",
+          "file_sha256": "544cf317a614772d9350a80a639f8c6b1f088dab4c8c3361a8446141d93e9bef",
+          "pixel_sha256": "ca0862a37ff890b8a00f281f042314d6b9e3596162036aa73433e0b25dc203c0",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 0,
+            "new_zero_channels": 0,
+            "new_full_channels": 0,
+            "changed_pixels": 15426098,
+            "pixel_count": 15450112
+          }
+        },
+        {
+          "route": "kodak_portra_400_100",
+          "file_sha256": "82c3986db85114f97d51cfce8e00f80625d773dcc004c71fff538ee91cdd4102",
+          "pixel_sha256": "66f0baab9408c02351c63e653c5c567b8db76bab833c3262ad3b685a4880d534",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 0,
+            "new_zero_channels": 0,
+            "new_full_channels": 0,
+            "changed_pixels": 15430836,
+            "pixel_count": 15450112
+          }
+        },
+        {
+          "route": "fuji_400h_70",
+          "file_sha256": "031cfcb1bc789eda386cb77ff4999cb8ad3d0f35d8ee4c2143bb1dd05cf61467",
+          "pixel_sha256": "dc286da1bf5b7f7ea569d7a1d5bef8f2910f9fe175fb42dee9d6ba5662bff952",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 0,
+            "new_zero_channels": 0,
+            "new_full_channels": 0,
+            "changed_pixels": 15450110,
+            "pixel_count": 15450112
+          }
+        },
+        {
+          "route": "fuji_400h_100",
+          "file_sha256": "1fc7c6659961badb9666cfca073e1f1aad9822702dac6ea19bb73c4f1e44ed4f",
+          "pixel_sha256": "de47abc3e640a0a7bb13bca062c53f4c994c0d90bae434bee93b03a7d91eb050",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 0,
+            "new_zero_channels": 0,
+            "new_full_channels": 0,
+            "changed_pixels": 15450112,
+            "pixel_count": 15450112
+          }
+        },
+        {
+          "route": "fuji_superia_reala_100_70",
+          "file_sha256": "d65aa55fbb97984b64e39ce6fa4c4e4d0e0673ec8958b1b181b865d311d9189a",
+          "pixel_sha256": "ae9d17308dbc8265ef3d711f04eb3bb2d98d24bf40a7e7e22260a3ad4615e2c7",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 0,
+            "new_zero_channels": 0,
+            "new_full_channels": 0,
+            "changed_pixels": 15419674,
+            "pixel_count": 15450112
+          }
+        },
+        {
+          "route": "fuji_superia_reala_100_100",
+          "file_sha256": "d9830d542d36c77b61e1d1bad72700631dfc3de4909fce0eca357ff26421720b",
+          "pixel_sha256": "ddea79f53915c4033f92bb713bb337f21c5aec882ffc4fcd4c9a6cc7176982d3",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 0,
+            "new_zero_channels": 0,
+            "new_full_channels": 0,
+            "changed_pixels": 15446295,
+            "pixel_count": 15450112
+          }
+        },
+        {
+          "route": "kodak_kodachrome_64_70",
+          "file_sha256": "5f0fec206bdfe9ba4f48a671c59a0bbf4df3fd767b612ee8af64d991042bb838",
+          "pixel_sha256": "04567c28c41707de40bac437aaf373a008bb21acd6c323ce22cf3ec979b7c97b",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 0,
+            "new_zero_channels": 0,
+            "new_full_channels": 0,
+            "changed_pixels": 15450112,
+            "pixel_count": 15450112
+          }
+        },
+        {
+          "route": "kodak_kodachrome_64_100",
+          "file_sha256": "8e046b57c184b09ce7718b8fbf32d09a1cdefd5962ce8213c5c1f130dc707b6a",
+          "pixel_sha256": "bbf66ddbb7bf85f404cbbd968fe6222729f7b3bb0e0c7ccc423ca19b155b5239",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 0,
+            "new_zero_channels": 0,
+            "new_full_channels": 0,
+            "changed_pixels": 15450112,
+            "pixel_count": 15450112
+          }
+        },
+        {
+          "route": "fuji_provia_100f_70",
+          "file_sha256": "b20ab9d4a81956500f7cd3be35e21cbb37a3fc6a9f00825041310bdbbaa9368b",
+          "pixel_sha256": "9c84afd5e57b3827daac7b5f337b6a6fba0059dad73761a5505a4f8a375e0a38",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 0,
+            "new_zero_channels": 0,
+            "new_full_channels": 0,
+            "changed_pixels": 15322045,
+            "pixel_count": 15450112
+          }
+        },
+        {
+          "route": "fuji_provia_100f_100",
+          "file_sha256": "69ad6483727876720e023c8e441a9067a4ef1e0ca5aa55ee9bb58f9bc33a978f",
+          "pixel_sha256": "167e59d92b86b6ea894c8afe1c918d087f8deba0b3c6a34de094427aa60a48ce",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 0,
+            "new_zero_channels": 0,
+            "new_full_channels": 0,
+            "changed_pixels": 15424351,
+            "pixel_count": 15450112
+          }
+        }
+      ],
+      "source_path": "data/color_lighting_fresh_v4/originals/landscape_flatlight-28787309.jpg",
+      "source_sha256": "fc3452d81c9d9a32b34e88b9619919d7b27ace9d3087b26563abc2d5ad9c3af5",
+      "decoded_pixel_sha256": "8228e788366be7450d12df724311775925906a78802c345e6767fbcadaff6251",
+      "size": [
+        5248,
+        2944
+      ]
+    },
+    {
+      "id": "landscape_flatlight-34988840",
+      "outputs": [
+        {
+          "route": "original",
+          "file_sha256": "6fa422ec8d54d93ca022a97a3be9823819b8e72042bd7f32d8d0bb5157572d99",
+          "pixel_sha256": "922167584c0332a0864773090d787807495559e3e2421b5212b6287d4ffb7c5b",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 0,
+            "new_zero_channels": 0,
+            "new_full_channels": 0,
+            "changed_pixels": 0,
+            "pixel_count": 10668000
+          }
+        },
+        {
+          "route": "old_warm_film_70",
+          "file_sha256": "ca26a478559054026f4814d54316d18d28baeed490a50341c40b66295ee24330",
+          "pixel_sha256": "637b793bbe3e1f5df2d3491f3e1d7860624920725e21ffad89e26c0a02918ba1",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 0,
+            "new_zero_channels": 178,
+            "new_full_channels": 0,
+            "changed_pixels": 10347137,
+            "pixel_count": 10668000
+          }
+        },
+        {
+          "route": "old_clean_film_70",
+          "file_sha256": "af4104793cfa4bbbecd853d56f4691069662b74a25f45e8a29147760908cbbf4",
+          "pixel_sha256": "2ccb9df6ab8023fabd5f25ba9430691389aba5353b441fb1dd52a300916f9272",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 0,
+            "new_zero_channels": 178,
+            "new_full_channels": 0,
+            "changed_pixels": 10536646,
+            "pixel_count": 10668000
+          }
+        },
+        {
+          "route": "old_teal_orange_70",
+          "file_sha256": "2b6508451b83aa2134dcfd00864e360c8494e89a862a5db71619fea8edf97a8c",
+          "pixel_sha256": "3ef4eb5f784908f15c392606a6f957af7dac45b088545aebd5fa5c5baa0476b7",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 0,
+            "new_zero_channels": 178,
+            "new_full_channels": 0,
+            "changed_pixels": 10600236,
+            "pixel_count": 10668000
+          }
+        },
+        {
+          "route": "kodak_portra_160_70",
+          "file_sha256": "1e784a598328679c7186e560c19471f3717975d19dc4f210928b2d3682095469",
+          "pixel_sha256": "933c6f52338c25c9c29868ec426bd32a88b749da02b1cd81bb8298e4ff173e62",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 0,
+            "new_zero_channels": 0,
+            "new_full_channels": 0,
+            "changed_pixels": 10668000,
+            "pixel_count": 10668000
+          }
+        },
+        {
+          "route": "kodak_portra_160_100",
+          "file_sha256": "b3e0f813fb51e516c83d7bd7df033e9682417f0006febfee2189f3b221b91f0e",
+          "pixel_sha256": "487deaab861094b2c7c3f73c7d7e20a972ccd226606291811de4d511e5cfb4da",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 0,
+            "new_zero_channels": 24,
+            "new_full_channels": 0,
+            "changed_pixels": 10668000,
+            "pixel_count": 10668000
+          }
+        },
+        {
+          "route": "kodak_portra_400_70",
+          "file_sha256": "d92a0781b78ab06acacda5bf0f1d9f84d243fb3a2f9760466ef3aec18795e08a",
+          "pixel_sha256": "9dad31ffad58cb42bea26fd5001733f6c1d6f5bb2bee299a2e824afd4a08ac86",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 0,
+            "new_zero_channels": 0,
+            "new_full_channels": 0,
+            "changed_pixels": 10667998,
+            "pixel_count": 10668000
+          }
+        },
+        {
+          "route": "kodak_portra_400_100",
+          "file_sha256": "d40435b39caf0dba7284e7bf7d6045e59c61c953ec4556ead950b99c9ca793a7",
+          "pixel_sha256": "d57b0880afc205acc23c27a9e6085a5165de138ea96b19e661ae87b55234711d",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 0,
+            "new_zero_channels": 294,
+            "new_full_channels": 0,
+            "changed_pixels": 10667999,
+            "pixel_count": 10668000
+          }
+        },
+        {
+          "route": "fuji_400h_70",
+          "file_sha256": "5bcbb355036971f872381f572faeeab81da514126228efae5c668408f9c3d99e",
+          "pixel_sha256": "392b4c95d2efff8b8dab32da8aa88771059550c1dee59cdbbcebed4eeb93fdc8",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 0,
+            "new_zero_channels": 0,
+            "new_full_channels": 0,
+            "changed_pixels": 10667997,
+            "pixel_count": 10668000
+          }
+        },
+        {
+          "route": "fuji_400h_100",
+          "file_sha256": "84a82bd0d9b6cf0cc3e0e0b80f24c78f6c06de33eebd2236305c713915409dcd",
+          "pixel_sha256": "d629db9d30bbd1a1047fb019b95ef728b1f11b05a5e794ee70247cce725e42c9",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 0,
+            "new_zero_channels": 15,
+            "new_full_channels": 0,
+            "changed_pixels": 10668000,
+            "pixel_count": 10668000
+          }
+        },
+        {
+          "route": "fuji_superia_reala_100_70",
+          "file_sha256": "c875750697482361437e465b6e51fca4bed8f947611af3d8e8daf849cef5a5ff",
+          "pixel_sha256": "97f523eb5b342412645efac645b920db0b921888a286ec5ea764316f4bf2811c",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 0,
+            "new_zero_channels": 0,
+            "new_full_channels": 0,
+            "changed_pixels": 10667999,
+            "pixel_count": 10668000
+          }
+        },
+        {
+          "route": "fuji_superia_reala_100_100",
+          "file_sha256": "c6ca4a66624d070ce284df52f66bea6a48d2e0307f1f8c4d3ba978a9104e3ac8",
+          "pixel_sha256": "56470635d7653ae6d783a3d79bdf8d0e30e619720a08b07970a9b42e1c8a2bb6",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 0,
+            "new_zero_channels": 0,
+            "new_full_channels": 0,
+            "changed_pixels": 10667999,
+            "pixel_count": 10668000
+          }
+        },
+        {
+          "route": "kodak_kodachrome_64_70",
+          "file_sha256": "8880a469086d9a48dd514051aa9d7feac6d8faa469002658e97a362c1d4437c8",
+          "pixel_sha256": "289c9d34ec55d8b81357589250c3994e2f0f248f3334f504e155c518dec471ef",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 0,
+            "new_zero_channels": 0,
+            "new_full_channels": 0,
+            "changed_pixels": 10668000,
+            "pixel_count": 10668000
+          }
+        },
+        {
+          "route": "kodak_kodachrome_64_100",
+          "file_sha256": "6feccf2685f4f028c45d7ee3bf96ab7783314d3e3c595d3ae65190f34f6df8c7",
+          "pixel_sha256": "632ecf3f7df2541475b9582da06c1254dab876d4bd20e6ca9c8698cc6d55be2f",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 0,
+            "new_zero_channels": 0,
+            "new_full_channels": 0,
+            "changed_pixels": 10668000,
+            "pixel_count": 10668000
+          }
+        },
+        {
+          "route": "fuji_provia_100f_70",
+          "file_sha256": "a54f83eb87c9db514b0e6b55254c5f64e5a80e05122a0669b83bfab9739f0b66",
+          "pixel_sha256": "4b0d0489ec08d820c2d01dd669c5566b9c3cdeeffe7a21fc25c53062cb9ed8d0",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 0,
+            "new_zero_channels": 0,
+            "new_full_channels": 0,
+            "changed_pixels": 10667908,
+            "pixel_count": 10668000
+          }
+        },
+        {
+          "route": "fuji_provia_100f_100",
+          "file_sha256": "8ff82cdfc336c7e0c29f4660676e530d8504fc8c9d024e1b9766265fd70c9213",
+          "pixel_sha256": "04aee8ad2fe661747496a261832a3acf6a7f0f3a8ac7b3e7969c3d6cca02efcc",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 0,
+            "new_zero_channels": 0,
+            "new_full_channels": 0,
+            "changed_pixels": 10667981,
+            "pixel_count": 10668000
+          }
+        }
+      ],
+      "source_path": "data/color_lighting_fresh_v4/originals/landscape_flatlight-34988840.jpg",
+      "source_sha256": "e632f540ce6d294565d5a35e5fbe4c874b196d6e9e1bcd3fb6a97b2fa6a9e506",
+      "decoded_pixel_sha256": "922167584c0332a0864773090d787807495559e3e2421b5212b6287d4ffb7c5b",
+      "size": [
+        4000,
+        2667
+      ]
+    },
+    {
+      "id": "sunset_warmintent-27823667",
+      "outputs": [
+        {
+          "route": "original",
+          "file_sha256": "071b8cf31f69d83fbd0a42a0b599b0ec7955cae24bb5b376b616a4ca9e1d7d2d",
+          "pixel_sha256": "e75dcbf6315e8c959bc2d7756afbc50b6fd8402f4b7ace58afc237865be921d2",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 0,
+            "new_zero_channels": 0,
+            "new_full_channels": 0,
+            "changed_pixels": 0,
+            "pixel_count": 10668000
+          }
+        },
+        {
+          "route": "old_warm_film_70",
+          "file_sha256": "2233d16a7e359d152baf9f65ae8db9910efc71a6d135279d93892e6ed68ba247",
+          "pixel_sha256": "be3322eae7ff2a2372fddc643246458f027ac3389df92596f96d9efb493c80f2",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 0,
+            "new_zero_channels": 5349,
+            "new_full_channels": 0,
+            "changed_pixels": 10667848,
+            "pixel_count": 10668000
+          }
+        },
+        {
+          "route": "old_clean_film_70",
+          "file_sha256": "35a91e3bf7178ca5886fff94f48efbf2da21c63a628b241ad313c22d5d2dbd35",
+          "pixel_sha256": "e0c5351347241a6f8deeb58a2b74f6d78e41da571a4167d8d3124722edcde243",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 0,
+            "new_zero_channels": 2355,
+            "new_full_channels": 0,
+            "changed_pixels": 10666807,
+            "pixel_count": 10668000
+          }
+        },
+        {
+          "route": "old_teal_orange_70",
+          "file_sha256": "ca6d5c5c55399c832808dd782ce219f87879f0e89f287539911a86077048e38d",
+          "pixel_sha256": "d3941eac69181ac348b4a3dae6a28938e0e75b59a69b8c40172b986c45b840af",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 0,
+            "new_zero_channels": 2220,
+            "new_full_channels": 0,
+            "changed_pixels": 10661969,
+            "pixel_count": 10668000
+          }
+        },
+        {
+          "route": "kodak_portra_160_70",
+          "file_sha256": "dce0bbdef1df86f870c95c10c896b5e503d210657884568b4f5866c20e54619a",
+          "pixel_sha256": "e6d487dfab49283a35c6e81d2c3cebb3d072aee8a6b1eaf2027e6b0605a6a2c0",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 0,
+            "new_zero_channels": 1199,
+            "new_full_channels": 0,
+            "changed_pixels": 10667918,
+            "pixel_count": 10668000
+          }
+        },
+        {
+          "route": "kodak_portra_160_100",
+          "file_sha256": "6639a3528ab55bf4ed32d213cebb3f4316320efb1c7790d3d4a285821d95206f",
+          "pixel_sha256": "e6f04dc3fb2232f9ff55e20dcfe426c488f505fe959b4130b60e51636ee6cb5e",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 0,
+            "new_zero_channels": 57636,
+            "new_full_channels": 0,
+            "changed_pixels": 10667961,
+            "pixel_count": 10668000
+          }
+        },
+        {
+          "route": "kodak_portra_400_70",
+          "file_sha256": "ea7bbb36fc944b29d650eef465ac806b937791f7b4162e41e4341078a2c253be",
+          "pixel_sha256": "deae7a43628c53bba17f06958001d2f73174a0a62f55d52df3d79ecde5411b1f",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 0,
+            "new_zero_channels": 76,
+            "new_full_channels": 0,
+            "changed_pixels": 10667989,
+            "pixel_count": 10668000
+          }
+        },
+        {
+          "route": "kodak_portra_400_100",
+          "file_sha256": "2fdeb1c82b8c3fd049141b3b4be8b4acc36550129bb0a2d19be8cdf1c9121c4a",
+          "pixel_sha256": "6a08541e722d6ce64f5e008a39696c249ac52c3129159078107b5c4bb9af9263",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 0,
+            "new_zero_channels": 10013,
+            "new_full_channels": 0,
+            "changed_pixels": 10667995,
+            "pixel_count": 10668000
+          }
+        },
+        {
+          "route": "fuji_400h_70",
+          "file_sha256": "5b3d3e8b1b2822e596b618a2a0ee64d156ce992b374d712278bd7103d2a7e2a4",
+          "pixel_sha256": "17ceddb8200f7b785cf08b46d0dc795bb66aa3744f36323a33803761b5c000a1",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 0,
+            "new_zero_channels": 647,
+            "new_full_channels": 0,
+            "changed_pixels": 10667756,
+            "pixel_count": 10668000
+          }
+        },
+        {
+          "route": "fuji_400h_100",
+          "file_sha256": "dfbed75dde736d7a573354752bfe1481d21b37fbc80ada30d03f9dc0b00e12d9",
+          "pixel_sha256": "350f80ee0d0a774f0b16dd7326abd11d13b426787a9fea964f1c5a370e33d6e3",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 0,
+            "new_zero_channels": 23041,
+            "new_full_channels": 0,
+            "changed_pixels": 10667929,
+            "pixel_count": 10668000
+          }
+        },
+        {
+          "route": "fuji_superia_reala_100_70",
+          "file_sha256": "715c38b313ec1775701e9c076bde97d9623dc9403fbf950ea9127f2e8a831282",
+          "pixel_sha256": "43c36dbaaf3698a7ee9b1b249a0ca54bc65440872d949dbe0c08d289bfb3c809",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 0,
+            "new_zero_channels": 0,
+            "new_full_channels": 0,
+            "changed_pixels": 10667578,
+            "pixel_count": 10668000
+          }
+        },
+        {
+          "route": "fuji_superia_reala_100_100",
+          "file_sha256": "cba1ac8c8de2aaa2905ff7e596c415b70c99cf01de573e0040ec478a6293ae3a",
+          "pixel_sha256": "27dd55cec78292a728565aca1ef68a475769a5e465c9de6c2d573bfe695dc313",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 0,
+            "new_zero_channels": 0,
+            "new_full_channels": 0,
+            "changed_pixels": 10667942,
+            "pixel_count": 10668000
+          }
+        },
+        {
+          "route": "kodak_kodachrome_64_70",
+          "file_sha256": "e6fe109f1424c832a8c0aa388cf5d27401bd023129e3802a1d1fbd5a8ec88f61",
+          "pixel_sha256": "8a79bc23e1d41040815284e7aa103bbf7a45be22c2f2077dc295614d88fc02c3",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 0,
+            "new_zero_channels": 1,
+            "new_full_channels": 0,
+            "changed_pixels": 10668000,
+            "pixel_count": 10668000
+          }
+        },
+        {
+          "route": "kodak_kodachrome_64_100",
+          "file_sha256": "e5416e24b34093607f3baa9f370dabf9b0c47b8a70e9e8b4b2060b189ace068b",
+          "pixel_sha256": "e931864a2c7ce0001ececc2be5bbe4d6e94b5f0246923330abf5c61d253029e1",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 0,
+            "new_zero_channels": 1,
+            "new_full_channels": 0,
+            "changed_pixels": 10668000,
+            "pixel_count": 10668000
+          }
+        },
+        {
+          "route": "fuji_provia_100f_70",
+          "file_sha256": "14720f485b331019ace71b436c76006955d91d58cab1a193601efbaccacfdabf",
+          "pixel_sha256": "ad0ccb8bbf1fe3067037fda6c1a87d3fe41cd48eaa32a289755e11dbc05f2ac7",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 0,
+            "new_zero_channels": 0,
+            "new_full_channels": 0,
+            "changed_pixels": 10667902,
+            "pixel_count": 10668000
+          }
+        },
+        {
+          "route": "fuji_provia_100f_100",
+          "file_sha256": "1253da2ba6542201b5f2825127efd37e3b55e35e1621a94bd351e2959a6e0869",
+          "pixel_sha256": "f59a4350d12916c6dc65eea0b641ffb12ebe8782c0a06d358ff561d385eed55a",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 0,
+            "new_zero_channels": 0,
+            "new_full_channels": 0,
+            "changed_pixels": 10667984,
+            "pixel_count": 10668000
+          }
+        }
+      ],
+      "source_path": "data/color_lighting_fresh_v4/originals/sunset_warmintent-27823667.jpg",
+      "source_sha256": "51525631d1051803dccd6750f188d6eab3cce3f3aae9b95e65623d06bc540f4b",
+      "decoded_pixel_sha256": "e75dcbf6315e8c959bc2d7756afbc50b6fd8402f4b7ace58afc237865be921d2",
+      "size": [
+        2667,
+        4000
+      ]
+    },
+    {
+      "id": "sunset_warmintent-37575352",
+      "outputs": [
+        {
+          "route": "original",
+          "file_sha256": "69051abd83ffe979fcf03387e4ab902b3a4781eb8830e8ee2ad8f940db99f458",
+          "pixel_sha256": "64e687acc45e6f9a990375e234213f0fdeaad720f972da685afaa83a17d6ca6a",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 0,
+            "new_zero_channels": 0,
+            "new_full_channels": 0,
+            "changed_pixels": 0,
+            "pixel_count": 9812784
+          }
+        },
+        {
+          "route": "old_warm_film_70",
+          "file_sha256": "fc9247df4cdd7d0195e09180ad168c799ddddac3e419b6b0152ede1b86629a7c",
+          "pixel_sha256": "0a4810a82e76dd23f43814041910ab91db3c31de9eccc125c521c65e8a5aa1b8",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 0,
+            "new_zero_channels": 22572,
+            "new_full_channels": 0,
+            "changed_pixels": 9789128,
+            "pixel_count": 9812784
+          }
+        },
+        {
+          "route": "old_clean_film_70",
+          "file_sha256": "107d43d1b3b4ea278ed743baf318d1d0e7f7cb7e385ae400fb7183285ef4c71b",
+          "pixel_sha256": "9cce4ef072e984bc9de89089bb7449b2b3ef6a93d65954ac40bbb714731104a0",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 0,
+            "new_zero_channels": 18303,
+            "new_full_channels": 0,
+            "changed_pixels": 9809420,
+            "pixel_count": 9812784
+          }
+        },
+        {
+          "route": "old_teal_orange_70",
+          "file_sha256": "415c48d3b703795daab1af9e6dd7362511fbc13e5151310d0e37bfdda382db5e",
+          "pixel_sha256": "288533a5350959ebbe845c7128fd8492e89c71a9e832c880d367b435c1b4797f",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 0,
+            "new_zero_channels": 17913,
+            "new_full_channels": 0,
+            "changed_pixels": 9792418,
+            "pixel_count": 9812784
+          }
+        },
+        {
+          "route": "kodak_portra_160_70",
+          "file_sha256": "123f4ea90720609dc072ab18ebed40087e7ce50aad84774fdbff7a0fa3d38f9b",
+          "pixel_sha256": "267aa3ee073976b6f799fd4cc0f9d3bc35f4b7fded2583df8127fd4fb8300026",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 248,
+            "new_zero_channels": 2191,
+            "new_full_channels": 248,
+            "changed_pixels": 9812648,
+            "pixel_count": 9812784
+          }
+        },
+        {
+          "route": "kodak_portra_160_100",
+          "file_sha256": "5158e3d4d9754d2a4f47405fc99e1c442cc544e6766e7609a3ef52af5355c2ec",
+          "pixel_sha256": "f3288a6fb47a66b1530c76e8d3cd53c8a1d707b267ad56f8b95d7b9198fc44a1",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 3213,
+            "new_zero_channels": 318320,
+            "new_full_channels": 3213,
+            "changed_pixels": 9812723,
+            "pixel_count": 9812784
+          }
+        },
+        {
+          "route": "kodak_portra_400_70",
+          "file_sha256": "b7059a5b744453d83ba04a34fdd89c0ccd690e7102e77f605a16c60ef0f9f5b7",
+          "pixel_sha256": "ef504469066984c73b5727ed2803ea69e64cdad5806fbb38ca44502db7fa7425",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 213,
+            "new_zero_channels": 6015,
+            "new_full_channels": 213,
+            "changed_pixels": 9812507,
+            "pixel_count": 9812784
+          }
+        },
+        {
+          "route": "kodak_portra_400_100",
+          "file_sha256": "ebd7283f394107a8cb5f151727e67063dd69668671348bb272177b1d15c0e432",
+          "pixel_sha256": "8e2d12c0e7c30fb1212fdfba76f9d133d2f7a3f428f91097f437b4e2862668e5",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 2644,
+            "new_zero_channels": 612932,
+            "new_full_channels": 2644,
+            "changed_pixels": 9812655,
+            "pixel_count": 9812784
+          }
+        },
+        {
+          "route": "fuji_400h_70",
+          "file_sha256": "e4be8ed3e31a6fa14bc8c8b903f6a1274ac5ce6a296ff7bedd28ca4fc955344e",
+          "pixel_sha256": "6a6fb2d3168eabd9e13ac2ff16bc003d980bd7ed84f7f5fadc1487306928fcea",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 3,
+            "new_zero_channels": 794,
+            "new_full_channels": 3,
+            "changed_pixels": 9812761,
+            "pixel_count": 9812784
+          }
+        },
+        {
+          "route": "fuji_400h_100",
+          "file_sha256": "376238c340ed68115d414c247ce83f3f831f10a638548945bb057f2665cdd6b8",
+          "pixel_sha256": "77e6d743a0c9917fc3462faeb7d2ae8c77334e102e10d439e4684adfe2f2b4c7",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 76,
+            "new_zero_channels": 148023,
+            "new_full_channels": 76,
+            "changed_pixels": 9812780,
+            "pixel_count": 9812784
+          }
+        },
+        {
+          "route": "fuji_superia_reala_100_70",
+          "file_sha256": "c5e452daeb6e4dd4615cb7ca74958ff61692fda44a1223af49a1939092cc8be3",
+          "pixel_sha256": "e1204571f9411545d3166d0f8b93e9980ebf680434aa81c868c2559c2c0e6276",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 0,
+            "new_zero_channels": 239,
+            "new_full_channels": 0,
+            "changed_pixels": 9812784,
+            "pixel_count": 9812784
+          }
+        },
+        {
+          "route": "fuji_superia_reala_100_100",
+          "file_sha256": "7ae6f53d723ac135d1a3390a3ef63dc010729dd1947e56db5f3fb26c6c72c518",
+          "pixel_sha256": "2a18d4c3d2c95c99f5c0f4693c519a93937d74849bee38e15f9382b424b2ac72",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 2,
+            "new_zero_channels": 2240,
+            "new_full_channels": 2,
+            "changed_pixels": 9812784,
+            "pixel_count": 9812784
+          }
+        },
+        {
+          "route": "kodak_kodachrome_64_70",
+          "file_sha256": "a45f51c3af2a9f88671221e6e98ef0708ba77168171fffe206785d2c9554c91d",
+          "pixel_sha256": "dccbabd500ac919d8fec5291b193425e8bf0fe28c1d1e0e94e504645e2cf790a",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 4,
+            "new_zero_channels": 0,
+            "new_full_channels": 4,
+            "changed_pixels": 9812781,
+            "pixel_count": 9812784
+          }
+        },
+        {
+          "route": "kodak_kodachrome_64_100",
+          "file_sha256": "e180543bec562fabe5008e9442b8a92207f1dd61ace782529e70e7e9f9c31a90",
+          "pixel_sha256": "324cfe0b0e00d0c7e0aa10df82690ab839645ad7fcb96bf6af58ea1f2d7c72bf",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 156,
+            "new_zero_channels": 18,
+            "new_full_channels": 156,
+            "changed_pixels": 9812783,
+            "pixel_count": 9812784
+          }
+        },
+        {
+          "route": "fuji_provia_100f_70",
+          "file_sha256": "3f2120d4438f117479256fd02ed43c676fbb5f8fd1654230582a721feb2f4907",
+          "pixel_sha256": "c7bfd19200f4ae680c65903c2fea8fabac9f1098a942115ff655dbe13ddd45d6",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 18263,
+            "new_zero_channels": 5,
+            "new_full_channels": 18263,
+            "changed_pixels": 9797111,
+            "pixel_count": 9812784
+          }
+        },
+        {
+          "route": "fuji_provia_100f_100",
+          "file_sha256": "2c58f3d5ea22c3a16253708e10aadb053f0da581c5a4d1f59b9fd0ebed263756",
+          "pixel_sha256": "a52d75568c8108db24067a93a4877288f338bf05f01bc4fd37f80a1c3b2282a8",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 129755,
+            "new_zero_channels": 151,
+            "new_full_channels": 129755,
+            "changed_pixels": 9808010,
+            "pixel_count": 9812784
+          }
+        }
+      ],
+      "source_path": "data/color_lighting_fresh_v4/originals/sunset_warmintent-37575352.jpg",
+      "source_sha256": "7d2b126f05b841e2c99e82c3ad04fafd2a4cd74455e1ca6e2e04eb3b488d5946",
+      "decoded_pixel_sha256": "64e687acc45e6f9a990375e234213f0fdeaad720f972da685afaa83a17d6ca6a",
+      "size": [
+        4272,
+        2297
+      ]
+    },
+    {
+      "id": "night_dimintent-11866546",
+      "outputs": [
+        {
+          "route": "original",
+          "file_sha256": "789a43f93c3f9e91776bb29d4f915040daa7d63fed3b0fb7c3103fdab007ca5c",
+          "pixel_sha256": "0ac6904cd807c32b136a9da2fdc69113c9825698ec61a92ca16f9503bc59d388",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 0,
+            "new_zero_channels": 0,
+            "new_full_channels": 0,
+            "changed_pixels": 0,
+            "pixel_count": 10668000
+          }
+        },
+        {
+          "route": "old_warm_film_70",
+          "file_sha256": "f90a02cc01e3096dacf62e3e976f0aae1bf4ff168c5d773b1bee0dcf51184875",
+          "pixel_sha256": "ce0d435b86308fe710592c6fc5f73164325bbbc6aada389014eb99e6e330710c",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 0,
+            "new_zero_channels": 316928,
+            "new_full_channels": 0,
+            "changed_pixels": 10668000,
+            "pixel_count": 10668000
+          }
+        },
+        {
+          "route": "old_clean_film_70",
+          "file_sha256": "f55c63652537c992bf3ad80d5f32d3ffb4c35a481a563dfad70d97ed8be9c03e",
+          "pixel_sha256": "ab28ed81290757de914508a9272616a627451fb0a0e02fb6751ea581476dae13",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 0,
+            "new_zero_channels": 317334,
+            "new_full_channels": 0,
+            "changed_pixels": 10667629,
+            "pixel_count": 10668000
+          }
+        },
+        {
+          "route": "old_teal_orange_70",
+          "file_sha256": "180ac0b4babbe1263e9b78678694a945b35f78cd92d2a7f2addd0736da837069",
+          "pixel_sha256": "632f1d3a67d9f0147252414018fd4674512cf6de1a675ea883392fe6bb86931e",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 0,
+            "new_zero_channels": 317436,
+            "new_full_channels": 0,
+            "changed_pixels": 10665953,
+            "pixel_count": 10668000
+          }
+        },
+        {
+          "route": "kodak_portra_160_70",
+          "file_sha256": "fb49912c5b423e9e58396bf9d5f7939dd7d28736e6d73b2ba558ca2a7fc6d4e8",
+          "pixel_sha256": "f64234d5dec93da76c335aa12996093700eb3b8fa9dc3359d51d97e242d773a8",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 76,
+            "new_zero_channels": 400,
+            "new_full_channels": 76,
+            "changed_pixels": 10667988,
+            "pixel_count": 10668000
+          }
+        },
+        {
+          "route": "kodak_portra_160_100",
+          "file_sha256": "bc8fa539e9eb2e9d697eb23239ef20e19373218ade27a41977b29737ae5748ea",
+          "pixel_sha256": "79db04d2d74977f910cc240695f38831e290f3981165f8f87bb47fed755669ef",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 284,
+            "new_zero_channels": 39656,
+            "new_full_channels": 284,
+            "changed_pixels": 10667994,
+            "pixel_count": 10668000
+          }
+        },
+        {
+          "route": "kodak_portra_400_70",
+          "file_sha256": "7790a19105f8d2d8621da907aec841e278e84cf35dc9971beea291790baad4a6",
+          "pixel_sha256": "c5f8e3312257fbbefcca1f7573c39247887b8a7f368a9bf7595717c7e07cfa56",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 948,
+            "new_zero_channels": 21,
+            "new_full_channels": 948,
+            "changed_pixels": 10666014,
+            "pixel_count": 10668000
+          }
+        },
+        {
+          "route": "kodak_portra_400_100",
+          "file_sha256": "db449dfdbfdd93b413da2070d4f5e525e362418ed25d678bf070ec4ba6b511d3",
+          "pixel_sha256": "404253d00ca67c2ba242439d6c28ce02ee1598129972109af0a72959b5a28739",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 9135,
+            "new_zero_channels": 1696,
+            "new_full_channels": 9135,
+            "changed_pixels": 10666770,
+            "pixel_count": 10668000
+          }
+        },
+        {
+          "route": "fuji_400h_70",
+          "file_sha256": "a59813377d486242b24ea4a9f2092b6d368148352555977ad9eea97488b7d091",
+          "pixel_sha256": "63f3bb8c8e329290bddff48eb252ca9f8876cffbf1dbf0e8be20cbc5c7c96d00",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 0,
+            "new_zero_channels": 0,
+            "new_full_channels": 0,
+            "changed_pixels": 10667962,
+            "pixel_count": 10668000
+          }
+        },
+        {
+          "route": "fuji_400h_100",
+          "file_sha256": "46b454d9787b8a331fc226d2913e1db5e9a522c34999c64a1fcec149048b5684",
+          "pixel_sha256": "f809f878d9725c30ece8e04b78578b64149ef25f1fc9103ac7949b8ef44011f1",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 4,
+            "new_zero_channels": 364,
+            "new_full_channels": 4,
+            "changed_pixels": 10667991,
+            "pixel_count": 10668000
+          }
+        },
+        {
+          "route": "fuji_superia_reala_100_70",
+          "file_sha256": "52c575bad74b349081e959d9914ae3da41951cc0a259d7347802d3314cbf3fbf",
+          "pixel_sha256": "c6a50b2fc58bb76a71a9376aaddb65b76c8a14f4b92ee17ca9d2e21901b02f92",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 0,
+            "new_zero_channels": 712,
+            "new_full_channels": 0,
+            "changed_pixels": 10667331,
+            "pixel_count": 10668000
+          }
+        },
+        {
+          "route": "fuji_superia_reala_100_100",
+          "file_sha256": "75752aaf6906605febb0e7672da0545c888d46da2462411dd67cb229587d0b8f",
+          "pixel_sha256": "e6972be364ec956a10f7c3b49291019e548ed20ff916a8da118fe1bc8dca31e9",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 0,
+            "new_zero_channels": 7014,
+            "new_full_channels": 0,
+            "changed_pixels": 10667692,
+            "pixel_count": 10668000
+          }
+        },
+        {
+          "route": "kodak_kodachrome_64_70",
+          "file_sha256": "622ef906439c45e0fc4b6f1f920a31737098a9beaaad8606f0bd73210bae579c",
+          "pixel_sha256": "e3c6b9b59f3b9d6dd75d5e19b5ee649f8a7734bb4cb783ad75e401e5e30da020",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 0,
+            "new_zero_channels": 0,
+            "new_full_channels": 0,
+            "changed_pixels": 10667994,
+            "pixel_count": 10668000
+          }
+        },
+        {
+          "route": "kodak_kodachrome_64_100",
+          "file_sha256": "0271efe0b38138166001c1b09abab6bfc07741164819f45af88cfa801af96915",
+          "pixel_sha256": "b799451c0c92ab534e01a26fbdbcf301d65684997d4fd98a52c6852febe3ebf0",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 0,
+            "new_zero_channels": 0,
+            "new_full_channels": 0,
+            "changed_pixels": 10667996,
+            "pixel_count": 10668000
+          }
+        },
+        {
+          "route": "fuji_provia_100f_70",
+          "file_sha256": "6fe2403f4f1096a122487c74d608e0fb88c5a1a6fed75d6f801e97f1eb41b920",
+          "pixel_sha256": "f037e10622f17535ba606a8ecbcd85b6c1a1198a9e691d1e53f07a22d778f563",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 1117,
+            "new_zero_channels": 0,
+            "new_full_channels": 1117,
+            "changed_pixels": 10667952,
+            "pixel_count": 10668000
+          }
+        },
+        {
+          "route": "fuji_provia_100f_100",
+          "file_sha256": "9f45bf1950efd2af1e39a4be4a6852d3accb3682a9f2829ce6709e33046baa71",
+          "pixel_sha256": "0444edf9aaae7ab1ff1f57301c8817eb034c930ab8a743f7d29b45c19d4d8198",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 5530,
+            "new_zero_channels": 31,
+            "new_full_channels": 5530,
+            "changed_pixels": 10667993,
+            "pixel_count": 10668000
+          }
+        }
+      ],
+      "source_path": "data/color_lighting_fresh_v4/originals/night_dimintent-11866546.jpg",
+      "source_sha256": "03005d9401e1553f38cbfaddcde7e8dec6ff765e6bf35b9f97954fb4d7c83309",
+      "decoded_pixel_sha256": "0ac6904cd807c32b136a9da2fdc69113c9825698ec61a92ca16f9503bc59d388",
+      "size": [
+        4000,
+        2667
+      ]
+    },
+    {
+      "id": "night_dimintent-12944863",
+      "outputs": [
+        {
+          "route": "original",
+          "file_sha256": "cbf40f95bf7b3fe518456509f921f7d263974d7df28f600ff1a24a4a94ec3df7",
+          "pixel_sha256": "3ca5994879a18a69799eebfa46ba26eb9964bb67f30695f73e25ee4baf9e8398",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 0,
+            "new_zero_channels": 0,
+            "new_full_channels": 0,
+            "changed_pixels": 0,
+            "pixel_count": 12726897
+          }
+        },
+        {
+          "route": "old_warm_film_70",
+          "file_sha256": "ee192ed1b30ee8f38e9172951364cbc91a1073646fa0136d5a5398e12daadac4",
+          "pixel_sha256": "2fac390e6dd05659318df477eb5f4116b8eb3d05ede71d4c25d85552652535f7",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 0,
+            "new_zero_channels": 21360,
+            "new_full_channels": 0,
+            "changed_pixels": 12720665,
+            "pixel_count": 12726897
+          }
+        },
+        {
+          "route": "old_clean_film_70",
+          "file_sha256": "7e683c5cd0c66490cc35dceb3056608d80ede119470e363c5e9b91e151929811",
+          "pixel_sha256": "5642abc602b788acc3366ffbf067269d28e1c807fd8aa63b287726f18bd03045",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 0,
+            "new_zero_channels": 15828,
+            "new_full_channels": 0,
+            "changed_pixels": 12716268,
+            "pixel_count": 12726897
+          }
+        },
+        {
+          "route": "old_teal_orange_70",
+          "file_sha256": "e69fdae88cd0f2d7574ea565c795bc407351bd8b809fabb053d900df38208310",
+          "pixel_sha256": "3de15b353b17350209a9eae8b531f741e516db0f51d27960e0912c714c1b70d7",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 0,
+            "new_zero_channels": 15214,
+            "new_full_channels": 0,
+            "changed_pixels": 12700627,
+            "pixel_count": 12726897
+          }
+        },
+        {
+          "route": "kodak_portra_160_70",
+          "file_sha256": "da6833efa7c3f759204d49bd39ee913be67c3593bf439c176e03e64d725ef1f1",
+          "pixel_sha256": "60f395e6231783a7421d3822bae3d5b2cbe43145f0ce3dc98663ff7914efeb1a",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 9,
+            "new_zero_channels": 2910,
+            "new_full_channels": 9,
+            "changed_pixels": 12651289,
+            "pixel_count": 12726897
+          }
+        },
+        {
+          "route": "kodak_portra_160_100",
+          "file_sha256": "ce73f3dcc60fe5aefbf58fab5192d2be6d4d358d98984b2d2767c3375d4f272f",
+          "pixel_sha256": "397dea20505dda2ea80a4940fb0486ff809fb912de3a0dae2b6fd9507dfbfb1d",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 67,
+            "new_zero_channels": 245170,
+            "new_full_channels": 67,
+            "changed_pixels": 12651593,
+            "pixel_count": 12726897
+          }
+        },
+        {
+          "route": "kodak_portra_400_70",
+          "file_sha256": "5be5ce3db4302e69d7d78d83c205e0fb5ef492c8a5c34ffe5f3853ec56b0270e",
+          "pixel_sha256": "6a0c384326949378ce048d0044125fe9ad0a5501cf8637e80ea5d57c1bee8be1",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 13,
+            "new_zero_channels": 5867,
+            "new_full_channels": 13,
+            "changed_pixels": 12726729,
+            "pixel_count": 12726897
+          }
+        },
+        {
+          "route": "kodak_portra_400_100",
+          "file_sha256": "56aa567956c54e9c3ce19eacb2d9d96a024660a8d5ad2cec567b3a5982ea2639",
+          "pixel_sha256": "7f713a432992ef56dd8fe02a4ba7e6adea88a5c86249f39aa4de51afd78198bc",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 340,
+            "new_zero_channels": 134881,
+            "new_full_channels": 340,
+            "changed_pixels": 12726842,
+            "pixel_count": 12726897
+          }
+        },
+        {
+          "route": "fuji_400h_70",
+          "file_sha256": "fdf4f827c85e0d9fc26e807c8ca37a32e858e23b6e0470f4f2d07271b56e73c6",
+          "pixel_sha256": "9c5b761837856c3dea60162b0e8537a17c74dd068f3d82da553b2f5f2836ef83",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 0,
+            "new_zero_channels": 1517,
+            "new_full_channels": 0,
+            "changed_pixels": 12726839,
+            "pixel_count": 12726897
+          }
+        },
+        {
+          "route": "fuji_400h_100",
+          "file_sha256": "dee745dcb55b5ddc93985a0f9b0cb9734bff88d1f9c70518b47ec3865fcbdd6c",
+          "pixel_sha256": "9cabf9c7910aeba6a6016113a8048e9060265603324c2217f8a1eb41967c1132",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 0,
+            "new_zero_channels": 49178,
+            "new_full_channels": 0,
+            "changed_pixels": 12726888,
+            "pixel_count": 12726897
+          }
+        },
+        {
+          "route": "fuji_superia_reala_100_70",
+          "file_sha256": "e98e1eb7bf7498890c809daa44fbc457d02414a98ef5b42557fdb06a15431681",
+          "pixel_sha256": "d4ab7652b4fefc2d79603bda4306a4e355d065965c2dfdf12fdf38da130790d1",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 24,
+            "new_zero_channels": 1,
+            "new_full_channels": 24,
+            "changed_pixels": 12726842,
+            "pixel_count": 12726897
+          }
+        },
+        {
+          "route": "fuji_superia_reala_100_100",
+          "file_sha256": "7b43a9cd97d131f31744db4664fccb6b15eeabb636daef512e44ac87006f2d77",
+          "pixel_sha256": "35e7e84c8da94677ba35caeae784071d6281952b0ff21c272378f6a2eb17543b",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 271,
+            "new_zero_channels": 100,
+            "new_full_channels": 271,
+            "changed_pixels": 12726877,
+            "pixel_count": 12726897
+          }
+        },
+        {
+          "route": "kodak_kodachrome_64_70",
+          "file_sha256": "ab108be7ba34ae034be21ec38f88fc89eed5047cca84d9627e644c4e1f6b94a6",
+          "pixel_sha256": "ce4b6bc8658b484bf9b7c9858665ec6fcb110e349e652f52e5e53c45e99df8be",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 630,
+            "new_zero_channels": 0,
+            "new_full_channels": 630,
+            "changed_pixels": 12726892,
+            "pixel_count": 12726897
+          }
+        },
+        {
+          "route": "kodak_kodachrome_64_100",
+          "file_sha256": "b21f7758dcaac1b7a7f71b54b56d509093b09b69f0f448a5d934bcf493f10d98",
+          "pixel_sha256": "b62884470d65bf4d4d4943b49d6d38c685f894424d62c8960fc5ca83f34c24d1",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 4212,
+            "new_zero_channels": 0,
+            "new_full_channels": 4212,
+            "changed_pixels": 12726894,
+            "pixel_count": 12726897
+          }
+        },
+        {
+          "route": "fuji_provia_100f_70",
+          "file_sha256": "973a8b721a9ff588fc6b4636ab3eca86e9a83303b8bc72f6eaeff6a7e173e93f",
+          "pixel_sha256": "fa2e13d6f012ea08fa375c0da4c8d894ec9b1fc6e6a6b74d35c6ff1cf30ead7b",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 2842,
+            "new_zero_channels": 1,
+            "new_full_channels": 2842,
+            "changed_pixels": 12404834,
+            "pixel_count": 12726897
+          }
+        },
+        {
+          "route": "fuji_provia_100f_100",
+          "file_sha256": "8293e5a2ed203c4e95ccf9a7197dd81a6d0c19274ff681782898c11d831e77f0",
+          "pixel_sha256": "d1f040b1db2788c90806362f5550a5a6ce3c0735d34074e35c8ccaec064c9f98",
+          "endpoint_counts": {
+            "new_black_pixels": 0,
+            "new_full_pixels": 23972,
+            "new_zero_channels": 12,
+            "new_full_channels": 23972,
+            "changed_pixels": 12564794,
+            "pixel_count": 12726897
+          }
+        }
+      ],
+      "source_path": "data/color_lighting_fresh_v4/originals/night_dimintent-12944863.jpg",
+      "source_sha256": "1e4708ba4a63b91a6be38d0013d932e9f540dac6f16c01962bc4854567954645",
+      "decoded_pixel_sha256": "3ca5994879a18a69799eebfa46ba26eb9964bb67f30695f73e25ee4baf9e8398",
+      "size": [
+        2913,
+        4369
+      ]
+    }
+  ],
+  "elapsed_seconds": 182.72514584100009
+}

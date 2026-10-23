@@ -1,0 +1,580 @@
+{
+  "id": "raw-a0072",
+  "category": "indoor_city",
+  "source_path": "artifacts/experiments/style_lut_comparison_v3_raw/baselines/raw-a0072/base.png",
+  "source_sha256": "8ff457481ed2e16b9651c6b899be8096952a0e1f0f2a792c0ab36c6313e2caf5",
+  "decoded_pixel_sha256": "c8125b95c8fa3cd3e46a3c10807ef4a7caa1b23e0ad705fd00ad4df8ba7e413a",
+  "size": [
+    2602,
+    3906
+  ],
+  "icc_converted": false,
+  "roi_box": [
+    1097,
+    1775,
+    1609,
+    2287
+  ],
+  "roi_reason": "window and dark interior",
+  "outputs": [
+    {
+      "route": "original",
+      "native_path": "results/raw-a0072/original.png",
+      "preview_path": "results/raw-a0072/original.preview.jpg",
+      "crop_path": "results/raw-a0072/original.crop.png",
+      "file_sha256": "8ff457481ed2e16b9651c6b899be8096952a0e1f0f2a792c0ab36c6313e2caf5",
+      "pixel_sha256": "c8125b95c8fa3cd3e46a3c10807ef4a7caa1b23e0ad705fd00ad4df8ba7e413a",
+      "native_dimensions_verified": true,
+      "png_exact_roundtrip": true,
+      "srgb_marker": true,
+      "render_seconds_including_identity_probe": 0.0015628850014763884,
+      "endpoint_counts": {
+        "new_black_pixels": 0,
+        "new_full_pixels": 0,
+        "new_zero_channels": 0,
+        "new_full_channels": 0,
+        "changed_pixels": 0,
+        "pixel_count": 10163412
+      },
+      "metadata": {
+        "type": "source"
+      }
+    },
+    {
+      "route": "old_warm_film_70",
+      "native_path": "results/raw-a0072/old_warm_film_70.png",
+      "preview_path": "results/raw-a0072/old_warm_film_70.preview.jpg",
+      "crop_path": "results/raw-a0072/old_warm_film_70.crop.png",
+      "file_sha256": "bc17031bb459a7dbafac0da38bf892b4c1b91b5e43557b8d183edc5592ef3722",
+      "pixel_sha256": "9a80c5682e6202bf4e1764e4731538580a639c05c55f903cddf9be0a4f61c915",
+      "native_dimensions_verified": true,
+      "png_exact_roundtrip": true,
+      "srgb_marker": true,
+      "render_seconds_including_identity_probe": 5.324544635001075,
+      "endpoint_counts": {
+        "new_black_pixels": 0,
+        "new_full_pixels": 0,
+        "new_zero_channels": 6086,
+        "new_full_channels": 0,
+        "changed_pixels": 9834967,
+        "pixel_count": 10163412
+      },
+      "metadata": {
+        "version": "film-style-v2",
+        "preset": "warm_film",
+        "plan_sha256": "c780f2ef0d5a0e8eff93b4cbe8e8b3626c349958d29716b8d5191e901fb8e481",
+        "source_sha256": "c8125b95c8fa3cd3e46a3c10807ef4a7caa1b23e0ad705fd00ad4df8ba7e413a",
+        "source_size": [
+          2602,
+          3906
+        ],
+        "technical_base_sha256": null,
+        "technical_version": null,
+        "technical_strength": 0.0,
+        "style_strength": 0.7,
+        "base_sha256": "c8125b95c8fa3cd3e46a3c10807ef4a7caa1b23e0ad705fd00ad4df8ba7e413a",
+        "output_sha256": "9a80c5682e6202bf4e1764e4731538580a639c05c55f903cddf9be0a4f61c915",
+        "composition": "source-to-technical blend, then selected look at style strength; both axes recomputed from source",
+        "source_color_profile": {
+          "classifier": "source-global-oklab-midtone-v1",
+          "midtone_pixel_count": 9695603,
+          "fraction_midtone_chroma_gt_0_025": 0.41730422,
+          "fraction_midtone_chroma_gt_0_060": 0.0220239,
+          "near_monochrome": false,
+          "meaning": "whole-image negative-control heuristic; if near monochrome, palette is suppressed for the whole image; low-chroma pixels in color images remain eligible for bounded grading"
+        },
+        "color_protection": {
+          "palette_tinted_low_chroma_pixels": 6216998,
+          "skin_color_heuristic_pixels": 17018,
+          "near_monochrome_policy": "whole-image negative-control heuristic; low-chroma regions in color photos are eligible for palette grading",
+          "skin_protection_semantics": "soft color heuristic only; not face detection"
+        },
+        "endpoint_protection": {
+          "attempted_chromatic_255_values": 0,
+          "capped_chromatic_255_values": 0,
+          "attempted_new_black_pixels": 0,
+          "restored_new_black_pixels": 0
+        },
+        "protected_exact_gray_pixels": 0,
+        "identity": false,
+        "semantics": "Film-inspired deterministic display-sRGB palette and tone look; not a named-film simulation, face mask, or scene-aware correction."
+      }
+    },
+    {
+      "route": "old_clean_film_70",
+      "native_path": "results/raw-a0072/old_clean_film_70.png",
+      "preview_path": "results/raw-a0072/old_clean_film_70.preview.jpg",
+      "crop_path": "results/raw-a0072/old_clean_film_70.crop.png",
+      "file_sha256": "1e8bcf9325a7576dc70c7af8c09c535483cb7ed45e26ebb1a240ce9517e00a4f",
+      "pixel_sha256": "b14187de05cda7df2fc4a361544f93f28cd1cebeeed02b8cda341c90765e5753",
+      "native_dimensions_verified": true,
+      "png_exact_roundtrip": true,
+      "srgb_marker": true,
+      "render_seconds_including_identity_probe": 5.3270363329993415,
+      "endpoint_counts": {
+        "new_black_pixels": 0,
+        "new_full_pixels": 0,
+        "new_zero_channels": 10686,
+        "new_full_channels": 0,
+        "changed_pixels": 9852382,
+        "pixel_count": 10163412
+      },
+      "metadata": {
+        "version": "film-style-v2",
+        "preset": "clean_film",
+        "plan_sha256": "422a4f8f3d7313fa190a2f08106126ace2d923cc9a09730bf782464ef01c8556",
+        "source_sha256": "c8125b95c8fa3cd3e46a3c10807ef4a7caa1b23e0ad705fd00ad4df8ba7e413a",
+        "source_size": [
+          2602,
+          3906
+        ],
+        "technical_base_sha256": null,
+        "technical_version": null,
+        "technical_strength": 0.0,
+        "style_strength": 0.7,
+        "base_sha256": "c8125b95c8fa3cd3e46a3c10807ef4a7caa1b23e0ad705fd00ad4df8ba7e413a",
+        "output_sha256": "b14187de05cda7df2fc4a361544f93f28cd1cebeeed02b8cda341c90765e5753",
+        "composition": "source-to-technical blend, then selected look at style strength; both axes recomputed from source",
+        "source_color_profile": {
+          "classifier": "source-global-oklab-midtone-v1",
+          "midtone_pixel_count": 9695603,
+          "fraction_midtone_chroma_gt_0_025": 0.41730422,
+          "fraction_midtone_chroma_gt_0_060": 0.0220239,
+          "near_monochrome": false,
+          "meaning": "whole-image negative-control heuristic; if near monochrome, palette is suppressed for the whole image; low-chroma pixels in color images remain eligible for bounded grading"
+        },
+        "color_protection": {
+          "palette_tinted_low_chroma_pixels": 7166453,
+          "skin_color_heuristic_pixels": 15102,
+          "near_monochrome_policy": "whole-image negative-control heuristic; low-chroma regions in color photos are eligible for palette grading",
+          "skin_protection_semantics": "soft color heuristic only; not face detection"
+        },
+        "endpoint_protection": {
+          "attempted_chromatic_255_values": 0,
+          "capped_chromatic_255_values": 0,
+          "attempted_new_black_pixels": 0,
+          "restored_new_black_pixels": 0
+        },
+        "protected_exact_gray_pixels": 0,
+        "identity": false,
+        "semantics": "Film-inspired deterministic display-sRGB palette and tone look; not a named-film simulation, face mask, or scene-aware correction."
+      }
+    },
+    {
+      "route": "old_teal_orange_70",
+      "native_path": "results/raw-a0072/old_teal_orange_70.png",
+      "preview_path": "results/raw-a0072/old_teal_orange_70.preview.jpg",
+      "crop_path": "results/raw-a0072/old_teal_orange_70.crop.png",
+      "file_sha256": "1af956f960c8aac8faa2b131e9a1d9b973c8535d2775dc5f1ced404727bf0cc1",
+      "pixel_sha256": "ed310b3a68a298008fe3a451ca6040b87279d81cfddea8ef690002160e23fed8",
+      "native_dimensions_verified": true,
+      "png_exact_roundtrip": true,
+      "srgb_marker": true,
+      "render_seconds_including_identity_probe": 5.326261819998763,
+      "endpoint_counts": {
+        "new_black_pixels": 0,
+        "new_full_pixels": 0,
+        "new_zero_channels": 14170,
+        "new_full_channels": 0,
+        "changed_pixels": 9852367,
+        "pixel_count": 10163412
+      },
+      "metadata": {
+        "version": "film-style-v2",
+        "preset": "teal_orange",
+        "plan_sha256": "47693e946ea99ab75425bac164012e17932e8f25d576f1f16e709a6975c3b6a5",
+        "source_sha256": "c8125b95c8fa3cd3e46a3c10807ef4a7caa1b23e0ad705fd00ad4df8ba7e413a",
+        "source_size": [
+          2602,
+          3906
+        ],
+        "technical_base_sha256": null,
+        "technical_version": null,
+        "technical_strength": 0.0,
+        "style_strength": 0.7,
+        "base_sha256": "c8125b95c8fa3cd3e46a3c10807ef4a7caa1b23e0ad705fd00ad4df8ba7e413a",
+        "output_sha256": "ed310b3a68a298008fe3a451ca6040b87279d81cfddea8ef690002160e23fed8",
+        "composition": "source-to-technical blend, then selected look at style strength; both axes recomputed from source",
+        "source_color_profile": {
+          "classifier": "source-global-oklab-midtone-v1",
+          "midtone_pixel_count": 9695603,
+          "fraction_midtone_chroma_gt_0_025": 0.41730422,
+          "fraction_midtone_chroma_gt_0_060": 0.0220239,
+          "near_monochrome": false,
+          "meaning": "whole-image negative-control heuristic; if near monochrome, palette is suppressed for the whole image; low-chroma pixels in color images remain eligible for bounded grading"
+        },
+        "color_protection": {
+          "palette_tinted_low_chroma_pixels": 7555838,
+          "skin_color_heuristic_pixels": 14308,
+          "near_monochrome_policy": "whole-image negative-control heuristic; low-chroma regions in color photos are eligible for palette grading",
+          "skin_protection_semantics": "soft color heuristic only; not face detection"
+        },
+        "endpoint_protection": {
+          "attempted_chromatic_255_values": 0,
+          "capped_chromatic_255_values": 0,
+          "attempted_new_black_pixels": 0,
+          "restored_new_black_pixels": 0
+        },
+        "protected_exact_gray_pixels": 0,
+        "identity": false,
+        "semantics": "Film-inspired deterministic display-sRGB palette and tone look; not a named-film simulation, face mask, or scene-aware correction."
+      }
+    },
+    {
+      "route": "kodak_portra_160_70",
+      "native_path": "results/raw-a0072/kodak_portra_160_70.png",
+      "preview_path": "results/raw-a0072/kodak_portra_160_70.preview.jpg",
+      "crop_path": "results/raw-a0072/kodak_portra_160_70.crop.png",
+      "file_sha256": "be3b1c7315f261c466b1ea45fc4d41051e6348b84643aa8f5988c3932873edf9",
+      "pixel_sha256": "1d44563aba414f670088c2100a28557abd5cdf57ec955302ca5a1458709b070e",
+      "native_dimensions_verified": true,
+      "png_exact_roundtrip": true,
+      "srgb_marker": true,
+      "render_seconds_including_identity_probe": 2.085360772000058,
+      "endpoint_counts": {
+        "new_black_pixels": 0,
+        "new_full_pixels": 0,
+        "new_zero_channels": 8,
+        "new_full_channels": 0,
+        "changed_pixels": 10162052,
+        "pixel_count": 10163412
+      },
+      "metadata": {
+        "asset": "kodak_portra_160",
+        "strength": 0.7,
+        "technical_strength": 0.0,
+        "interpolation": "trilinear",
+        "domain": "encoded sRGB assumed from author collection",
+        "faithful_endpoint": "no hidden endpoint or skin restoration"
+      }
+    },
+    {
+      "route": "kodak_portra_160_100",
+      "native_path": "results/raw-a0072/kodak_portra_160_100.png",
+      "preview_path": "results/raw-a0072/kodak_portra_160_100.preview.jpg",
+      "crop_path": "results/raw-a0072/kodak_portra_160_100.crop.png",
+      "file_sha256": "37120ccd6ea5e72c7b27f9d131b423bb1cb9fdb25ce1b0f881a2ad18d8b3543b",
+      "pixel_sha256": "abfe2227b129624901fe7c52b3ecbb33f26555920105508dcf288ecb091c40de",
+      "native_dimensions_verified": true,
+      "png_exact_roundtrip": true,
+      "srgb_marker": true,
+      "render_seconds_including_identity_probe": 2.0988121860009414,
+      "endpoint_counts": {
+        "new_black_pixels": 0,
+        "new_full_pixels": 1,
+        "new_zero_channels": 279,
+        "new_full_channels": 1,
+        "changed_pixels": 10162959,
+        "pixel_count": 10163412
+      },
+      "metadata": {
+        "asset": "kodak_portra_160",
+        "strength": 1.0,
+        "technical_strength": 0.0,
+        "interpolation": "trilinear",
+        "domain": "encoded sRGB assumed from author collection",
+        "faithful_endpoint": "no hidden endpoint or skin restoration"
+      }
+    },
+    {
+      "route": "kodak_portra_400_70",
+      "native_path": "results/raw-a0072/kodak_portra_400_70.png",
+      "preview_path": "results/raw-a0072/kodak_portra_400_70.preview.jpg",
+      "crop_path": "results/raw-a0072/kodak_portra_400_70.crop.png",
+      "file_sha256": "693385fe325e71effa4be3dcab6089544ca7b8a7a4dff3dc714c4b3ba6f17f3b",
+      "pixel_sha256": "6b9156a3a310e7d0290d535755fd5e2f8f23eb91bc2adbb4916eb64343f5a0ff",
+      "native_dimensions_verified": true,
+      "png_exact_roundtrip": true,
+      "srgb_marker": true,
+      "render_seconds_including_identity_probe": 2.020864228999926,
+      "endpoint_counts": {
+        "new_black_pixels": 0,
+        "new_full_pixels": 0,
+        "new_zero_channels": 10,
+        "new_full_channels": 0,
+        "changed_pixels": 10161896,
+        "pixel_count": 10163412
+      },
+      "metadata": {
+        "asset": "kodak_portra_400",
+        "strength": 0.7,
+        "technical_strength": 0.0,
+        "interpolation": "trilinear",
+        "domain": "encoded sRGB assumed from author collection",
+        "faithful_endpoint": "no hidden endpoint or skin restoration"
+      }
+    },
+    {
+      "route": "kodak_portra_400_100",
+      "native_path": "results/raw-a0072/kodak_portra_400_100.png",
+      "preview_path": "results/raw-a0072/kodak_portra_400_100.preview.jpg",
+      "crop_path": "results/raw-a0072/kodak_portra_400_100.crop.png",
+      "file_sha256": "e1db7aa47ece85d225ff5ca6a80a9bee99cd0c86c4c38d7abb4930d28ecfd897",
+      "pixel_sha256": "32e45f1c15b058576c51104caa5e25f84b27a10c78dc8bbc2a22af6d984a993d",
+      "native_dimensions_verified": true,
+      "png_exact_roundtrip": true,
+      "srgb_marker": true,
+      "render_seconds_including_identity_probe": 1.9240483959983976,
+      "endpoint_counts": {
+        "new_black_pixels": 0,
+        "new_full_pixels": 2,
+        "new_zero_channels": 119,
+        "new_full_channels": 2,
+        "changed_pixels": 10162653,
+        "pixel_count": 10163412
+      },
+      "metadata": {
+        "asset": "kodak_portra_400",
+        "strength": 1.0,
+        "technical_strength": 0.0,
+        "interpolation": "trilinear",
+        "domain": "encoded sRGB assumed from author collection",
+        "faithful_endpoint": "no hidden endpoint or skin restoration"
+      }
+    },
+    {
+      "route": "fuji_400h_70",
+      "native_path": "results/raw-a0072/fuji_400h_70.png",
+      "preview_path": "results/raw-a0072/fuji_400h_70.preview.jpg",
+      "crop_path": "results/raw-a0072/fuji_400h_70.crop.png",
+      "file_sha256": "6ffd504aa07fbb360e387ba5780e17932ca217f956a9541d3794c695ee0edbc1",
+      "pixel_sha256": "af490c7d907d232ccd7b58acd0d9f245c42deb6415183d80754ff3f1a166da92",
+      "native_dimensions_verified": true,
+      "png_exact_roundtrip": true,
+      "srgb_marker": true,
+      "render_seconds_including_identity_probe": 1.9457601239992073,
+      "endpoint_counts": {
+        "new_black_pixels": 0,
+        "new_full_pixels": 0,
+        "new_zero_channels": 2,
+        "new_full_channels": 0,
+        "changed_pixels": 10162414,
+        "pixel_count": 10163412
+      },
+      "metadata": {
+        "asset": "fuji_400h",
+        "strength": 0.7,
+        "technical_strength": 0.0,
+        "interpolation": "trilinear",
+        "domain": "encoded sRGB assumed from author collection",
+        "faithful_endpoint": "no hidden endpoint or skin restoration"
+      }
+    },
+    {
+      "route": "fuji_400h_100",
+      "native_path": "results/raw-a0072/fuji_400h_100.png",
+      "preview_path": "results/raw-a0072/fuji_400h_100.preview.jpg",
+      "crop_path": "results/raw-a0072/fuji_400h_100.crop.png",
+      "file_sha256": "676aa16241c25d64f149d0ce81a4cd259ae43d2180db30cf117d521d8a208dc9",
+      "pixel_sha256": "13251534fcd0c2b01faf9a8d226a66060b1824bf222d9b99d013fb2b02ade549",
+      "native_dimensions_verified": true,
+      "png_exact_roundtrip": true,
+      "srgb_marker": true,
+      "render_seconds_including_identity_probe": 2.023077181998815,
+      "endpoint_counts": {
+        "new_black_pixels": 0,
+        "new_full_pixels": 0,
+        "new_zero_channels": 83,
+        "new_full_channels": 0,
+        "changed_pixels": 10163131,
+        "pixel_count": 10163412
+      },
+      "metadata": {
+        "asset": "fuji_400h",
+        "strength": 1.0,
+        "technical_strength": 0.0,
+        "interpolation": "trilinear",
+        "domain": "encoded sRGB assumed from author collection",
+        "faithful_endpoint": "no hidden endpoint or skin restoration"
+      }
+    },
+    {
+      "route": "fuji_superia_reala_100_70",
+      "native_path": "results/raw-a0072/fuji_superia_reala_100_70.png",
+      "preview_path": "results/raw-a0072/fuji_superia_reala_100_70.preview.jpg",
+      "crop_path": "results/raw-a0072/fuji_superia_reala_100_70.crop.png",
+      "file_sha256": "d5247f0787900cdefd903b0e4f2fb600ab9e6cc047eef914eb67d5bfa60c6f73",
+      "pixel_sha256": "674c2b517f09608f75a90ebe3cf5fb9efcfd5486775c9f25bc1f32ea1355f8c9",
+      "native_dimensions_verified": true,
+      "png_exact_roundtrip": true,
+      "srgb_marker": true,
+      "render_seconds_including_identity_probe": 2.1376549990000058,
+      "endpoint_counts": {
+        "new_black_pixels": 0,
+        "new_full_pixels": 0,
+        "new_zero_channels": 0,
+        "new_full_channels": 6,
+        "changed_pixels": 10163394,
+        "pixel_count": 10163412
+      },
+      "metadata": {
+        "asset": "fuji_superia_reala_100",
+        "strength": 0.7,
+        "technical_strength": 0.0,
+        "interpolation": "trilinear",
+        "domain": "encoded sRGB assumed from author collection",
+        "faithful_endpoint": "no hidden endpoint or skin restoration"
+      }
+    },
+    {
+      "route": "fuji_superia_reala_100_100",
+      "native_path": "results/raw-a0072/fuji_superia_reala_100_100.png",
+      "preview_path": "results/raw-a0072/fuji_superia_reala_100_100.preview.jpg",
+      "crop_path": "results/raw-a0072/fuji_superia_reala_100_100.crop.png",
+      "file_sha256": "d1c62f52cfa82b185049de748fce039203edacb39b4b4050c077be72e62b7537",
+      "pixel_sha256": "6ab275da9e19a5353ba13ad37c12d8eb30af21545b2215bf56eec161b734f8b4",
+      "native_dimensions_verified": true,
+      "png_exact_roundtrip": true,
+      "srgb_marker": true,
+      "render_seconds_including_identity_probe": 1.938252932000978,
+      "endpoint_counts": {
+        "new_black_pixels": 0,
+        "new_full_pixels": 29,
+        "new_zero_channels": 0,
+        "new_full_channels": 88,
+        "changed_pixels": 10163403,
+        "pixel_count": 10163412
+      },
+      "metadata": {
+        "asset": "fuji_superia_reala_100",
+        "strength": 1.0,
+        "technical_strength": 0.0,
+        "interpolation": "trilinear",
+        "domain": "encoded sRGB assumed from author collection",
+        "faithful_endpoint": "no hidden endpoint or skin restoration"
+      }
+    },
+    {
+      "route": "kodak_kodachrome_64_70",
+      "native_path": "results/raw-a0072/kodak_kodachrome_64_70.png",
+      "preview_path": "results/raw-a0072/kodak_kodachrome_64_70.preview.jpg",
+      "crop_path": "results/raw-a0072/kodak_kodachrome_64_70.crop.png",
+      "file_sha256": "081ac77259b3743dd3c024a3b62b501d785bf0432eaa84a44717fa5e4a6ed3ce",
+      "pixel_sha256": "8d997b80060110fe7e8c5623bfb3717732e00faadfa06562e4eb97626c9bd7a7",
+      "native_dimensions_verified": true,
+      "png_exact_roundtrip": true,
+      "srgb_marker": true,
+      "render_seconds_including_identity_probe": 1.9645457610004087,
+      "endpoint_counts": {
+        "new_black_pixels": 0,
+        "new_full_pixels": 0,
+        "new_zero_channels": 0,
+        "new_full_channels": 23,
+        "changed_pixels": 10162783,
+        "pixel_count": 10163412
+      },
+      "metadata": {
+        "asset": "kodak_kodachrome_64",
+        "strength": 0.7,
+        "technical_strength": 0.0,
+        "interpolation": "trilinear",
+        "domain": "encoded sRGB assumed from author collection",
+        "faithful_endpoint": "no hidden endpoint or skin restoration"
+      }
+    },
+    {
+      "route": "kodak_kodachrome_64_100",
+      "native_path": "results/raw-a0072/kodak_kodachrome_64_100.png",
+      "preview_path": "results/raw-a0072/kodak_kodachrome_64_100.preview.jpg",
+      "crop_path": "results/raw-a0072/kodak_kodachrome_64_100.crop.png",
+      "file_sha256": "c512d618d4dd8db6e2aab40cc9268f914907d4179299dc6ebd9d8dc60103148a",
+      "pixel_sha256": "23d18ba4d581ea06d56dd2964675506bacbcda0382e5f09ce07f0adaf9f5a54d",
+      "native_dimensions_verified": true,
+      "png_exact_roundtrip": true,
+      "srgb_marker": true,
+      "render_seconds_including_identity_probe": 2.0365381899991917,
+      "endpoint_counts": {
+        "new_black_pixels": 0,
+        "new_full_pixels": 3,
+        "new_zero_channels": 0,
+        "new_full_channels": 289,
+        "changed_pixels": 10163043,
+        "pixel_count": 10163412
+      },
+      "metadata": {
+        "asset": "kodak_kodachrome_64",
+        "strength": 1.0,
+        "technical_strength": 0.0,
+        "interpolation": "trilinear",
+        "domain": "encoded sRGB assumed from author collection",
+        "faithful_endpoint": "no hidden endpoint or skin restoration"
+      }
+    },
+    {
+      "route": "fuji_provia_100f_70",
+      "native_path": "results/raw-a0072/fuji_provia_100f_70.png",
+      "preview_path": "results/raw-a0072/fuji_provia_100f_70.preview.jpg",
+      "crop_path": "results/raw-a0072/fuji_provia_100f_70.crop.png",
+      "file_sha256": "e295a77e9cc4004a11a50940cd0409a8399225fd04d7cb704bd4ecb386e38e31",
+      "pixel_sha256": "5ff3a78bbd8e41a548a395542df663ac0e96be1af7660bc2ee9e6d598184564b",
+      "native_dimensions_verified": true,
+      "png_exact_roundtrip": true,
+      "srgb_marker": true,
+      "render_seconds_including_identity_probe": 1.9564432780007337,
+      "endpoint_counts": {
+        "new_black_pixels": 0,
+        "new_full_pixels": 7,
+        "new_zero_channels": 0,
+        "new_full_channels": 16,
+        "changed_pixels": 10076400,
+        "pixel_count": 10163412
+      },
+      "metadata": {
+        "asset": "fuji_provia_100f",
+        "strength": 0.7,
+        "technical_strength": 0.0,
+        "interpolation": "trilinear",
+        "domain": "encoded sRGB assumed from author collection",
+        "faithful_endpoint": "no hidden endpoint or skin restoration"
+      }
+    },
+    {
+      "route": "fuji_provia_100f_100",
+      "native_path": "results/raw-a0072/fuji_provia_100f_100.png",
+      "preview_path": "results/raw-a0072/fuji_provia_100f_100.preview.jpg",
+      "crop_path": "results/raw-a0072/fuji_provia_100f_100.crop.png",
+      "file_sha256": "cf1753c59bffff2789a4b40c525e962a31e2bb0e0834d0cb03a64aeef4f40915",
+      "pixel_sha256": "ea08b8504ed29c137d6afcafba8617ebd95b1f6d3ed528f6b9df491df085a3cc",
+      "native_dimensions_verified": true,
+      "png_exact_roundtrip": true,
+      "srgb_marker": true,
+      "render_seconds_including_identity_probe": 2.0295464330010873,
+      "endpoint_counts": {
+        "new_black_pixels": 0,
+        "new_full_pixels": 85,
+        "new_zero_channels": 1,
+        "new_full_channels": 116,
+        "changed_pixels": 10126357,
+        "pixel_count": 10163412
+      },
+      "metadata": {
+        "asset": "fuji_provia_100f",
+        "strength": 1.0,
+        "technical_strength": 0.0,
+        "interpolation": "trilinear",
+        "domain": "encoded sRGB assumed from author collection",
+        "faithful_endpoint": "no hidden endpoint or skin restoration"
+      }
+    }
+  ],
+  "reused_development": true,
+  "v1_byte_reuse": false,
+  "raw_path": "data/raw/dngs/a0072-IMG_5048.dng",
+  "raw_sha256": "0e6e4f8b0268c20d6d0f00f13f68b1ffb2bff14810bf2441b3837462532d86ae",
+  "source_kind": "raw_baseline",
+  "sheets": {
+    "warm": {
+      "overview": "results/raw-a0072/warm.sheet.jpg",
+      "detail": "results/raw-a0072/warm.detail.jpg"
+    },
+    "clean": {
+      "overview": "results/raw-a0072/clean.sheet.jpg",
+      "detail": "results/raw-a0072/clean.detail.jpg"
+    },
+    "cinema": {
+      "overview": "results/raw-a0072/cinema.sheet.jpg",
+      "detail": "results/raw-a0072/cinema.detail.jpg"
+    }
+  },
+  "render_seconds": 98.63233000100081
+}

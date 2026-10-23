@@ -1,0 +1,425 @@
+{
+  "status": "completed_independent_qualitative_review",
+  "reviewed_local_date": "2026-10-23",
+  "reviewer": {
+    "agent": "/root/source_selection",
+    "relationship": "Authored technical v1 prototype and scene v2 independent audit; visually reviewed these six assigned outputs without reading root visual notes.",
+    "blinded": false,
+    "independence_scope": "Independent observations from root notes, not an independent human or external blinded study."
+  },
+  "scope": {
+    "photo_count": 6,
+    "contact_sheets": 6,
+    "native_512_crops": 12,
+    "primary_comparison": "v1 technical_auto versus scene_technical_auto; original and Portra/Fuji combinations visible only as the other cells in technical.sheet.",
+    "actually_viewed_routes_native": [
+      "technical_auto",
+      "scene_technical_auto"
+    ],
+    "not_native_reviewed": "Original, Portra, Fuji and Teal native/crops were not separately opened in this v2 six-photo review.",
+    "source_metadata_timing": "Per-photo dose/scene metadata was consulted after visual notes for all six were captured.",
+    "no_changes": "No parameters, freeze, production or v1 files were changed."
+  },
+  "summary": [
+    "场景识别作为技术剂量限制器有作用：夜景和夕阳更克制，烛光较接近原图低调气氛；视觉差异普遍较小，不能称为自动成片显著跃升。",
+    "同样的限制会削弱暗主体可读性。raw-a1603车内暗脸仍是明确失败例，scene版更暗，没有新增主体补光能力。",
+    "raw-a0072自然光室内获得稍强的全局提亮，门框/地板有限改善，但大反差房间与亮窗仍未解决。",
+    "场景标签与分数没有给出用户的剪影/人脸优先或低光意图；保留 original/v1/mood/手动选择比宣称一个自动版本普遍更好更诚实。",
+    "所有被检查的512裁切仍有原有颗粒/彩噪。降低亮度不等于降噪，提亮不等于细节或高光恢复。"
+  ],
+  "conclusions": {
+    "development_direction": "继续改良可以保留场景证据作为有限保护线索，但它没有补齐曝光与颜色基底。不要因本轮数值审计通过就将scene auto当作默认自动成片完成方案。",
+    "next_minimum_work": [
+      "冻结本轮结论，不按这六张回调阈值。",
+      "后续独立版本应明确主体可读性/低调氛围选择，优先解决暗脸与内外反差；scene cap只负责建议，不承担主体曝光功能。",
+      "保持技术强度与风格强度独立；适配源曝光/颜色后再选风格，并保留原片选项。",
+      "用覆盖目标主体的真实native ROI评估低光彩噪代价；本轮桥下/车把/门框ROI不能替代脸部或整张画质评估。"
+    ]
+  },
+  "limitations": [
+    "Six assigned development examples only; not a 24-source aesthetic acceptance or heldout generalization claim.",
+    "The internal reviewer knows the algorithm and route names; the review is not blinded or a human preference vote.",
+    "Native crop findings are limited to the actual frozen512 ROI. a0104 is signage rather than people, a1026 bridge underside, a3746 lower face, a4485 torso/handlebar, a0072 door/patio.",
+    "Scene model cosines are not exposure/illuminant/intent truth; model scores were not independently reinferred during visual review.",
+    "Aesthetic observations are kept separate from the numerical audit; the latter cannot establish image preference."
+  ],
+  "photos": [
+    {
+      "id": "raw-a0104",
+      "source_scene": "繁忙城市夜景，广告牌与路灯很亮、天空与远处楼体深暗，近处有行人。",
+      "technical_comparison": "v1 auto 与 scene auto 的差异较小；scene 版暗楼/天空略更深，接近原图夜色，未把夜景抬成日景。若只看联系表，很难把这种保守变化称为明显成片提升。",
+      "native_crop_comparison": "真实512裁切是广告牌、交通灯和暗楼，未覆盖近处人脸。两版都存在明显彩噪、亮牌接近白；scene版暗底略收回，未恢复广告牌高光或减少噪声。",
+      "intent_tradeoff": "较保守适合保留黑夜，但未验证行人可读性，也未解决高亮牌与暗背景的大反差。原图与scene technical都可保留，不能给单一自动更好结论。",
+      "conclusion": "场景约束的可见收益是少量保留夜色，不是夜景画质/补光修复。",
+      "record_path": "/data/Project/ShotSense/artifacts/experiments/style_recipe_v2_scene/results/raw-a0104/record.json",
+      "record_sha256": "38b314b52f18877e6d6720b389d183e919d50448bd9f25563ab48213d48409ee",
+      "frozen_roi_box": [
+        1204,
+        2463,
+        1716,
+        2975
+      ],
+      "technical_decisions": {
+        "v1_auto_dose": 0.7,
+        "scene_auto_dose": 0.25,
+        "scene_summary": {
+          "kind": "night",
+          "cap": 0.25,
+          "top_labels": [
+            "night",
+            "night"
+          ],
+          "meaning": "Source cosine evidence limits dose; it is not exposure/intent ground truth."
+        },
+        "scene_reasons": [
+          "broad_dim_midtones_source_heuristic",
+          "scene_dose_limited_night"
+        ],
+        "meaning": "Dose is curve blend, not EV and not image quality score; metadata read after independent visual notes."
+      },
+      "actually_viewed_files": [
+        {
+          "path": "/data/Project/ShotSense/artifacts/experiments/style_recipe_v2_scene/results/raw-a0104/technical.sheet.jpg",
+          "sha256": "22847df56d1a9f50e023a11b3c6ceb0112906544c6bf56390eec75a8a6538b3d",
+          "viewed_with": "view_image",
+          "overview_contact_sheet": true
+        },
+        {
+          "path": "/data/Project/ShotSense/artifacts/experiments/style_recipe_v2_scene/results/raw-a0104/technical_auto.crop.png",
+          "sha256": "9d973e8e5ac37981d3f6b09c168521d7501210852a415e3cec56dc1fe0bb8ee3",
+          "viewed_with": "view_image",
+          "actual_dimensions_px": [
+            512,
+            512
+          ],
+          "native_crop": true
+        },
+        {
+          "path": "/data/Project/ShotSense/artifacts/experiments/style_recipe_v2_scene/results/raw-a0104/scene_technical_auto.crop.png",
+          "sha256": "deb27d4b1faca13e6b3698f88b38a499e51720af143f8e2703cdbaef02ea78a3",
+          "viewed_with": "view_image",
+          "actual_dimensions_px": [
+            512,
+            512
+          ],
+          "native_crop": true
+        }
+      ]
+    },
+    {
+      "id": "raw-a1026",
+      "source_scene": "有车灯轨迹的夜桥与水面，桥下大面积近黑，灯光与水面反射构成主体。",
+      "technical_comparison": "v1 auto 与 scene auto 在联系表中很接近，scene版至多更克制，未见可作为明显成片提升的可读性变化。夜色保持；桥下仍黑，不能据此声称夜景暗部已修复。",
+      "native_crop_comparison": "真实512裁切位于桥下深暗桥墩/结构，仅能看到极少纹理和大量原有暗部彩噪。两版裁切视觉差别很弱，都没有恢复成清晰可读结构；该ROI不含路灯高光/水面主体。",
+      "intent_tradeoff": "桥下保留近黑对夜桥构图可能合理。若用户要求看桥下结构，两版均不足；更高全局提亮有把噪点抬出的代价。",
+      "conclusion": "更像保留夜景暗部的限制器，不能当作新增夜景修复能力；原片或低剂量均是合理选项。",
+      "record_path": "/data/Project/ShotSense/artifacts/experiments/style_recipe_v2_scene/results/raw-a1026/record.json",
+      "record_sha256": "02c9b9d23e9d9f070960ac1e33ff7d2a1f756e335a3a5542b22bbc009668d4a8",
+      "frozen_roi_box": [
+        1889,
+        1229,
+        2401,
+        1741
+      ],
+      "technical_decisions": {
+        "v1_auto_dose": 0.7,
+        "scene_auto_dose": 0.25,
+        "scene_summary": {
+          "kind": "night",
+          "cap": 0.25,
+          "top_labels": [
+            "night",
+            "night"
+          ],
+          "meaning": "Source cosine evidence limits dose; it is not exposure/intent ground truth."
+        },
+        "scene_reasons": [
+          "broad_dim_midtones_source_heuristic",
+          "scene_dose_limited_night"
+        ],
+        "meaning": "Dose is curve blend, not EV and not image quality score; metadata read after independent visual notes."
+      },
+      "actually_viewed_files": [
+        {
+          "path": "/data/Project/ShotSense/artifacts/experiments/style_recipe_v2_scene/results/raw-a1026/technical.sheet.jpg",
+          "sha256": "332f843b2c7d43496783b2601d4d245773a4a86e1c6371de224be9969d2cd0c7",
+          "viewed_with": "view_image",
+          "overview_contact_sheet": true
+        },
+        {
+          "path": "/data/Project/ShotSense/artifacts/experiments/style_recipe_v2_scene/results/raw-a1026/technical_auto.crop.png",
+          "sha256": "1bf3684fb7310546e0d0298ee3e3357aeca0cf997d096b8274503736e8772498",
+          "viewed_with": "view_image",
+          "actual_dimensions_px": [
+            512,
+            512
+          ],
+          "native_crop": true
+        },
+        {
+          "path": "/data/Project/ShotSense/artifacts/experiments/style_recipe_v2_scene/results/raw-a1026/scene_technical_auto.crop.png",
+          "sha256": "ab2b6e28b6d82dd44a0bc6cd781ac49da9d8a8be191a66ef5aab514d558a9191",
+          "viewed_with": "view_image",
+          "actual_dimensions_px": [
+            512,
+            512
+          ],
+          "native_crop": true
+        }
+      ]
+    },
+    {
+      "id": "raw-a3746",
+      "source_scene": "烛光低调人像，面部/胸前强暖光，头发与背景深暗，亮烛焰近白。",
+      "technical_comparison": "scene auto 比 v1 auto 略克制，脸/胸前亮度稍回落，视觉上两者都保留烛光气氛。没有明显把夜色误抬成白天，但也没有新增人脸补光能力。",
+      "native_crop_comparison": "真实512嘴/下巴/颈部裁切中，两版均有明显颗粒和彩噪，皮肤仍受强橙黄烛光影响；scene版略暗并未解决噪点或肤色问题，不能把噪声较不显眼当作降噪。",
+      "intent_tradeoff": "原图本身有合理低调意图，较弱提亮可以成立；用户若偏好更清晰面部，v1 auto 的轻度提亮也不是明显错误。识别场景不等于确定用户想保留多少暗度。",
+      "conclusion": "scene版是保守剂量选择，改善有限；LUT行仍明显强化金橙暖光，彩噪未解决。烛光本身的暖色不应一概当作错误白平衡。",
+      "record_path": "/data/Project/ShotSense/artifacts/experiments/style_recipe_v2_scene/results/raw-a3746/record.json",
+      "record_sha256": "d309354fa74b477fc681d06322924392a652bb78a07b911300381ae5a9c982ce",
+      "frozen_roi_box": [
+        754,
+        1153,
+        1266,
+        1665
+      ],
+      "technical_decisions": {
+        "v1_auto_dose": 0.7,
+        "scene_auto_dose": 0.45,
+        "scene_summary": {
+          "kind": "uncertain",
+          "cap": 0.45,
+          "top_labels": [
+            "indoor_artificial",
+            "indoor_artificial"
+          ],
+          "meaning": "Source cosine evidence limits dose; it is not exposure/intent ground truth."
+        },
+        "scene_reasons": [
+          "broad_dim_midtones_source_heuristic",
+          "scene_dose_limited_uncertain"
+        ],
+        "meaning": "Dose is curve blend, not EV and not image quality score; metadata read after independent visual notes."
+      },
+      "actually_viewed_files": [
+        {
+          "path": "/data/Project/ShotSense/artifacts/experiments/style_recipe_v2_scene/results/raw-a3746/technical.sheet.jpg",
+          "sha256": "68ef40007a6b1500b9cd1267d561772ca4320b21fa47a3b1282f4bdc13daede7",
+          "viewed_with": "view_image",
+          "overview_contact_sheet": true
+        },
+        {
+          "path": "/data/Project/ShotSense/artifacts/experiments/style_recipe_v2_scene/results/raw-a3746/technical_auto.crop.png",
+          "sha256": "61dd4700d77b0dea90e53999e8a194c84e89fdbde60ea99fe972918fb1f95556",
+          "viewed_with": "view_image",
+          "actual_dimensions_px": [
+            512,
+            512
+          ],
+          "native_crop": true
+        },
+        {
+          "path": "/data/Project/ShotSense/artifacts/experiments/style_recipe_v2_scene/results/raw-a3746/scene_technical_auto.crop.png",
+          "sha256": "5a3d34fbc82503494200f4ef7d6476743b6ce2945cc9239907e62f63be392e99",
+          "viewed_with": "view_image",
+          "actual_dimensions_px": [
+            512,
+            512
+          ],
+          "native_crop": true
+        }
+      ]
+    },
+    {
+      "id": "raw-a4485",
+      "source_scene": "夕阳正后方的骑车人，太阳近白、天空金黄，人物和路面呈剪影。",
+      "technical_comparison": "scene auto 比 v1 auto 略暗，人物、手臂与路面更接近原图剪影，夕阳关系没有明显被破坏。差别属于温和剂量收回，不是产生新的风格整体感或主体补光。",
+      "native_crop_comparison": "真实512裁切是躯干、手臂、车把。scene版略收回亮度，但两版均有灰褐雾感、粒状噪点和低对比；没有变成可读的人像，该ROI不能检验脸部细节。",
+      "intent_tradeoff": "若意图为剪影，scene更克制有合理性；若意图为人像可读性，则更暗并非改进。场景识别能提供夕照线索，仍不能决定剪影/人脸优先。",
+      "conclusion": "保留夕照是有效的限量方向，但未解决暗主体；不能将该案例当作自动曝光修好。",
+      "record_path": "/data/Project/ShotSense/artifacts/experiments/style_recipe_v2_scene/results/raw-a4485/record.json",
+      "record_sha256": "e96d58a62378b31f4e4827bacf4958e7fee7aa5209eb5692a39703f3b620ebed",
+      "frozen_roi_box": [
+        731,
+        1325,
+        1243,
+        1837
+      ],
+      "technical_decisions": {
+        "v1_auto_dose": 0.6589193476570977,
+        "scene_auto_dose": 0.35,
+        "scene_summary": {
+          "kind": "sunset",
+          "cap": 0.35,
+          "top_labels": [
+            "daylight",
+            "underexposed_daylight"
+          ],
+          "meaning": "Source cosine evidence limits dose; it is not exposure/intent ground truth."
+        },
+        "scene_reasons": [
+          "broad_dim_midtones_source_heuristic",
+          "scene_dose_limited_sunset"
+        ],
+        "meaning": "Dose is curve blend, not EV and not image quality score; metadata read after independent visual notes."
+      },
+      "actually_viewed_files": [
+        {
+          "path": "/data/Project/ShotSense/artifacts/experiments/style_recipe_v2_scene/results/raw-a4485/technical.sheet.jpg",
+          "sha256": "3dff9b3ec7ab320800a05417e6e816095b1a1089fed31e5af47a9d0e14e6e62b",
+          "viewed_with": "view_image",
+          "overview_contact_sheet": true
+        },
+        {
+          "path": "/data/Project/ShotSense/artifacts/experiments/style_recipe_v2_scene/results/raw-a4485/technical_auto.crop.png",
+          "sha256": "1e53e50ad6755e5d54c6276abcc87acf996b096835c0b6fa4d99954197612c8a",
+          "viewed_with": "view_image",
+          "actual_dimensions_px": [
+            512,
+            512
+          ],
+          "native_crop": true
+        },
+        {
+          "path": "/data/Project/ShotSense/artifacts/experiments/style_recipe_v2_scene/results/raw-a4485/scene_technical_auto.crop.png",
+          "sha256": "f0ed7f418090e5c3c85f87db11346a557e01b81a0ba5dd58db8f29d63d285145",
+          "viewed_with": "view_image",
+          "actual_dimensions_px": [
+            512,
+            512
+          ],
+          "native_crop": true
+        }
+      ]
+    },
+    {
+      "id": "raw-a1603",
+      "source_scene": "车内女孩与明亮车窗形成大反差，面部、头发和身体深暗。",
+      "technical_comparison": "scene auto 比 v1 auto 略保守或更暗，脸部没有可见改善，仍明显欠缺可读性；原图、v1、scene均未达到可用的人像纠正。不能因整图多了识别证据就认为暗脸已修复。",
+      "native_crop_comparison": "真实512人脸裁切显示肤色深褐/灰暗、阴影和眼部难读，并有明显彩噪。scene版没有恢复皮肤或眼部细节，较低亮度还削弱了面部读数。",
+      "intent_tradeoff": "此图与烛光/剪影不同，主体是车内人物；无脸部或区域曝光能力的全局场景限制可能继续漏调暗脸。源中亮窗被保护不能等同主体得到处理。",
+      "conclusion": "明确未解决的失败例；scene约束至多改变剂量，甚至对暗脸可读性有代价。",
+      "record_path": "/data/Project/ShotSense/artifacts/experiments/style_recipe_v2_scene/results/raw-a1603/record.json",
+      "record_sha256": "11fe1c1783e4e6ffbcaa3e2d5dddd321d022fbf875f621588408702ae8b1bde3",
+      "frozen_roi_box": [
+        1321,
+        1235,
+        1833,
+        1747
+      ],
+      "technical_decisions": {
+        "v1_auto_dose": 0.7,
+        "scene_auto_dose": 0.45,
+        "scene_summary": {
+          "kind": "uncertain",
+          "cap": 0.45,
+          "top_labels": [
+            "daylight",
+            "daylight"
+          ],
+          "meaning": "Source cosine evidence limits dose; it is not exposure/intent ground truth."
+        },
+        "scene_reasons": [
+          "broad_dim_midtones_source_heuristic",
+          "scene_dose_limited_uncertain"
+        ],
+        "meaning": "Dose is curve blend, not EV and not image quality score; metadata read after independent visual notes."
+      },
+      "actually_viewed_files": [
+        {
+          "path": "/data/Project/ShotSense/artifacts/experiments/style_recipe_v2_scene/results/raw-a1603/technical.sheet.jpg",
+          "sha256": "d2ffa83480551bf6d7d8a76a764f2a17b8f405d179a072bb74d3b24049be0a45",
+          "viewed_with": "view_image",
+          "overview_contact_sheet": true
+        },
+        {
+          "path": "/data/Project/ShotSense/artifacts/experiments/style_recipe_v2_scene/results/raw-a1603/technical_auto.crop.png",
+          "sha256": "acc26c78b510536d36531ab337caaccc907084ba0ebbd85ae0a0c7120b94f34f",
+          "viewed_with": "view_image",
+          "actual_dimensions_px": [
+            512,
+            512
+          ],
+          "native_crop": true
+        },
+        {
+          "path": "/data/Project/ShotSense/artifacts/experiments/style_recipe_v2_scene/results/raw-a1603/scene_technical_auto.crop.png",
+          "sha256": "fe732cb8795bf3f0ece911786d500e791a42301bc2a941b67ef7e6befdaefb6e",
+          "viewed_with": "view_image",
+          "actual_dimensions_px": [
+            512,
+            512
+          ],
+          "native_crop": true
+        }
+      ]
+    },
+    {
+      "id": "raw-a0072",
+      "source_scene": "大拱窗的房间，窗外水面/天空很亮，室内墙面、沙发、地毯与桌面较暗。",
+      "technical_comparison": "scene auto 相比 v1 auto 有轻微更明亮的门框/地板/室内中间调，确有一点可读性收益，幅度有限。室内仍暗，亮窗/窗外近白区域没有恢复。",
+      "native_crop_comparison": "真实512门框把手与室外露台裁切中，scene版略提亮门框、石地面和椅子；原有颗粒/彩噪仍清楚，可读性只有限增加。ROI不含室内最深的沙发，不能外推那些部位已修好。",
+      "intent_tradeoff": "这里更强一点的技术基底较保守原片有帮助，但仍需独立决定室内/窗外优先，场景识别并未提供内外区域曝光分配。",
+      "conclusion": "六例中可见的有限正收益例；仍不能称大反差室内修复完成。",
+      "record_path": "/data/Project/ShotSense/artifacts/experiments/style_recipe_v2_scene/results/raw-a0072/record.json",
+      "record_sha256": "8c09e2852d7b9ef589c8cfb04b42ed39d77de7cfdf057e982e98a5265eabccd1",
+      "frozen_roi_box": [
+        1097,
+        1775,
+        1609,
+        2287
+      ],
+      "technical_decisions": {
+        "v1_auto_dose": 0.7,
+        "scene_auto_dose": 0.8687581618626912,
+        "scene_summary": {
+          "kind": "available_consistent",
+          "cap": 1.0,
+          "top_labels": [
+            "indoor_natural",
+            "indoor_natural"
+          ],
+          "meaning": "Source cosine evidence limits dose; it is not exposure/intent ground truth."
+        },
+        "scene_reasons": [
+          "broad_dim_midtones_source_heuristic"
+        ],
+        "meaning": "Dose is curve blend, not EV and not image quality score; metadata read after independent visual notes."
+      },
+      "actually_viewed_files": [
+        {
+          "path": "/data/Project/ShotSense/artifacts/experiments/style_recipe_v2_scene/results/raw-a0072/technical.sheet.jpg",
+          "sha256": "0abb2bf301e00c4b904815ace2d92fa38796f5089ce59237ee4bf4d6fd0db8cd",
+          "viewed_with": "view_image",
+          "overview_contact_sheet": true
+        },
+        {
+          "path": "/data/Project/ShotSense/artifacts/experiments/style_recipe_v2_scene/results/raw-a0072/technical_auto.crop.png",
+          "sha256": "79cee5666cf75c815d8bf0233a0095d0632ec6149e5b2c63652a74a1355f91e3",
+          "viewed_with": "view_image",
+          "actual_dimensions_px": [
+            512,
+            512
+          ],
+          "native_crop": true
+        },
+        {
+          "path": "/data/Project/ShotSense/artifacts/experiments/style_recipe_v2_scene/results/raw-a0072/scene_technical_auto.crop.png",
+          "sha256": "5771e74c21177e408cd36d9782635322e18a7488c9cd30cf9854895ea7337bda",
+          "viewed_with": "view_image",
+          "actual_dimensions_px": [
+            512,
+            512
+          ],
+          "native_crop": true
+        }
+      ]
+    }
+  ],
+  "bindings": {
+    "freeze_path": "/data/Project/ShotSense/artifacts/experiments/style_recipe_v2_scene/freeze.json",
+    "freeze_sha256": "2f5ff851455089781332beba7c4f1bb088c0cc066b5fa8ca06ef05d666952a63",
+    "receipt_path": "/data/Project/ShotSense/artifacts/experiments/style_recipe_v2_scene/run_receipt.json",
+    "receipt_sha256": "4e8b5d8810237e76a42dc063d864005f6c76872f89f314d53e292916009e11fc"
+  }
+}

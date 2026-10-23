@@ -1,0 +1,384 @@
+{
+  "status": "source_only_observations_saved_before_any_v4_wb_output_view",
+  "phase": "pre-output source-only qualitative review",
+  "reviewer": {
+    "agent": "/root/source_selection",
+    "independence": "No root new WB visual notes, expert images or heldout inputs were read; v4 wb_only outputs were not opened before this file was saved.",
+    "blinded": false
+  },
+  "scope": {
+    "photo_count": 8,
+    "source_overviews_viewed": 8,
+    "original_native_512_crops_viewed": 8,
+    "source_location": "Only frozen core style_lut_comparison_v3_raw original.preview.jpg and original.crop.png.",
+    "purpose": "Record visible source color and uncertainty before candidate inspection. These notes are assessment only and must not be renderer/inference inputs."
+  },
+  "source_only_findings": [
+    "raw-a2009 是明显值得测试减黄的候选，但灯光暖度/材质真色和混合反射仍不确定。",
+    "raw-a3663 可见暖粉脸/墙与冷青区域并存，全局WB可能有局部代价。",
+    "raw-a4485 夕照、raw-a3746 烛光、raw-a0903 冷雾及raw-a0104 混合霓虹都存在合理光色意图，优先保留或不确定。",
+    "raw-a0133 可验证很小的冷色修正；raw-a2375 没有显著统一偏色，适合作为保留对照。",
+    "八图均无校准灰卡/已知中性目标，不能据主观更舒服宣称还原物理真色；白色物体外观、皮肤和发光灯牌不构成WB真值。",
+    "WB本轮只评颜色变化；曝光、暗部可读性、噪点、清晰度和高光恢复必须分开，不把变亮归功于WB。"
+  ],
+  "no_parameter_changes": true,
+  "photos": [
+    {
+      "id": "raw-a2009",
+      "visible_color": "房间整体呈很强的黄橙色，天花、墙面、床品与地毯均受影响；百叶窗/玻璃一带又偏粉橙，灯与反射区域很亮。",
+      "reasonable_light_or_mood": "室内暖灯与酒店夜间氛围可能本来偏暖，不应一律校成纯白冷房间；但目前黄覆盖面很广，是值得单独验证WB的明显候选。",
+      "uncertainty": "没有灰卡或已知中性材质，不能认定墙、床罩、灯罩原本都是白色，也无法从反射/百叶判断单一光源。已接近白的灯反光不能作为可靠灰点。",
+      "wb_judgment": "可尝试克制减黄/减暖，检查床品与墙面的协调，同时保留灯光暖度；目标应是更协调而非证明物理真色。若只改变亮度，不能算WB改善。",
+      "native_crop": "实际512为百叶窗/桌面和灯反射，粉橙与黄并存且有颗粒；不是可确认的中性参考。",
+      "frozen_source_identity": {
+        "source_path": "artifacts/experiments/style_lut_comparison_v3_raw/baselines/raw-a2009/base.png",
+        "source_sha256": "1b90c5d1bb61cf2d5f6e407169e47f2cac378390a37391278279d90eb8d331a6",
+        "decoded_pixel_sha256": "755211d160499e24ff8e72823d8b1406db24ac41faeb03934a57c28f1595cdc3",
+        "size": [
+          2348,
+          3522
+        ],
+        "roi_box": [
+          1106,
+          1470,
+          1618,
+          1982
+        ],
+        "roi_reason": "warm wall window and bed"
+      },
+      "core_record": {
+        "path": "/data/Project/ShotSense/artifacts/experiments/style_lut_comparison_v3_raw/results/raw-a2009/record.json",
+        "sha256": "99d4efe7b2be263c74fcf04a923480d6d4ca214df0155b72ba3b37a037b89401"
+      },
+      "actually_viewed_files": [
+        {
+          "path": "/data/Project/ShotSense/artifacts/experiments/style_lut_comparison_v3_raw/results/raw-a2009/original.preview.jpg",
+          "sha256": "03812debefc2633298475423a65975befa49bbc347ade1cf0aab309ccf4ca993",
+          "opened_with": "view_image"
+        },
+        {
+          "path": "/data/Project/ShotSense/artifacts/experiments/style_lut_comparison_v3_raw/results/raw-a2009/original.crop.png",
+          "sha256": "acdd8d2c6fb3d94099436d54b137bca2411c09c15ccbf4bb2423e6779c57fa05",
+          "opened_with": "view_image",
+          "actual_dimensions_px": [
+            512,
+            512
+          ]
+        }
+      ]
+    },
+    {
+      "id": "raw-a3663",
+      "visible_color": "窗边人物脸部、上方墙面与窗框偏粉红/洋红，左下墙面与暗衣物偏冷青蓝；窗外近白/青，呈空间不同的光色。",
+      "reasonable_light_or_mood": "室内暖反射加窗光可能造成这种暖冷差，部分气氛可以合理保留。脸部偏粉较明显，值得检查小幅色偏修正。",
+      "uncertainty": "墙面是否米白、窗光/墙反射真实颜色未知；没有灰卡，且高亮窗区接近白，不能拿其恢复真色。全局一种增益可能同时影响冷墙与暖脸。",
+      "wb_judgment": "谨慎/不确定；可验证小幅减洋红是否改善皮肤和墙面，但不应全局强中和造成青绿脸或加重冷墙。混合光残差应如实保留。",
+      "native_crop": "实际512覆盖脸上半部及强亮窗边，脸软、颗粒与高亮已有；WB不能归功于清晰度/曝光恢复。",
+      "frozen_source_identity": {
+        "source_path": "artifacts/experiments/style_lut_comparison_v3_raw/baselines/raw-a3663/base.png",
+        "source_sha256": "031c579cc8e70dc7a8086591125d9b5e334fafbcae6c47438705d24b7073ad26",
+        "decoded_pixel_sha256": "3c653c01b27987eeff4a9d2eb08850ed63f6bef8ae96ceb54c097622f3e907c5",
+        "size": [
+          3920,
+          2638
+        ],
+        "roi_box": [
+          1743,
+          1063,
+          2255,
+          1575
+        ],
+        "roi_reason": "window-lit face and skin"
+      },
+      "core_record": {
+        "path": "/data/Project/ShotSense/artifacts/experiments/style_lut_comparison_v3_raw/results/raw-a3663/record.json",
+        "sha256": "76f06c5bcf5a0ddd5e42b14459cfb1f77d3eea35d28d7c10b4c69123f5c40a9f"
+      },
+      "actually_viewed_files": [
+        {
+          "path": "/data/Project/ShotSense/artifacts/experiments/style_lut_comparison_v3_raw/results/raw-a3663/original.preview.jpg",
+          "sha256": "6c66601647daeef1aa38fcd0c5563d053a257a28346c402414fce18d47696474",
+          "opened_with": "view_image"
+        },
+        {
+          "path": "/data/Project/ShotSense/artifacts/experiments/style_lut_comparison_v3_raw/results/raw-a3663/original.crop.png",
+          "sha256": "4daa8b77b0261880ab0866570bcaededc7300e4e88f87b61a67cee72bc62e897",
+          "opened_with": "view_image",
+          "actual_dimensions_px": [
+            512,
+            512
+          ]
+        }
+      ]
+    },
+    {
+      "id": "raw-a4485",
+      "visible_color": "夕阳场景整体金黄/琥珀色，天空暖、骑车人和地面深暗，人物呈剪影。",
+      "reasonable_light_or_mood": "暖色与直对低太阳的场景吻合，是很可能应保留的日落气氛；金黄不是单凭颜色就能判定的WB错误。",
+      "uncertainty": "太阳接近白的中心不是中性物体；暗衣物/路面材质与颜色未知。没有灰卡，不能证明当前具体色温正确或应中和到何值。",
+      "wb_judgment": "优先保留；若有修正也应是可选、很克制的色偏控制，避免把夕阳变成白天冷光。暗脸/剪影可读性是曝光/意图问题，WB不能解决。",
+      "native_crop": "实际512为躯干、手臂、车把与暖天空，灰褐暗部与颗粒存在；没有可靠的中性参考，也不覆盖人脸。",
+      "frozen_source_identity": {
+        "source_path": "artifacts/experiments/style_lut_comparison_v3_raw/baselines/raw-a4485/base.png",
+        "source_sha256": "84b10282b37ee6aee0a53206d98548ac449d774fdf75ddda43de6e5f685561c4",
+        "decoded_pixel_sha256": "f6e02e37214427d04cf29266cbfe9a759aa06ab5c57c95a3b8cb83e446514567",
+        "size": [
+          2014,
+          3040
+        ],
+        "roi_box": [
+          731,
+          1325,
+          1243,
+          1837
+        ],
+        "roi_reason": "silhouette edge and sunset highlight"
+      },
+      "core_record": {
+        "path": "/data/Project/ShotSense/artifacts/experiments/style_lut_comparison_v3_raw/results/raw-a4485/record.json",
+        "sha256": "c69ea880565fc8a6307b7d4e83d3736f708e59992ea623d894b150ae33f6e7b3"
+      },
+      "actually_viewed_files": [
+        {
+          "path": "/data/Project/ShotSense/artifacts/experiments/style_lut_comparison_v3_raw/results/raw-a4485/original.preview.jpg",
+          "sha256": "da8f6b2bcf408ff83d91508aed0e87f13f7babddbab8e19fc2fa4265bf8a6ea9",
+          "opened_with": "view_image"
+        },
+        {
+          "path": "/data/Project/ShotSense/artifacts/experiments/style_lut_comparison_v3_raw/results/raw-a4485/original.crop.png",
+          "sha256": "db9ec57e53e483936730278707fa0003984549e088d32d1973c7e549178b1ad4",
+          "opened_with": "view_image",
+          "actual_dimensions_px": [
+            512,
+            512
+          ]
+        }
+      ]
+    },
+    {
+      "id": "raw-a3746",
+      "visible_color": "烛光人像的皮肤、胸前与背景受强暖黄橙光照，头发背景深暗，烛焰近白。",
+      "reasonable_light_or_mood": "画面明确由蜡烛照明，强暖光与低调气氛具有合理来源；不能一律把橙暖皮肤当成必须纠正的偏色。",
+      "uncertainty": "没有中性目标；牙齿、皮肤与烛焰不能作为已知白参考。无法从图中判定摄影者希望保留多少暖色。",
+      "wb_judgment": "优先保留烛光暖度；如需更自然肤色应明确为用户偏好选择，避免全局强冷却使烛光与环境分离。不能把亮度/噪点变化当WB完成度。",
+      "native_crop": "实际512为嘴、下巴、颈部，有明显原生彩噪和颗粒，暖色持续；WB不能恢复皮肤细节，裁切不含烛焰。",
+      "frozen_source_identity": {
+        "source_path": "artifacts/experiments/style_lut_comparison_v3_raw/baselines/raw-a3746/base.png",
+        "source_sha256": "7f27effab36073d9d64d6cb39915acc1d38ece889ff1285686024ca93bf68637",
+        "decoded_pixel_sha256": "d0fbc31619e325f9d9bc0903f24999c2485c21402f22aadb08145d4748cd3111",
+        "size": [
+          2348,
+          3522
+        ],
+        "roi_box": [
+          754,
+          1153,
+          1266,
+          1665
+        ],
+        "roi_reason": "candle-lit face and highlight edge"
+      },
+      "core_record": {
+        "path": "/data/Project/ShotSense/artifacts/experiments/style_lut_comparison_v3_raw/results/raw-a3746/record.json",
+        "sha256": "651da6e0c5061114254ca68961fd4c055e8fdc3d3e21b52e52e9a29085a9c92a"
+      },
+      "actually_viewed_files": [
+        {
+          "path": "/data/Project/ShotSense/artifacts/experiments/style_lut_comparison_v3_raw/results/raw-a3746/original.preview.jpg",
+          "sha256": "8188a5955c243f28bc48bb5ad07c18e774155af8552640fe4d71c9d1fc60c0ad",
+          "opened_with": "view_image"
+        },
+        {
+          "path": "/data/Project/ShotSense/artifacts/experiments/style_lut_comparison_v3_raw/results/raw-a3746/original.crop.png",
+          "sha256": "46e5804525426dd32ce4b6a7d7f3d25cedd4e9a8407ee8edeb06b2281f00b9bd",
+          "opened_with": "view_image",
+          "actual_dimensions_px": [
+            512,
+            512
+          ]
+        }
+      ]
+    },
+    {
+      "id": "raw-a0903",
+      "visible_color": "雾中的湖面、天空与远山呈低饱和冷蓝灰，近处树叶/岸边深暗，整体低对比。",
+      "reasonable_light_or_mood": "雾、天空反射与清晨/阴天均可能产生合理冷色气氛；目前没有明显单一异常偏色证据。",
+      "uncertainty": "看似灰的雾/水面不等于已知中性反射物，水面也可能映天空。没有灰卡，不能把所有冷蓝灰归为WB错误；亮度偏低是独立问题。",
+      "wb_judgment": "保留或不确定，优先避免自动去蓝/加暖抹掉雾景气氛。若改变应明确为审美选择，不宣称还原真色。",
+      "native_crop": "实际512几乎只有低对比雾/水面，略蓝灰带细颗粒，无可靠中性目标和可辨物体色。",
+      "frozen_source_identity": {
+        "source_path": "artifacts/experiments/style_lut_comparison_v3_raw/baselines/raw-a0903/base.png",
+        "source_sha256": "54e4511d44e9263f0a5f71daefb4c96069d1d3853e1f8421f7af2920219c4373",
+        "decoded_pixel_sha256": "13f14d772b52f6b38db1780c0770145b9c115653b07b9f68877e4e2d25d2dc3d",
+        "size": [
+          3040,
+          2014
+        ],
+        "roi_box": [
+          1203,
+          952,
+          1715,
+          1464
+        ],
+        "roi_reason": "fog lake and dark trees"
+      },
+      "core_record": {
+        "path": "/data/Project/ShotSense/artifacts/experiments/style_lut_comparison_v3_raw/results/raw-a0903/record.json",
+        "sha256": "3be7c14978e1905aedd2b9f0eb032d48d09fa94c25eac85ecc08f748bc369c3a"
+      },
+      "actually_viewed_files": [
+        {
+          "path": "/data/Project/ShotSense/artifacts/experiments/style_lut_comparison_v3_raw/results/raw-a0903/original.preview.jpg",
+          "sha256": "44be5ab2b150a9e2c9fe98ef3e8ee90a1662ee2e0dd2d30abc7f38e2f719944d",
+          "opened_with": "view_image"
+        },
+        {
+          "path": "/data/Project/ShotSense/artifacts/experiments/style_lut_comparison_v3_raw/results/raw-a0903/original.crop.png",
+          "sha256": "768dd11e1b50999279ec808b9013d3b39076c441286481e5373f756fc9b4bd54",
+          "opened_with": "view_image",
+          "actual_dimensions_px": [
+            512,
+            512
+          ]
+        }
+      ]
+    },
+    {
+      "id": "raw-a0104",
+      "visible_color": "夜间城市有暖黄楼灯、偏白/青广告牌、彩色屏幕和深蓝黑天空，行人局部受到不同光源照明。",
+      "reasonable_light_or_mood": "这种暖冷混杂与霓虹夜景合理对应，画面不应被统一白化；没看到足够证据证明全局同一色偏。",
+      "uncertainty": "灯牌本身发光且部分近白/过亮，不能当灰卡；建筑、衣物与皮肤受到混合光，不能确定全局中性点。",
+      "wb_judgment": "优先保留或极克制处理；全局WB可能同时损害暖楼与冷灯牌。暗脸、亮牌高光和噪点不是WB可解决的主问题。",
+      "native_crop": "实际512为交通灯、灯牌与暗楼，彩噪明显且亮牌近白；不含近处人脸，不支持肤色WB真值判断。",
+      "frozen_source_identity": {
+        "source_path": "artifacts/experiments/style_lut_comparison_v3_raw/baselines/raw-a0104/base.png",
+        "source_sha256": "4a009a7c058120628de748f845586683ba1166bc568720c7487a886f5bf5ffcc",
+        "decoded_pixel_sha256": "5f52aafa6649215403acb172b259c123cfbc1b99ececcec818af2071023c21ca",
+        "size": [
+          2920,
+          4386
+        ],
+        "roi_box": [
+          1204,
+          2463,
+          1716,
+          2975
+        ],
+        "roi_reason": "people and bright signs"
+      },
+      "core_record": {
+        "path": "/data/Project/ShotSense/artifacts/experiments/style_lut_comparison_v3_raw/results/raw-a0104/record.json",
+        "sha256": "14056d04284f1a2fa10b7636446f5ce8c61e3d36aabc204cb6cbcfd77fdebe43"
+      },
+      "actually_viewed_files": [
+        {
+          "path": "/data/Project/ShotSense/artifacts/experiments/style_lut_comparison_v3_raw/results/raw-a0104/original.preview.jpg",
+          "sha256": "a979f147b91ace319f945e53cb2db8b1ee7e2a2c4bda37e8a02a3057940d9487",
+          "opened_with": "view_image"
+        },
+        {
+          "path": "/data/Project/ShotSense/artifacts/experiments/style_lut_comparison_v3_raw/results/raw-a0104/original.crop.png",
+          "sha256": "a66ef73819e126e246ac44ee85474c6ec90ba8e30af6da02b9a9a786eaf65956",
+          "opened_with": "view_image",
+          "actual_dimensions_px": [
+            512,
+            512
+          ]
+        }
+      ]
+    },
+    {
+      "id": "raw-a0133",
+      "visible_color": "幼童皮肤偏低亮度/略灰，白衣与左侧地砖带轻微冷蓝，背景木色偏暖，整体暖冷有区域差。",
+      "reasonable_light_or_mood": "室内窗光与环境反射可能自然造成冷白衣、暖背景；肤色并非明显整体橙黄或绿偏，保留自然肤色比统一加暖重要。",
+      "uncertainty": "白衣、地砖看似可作中性线索但实际材质颜色/光照未校准，没有灰卡；不能根据眼白或皮肤假定精确WB目标。",
+      "wb_judgment": "可谨慎验证很小的冷色修正，优先避免黄化皮肤/白衣。主要低亮度问题应独立处理，不能把显得更亮当作WB改善。",
+      "native_crop": "实际512覆盖面部，能看出原有细颗粒、眼周冷暗与肤色灰感；没有可靠纯灰目标，也不能由WB恢复细节。",
+      "frozen_source_identity": {
+        "source_path": "artifacts/experiments/style_lut_comparison_v3_raw/baselines/raw-a0133/base.png",
+        "source_sha256": "0195822efe59b2d1aaa4de99264febf2a03c1afd8a4a0782d69cb44372d2edac",
+        "decoded_pixel_sha256": "5d83f81dad6e47fb70982159c4c0b9ce440c0325e632dfe456dc56a4162bc8b8",
+        "size": [
+          3522,
+          2348
+        ],
+        "roi_box": [
+          1470,
+          448,
+          1982,
+          960
+        ],
+        "roi_reason": "face and white shirt"
+      },
+      "core_record": {
+        "path": "/data/Project/ShotSense/artifacts/experiments/style_lut_comparison_v3_raw/results/raw-a0133/record.json",
+        "sha256": "f4afbd770f6f69718016936a0ef3718dc1fe1a8568317f6a02e11537ae3caa08"
+      },
+      "actually_viewed_files": [
+        {
+          "path": "/data/Project/ShotSense/artifacts/experiments/style_lut_comparison_v3_raw/results/raw-a0133/original.preview.jpg",
+          "sha256": "53481e7f7c9fb6eff41dd916749d90654329fce2be34512b81afe7f63af686ca",
+          "opened_with": "view_image"
+        },
+        {
+          "path": "/data/Project/ShotSense/artifacts/experiments/style_lut_comparison_v3_raw/results/raw-a0133/original.crop.png",
+          "sha256": "646d50d02cb67e696de72d032242c2033de2afd7976443cb7a2b131a1431904a",
+          "opened_with": "view_image",
+          "actual_dimensions_px": [
+            512,
+            512
+          ]
+        }
+      ]
+    },
+    {
+      "id": "raw-a2375",
+      "visible_color": "花束受阳光与阴影交错照明，花瓣有白、浅粉和冷灰阴影，绿叶深绿，整体较暗但没有显著统一异常色罩。",
+      "reasonable_light_or_mood": "花瓣本身可能浅粉，绿叶与日光下的暖/冷阴影关系合理；不能把自然绿场景的全局均值当中性目标。",
+      "uncertainty": "白花瓣不等于校准白，浅粉是真花色还是光色不能完全分开；没有灰卡，阴影偏冷也可能是自然天光。",
+      "wb_judgment": "优先保留/不确定，适合作为避免误校正的对照；若强行去绿或加暖，可能扭曲叶片与淡粉花瓣。亮度不足属于独立变量。",
+      "native_crop": "实际512花瓣与花蕊既有白灰又有浅粉及阳光阴影，局部细颗粒可见；无可靠中性参照。",
+      "frozen_source_identity": {
+        "source_path": "artifacts/experiments/style_lut_comparison_v3_raw/baselines/raw-a2375/base.png",
+        "source_sha256": "a1ccde72b9397d0d5bd7bc56b97a52db54d54a84750c6d3b0d383883a4080f7f",
+        "decoded_pixel_sha256": "a380290ad2a52104f4f5469bc65e914c54ff8b36ce27bc105aceddfe75f8db4b",
+        "size": [
+          2856,
+          4290
+        ],
+        "roi_box": [
+          1400,
+          2061,
+          1912,
+          2573
+        ],
+        "roi_reason": "white petals and dark foliage"
+      },
+      "core_record": {
+        "path": "/data/Project/ShotSense/artifacts/experiments/style_lut_comparison_v3_raw/results/raw-a2375/record.json",
+        "sha256": "5daf93f572f9b6683c21d7b8c10613cf17eaa92c2ca986eb7200c3b326050821"
+      },
+      "actually_viewed_files": [
+        {
+          "path": "/data/Project/ShotSense/artifacts/experiments/style_lut_comparison_v3_raw/results/raw-a2375/original.preview.jpg",
+          "sha256": "3c908bc26368bbbaa321245c40e3ecac88d8d9b046bcc6b79b0a3b15db66946a",
+          "opened_with": "view_image"
+        },
+        {
+          "path": "/data/Project/ShotSense/artifacts/experiments/style_lut_comparison_v3_raw/results/raw-a2375/original.crop.png",
+          "sha256": "0b004e67a2f69998aae847970900de98b7e9ded1efffa7b613553e73cfc819ff",
+          "opened_with": "view_image",
+          "actual_dimensions_px": [
+            512,
+            512
+          ]
+        }
+      ]
+    }
+  ],
+  "saved_utc_before_v4_candidate_inspection": "2026-10-23T18:18:28.424534+00:00",
+  "core_source_manifest": {
+    "path": "/data/Project/ShotSense/artifacts/experiments/style_lut_comparison_v3_raw/source_candidates.json",
+    "sha256": "1399025a4aace6e575da9d1eeb0c4069fae1ea00ed95e4ca524dda3b3c34fbc9"
+  }
+}
