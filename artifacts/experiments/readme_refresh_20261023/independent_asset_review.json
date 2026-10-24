@@ -1,0 +1,116 @@
+{
+  "reviewed_utc": "2026-10-24T04:04:17.214510+00:00",
+  "reviewer": "independent_asset_review subagent",
+  "scope": "Independent documentation-only image layout QA; all four final JPEGs visually inspected directly. No parent photo evaluation was read. No old experiment was modified, no inference was run, and no Git operation was used.",
+  "overall": "pass",
+  "blocking_findings": [],
+  "assets": [
+    {
+      "path": "docs/readme-assets/portrait-tone-style.jpg",
+      "actual_view_method": "functions.tools.view_image",
+      "actually_viewed": true,
+      "actual_sha256": "59ff42679d609acccd5ba9c46927b6e28cc41105638d288ce68d16ba18fd1530",
+      "manifest_sha256_match": true,
+      "dimensions_px": [
+        1600,
+        581
+      ],
+      "source_id": "raw-a0133",
+      "routes_left_to_right": [
+        "original",
+        "strong_manual",
+        "strong_portra400_70"
+      ],
+      "manifest_sources_and_visible_labels_consistent": true,
+      "visible_layout_crop": false,
+      "visible_stretch": false,
+      "text_overlap_or_clipping": false,
+      "misleading_automatic_or_default_claim": false,
+      "negative_example_presented_as_success": false,
+      "visual_observation_zh": "三列构图一致，标题、单行/双行列标与脚注均完整；手动路线及第三方70%调色标识明确。",
+      "manifest_contain_no_crop_no_upscale": true,
+      "max_relative_scale_difference_due_to_pixel_rounding": 0.0005981083086052941
+    },
+    {
+      "path": "docs/readme-assets/interior-tone.jpg",
+      "actual_view_method": "functions.tools.view_image",
+      "actually_viewed": true,
+      "actual_sha256": "7eab63867437788ae4c00c66608e0dc85a7480b2d84e97face687c98774b7b8c",
+      "manifest_sha256_match": true,
+      "dimensions_px": [
+        1600,
+        1044
+      ],
+      "source_id": "raw-a0072",
+      "routes_left_to_right": [
+        "original",
+        "strong_manual"
+      ],
+      "manifest_sources_and_visible_labels_consistent": true,
+      "visible_layout_crop": false,
+      "visible_stretch": false,
+      "text_overlap_or_clipping": false,
+      "misleading_automatic_or_default_claim": false,
+      "negative_example_presented_as_success": false,
+      "visual_observation_zh": "两列竖幅等大居中，灰边合理；门窗、地板等结构未见可见拉伸，列标与脚注无重叠。",
+      "manifest_contain_no_crop_no_upscale": true,
+      "max_relative_scale_difference_due_to_pixel_rounding": 0.00023446658851111746
+    },
+    {
+      "path": "docs/readme-assets/backlight-style.jpg",
+      "actual_view_method": "functions.tools.view_image",
+      "actually_viewed": true,
+      "actual_sha256": "03c38bf6feabf7b1243e661fef276b9f42f4e430441547cf7f7a0d918e45efa9",
+      "manifest_sha256_match": true,
+      "dimensions_px": [
+        1600,
+        755
+      ],
+      "source_id": "raw-a0472",
+      "routes_left_to_right": [
+        "original",
+        "strong_portra400_70"
+      ],
+      "manifest_sources_and_visible_labels_consistent": true,
+      "visible_layout_crop": false,
+      "visible_stretch": false,
+      "text_overlap_or_clipping": false,
+      "misleading_automatic_or_default_claim": false,
+      "negative_example_presented_as_success": false,
+      "visual_observation_zh": "两列构图一致，处理列明确为手动明暗加第三方70%调色；没有自动或默认结果的成功暗示。",
+      "manifest_contain_no_crop_no_upscale": true,
+      "max_relative_scale_difference_due_to_pixel_rounding": 0.00039138943248517855
+    },
+    {
+      "path": "docs/readme-assets/wb-mood-cost.jpg",
+      "actual_view_method": "functions.tools.view_image",
+      "actually_viewed": true,
+      "actual_sha256": "eef6d19a2c783aa959a3936178e01e79b2c46df42304eea4c1f0dabf7b5fdecd",
+      "manifest_sha256_match": true,
+      "dimensions_px": [
+        1600,
+        753
+      ],
+      "source_id": "raw-a0903",
+      "routes_left_to_right": [
+        "original",
+        "wb_only"
+      ],
+      "manifest_sources_and_visible_labels_consistent": true,
+      "visible_layout_crop": false,
+      "visible_stretch": false,
+      "text_overlap_or_clipping": false,
+      "misleading_automatic_or_default_claim": false,
+      "negative_example_presented_as_success": false,
+      "visual_observation_zh": "标题、副标题、右列标签及脚注均明确为负面气氛代价；未把此反例表述为可接受的质量升级。",
+      "manifest_contain_no_crop_no_upscale": true,
+      "max_relative_scale_difference_due_to_pixel_rounding": 0.00039292730844797674
+    }
+  ],
+  "manifest_actual_sha256": "f183a0dfd619ca45b9ee983b2226d36fe11d85b4335ccd76d34e90166b250c58",
+  "sources_actual_sha256": "f8d325162c29785375581751159b99fbf890181795933051b8995058d402d0c7",
+  "sources_hash_matches_manifest": true,
+  "sources_route_and_source_id_consistency": "pass: a0133 original/strong_manual/strong_portra400_70; a0072 original/strong_manual; a0472 original/strong_portra400_70; a0903 original/wb_only. SOURCES.md and manifest agree.",
+  "non_blocking_copyedit_note": "SOURCES.md contains \"a70% blend\"; a space after \"a\" would improve prose. No label or provenance ambiguity results.",
+  "conclusion_zh": "四张成图的源ID、列顺序、处理路线与manifest/SOURCES一致。未见排版新增裁切、可见拉伸、文字重叠或文字越界。手动例未冒充自动默认，WB负例明确标负面，不存在反例写成功。"
+}
