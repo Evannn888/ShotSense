@@ -1,6 +1,6 @@
 # ShotSense 出片改良：2026-10-23 实图结果入口
 
-当前续接记录：[STYLE_CHECKPOINT.zh-CN.md](STYLE_CHECKPOINT.zh-CN.md)。用户要求先记录，本次仅保存进度，未开始下一轮颜色候选。
+当前续接记录：[STYLE_CHECKPOINT.zh-CN.md](STYLE_CHECKPOINT.zh-CN.md)。最新新增[实图前端工作台](frontend/README.md)：[本地打开](http://127.0.0.1:8773/)，12张既有开发照片、每张9个保存版本，支持明暗／配色选择、滑动对比、原生局部与下载。独立2,991项检查及实际浏览器、桌面／窄屏复审通过；[交付记录](artifacts/experiments/frontend_output_v1/REPORT.zh-CN.md)。这次是展示与导出界面，没有开始下一轮颜色候选或改变自动默认。
 
 本轮选择继续改良。保留输入、RAW基础显影、色彩管理、缓存与原尺寸输出，明确拆开明暗基础和风格。保留Portra40070暖人像、Fuji400H70柔和日常、现有青橙70冷调三条候选；原图/只调明暗/氛围模式也保留。加强明暗只适合用户明确选择，尚不接入自动默认。最新纯WB诊断没有显示可靠收益，暂不接入自动出片。
 

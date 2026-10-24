@@ -49,6 +49,16 @@ Left: fixed RAW base. Right: the existing WB-only candidate. Blue-gray fog becom
 
 These four lightweight README images are included with the documentation. They are layouts of saved previews, with no additional color adjustment, sharpening or photo inference. Full-resolution outputs and same-coordinate 512-pixel crops remain in the prepared local workspace; the [experiment reports](STYLE_RESULTS.zh-CN.md) record their paths, hashes and negative cases. See [image sources, exact routes, hashes and licenses](docs/readme-assets/SOURCES.md).
 
+## Saved-photo frontend workspace
+
+The separate [photo workspace](frontend/README.md) presents 12 existing RAW-development cases with 9 actual saved routes each. It provides scene filtering, independent tone/palette selection, an aligned comparison slider, native 512-pixel crops and JPEG-preview/full-resolution-PNG downloads. It displays saved manual research results; new-photo upload and live processing remain in the Streamlit application below.
+
+```bash
+venv/bin/python frontend/server.py --port 8773
+```
+
+Open [http://127.0.0.1:8773/](http://127.0.0.1:8773/). Existing local experiment images are required: approximately 85.2 MiB of copied previews/crops stay local and are excluded from Git. See the [frontend notes](frontend/README.md) for source and verification details.
+
 ## Run the prepared local workspace
 
 Use the existing project environment; do not reinstall a working `venv` just to open the app.

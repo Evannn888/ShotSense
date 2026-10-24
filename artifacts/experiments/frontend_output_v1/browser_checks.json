@@ -1,0 +1,232 @@
+{
+  "method": "Actual IAB UI via CUA; no alternate browser driver",
+  "checks": [
+    {
+      "bodyWidth": 1265,
+      "busy": "false",
+      "caseCount": 12,
+      "check": "initial",
+      "images": [
+        {
+          "complete": true,
+          "natural": [
+            1280,
+            852
+          ],
+          "src": "http://127.0.0.1:8773/assets/raw-a0472/balanced_portra400_70.preview.jpg"
+        },
+        {
+          "complete": true,
+          "natural": [
+            1280,
+            852
+          ],
+          "src": "http://127.0.0.1:8773/assets/raw-a0472/original.preview.jpg"
+        }
+      ],
+      "selectedRecipe": "温和明暗 + Portra 暖色",
+      "url": "http://127.0.0.1:8773/#photo=raw-a0472&tone=gentle&palette=portra&view=compare&detail=full&split=50",
+      "viewport": [
+        1280,
+        720
+      ]
+    },
+    "0% 原片，100% 当前效果",
+    "100% 原片，0% 当前效果",
+    {
+      "check": "original-route",
+      "disabled": [
+        [
+          "neutral",
+          false
+        ],
+        [
+          "portra",
+          true
+        ],
+        [
+          "fuji",
+          true
+        ],
+        [
+          "teal",
+          true
+        ]
+      ],
+      "recipe": "原片 · RAW 基础显影",
+      "source": "http://127.0.0.1:8773/assets/raw-a0472/original.preview.jpg",
+      "url": "http://127.0.0.1:8773/#photo=raw-a0472&tone=original&palette=neutral&view=compare&detail=full&split=100"
+    },
+    {
+      "check": "native-crop",
+      "images": [
+        {
+          "display": [
+            512,
+            512
+          ],
+          "natural": [
+            512,
+            512
+          ],
+          "src": "http://127.0.0.1:8773/assets/raw-a0472/strong_portra400_70.crop.png"
+        },
+        {
+          "display": [
+            512,
+            512
+          ],
+          "natural": [
+            512,
+            512
+          ],
+          "src": "http://127.0.0.1:8773/assets/raw-a0472/original.crop.png"
+        }
+      ],
+      "url": "http://127.0.0.1:8773/#photo=raw-a0472&tone=strong&palette=portra&view=compare&detail=crop&split=100"
+    },
+    {
+      "check": "scene-filter",
+      "count": 2,
+      "photo": "有窗室内",
+      "selected": "室内",
+      "url": "http://127.0.0.1:8773/#photo=raw-a0072&tone=strong&palette=portra&view=compare&detail=full&split=100"
+    },
+    {
+      "check": "palette-focus-restored",
+      "focused": "fuji",
+      "src": "http://127.0.0.1:8773/assets/raw-a0072/strong_fuji400h_70.preview.jpg"
+    },
+    {
+      "canvasWidth": 512,
+      "check": "mobile390-native-crop",
+      "help": true,
+      "images": [
+        [
+          512,
+          512
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "pageWidth": 375,
+      "rangeHeight": 44,
+      "stageClient": 330,
+      "stageScroll": 531,
+      "viewport": 390
+    },
+    {
+      "check": "crop-keyboard-scroll",
+      "scrollLeft": 6
+    },
+    {
+      "check": "gallery-count",
+      "count": 12,
+      "name": "galleryTitle"
+    },
+    {
+      "canvas": 512,
+      "check": "final390-crop",
+      "htmlClient": 375,
+      "htmlScroll": 375,
+      "images": [
+        {
+          "height": 512,
+          "width": 512,
+          "x": 15
+        },
+        {
+          "height": 512,
+          "width": 512,
+          "x": 15
+        }
+      ],
+      "rangeHeight": 44,
+      "stageClient": 345,
+      "stageScroll": 512
+    },
+    {
+      "check": "final390-layout",
+      "htmlClient": 375,
+      "htmlScroll": 375,
+      "recipeRight": 361,
+      "scrollY": 0,
+      "stageRight": 361,
+      "viewport": [
+        390,
+        844
+      ],
+      "workspaceRight": 375
+    },
+    {
+      "check": "final320-layout",
+      "htmlClient": 305,
+      "htmlScroll": 305,
+      "recipeRight": 291,
+      "scrollY": 506.5,
+      "stageRight": 291,
+      "viewport": [
+        320,
+        740
+      ]
+    },
+    {
+      "beforeVisible": "visible",
+      "check": "original-view",
+      "mode": "original",
+      "wipeDisplay": "none"
+    },
+    {
+      "beforeVisible": "hidden",
+      "check": "result-view",
+      "mode": "result"
+    },
+    {
+      "check": "zoom-dialog",
+      "images": [
+        [
+          1280,
+          853
+        ],
+        [
+          1280,
+          853
+        ]
+      ],
+      "open": true,
+      "recipe": "加强明暗 + Portra 暖色"
+    },
+    {
+      "check": "source-dialog",
+      "label": "aboutTitle",
+      "links": [
+        "licenses/SOURCES.md",
+        "licenses/LicenseAdobe.txt",
+        "licenses/LicenseAdobeMIT.txt",
+        "licenses/Natron-UPSTREAM-README.md"
+      ],
+      "open": true
+    },
+    {
+      "check": "page-console-errors",
+      "errors": []
+    },
+    {
+      "check": "mobile320-top",
+      "htmlClient": 305,
+      "htmlScroll": 305,
+      "scrollY": 0,
+      "stageRight": 291,
+      "viewport": [
+        320,
+        740
+      ]
+    }
+  ],
+  "limits": [
+    "Viewport resizing and native keyboard scrolling were exercised. Physical touchscreen gestures and screen-reader hardware were not tested.",
+    "Initial full-page capture changed viewport layout and clipped 15 pixels; ordinary viewport screenshots replaced it for mobile review."
+  ]
+}
