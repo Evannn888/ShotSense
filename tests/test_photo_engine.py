@@ -374,6 +374,7 @@ def test_small_png_overview_preserves_pixels_and_marks_old_shadow_cache(monkeypa
             'processing_version':'rawtherapee-recipes-v2','requested_recipe':'shadows','selected_recipe':'shadows',
             'input_sha256':'small-fixture','engine':{'version':'5.11'},'selection':{},
             'timing':{'local_worker_seconds':0}}
+    monkeypatch.setattr(engine,'engine_runs',lambda:True)  # injected result; no engine run
     at=AppTest.from_file(str(engine.ROOT/'app/streamlit_app.py')).run(timeout=30)
     at.radio[0].set_value('Natural adjustment (experimental)').run(timeout=30)
     at.session_state['prediction']=(result,pixels);at.run(timeout=30)
@@ -398,6 +399,7 @@ def test_local_save_button_delivers_current_png_and_reports_failure(tmp_path, mo
     result={'input_status':'experimental_photo_engine','input_format':'JPEG','input_name':'local.jpg',
             'input_sha256':'local-fixture','requested_recipe':'shadows','selected_recipe':'shadows',
             'engine':{'version':'5.11'},'timing':{'local_worker_seconds':0}}
+    monkeypatch.setattr(engine,'engine_runs',lambda:True)  # injected result; no engine run
     at=AppTest.from_file(str(engine.ROOT/'app/streamlit_app.py')).run(timeout=30)
     at.radio[0].set_value('Natural adjustment (experimental)').run(timeout=30)
     at.session_state['prediction']=(result,pixels);at.run(timeout=30)

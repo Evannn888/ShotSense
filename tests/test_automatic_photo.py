@@ -141,6 +141,7 @@ def test_automatic_dng_dispatch_keeps_existing_conservative_worker_contract(monk
         return popen(command,**kwargs)
     monkeypatch.setattr(st,'file_uploader',lambda *a,**k:current[0])
     monkeypatch.setattr(subprocess,'Popen',spawn)
+    monkeypatch.setattr('src.photo_engine.engine_runs',lambda:True)  # dispatch only; the worker rejects the DNG
     at=AppTest.from_file(str(ROOT/'app/streamlit_app.py')).run(timeout=30)
     current[0]=Upload();at.run(timeout=30)
     assert not at.exception and at.error and len(commands)==1
@@ -148,3 +149,28 @@ def test_automatic_dng_dispatch_keeps_existing_conservative_worker_contract(monk
     assert 'prediction' not in at.session_state and not at.get('imgs')
     at.run(timeout=30)
     assert len(commands)==1 and at.error
+
+
+def test_workflows_needing_an_engine_that_cannot_run_are_hidden(monkeypatch):
+    current=[None];commands=[]
+    class Upload:
+        name='input.dng'
+        def getvalue(self):return b'controlled DNG'
+    popen=subprocess.Popen
+    def spawn(command,**kwargs):
+        commands.append(command)
+        return popen(command,**kwargs)
+    monkeypatch.setattr(st,'file_uploader',lambda *a,**k:current[0])
+    monkeypatch.setattr(subprocess,'Popen',spawn)
+    monkeypatch.setattr('src.photo_engine.engine_runs',lambda:False)
+    at=AppTest.from_file(str(ROOT/'app/streamlit_app.py')).run(timeout=30)
+    assert at.radio[0].options==['Automatic (recommended)','Manual exposure','Natural color (experimental)',
+                                 'Legacy parameter estimates']
+    assert any(c.value.startswith('JPG · JPEG · PNG · WEBP ') for c in at.caption)
+    assert next(b for b in at.button if b.label=='Use project sample').disabled
+    current[0]=Upload();at.run(timeout=30)
+    assert not at.exception and not commands and 'prediction' not in at.session_state
+    assert any('DNG files are not supported by this workflow' in e.value for e in at.error)
+    at.radio[0].set_value('Manual exposure').run(timeout=30)
+    assert not next(b for b in at.button if b.label=='Use project sample').disabled
+    assert any(c.value.startswith('DNG · JPG · JPEG ') for c in at.caption)

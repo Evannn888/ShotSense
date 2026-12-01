@@ -84,6 +84,7 @@ def test_natural_color_real_button_worker_png_json_blend_detail_save_and_failure
     from src.photo_engine import ROOT
     from src.lut_natural import process_jpeg
     if not (adaptive_lut.BUNDLE/'manifest.json').exists(): pytest.skip('Prepare pinned adaptive LUT')
+    monkeypatch.setattr('src.photo_engine.engine_runs',lambda:True)  # lists Natural adjustment; no engine run
     rgb=np.full((360,540,3),[50,75,100],dtype=np.uint8);rgb[:140]=[170,175,180]
     rgb[200:320,50:250]=[8,10,6]
     path=tmp_path/'color.jpg';Image.fromarray(rgb).save(path,quality=95)

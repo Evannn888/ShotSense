@@ -20,6 +20,24 @@ BUNDLE = ROOT / 'artifacts/model'
 LABELS = {'Exposure':'Exposure', 'Contrast':'Contrast', 'Saturation':'Saturation',
           'Temperature':'Temperature', 'Tint':'Tint', 'HighlightRecovery':'Highlight recovery (legacy)'}
 PHOTO_RECIPES = {'Automatic conservative choice':'auto','Gentle lift':'natural','Gentle lift + chroma denoising':'chroma','Lift shadows':'shadows'}
+RENDERED = ('jpg', 'jpeg', 'png', 'webp')
+# Workflow registry: the worker module for each format a workflow accepts. The workflow list, upload formats
+# and job routing all read it; available_workflows() drops what cannot run on this computer.
+WORKFLOWS = {
+    'Automatic (recommended)': {'dng': 'src.photo_engine', **dict.fromkeys(RENDERED, 'src.lut_natural')},
+    'Manual exposure': {'dng': 'src.inference', 'jpg': 'src.jpeg_inference', 'jpeg': 'src.jpeg_inference'},
+    'Natural adjustment (experimental)': dict.fromkeys(('dng', 'jpg', 'jpeg'), 'src.photo_engine'),
+    'Natural color (experimental)': dict.fromkeys(RENDERED, 'src.lut_natural'),
+    'Legacy parameter estimates': {'dng': 'src.inference', 'jpg': 'src.jpeg_inference', 'jpeg': 'src.jpeg_inference'},
+}
+
+
+def available_workflows():
+    from src.photo_engine import engine_runs
+    runs = engine_runs()  # the pinned RawTherapee build only runs on macOS
+    tables = {name: {kind: module for kind, module in table.items() if runs or module != 'src.photo_engine'}
+              for name, table in WORKFLOWS.items()}
+    return {name: table for name, table in tables.items() if table}
 
 
 @st.cache_resource
@@ -669,8 +687,9 @@ with st.sidebar:
     batch_mode=st.toggle('Batch photos',key='batch_mode',on_change=switch_batch)
     advanced=st.expander('Advanced options')
 if 'photo_workflow_v2' not in st.session_state:clear_prediction()
+workflows = available_workflows()
 with advanced:
-    jpeg_workflow = st.radio('Photo workflow', ['Automatic (recommended)', 'Manual exposure', 'Natural adjustment (experimental)', 'Natural color (experimental)', 'Legacy parameter estimates'],
+    jpeg_workflow = st.radio('Photo workflow', list(workflows),
                              key='photo_workflow_v2', on_change=clear_prediction,
                              help='Automatic handles brightness and color for JPEG, and conservative brightness for DNG. Other workflows are optional.')
     scene_aware = st.checkbox('Use improved automatic color (experimental)', key='scene_aware_v1',
@@ -708,7 +727,7 @@ if batch_mode:
 upload_panel=st.container(border=True)
 with upload_panel:
     st.subheader('1 · Add a photo')
-    formats=['jpg','jpeg','png','webp'] if color else ['dng','jpg','jpeg','png','webp'] if automatic else ['dng','jpg','jpeg']
+    formats=list(workflows[jpeg_workflow])
     upload = st.file_uploader('Upload a photo', type=formats, key='photo_upload',
                               on_change=photo_upload_changed,
                               label_visibility='collapsed',
@@ -732,7 +751,8 @@ with advanced if automatic else upload_panel:
     left, right = st.columns(2)
     analyze = left.button('Process image', type='primary', disabled=upload is None,
                           help='Automatic processes each new upload. Click here to retry or process it again.')
-    sample = right.button('Use project sample',disabled=color,help='The project sample is a DNG; Natural color supports JPG/JPEG.')
+    sample = right.button('Use project sample', disabled='dng' not in formats,
+                          help='The project sample is a DNG; available when the workflow lists DNG.')
 attempt=None
 if automatic:
     if upload is None:
@@ -762,8 +782,11 @@ if analyze or sample:
             if pending_recipe is not None and hashlib.sha256(data).hexdigest()!=pending_recipe[1]:
                 raise ValueError('The source has changed. Process the current image again.')
             suffix=Path(upload.name).suffix if analyze else '.dng'
-            job_color=color or (automatic and suffix.lower()!='.dng')
-            job_natural=natural or (automatic and suffix.lower()=='.dng')
+            worker = workflows[jpeg_workflow].get(suffix.lower().lstrip('.'))
+            if worker is None:
+                raise ValueError(f'{suffix.lstrip(".").upper()} files are not supported by this workflow on this computer.')
+            job_color = worker == 'src.lut_natural'
+            job_natural = worker == 'src.photo_engine'
             job_scene = bool(scene_aware and job_color)
             job_lighting=bool(job_scene and suffix.lower()!='.dng'
                               and experimental_processing=='Color and lighting')

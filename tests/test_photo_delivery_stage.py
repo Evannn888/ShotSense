@@ -122,6 +122,7 @@ def test_app_cached_preview_lazily_exports_and_recovers_after_control_change(mon
     result={'input_status':'experimental_photo_engine','input_format':'JPEG','input_name':'large.jpg',
             'input_sha256':'large-fixture','requested_recipe':'shadows','selected_recipe':'shadows',
             'engine':{'version':'5.11'},'timing':{'local_worker_seconds':0}}
+    monkeypatch.setattr('src.photo_engine.engine_runs',lambda:True)  # injected result; no engine run
     at=AppTest.from_file('app/streamlit_app.py').run(timeout=30)
     at.radio[0].set_value('Natural adjustment (experimental)').run(timeout=30)
     at.session_state['prediction']=(result,pixels);at.run(timeout=30)
