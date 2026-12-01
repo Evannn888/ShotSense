@@ -30,7 +30,7 @@
 - RAW 参数模型：生产版仍是 2026-10-02 的模型，只有 Exposure 和 HighlightRecovery 通过验收；之后 Phase B–E 和目标对齐几轮实验都没有赢过它。
 
 **工程状态**
-- 代码、测试、文档和实验记录都已提交到分支 `m0-engineering-baseline`（2026-12-01；未合并到 `main`，未推送）；实验图片留在本地。
+- 代码、测试、文档和实验记录都已提交，2026-12-01 合并到 `main` 并推送到 GitHub；实验图片、原始数据和模型权重只在本地。
 - Linux 上测试 141 通过、10 跳过。跳过的都依赖无法在本机运行的 macOS 二进制（RawTherapee、一个 .dylib）；4 个跨平台数值测试在 Linux 上对照 `tests/linux_reference.json`。
 - 代码结构评估见 [docs/plans/CODE_REFACTOR_ASSESSMENT.zh-CN.md](docs/plans/CODE_REFACTOR_ASSESSMENT.zh-CN.md)：不需要大重构，只做几处小改动。
 
@@ -282,3 +282,6 @@ These are this model's **legacy-process encoding ranges**, not universal ranges 
 手动走查：用 `scripts/run_ubuntu.sh` 启动应用，在内置浏览器里上传开发集照片 `indoor__spaq_01291.jpg`。自动处理后导出的 PNG 为原尺寸 3024×4032，JSON 记录的哈希与 PNG 一致，版本 `natural-adaptive-lut-v2`，服务端无报错。没有点"Save PNG to Downloads"，以免往你的下载文件夹写文件。
 
 另：你在自己的浏览器里评完 5 张试评照片，导出文件正常保存，普通浏览器的下载已确认没问题。结果是 Natural 对原图 3 胜 0 负 2 平，只有 5 张，只作参考，记录在 `artifacts/experiments/m1_rating_tool/`。M0、M1 都已完成，下一步是 M2。
+
+### 2026-12-01 — M0 合并并推送到 GitHub
+用户要求合并并推送。先拉取远端，确认 `origin/main` 仍是 `eac622e`，与本地一致；把 `m0-engineering-baseline` 快进合并到 `main`，推出 6 个提交（未压缩 37.6 MB，最大单个文件 5.7 MB）。没有强推。推送后重新读取远端分支，指向 `65f5ab86f6497219838bdee3cd3f07cd18e027a5`，与本地一致。推送前已提醒：新提交的实验记录里有 17 个文件含用户目录下的路径，此前已提交的文件里也有 26 个。实验图片、原始数据、模型权重和 `data/` 仍只在本地，这次推送不是完整的工作站备份。没有改动代码、数据、模型或默认行为。
