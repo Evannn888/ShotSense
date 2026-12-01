@@ -19,7 +19,7 @@
 **应用**（[app/streamlit_app.py](app/streamlit_app.py)）
 - 默认工作流：JPG/JPEG、非透明 8-bit PNG/WebP 自动调整，Natural 为默认，可选 Warm Film / Clean Film / Teal & Orange（风格 70%）；原尺寸 PNG/JPEG/JSON 导出；最多 5 张顺序批处理。
 - 另有 4 个工作流：Manual exposure、Natural adjustment (experimental)、Natural color (experimental)、Legacy parameter estimates；场景识别、白平衡、色彩光影候选都默认关闭。
-- Linux 上不可用：DNG 自动调整、Natural adjustment 及其微调，因为它们依赖 macOS 版 RawTherapee 5.11。
+- Linux 上不可用：DNG 自动调整、Natural adjustment 及其微调，因为它们依赖 macOS 版 RawTherapee 5.11。自 2026-12-01 起，应用在不能运行它的机器上自动隐藏这些选项。
 - 另有只读的[实图对比工作台](frontend/README.md)，展示已保存的研究结果。
 
 **研究结论**（都没有进入默认）
@@ -30,8 +30,8 @@
 - RAW 参数模型：生产版仍是 2026-10-02 的模型，只有 Exposure 和 HighlightRecovery 通过验收；之后 Phase B–E 和目标对齐几轮实验都没有赢过它。
 
 **工程状态**
-- 应用运行时依赖的 7 个模块从未提交到 Git，另有 4 个生产文件有未提交修改；`src/` 最后一次提交在 2026-10-06。
-- Linux 上测试 132 通过、14 失败：10 个依赖无法在 Linux 运行的 macOS 二进制（RawTherapee、一个 .dylib），4 个是 Mac 上冻结的参考数值在 Linux 上有极小差异。
+- 代码、测试、文档和实验记录都已提交到分支 `m0-engineering-baseline`（2026-12-01；未合并到 `main`，未推送）；实验图片留在本地。
+- Linux 上测试 141 通过、10 跳过。跳过的都依赖无法在本机运行的 macOS 二进制（RawTherapee、一个 .dylib）；4 个跨平台数值测试在 Linux 上对照 `tests/linux_reference.json`。
 - 代码结构评估见 [docs/plans/CODE_REFACTOR_ASSESSMENT.zh-CN.md](docs/plans/CODE_REFACTOR_ASSESSMENT.zh-CN.md)：不需要大重构，只做几处小改动。
 
 ## 3. 这一版要纠正的问题
@@ -48,10 +48,10 @@
 一次只推进一个里程碑。每项完成并验证后才打 [x]。
 
 ### M0 工程基线（先做，约 1–2 天）
-- [ ] 在新分支提交运行时代码和测试（含 7 个未跟踪模块）；大体积实验产物（如 `artifacts/experiments/*/prepared/arrays/`、`review/`）加忽略规则，留在本地。
-- [ ] Linux 测试转绿：依赖 macOS 二进制的测试按"二进制能否运行"自动跳过；4 个跨平台数值测试补 Linux 参考值，不放宽容差。
-- [ ] 应用改用一张工作流登记表（名称、处理模块、版本、支持格式、可用性检测），据此路由，并隐藏当前机器上不可用的工作流。
-- 验收：`git status` 里没有未跟踪的运行时模块；Linux 上 `pytest` 全部通过或明确跳过；手动走一遍默认的上传、处理、导出。
+- [x] 在新分支提交运行时代码和测试（含 7 个未跟踪模块）；大体积实验产物（如 `artifacts/experiments/*/prepared/arrays/`、`review/`）加忽略规则，留在本地。2026-12-01 完成：分支 `m0-engineering-baseline` 上分 3 次提交代码与测试、文档、实验记录；实验 JPG（约 1.3 GB）和生成的画廊页面改为忽略，`.npz`、`.pt`、PNG 原本就被忽略。
+- [x] Linux 测试转绿：依赖 macOS 二进制的测试按"二进制能否运行"自动跳过；4 个跨平台数值测试补 Linux 参考值，不放宽容差。2026-12-01 完成：新增 `photo_engine.engine_runs()`，实际尝试执行 RawTherapee，不看系统名；4 个数值测试在 macOS 上仍对照原参考，在 Linux 上精确对照 `tests/linux_reference.json`，与 Mac 的差距记在该文件里。
+- [x] 应用改用一张工作流登记表（名称、处理模块、版本、支持格式、可用性检测），据此路由，并隐藏当前机器上不可用的工作流。2026-12-01 完成：`WORKFLOWS` 写明每个工作流的各个格式交给哪个处理模块，工作流列表、上传格式、示例按钮和路由都从它读。没有加"版本"字段：各处理模块已在结果里记录 `processing_version`，界面按它识别旧结果。`run_job` 内部仍按颜色、光影、修复选项选具体模块。
+- 验收：`git status` 里没有未跟踪的运行时模块；Linux 上 `pytest` 全部通过或明确跳过；手动走一遍默认的上传、处理、导出。2026-12-01 通过：工作区干净；151 项测试 141 通过、10 跳过（之前 149 项、14 失败）；在浏览器里上传一张开发集照片，自动处理后导出的 PNG 为原尺寸，JSON 记录的哈希与 PNG 一致。记录在 [artifacts/experiments/m0_engineering_baseline/](artifacts/experiments/m0_engineering_baseline/README.zh-CN.md)。
 
 ### M1 偏好评测工具与照片集
 - [x] 本地盲测评分页：同一张照片的两个版本随机左右排列，三选一（A 更好 / B 更好 / 差不多），可另外标记"明显变差"并写一句原因；结果存 JSON。复用 `frontend/` 的现有组件。2026-11-30 完成：[frontend/rating/](frontend/rating/README.md)，含对比包生成和结果分析脚本，3 项测试通过；5 张开发照片试评记录见 [artifacts/experiments/m1_rating_tool/](artifacts/experiments/m1_rating_tool/README.zh-CN.md)。
@@ -271,3 +271,14 @@ These are this model's **legacy-process encoding ranges**, not universal ranges 
 
 ### 2026-11-30 — M1 盲测评分页完成并试评
 新增 `frontend/rating/`：静态评分页（左右随机、三选一、可标"明显变差"和原因、自动保存在浏览器、导出 JSON、放大后可切换左右），对比包生成脚本（两边一致缩小编码；左右按固定种子平衡随机；答案单独存在包外的 key 文件），以及结果分析脚本（按第 5 节规则给结论，少于 30 张记为 `not_a_formal_test`）。`tests/test_rating_tool.py` 3 项通过。用 5 张开发照片（每类第一张，原图对比现有默认 Natural）生成试评包，在内置浏览器里实际走完评分、改选、放大切换、刷新恢复和导出；分析脚本按答案正确还原了每张的胜负，页面里不含版本信息，答案文件不会被页面服务读到。限制：内置浏览器面板不把下载文件存到磁盘，导出内容是在页面里截取核对的，普通浏览器的实际保存待第一次正式使用时确认。试评的选择是为了测试操作随手填的，不代表偏好。验收集没有动。M1 全部完成，下一步是 M2。
+
+### 2026-12-01 — M0 工程基线完成
+用户要求先做 M0。在新分支 `m0-engineering-baseline` 上先提交现状：运行时代码与测试（含 7 个从未提交的模块和 M1 评分工具）、文档整理与主计划 v4、10 月 6 日以来的实验记录（约 37 MB）。实验 JPG 约 1.3 GB 和生成的画廊页面改为忽略，留在本地。这台机器没有设置 Git 身份，提交沿用仓库历史里的作者身份，没有改 Git 配置；没有推送，也没有合并到 `main`。
+
+测试：9 个 RawTherapee 测试改为按 `photo_engine.engine_runs()` 跳过，作者 LUT 参考测试在 `.dylib` 无法加载时跳过。4 个数值测试在 macOS 上仍用原参考，在 Linux 上精确对照 `tests/linux_reference.json`（由 `artifacts/experiments/m0_engineering_baseline/make_linux_reference.py` 生成）。与 Mac 参考的差距：物理特征 132 个里 30 个不同，最大相对差 1.2e-6；letterbox 模型输入 150,528 个值里 162 个不同，最多约 4 个 8-bit 色阶，来自缩放的浮点差异；color-v2 结果 1,555,200 个通道值里 2 个差 1。冻结的独立 color-v2 代码在本机重算，与界面输出逐像素一致。
+
+应用：新增工作流登记表。Linux 上不再显示 Natural adjustment，自动工作流不再接受 DNG；DNG 误入时直接提示，不再启动必然失败的子进程。新增 2 项测试。全量测试 141 通过、10 跳过（之前 135 通过、14 失败）。
+
+手动走查：用 `scripts/run_ubuntu.sh` 启动应用，在内置浏览器里上传开发集照片 `indoor__spaq_01291.jpg`。自动处理后导出的 PNG 为原尺寸 3024×4032，JSON 记录的哈希与 PNG 一致，版本 `natural-adaptive-lut-v2`，服务端无报错。没有点"Save PNG to Downloads"，以免往你的下载文件夹写文件。
+
+另：你在自己的浏览器里评完 5 张试评照片，导出文件正常保存，普通浏览器的下载已确认没问题。结果是 Natural 对原图 3 胜 0 负 2 平，只有 5 张，只作参考，记录在 `artifacts/experiments/m1_rating_tool/`。M0、M1 都已完成，下一步是 M2。

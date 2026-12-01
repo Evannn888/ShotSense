@@ -1,0 +1,1736 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites><testsuite name="pytest" errors="0" failures="14" skipped="0" tests="149" time="50.951" timestamp="2026-11-30T23:49:57.828125" hostname="evan-System-Product-Name"><testcase classname="tests.test_adaptive_lut" name="test_invalid_device_rejects_loading_and_supplied_model_before_inference" time="0.001" /><testcase classname="tests.test_adaptive_lut" name="test_explicit_cuda_unavailable_does_not_silently_fall_back" time="0.000" /><testcase classname="tests.test_adaptive_lut" name="test_predictor_resize_and_weights_match_frozen_author" time="0.080" /><testcase classname="tests.test_adaptive_lut" name="test_trilinear_axes_endpoints_and_random_values_match_author_cpu" time="0.000"><failure message="OSError: /data/Project/ShotSense/data/external_models/image_adaptive_3dlut/trilinear-reference.dylib: invalid ELF header">def test_trilinear_axes_endpoints_and_random_values_match_author_cpu():
+        reference = engine.BUNDLE / 'trilinear-reference.dylib'
+        if not reference.exists(): pytest.skip('Build isolated author CPU reference')
+        torch.set_num_threads(1)
+&gt;       function = ctypes.CDLL(str(reference)).TriLinearForwardCpu
+
+tests/test_adaptive_lut.py:61: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;CDLL '/data/Project/ShotSense/data/external_models/image_adaptive_3dlut/trilinear-reference.dylib', handle 0 at 0x7eb0c9debf40&gt;
+name = '/data/Project/ShotSense/data/external_models/image_adaptive_3dlut/trilinear-reference.dylib'
+mode = 0, handle = None, use_errno = False, use_last_error = False
+winmode = None
+
+    def __init__(self, name, mode=DEFAULT_MODE, handle=None,
+                 use_errno=False,
+                 use_last_error=False,
+                 winmode=None):
+        self._name = name
+        flags = self._func_flags_
+        if use_errno:
+            flags |= _FUNCFLAG_USE_ERRNO
+        if use_last_error:
+            flags |= _FUNCFLAG_USE_LASTERROR
+        if _sys.platform.startswith("aix"):
+            """When the name contains ".a(" and ends with ")",
+               e.g., "libFOO.a(libFOO.so)" - this is taken to be an
+               archive(member) syntax for dlopen(), and the mode is adjusted.
+               Otherwise, name is presented to dlopen() as a file argument.
+            """
+            if name and name.endswith(")") and ".a(" in name:
+                mode |= ( _os.RTLD_MEMBER | _os.RTLD_NOW )
+        if _os.name == "nt":
+            if winmode is not None:
+                mode = winmode
+            else:
+                import nt
+                mode = nt._LOAD_LIBRARY_SEARCH_DEFAULT_DIRS
+                if '/' in name or '\\' in name:
+                    self._name = nt._getfullpathname(self._name)
+                    mode |= nt._LOAD_LIBRARY_SEARCH_DLL_LOAD_DIR
+    
+        class _FuncPtr(_CFuncPtr):
+            _flags_ = flags
+            _restype_ = self._func_restype_
+        self._FuncPtr = _FuncPtr
+    
+        if handle is None:
+&gt;           self._handle = _dlopen(self._name, mode)
+E           OSError: /data/Project/ShotSense/data/external_models/image_adaptive_3dlut/trilinear-reference.dylib: invalid ELF header
+
+.local/python/cpython-3.9-linux-x86_64-gnu/lib/python3.9/ctypes/__init__.py:374: OSError</failure></testcase><testcase classname="tests.test_adaptive_lut" name="test_actual_lut_replay_identity_export_validation_and_pinned_loading" time="0.104" /><testcase classname="tests.test_app" name="test_local_app_sample_inference_and_download" time="6.707" /><testcase classname="tests.test_automatic_color_v2" name="test_native_chroma_bounds_luminance_and_export" time="0.056" /><testcase classname="tests.test_automatic_color_v2" name="test_mood_never_invokes_wb[sunset_sunrise]" time="0.010" /><testcase classname="tests.test_automatic_color_v2" name="test_mood_never_invokes_wb[night]" time="0.009" /><testcase classname="tests.test_automatic_color_v2" name="test_unavailable_and_corrupt_prediction_retain_source" time="0.010" /><testcase classname="tests.test_automatic_color_v2" name="test_missing_wb_model_retains_source_with_compatible_guards" time="0.009" /><testcase classname="tests.test_automatic_color_v2" name="test_monochrome_and_gray_mapping_preserve_chroma" time="0.007" /><testcase classname="tests.test_automatic_color_v2" name="test_low_code_wb_quantization_restores_only_new_black_positions" time="0.021" /><testcase classname="tests.test_automatic_color_v2" name="test_final_chain_guard_falls_back_to_exact_source" time="0.020" /><testcase classname="tests.test_automatic_color_v2" name="test_process_photo_model_fallback_keeps_shadow_controls_usable[False]" time="0.009" /><testcase classname="tests.test_automatic_color_v2" name="test_process_photo_model_fallback_keeps_shadow_controls_usable[True]" time="0.008" /><testcase classname="tests.test_automatic_color_v2" name="test_zero_strength_is_exact_identity" time="0.007" /><testcase classname="tests.test_automatic_photo" name="test_upload_automatically_processes_once_exports_current_photo_and_recovers" time="12.199" /><testcase classname="tests.test_automatic_photo" name="test_automatic_dng_dispatch_keeps_existing_conservative_worker_contract" time="0.571" /><testcase classname="tests.test_color_lighting_candidate" name="test_source_only_analysis_and_independent_strengths" time="0.007" /><testcase classname="tests.test_color_lighting_candidate" name="test_bounded_wbv2_integration_uses_cpu_model_stub" time="0.070" /><testcase classname="tests.test_color_lighting_candidate" name="test_processing_failure_returns_recomposable_identity_plan" time="0.004" /><testcase classname="tests.test_color_lighting_candidate" name="test_tone_plan_rejects_another_source" time="0.003" /><testcase classname="tests.test_color_lighting_candidate" name="test_near_gray_skips_wb_exactly" time="0.003" /><testcase classname="tests.test_color_lighting_candidate" name="test_strength_validation[-0.1-color_strength]" time="0.003" /><testcase classname="tests.test_color_lighting_candidate" name="test_strength_validation[1.1-lighting_strength]" time="0.003" /><testcase classname="tests.test_color_lighting_candidate" name="test_strength_validation[nan-color_strength]" time="0.003" /><testcase classname="tests.test_color_lighting_candidate" name="test_process_photo_records_input_icc_size_hash_and_arrays" time="0.005" /><testcase classname="tests.test_color_lighting_ui" name="test_color_lighting_ui_recomposes_and_exports_without_rerunning_worker" time="2.775" /><testcase classname="tests.test_color_lighting_ui" name="test_color_lighting_ui_missing_plan_preserves_source_and_downloads" time="0.196" /><testcase classname="tests.test_color_pipeline.ColorPipelineTests" name="test_invalid_inputs_and_missing_camera_wb" time="0.001" /><testcase classname="tests.test_color_pipeline.ColorPipelineTests" name="test_matrix_neutrals_and_linear_transfer" time="0.001" /><testcase classname="tests.test_color_pipeline.ColorPipelineTests" name="test_single_read_and_explicit_two_outputs" time="0.001" /><testcase classname="tests.test_dataset" name="test_normalizer_roundtrip_and_boundaries" time="0.001" /><testcase classname="tests.test_dataset" name="test_tensor_batch_and_persistent_partition" time="0.011" /><testcase classname="tests.test_dataset" name="test_manifest_and_path_integrity" time="0.007" /><testcase classname="tests.test_evaluation" name="test_diagnostics_use_same_ids_for_as_shot_comparison" time="0.003" /><testcase classname="tests.test_evaluation" name="test_brightness_thresholds_fit_train_and_all_baselines_are_reported" time="0.003" /><testcase classname="tests.test_film_style" name="test_json_plans_are_source_bound_and_three_explicit_presets_are_distinct" time="0.013" /><testcase classname="tests.test_film_style" name="test_zero_strengths_are_exact_identity_and_axes_recompose_from_source" time="0.009" /><testcase classname="tests.test_film_style" name="test_optional_technical_endpoint_is_hash_and_version_bound" time="0.001" /><testcase classname="tests.test_film_style" name="test_grayscale_remains_neutral_and_tone_curve_is_monotone" time="0.003" /><testcase classname="tests.test_film_style" name="test_black_and_new_full_channels_are_source_relative_guarded" time="0.002" /><testcase classname="tests.test_film_style" name="test_explicit_look_is_not_identity_for_a_dark_source_and_strength_validation" time="0.001" /><testcase classname="tests.test_film_style" name="test_mid_chroma_palette_directions_match_look_intent_and_skin_stays_bounded" time="0.002" /><testcase classname="tests.test_film_style" name="test_plan_rejects_tampered_preset_curve_and_malformed_endpoint" time="0.001" /><testcase classname="tests.test_film_style" name="test_primary_complementary_channel_ramps_have_no_gamut_edge_jump[warm_film]" time="0.007" /><testcase classname="tests.test_film_style" name="test_primary_complementary_channel_ramps_have_no_gamut_edge_jump[clean_film]" time="0.007" /><testcase classname="tests.test_film_style" name="test_primary_complementary_channel_ramps_have_no_gamut_edge_jump[teal_orange]" time="0.007" /><testcase classname="tests.test_finetune_cache" name="test_prefix_cache_preserves_rng_and_checks_artifact_hash" time="0.008" /><testcase classname="tests.test_finetune_candidate" name="test_only_last_mbconv_and_head_train_with_frozen_batchnorm" time="0.308" /><testcase classname="tests.test_finetune_candidate" name="test_cached_frozen_prefix_matches_full_image_after_tail_update" time="0.323" /><testcase classname="tests.test_finetune_run_acceptance" name="test_completed_finetuning_keeps_frozen_state_and_cpu_parity" time="0.116" /><testcase classname="tests.test_global_tone" name="test_json_round_trip_zero_strength_and_source_immutability" time="0.001" /><testcase classname="tests.test_global_tone" name="test_tone_keeps_gray_pixels_neutral_and_ramp_monotone_with_fixed_endpoints" time="0.001" /><testcase classname="tests.test_global_tone" name="test_saturated_colors_are_bounded_without_creating_unintended_full_pixels" time="0.000" /><testcase classname="tests.test_global_tone" name="test_plan_is_source_bound_and_rejects_invalid_version_curve_and_strength" time="0.001" /><testcase classname="tests.test_global_tone" name="test_automatic_selection_is_conservative_and_emits_json_reasons" time="0.001" /><testcase classname="tests.test_global_tone" name="test_scene_policy_views_protect_night_sunset_and_uncertain_light" time="0.001" /><testcase classname="tests.test_global_tone" name="test_identity_curve_at_full_strength_is_reported_as_identity" time="0.000" /><testcase classname="tests.test_global_tone" name="test_endpoint_guard_metadata_reports_post_restore_final_counts" time="0.000" /><testcase classname="tests.test_global_tone" name="test_128_row_boundary_is_seamless_and_repeated_application_is_deterministic" time="0.018" /><testcase classname="tests.test_global_tone" name="test_working_base_requires_explicit_matching_analysis_source" time="0.001" /><testcase classname="tests.test_handoff" name="test_snapshot_preserves_uncommitted_files_excludes_machine_state_and_detects_damage[snapshot.tar.gz]" time="0.021" /><testcase classname="tests.test_handoff" name="test_snapshot_preserves_uncommitted_files_excludes_machine_state_and_detects_damage[snapshot.tar]" time="0.003" /><testcase classname="tests.test_head_grid" name="test_head_grid_requires_exact_configuration_and_preserved_artifacts" time="0.019" /><testcase classname="tests.test_inference" name="test_prediction_rejects_misaligned_or_nonfinite_inputs" time="0.001" /><testcase classname="tests.test_inference" name="test_real_raw_offline_online_and_onnx_batch_parity[pilot]" time="0.361"><failure message="AssertionError: &#10;Arrays are not equal&#10;&#10;Mismatched elements: 30 / 132 (22.7%)&#10;Max absolute difference: 1.1444091796875e-05&#10;Max relative difference: 1.2002082030448946e-06&#10; x: array([  0.000000e+00,   0.000000e+00,   3.985969e-05,   1.016422e-03,&#10;         2.411511e-03,   6.397481e-03,   8.669483e-03,   1.078205e-02,&#10;         1.329321e-02,   1.709981e-02,   2.441406e-02,   3.413983e-02,...&#10; y: array([  0.000000e+00,   0.000000e+00,   3.985969e-05,   1.016422e-03,&#10;         2.411511e-03,   6.397481e-03,   8.669483e-03,   1.078205e-02,&#10;         1.329321e-02,   1.709981e-02,   2.441406e-02,   3.413983e-02,...">scope = 'pilot'
+
+    @pytest.mark.parametrize('scope',['pilot','full'])
+    def test_real_raw_offline_online_and_onnx_batch_parity(scope):
+        bundle = ROOT / ('artifacts/pilot_model' if scope=='pilot' else 'artifacts/model')
+        if not (bundle/'model.json').exists():
+            pytest.skip('Complete the documented training and export first')
+        processed=ROOT/('data/processed/pilot' if scope=='pilot' else 'data/processed')
+        with np.load(processed/'metadata.npz') as data:
+            first_id, expected_physical = str(data['ids'][0]),data['X'][0]
+        raw = next(path for path in (ROOT/'data/raw/dngs').glob('*') if path.name.lower()==first_id)
+        physical,jpeg,_ = extract_inputs(raw)
+&gt;       np.testing.assert_array_equal(physical,expected_physical)
+
+tests/test_inference.py:35: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+args = (&lt;built-in function eq&gt;, array([  0.00000000e+00,   0.00000000e+00,   3.98596931e-05,
+         1.01642217e-03,   2.411...e+01,  -8.24113250e-01,  -1.06334667e+01,
+         2.84455442e+00,   1.83292699e+00,   4.79001379e+00], dtype=float32))
+kwds = {'err_msg': '', 'header': 'Arrays are not equal', 'strict': False, 'verbose': True}
+
+    @wraps(func)
+    def inner(*args, **kwds):
+        with self._recreate_cm():
+&gt;           return func(*args, **kwds)
+E           AssertionError: 
+E           Arrays are not equal
+E           
+E           Mismatched elements: 30 / 132 (22.7%)
+E           Max absolute difference: 1.1444091796875e-05
+E           Max relative difference: 1.2002082030448946e-06
+E            x: array([  0.000000e+00,   0.000000e+00,   3.985969e-05,   1.016422e-03,
+E                    2.411511e-03,   6.397481e-03,   8.669483e-03,   1.078205e-02,
+E                    1.329321e-02,   1.709981e-02,   2.441406e-02,   3.413983e-02,...
+E            y: array([  0.000000e+00,   0.000000e+00,   3.985969e-05,   1.016422e-03,
+E                    2.411511e-03,   6.397481e-03,   8.669483e-03,   1.078205e-02,
+E                    1.329321e-02,   1.709981e-02,   2.441406e-02,   3.413983e-02,...
+
+.local/python/cpython-3.9-linux-x86_64-gnu/lib/python3.9/contextlib.py:79: AssertionError</failure></testcase><testcase classname="tests.test_inference" name="test_real_raw_offline_online_and_onnx_batch_parity[full]" time="0.354"><failure message="AssertionError: &#10;Arrays are not equal&#10;&#10;Mismatched elements: 30 / 132 (22.7%)&#10;Max absolute difference: 1.1444091796875e-05&#10;Max relative difference: 1.2002082030448946e-06&#10; x: array([  0.000000e+00,   0.000000e+00,   3.985969e-05,   1.016422e-03,&#10;         2.411511e-03,   6.397481e-03,   8.669483e-03,   1.078205e-02,&#10;         1.329321e-02,   1.709981e-02,   2.441406e-02,   3.413983e-02,...&#10; y: array([  0.000000e+00,   0.000000e+00,   3.985969e-05,   1.016422e-03,&#10;         2.411511e-03,   6.397481e-03,   8.669483e-03,   1.078205e-02,&#10;         1.329321e-02,   1.709981e-02,   2.441406e-02,   3.413983e-02,...">scope = 'full'
+
+    @pytest.mark.parametrize('scope',['pilot','full'])
+    def test_real_raw_offline_online_and_onnx_batch_parity(scope):
+        bundle = ROOT / ('artifacts/pilot_model' if scope=='pilot' else 'artifacts/model')
+        if not (bundle/'model.json').exists():
+            pytest.skip('Complete the documented training and export first')
+        processed=ROOT/('data/processed/pilot' if scope=='pilot' else 'data/processed')
+        with np.load(processed/'metadata.npz') as data:
+            first_id, expected_physical = str(data['ids'][0]),data['X'][0]
+        raw = next(path for path in (ROOT/'data/raw/dngs').glob('*') if path.name.lower()==first_id)
+        physical,jpeg,_ = extract_inputs(raw)
+&gt;       np.testing.assert_array_equal(physical,expected_physical)
+
+tests/test_inference.py:35: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+args = (&lt;built-in function eq&gt;, array([  0.00000000e+00,   0.00000000e+00,   3.98596931e-05,
+         1.01642217e-03,   2.411...e+01,  -8.24113250e-01,  -1.06334667e+01,
+         2.84455442e+00,   1.83292699e+00,   4.79001379e+00], dtype=float32))
+kwds = {'err_msg': '', 'header': 'Arrays are not equal', 'strict': False, 'verbose': True}
+
+    @wraps(func)
+    def inner(*args, **kwds):
+        with self._recreate_cm():
+&gt;           return func(*args, **kwds)
+E           AssertionError: 
+E           Arrays are not equal
+E           
+E           Mismatched elements: 30 / 132 (22.7%)
+E           Max absolute difference: 1.1444091796875e-05
+E           Max relative difference: 1.2002082030448946e-06
+E            x: array([  0.000000e+00,   0.000000e+00,   3.985969e-05,   1.016422e-03,
+E                    2.411511e-03,   6.397481e-03,   8.669483e-03,   1.078205e-02,
+E                    1.329321e-02,   1.709981e-02,   2.441406e-02,   3.413983e-02,...
+E            y: array([  0.000000e+00,   0.000000e+00,   3.985969e-05,   1.016422e-03,
+E                    2.411511e-03,   6.397481e-03,   8.669483e-03,   1.078205e-02,
+E                    1.329321e-02,   1.709981e-02,   2.441406e-02,   3.413983e-02,...
+
+.local/python/cpython-3.9-linux-x86_64-gnu/lib/python3.9/contextlib.py:79: AssertionError</failure></testcase><testcase classname="tests.test_inference" name="test_tampered_model_bundle_is_rejected" time="0.001" /><testcase classname="tests.test_input_support" name="test_only_confirmed_unsupported_wb_is_excluded" time="0.001" /><testcase classname="tests.test_jpeg_curve_candidate" name="test_curve_monotonic_identity_strength_and_torch_parity" time="0.002" /><testcase classname="tests.test_jpeg_illumination_candidate" name="test_illumination_endpoints_gain_gradients_strength_and_denoiser" time="0.069" /><testcase classname="tests.test_jpeg_inference" name="test_real_jpeg_estimates_orientation_and_torch_free_worker" time="1.486" /><testcase classname="tests.test_jpeg_inference" name="test_jpeg_rejects_wrong_content_corruption_and_unsupported_profile" time="0.013" /><testcase classname="tests.test_jpeg_inference" name="test_large_jpeg_keeps_native_orientation_and_rejects_oversize_before_decode" time="3.383" /><testcase classname="tests.test_jpeg_inference" name="test_white_jpeg_resize_roundoff_keeps_valid_unchanged_preview" time="0.421" /><testcase classname="tests.test_jpeg_inference" name="test_jpeg_page_experimental_preview_and_exports" time="0.248" /><testcase classname="tests.test_jpeg_inference" name="test_jpeg_manual_exposure_and_unchanged_status" time="0.361" /><testcase classname="tests.test_jpeg_noise_candidate" name="test_shared_curve_gain_endpoints_identity_and_native_parity" time="0.002" /><testcase classname="tests.test_jpeg_restoration" name="test_restoration_worker_orientation_blend_exports_and_errors" time="2.871" /><testcase classname="tests.test_jpeg_shadow_guard" name="test_guard_identity_endpoints_and_bounded_amplification" time="0.004" /><testcase classname="tests.test_jpeg_spatial_candidate" name="test_spatial_initial_parent_strength_and_alignment_translation" time="0.007" /><testcase classname="tests.test_labels" name="test_top_level_fields_do_not_match_nested_or_prefixed_keys" time="0.001" /><testcase classname="tests.test_labels" name="test_wb_mode_and_missing_values" time="0.000" /><testcase classname="tests.test_labels" name="test_ranges_and_version_require_evidence" time="0.000" /><testcase classname="tests.test_labels" name="test_real_extraction_audit_matches_artifact" time="0.075" /><testcase classname="tests.test_letterbox_pipeline" name="test_real_candidate_physical_and_cached_online_parity" time="1.317"><failure message="AssertionError: &#10;Arrays are not equal&#10;&#10;Mismatched elements: 30 / 132 (22.7%)&#10;Max absolute difference: 1.1444091796875e-05&#10;Max relative difference: 1.2002082030448946e-06&#10; x: array([  0.000000e+00,   0.000000e+00,   3.985969e-05,   1.016422e-03,&#10;         2.411511e-03,   6.397481e-03,   8.669483e-03,   1.078205e-02,&#10;         1.329321e-02,   1.709981e-02,   2.441406e-02,   3.413983e-02,...&#10; y: array([  0.000000e+00,   0.000000e+00,   3.985969e-05,   1.016422e-03,&#10;         2.411511e-03,   6.397481e-03,   8.669483e-03,   1.078205e-02,&#10;         1.329321e-02,   1.709981e-02,   2.441406e-02,   3.413983e-02,...">monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7eb243adfe50&gt;
+
+    def test_real_candidate_physical_and_cached_online_parity(monkeypatch):
+        pilot=ROOT/'data/processed/model_vnext/letterbox-pilot'
+        if not (pilot/'manifest.json').exists(): pytest.skip('Prepare the candidate pilot first')
+        dataset=validate_candidate_cache(pilot)
+        photo=str(dataset.ids[0])
+        raw=next(p for p in (ROOT/'data/raw/dngs').iterdir() if p.name.lower()==photo)
+        physical,jpeg,_=extract_candidate_inputs(raw)
+        original,old_jpeg,_=extract_inputs(raw)
+        np.testing.assert_array_equal(physical,original)
+&gt;       np.testing.assert_array_equal(physical,dataset.X[0])
+
+tests/test_letterbox_pipeline.py:24: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+args = (&lt;built-in function eq&gt;, array([  0.00000000e+00,   0.00000000e+00,   3.98596931e-05,
+         1.01642217e-03,   2.411...e+01,  -8.24113250e-01,  -1.06334667e+01,
+         2.84455442e+00,   1.83292699e+00,   4.79001379e+00], dtype=float32))
+kwds = {'err_msg': '', 'header': 'Arrays are not equal', 'strict': False, 'verbose': True}
+
+    @wraps(func)
+    def inner(*args, **kwds):
+        with self._recreate_cm():
+&gt;           return func(*args, **kwds)
+E           AssertionError: 
+E           Arrays are not equal
+E           
+E           Mismatched elements: 30 / 132 (22.7%)
+E           Max absolute difference: 1.1444091796875e-05
+E           Max relative difference: 1.2002082030448946e-06
+E            x: array([  0.000000e+00,   0.000000e+00,   3.985969e-05,   1.016422e-03,
+E                    2.411511e-03,   6.397481e-03,   8.669483e-03,   1.078205e-02,
+E                    1.329321e-02,   1.709981e-02,   2.441406e-02,   3.413983e-02,...
+E            y: array([  0.000000e+00,   0.000000e+00,   3.985969e-05,   1.016422e-03,
+E                    2.411511e-03,   6.397481e-03,   8.669483e-03,   1.078205e-02,
+E                    1.329321e-02,   1.709981e-02,   2.441406e-02,   3.413983e-02,...
+
+.local/python/cpython-3.9-linux-x86_64-gnu/lib/python3.9/contextlib.py:79: AssertionError</failure></testcase><testcase classname="tests.test_letterbox_pipeline" name="test_candidate_validation_rejects_mixed_image_and_geometry" time="0.025" /><testcase classname="tests.test_model" name="test_backbone_frozen_deterministic_and_head_can_learn" time="0.224" /><testcase classname="tests.test_natural_lut" name="test_protection_preserves_neutral_tone_order_dark_detail_black_white_and_gamut" time="0.012" /><testcase classname="tests.test_natural_lut" name="test_policy_adapts_to_color_change_and_exports_native_identity_and_blend" time="0.032" /><testcase classname="tests.test_natural_lut" name="test_shadow_curve_dark_layering_neutral_order_highlight_identity_hue_and_no_accumulation" time="0.012" /><testcase classname="tests.test_natural_lut" name="test_natural_color_real_button_worker_png_json_blend_detail_save_and_failure" time="5.544" /><testcase classname="tests.test_photo_delivery_stage" name="test_rendered_formats_orientation_profile_and_jpeg_identity" time="0.015" /><testcase classname="tests.test_photo_delivery_stage" name="test_rendered_formats_reject_wrong_type_alpha_animation_and_16bit" time="0.002" /><testcase classname="tests.test_photo_delivery_stage" name="test_delivery_is_lazy_original_size_exact_and_jpeg_tagged" time="0.349" /><testcase classname="tests.test_photo_delivery_stage" name="test_batch_is_sequential_isolates_failure_retries_and_matches_single" time="0.004" /><testcase classname="tests.test_photo_delivery_stage" name="test_spatial_pilot_identity_endpoints_and_bounded_global_lift" time="0.009" /><testcase classname="tests.test_photo_delivery_stage" name="test_app_cached_preview_lazily_exports_and_recovers_after_control_change" time="0.313" /><testcase classname="tests.test_photo_delivery_stage" name="test_automatic_film_style_is_separate_cached_and_recomposed_from_source" time="1.055" /><testcase classname="tests.test_photo_delivery_stage" name="test_automatic_film_style_ui_leaves_dng_natural_and_batch_route_separate" time="0.083" /><testcase classname="tests.test_photo_engine" name="test_real_engine_orientation_color_full_resolution_identity_and_replay" time="0.032"><failure message="OSError: [Errno 8] Exec format error: '/data/Project/ShotSense/data/tools/rawtherapee-5.11/rawtherapee-cli'">tmp_path = PosixPath('/tmp/pytest-of-evan/pytest-4/test_real_engine_orientation_c0')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7eb243907df0&gt;
+
+    def test_real_engine_orientation_color_full_resolution_identity_and_replay(tmp_path, monkeypatch):
+        if not engine.CLI.exists(): pytest.skip('Prepare the pinned RawTherapee engine')
+        path = tmp_path / 'oriented.jpeg'
+        rgb = np.zeros((41, 65, 3), dtype=np.uint8)
+        rgb[:] = [65, 80, 95]; rgb[:10, :10] = [4, 3, 2]
+        image = Image.fromarray(rgb); exif = Image.Exif(); exif[274] = 6
+        image.save(path, quality=95, exif=exif,
+                   icc_profile=ImageCms.ImageCmsProfile(ImageCms.createProfile('sRGB')).tobytes())
+        original_bytes = path.read_bytes()
+        import urllib.request
+        monkeypatch.setattr(urllib.request, 'urlopen', lambda *a, **k: pytest.fail('Inference must be offline'))
+&gt;       result, source = engine.process_photo(path)
+
+tests/test_photo_engine.py:27: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/photo_engine.py:174: in process_photo
+    adjusted = original.copy() if selected == 'unchanged' or (is_raw and selected == 'neutral') else run(selected)
+src/photo_engine.py:159: in run
+    completed = subprocess.run(command + ['-n', '-b8', '-c', str(source)], env=env,
+.local/python/cpython-3.9-linux-x86_64-gnu/lib/python3.9/subprocess.py:505: in run
+    with Popen(*popenargs, **kwargs) as process:
+.local/python/cpython-3.9-linux-x86_64-gnu/lib/python3.9/subprocess.py:951: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;Popen: returncode: 255 args: ['/data/Project/ShotSense/data/tools/rawtherap...&gt;
+args = ['/data/Project/ShotSense/data/tools/rawtherapee-5.11/rawtherapee-cli', '-q', '-O', '/tmp/shotsense-engine-yo_njnlg/natural.png', '-p', '/data/Project/ShotSense/artifacts/photo_engine/neutral.pp3', ...]
+executable = b'/data/Project/ShotSense/data/tools/rawtherapee-5.11/rawtherapee-cli'
+preexec_fn = None, close_fds = True, pass_fds = (), cwd = None
+env = {'AI_AGENT': 'claude-code_2-1-330_agent', 'ANTHROPIC_BASE_URL': 'https://api.anthropic.com', 'API_TIMEOUT_MS': '900000...blic_key=2f98127cbffe4740b1f767a2de77d23b,sentry-trace_id=e95ce8c9dcc54b9cbe90f731884965a7,sentry-org_id=1158394', ...}
+startupinfo = None, creationflags = 0, shell = False, p2cread = -1
+p2cwrite = -1, c2pread = 25, c2pwrite = 26, errread = 27, errwrite = 28
+restore_signals = True, gid = None, gids = None, uid = None, umask = -1
+start_new_session = False
+
+    def _execute_child(self, args, executable, preexec_fn, close_fds,
+                       pass_fds, cwd, env,
+                       startupinfo, creationflags, shell,
+                       p2cread, p2cwrite,
+                       c2pread, c2pwrite,
+                       errread, errwrite,
+                       restore_signals,
+                       gid, gids, uid, umask,
+                       start_new_session):
+        """Execute program (POSIX version)"""
+    
+        if isinstance(args, (str, bytes)):
+            args = [args]
+        elif isinstance(args, os.PathLike):
+            if shell:
+                raise TypeError('path-like args is not allowed when '
+                                'shell is true')
+            args = [args]
+        else:
+            args = list(args)
+    
+        if shell:
+            # On Android the default shell is at '/system/bin/sh'.
+            unix_shell = ('/system/bin/sh' if
+                      hasattr(sys, 'getandroidapilevel') else '/bin/sh')
+            args = [unix_shell, "-c"] + args
+            if executable:
+                args[0] = executable
+    
+        if executable is None:
+            executable = args[0]
+    
+        sys.audit("subprocess.Popen", executable, args, cwd, env)
+    
+        if (_USE_POSIX_SPAWN
+                and os.path.dirname(executable)
+                and preexec_fn is None
+                and not close_fds
+                and not pass_fds
+                and cwd is None
+                and (p2cread == -1 or p2cread &gt; 2)
+                and (c2pwrite == -1 or c2pwrite &gt; 2)
+                and (errwrite == -1 or errwrite &gt; 2)
+                and not start_new_session
+                and gid is None
+                and gids is None
+                and uid is None
+                and umask &lt; 0):
+            self._posix_spawn(args, executable, env, restore_signals,
+                              p2cread, p2cwrite,
+                              c2pread, c2pwrite,
+                              errread, errwrite)
+            return
+    
+        orig_executable = executable
+    
+        # For transferring possible exec failure from child to parent.
+        # Data format: "exception name:hex errno:description"
+        # Pickle is not used; it is complex and involves memory allocation.
+        errpipe_read, errpipe_write = os.pipe()
+        # errpipe_write must not be in the standard io 0, 1, or 2 fd range.
+        low_fds_to_close = []
+        while errpipe_write &lt; 3:
+            low_fds_to_close.append(errpipe_write)
+            errpipe_write = os.dup(errpipe_write)
+        for low_fd in low_fds_to_close:
+            os.close(low_fd)
+        try:
+            try:
+                # We must avoid complex work that could involve
+                # malloc or free in the child process to avoid
+                # potential deadlocks, thus we do all this here.
+                # and pass it to fork_exec()
+    
+                if env is not None:
+                    env_list = []
+                    for k, v in env.items():
+                        k = os.fsencode(k)
+                        if b'=' in k:
+                            raise ValueError("illegal environment variable name")
+                        env_list.append(k + b'=' + os.fsencode(v))
+                else:
+                    env_list = None  # Use execv instead of execve.
+                executable = os.fsencode(executable)
+                if os.path.dirname(executable):
+                    executable_list = (executable,)
+                else:
+                    # This matches the behavior of os._execvpe().
+                    executable_list = tuple(
+                        os.path.join(os.fsencode(dir), executable)
+                        for dir in os.get_exec_path(env))
+                fds_to_keep = set(pass_fds)
+                fds_to_keep.add(errpipe_write)
+                self.pid = _posixsubprocess.fork_exec(
+                        args, executable_list,
+                        close_fds, tuple(sorted(map(int, fds_to_keep))),
+                        cwd, env_list,
+                        p2cread, p2cwrite, c2pread, c2pwrite,
+                        errread, errwrite,
+                        errpipe_read, errpipe_write,
+                        restore_signals, start_new_session,
+                        gid, gids, uid, umask,
+                        preexec_fn)
+                self._child_created = True
+            finally:
+                # be sure the FD is closed no matter what
+                os.close(errpipe_write)
+    
+            self._close_pipe_fds(p2cread, p2cwrite,
+                                 c2pread, c2pwrite,
+                                 errread, errwrite)
+    
+            # Wait for exec to fail or succeed; possibly raising an
+            # exception (limited in size)
+            errpipe_data = bytearray()
+            while True:
+                part = os.read(errpipe_read, 50000)
+                errpipe_data += part
+                if not part or len(errpipe_data) &gt; 50000:
+                    break
+        finally:
+            # be sure the FD is closed no matter what
+            os.close(errpipe_read)
+    
+        if errpipe_data:
+            try:
+                pid, sts = os.waitpid(self.pid, 0)
+                if pid == self.pid:
+                    self._handle_exitstatus(sts)
+                else:
+                    self.returncode = sys.maxsize
+            except ChildProcessError:
+                pass
+    
+            try:
+                exception_name, hex_errno, err_msg = (
+                        errpipe_data.split(b':', 2))
+                # The encoding here should match the encoding
+                # written in by the subprocess implementations
+                # like _posixsubprocess
+                err_msg = err_msg.decode()
+            except ValueError:
+                exception_name = b'SubprocessError'
+                hex_errno = b'0'
+                err_msg = 'Bad exception data from child: {!r}'.format(
+                              bytes(errpipe_data))
+            child_exception_type = getattr(
+                    builtins, exception_name.decode('ascii'),
+                    SubprocessError)
+            if issubclass(child_exception_type, OSError) and hex_errno:
+                errno_num = int(hex_errno, 16)
+                child_exec_never_called = (err_msg == "noexec")
+                if child_exec_never_called:
+                    err_msg = ""
+                    # The error must be from chdir(cwd).
+                    err_filename = cwd
+                else:
+                    err_filename = orig_executable
+                if errno_num != 0:
+                    err_msg = os.strerror(errno_num)
+&gt;               raise child_exception_type(errno_num, err_msg, err_filename)
+E               OSError: [Errno 8] Exec format error: '/data/Project/ShotSense/data/tools/rawtherapee-5.11/rawtherapee-cli'
+
+.local/python/cpython-3.9-linux-x86_64-gnu/lib/python3.9/subprocess.py:1837: OSError</failure></testcase><testcase classname="tests.test_photo_engine" name="test_engine_subprocess_failure_and_timeout_propagate" time="0.029" /><testcase classname="tests.test_photo_engine" name="test_real_dng_engine_is_separate_and_preserves_dimensions" time="0.131"><failure message="OSError: [Errno 8] Exec format error: '/data/Project/ShotSense/data/tools/rawtherapee-5.11/rawtherapee-cli'">tmp_path = PosixPath('/tmp/pytest-of-evan/pytest-4/test_real_dng_engine_is_separa0')
+
+    def test_real_dng_engine_is_separate_and_preserves_dimensions(tmp_path):
+        if not engine.CLI.exists(): pytest.skip('Prepare the pinned RawTherapee engine')
+        path = next(iter(sorted((engine.ROOT / 'data/raw/dngs').glob('*.dng'))), None)
+        if path is None: pytest.skip('Locally retained DNG required')
+&gt;       payload, pixels = engine.process_photo(path, 'neutral')
+
+tests/test_photo_engine.py:97: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/photo_engine.py:172: in process_photo
+    if is_raw: original = run('neutral')
+src/photo_engine.py:159: in run
+    completed = subprocess.run(command + ['-n', '-b8', '-c', str(source)], env=env,
+.local/python/cpython-3.9-linux-x86_64-gnu/lib/python3.9/subprocess.py:505: in run
+    with Popen(*popenargs, **kwargs) as process:
+.local/python/cpython-3.9-linux-x86_64-gnu/lib/python3.9/subprocess.py:951: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;Popen: returncode: 255 args: ['/data/Project/ShotSense/data/tools/rawtherap...&gt;
+args = ['/data/Project/ShotSense/data/tools/rawtherapee-5.11/rawtherapee-cli', '-q', '-O', '/tmp/shotsense-engine-j41i0zef/neutral.png', '-p', '/data/Project/ShotSense/artifacts/photo_engine/neutral.pp3', ...]
+executable = b'/data/Project/ShotSense/data/tools/rawtherapee-5.11/rawtherapee-cli'
+preexec_fn = None, close_fds = True, pass_fds = (), cwd = None
+env = {'AI_AGENT': 'claude-code_2-1-330_agent', 'ANTHROPIC_BASE_URL': 'https://api.anthropic.com', 'API_TIMEOUT_MS': '900000...blic_key=2f98127cbffe4740b1f767a2de77d23b,sentry-trace_id=e95ce8c9dcc54b9cbe90f731884965a7,sentry-org_id=1158394', ...}
+startupinfo = None, creationflags = 0, shell = False, p2cread = -1
+p2cwrite = -1, c2pread = 25, c2pwrite = 26, errread = 27, errwrite = 28
+restore_signals = True, gid = None, gids = None, uid = None, umask = -1
+start_new_session = False
+
+    def _execute_child(self, args, executable, preexec_fn, close_fds,
+                       pass_fds, cwd, env,
+                       startupinfo, creationflags, shell,
+                       p2cread, p2cwrite,
+                       c2pread, c2pwrite,
+                       errread, errwrite,
+                       restore_signals,
+                       gid, gids, uid, umask,
+                       start_new_session):
+        """Execute program (POSIX version)"""
+    
+        if isinstance(args, (str, bytes)):
+            args = [args]
+        elif isinstance(args, os.PathLike):
+            if shell:
+                raise TypeError('path-like args is not allowed when '
+                                'shell is true')
+            args = [args]
+        else:
+            args = list(args)
+    
+        if shell:
+            # On Android the default shell is at '/system/bin/sh'.
+            unix_shell = ('/system/bin/sh' if
+                      hasattr(sys, 'getandroidapilevel') else '/bin/sh')
+            args = [unix_shell, "-c"] + args
+            if executable:
+                args[0] = executable
+    
+        if executable is None:
+            executable = args[0]
+    
+        sys.audit("subprocess.Popen", executable, args, cwd, env)
+    
+        if (_USE_POSIX_SPAWN
+                and os.path.dirname(executable)
+                and preexec_fn is None
+                and not close_fds
+                and not pass_fds
+                and cwd is None
+                and (p2cread == -1 or p2cread &gt; 2)
+                and (c2pwrite == -1 or c2pwrite &gt; 2)
+                and (errwrite == -1 or errwrite &gt; 2)
+                and not start_new_session
+                and gid is None
+                and gids is None
+                and uid is None
+                and umask &lt; 0):
+            self._posix_spawn(args, executable, env, restore_signals,
+                              p2cread, p2cwrite,
+                              c2pread, c2pwrite,
+                              errread, errwrite)
+            return
+    
+        orig_executable = executable
+    
+        # For transferring possible exec failure from child to parent.
+        # Data format: "exception name:hex errno:description"
+        # Pickle is not used; it is complex and involves memory allocation.
+        errpipe_read, errpipe_write = os.pipe()
+        # errpipe_write must not be in the standard io 0, 1, or 2 fd range.
+        low_fds_to_close = []
+        while errpipe_write &lt; 3:
+            low_fds_to_close.append(errpipe_write)
+            errpipe_write = os.dup(errpipe_write)
+        for low_fd in low_fds_to_close:
+            os.close(low_fd)
+        try:
+            try:
+                # We must avoid complex work that could involve
+                # malloc or free in the child process to avoid
+                # potential deadlocks, thus we do all this here.
+                # and pass it to fork_exec()
+    
+                if env is not None:
+                    env_list = []
+                    for k, v in env.items():
+                        k = os.fsencode(k)
+                        if b'=' in k:
+                            raise ValueError("illegal environment variable name")
+                        env_list.append(k + b'=' + os.fsencode(v))
+                else:
+                    env_list = None  # Use execv instead of execve.
+                executable = os.fsencode(executable)
+                if os.path.dirname(executable):
+                    executable_list = (executable,)
+                else:
+                    # This matches the behavior of os._execvpe().
+                    executable_list = tuple(
+                        os.path.join(os.fsencode(dir), executable)
+                        for dir in os.get_exec_path(env))
+                fds_to_keep = set(pass_fds)
+                fds_to_keep.add(errpipe_write)
+                self.pid = _posixsubprocess.fork_exec(
+                        args, executable_list,
+                        close_fds, tuple(sorted(map(int, fds_to_keep))),
+                        cwd, env_list,
+                        p2cread, p2cwrite, c2pread, c2pwrite,
+                        errread, errwrite,
+                        errpipe_read, errpipe_write,
+                        restore_signals, start_new_session,
+                        gid, gids, uid, umask,
+                        preexec_fn)
+                self._child_created = True
+            finally:
+                # be sure the FD is closed no matter what
+                os.close(errpipe_write)
+    
+            self._close_pipe_fds(p2cread, p2cwrite,
+                                 c2pread, c2pwrite,
+                                 errread, errwrite)
+    
+            # Wait for exec to fail or succeed; possibly raising an
+            # exception (limited in size)
+            errpipe_data = bytearray()
+            while True:
+                part = os.read(errpipe_read, 50000)
+                errpipe_data += part
+                if not part or len(errpipe_data) &gt; 50000:
+                    break
+        finally:
+            # be sure the FD is closed no matter what
+            os.close(errpipe_read)
+    
+        if errpipe_data:
+            try:
+                pid, sts = os.waitpid(self.pid, 0)
+                if pid == self.pid:
+                    self._handle_exitstatus(sts)
+                else:
+                    self.returncode = sys.maxsize
+            except ChildProcessError:
+                pass
+    
+            try:
+                exception_name, hex_errno, err_msg = (
+                        errpipe_data.split(b':', 2))
+                # The encoding here should match the encoding
+                # written in by the subprocess implementations
+                # like _posixsubprocess
+                err_msg = err_msg.decode()
+            except ValueError:
+                exception_name = b'SubprocessError'
+                hex_errno = b'0'
+                err_msg = 'Bad exception data from child: {!r}'.format(
+                              bytes(errpipe_data))
+            child_exception_type = getattr(
+                    builtins, exception_name.decode('ascii'),
+                    SubprocessError)
+            if issubclass(child_exception_type, OSError) and hex_errno:
+                errno_num = int(hex_errno, 16)
+                child_exec_never_called = (err_msg == "noexec")
+                if child_exec_never_called:
+                    err_msg = ""
+                    # The error must be from chdir(cwd).
+                    err_filename = cwd
+                else:
+                    err_filename = orig_executable
+                if errno_num != 0:
+                    err_msg = os.strerror(errno_num)
+&gt;               raise child_exception_type(errno_num, err_msg, err_filename)
+E               OSError: [Errno 8] Exec format error: '/data/Project/ShotSense/data/tools/rawtherapee-5.11/rawtherapee-cli'
+
+.local/python/cpython-3.9-linux-x86_64-gnu/lib/python3.9/subprocess.py:1837: OSError</failure></testcase><testcase classname="tests.test_photo_engine" name="test_real_engine_neutral_ramp_and_dark_color_patches" time="0.027"><failure message="OSError: [Errno 8] Exec format error: '/data/Project/ShotSense/data/tools/rawtherapee-5.11/rawtherapee-cli'">tmp_path = PosixPath('/tmp/pytest-of-evan/pytest-4/test_real_engine_neutral_ramp_0')
+
+    def test_real_engine_neutral_ramp_and_dark_color_patches(tmp_path):
+        if not engine.CLI.exists(): pytest.skip('Prepare the pinned RawTherapee engine')
+        ramp=np.repeat(np.arange(256,dtype=np.uint8)[None,:,None],3,axis=2)
+        path=tmp_path/'ramp.jpg'; Image.fromarray(np.repeat(ramp,65,axis=0)).save(path,quality=100)
+&gt;       payload,pixels=engine.process_photo(path,'natural')
+
+tests/test_photo_engine.py:111: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/photo_engine.py:174: in process_photo
+    adjusted = original.copy() if selected == 'unchanged' or (is_raw and selected == 'neutral') else run(selected)
+src/photo_engine.py:159: in run
+    completed = subprocess.run(command + ['-n', '-b8', '-c', str(source)], env=env,
+.local/python/cpython-3.9-linux-x86_64-gnu/lib/python3.9/subprocess.py:505: in run
+    with Popen(*popenargs, **kwargs) as process:
+.local/python/cpython-3.9-linux-x86_64-gnu/lib/python3.9/subprocess.py:951: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;Popen: returncode: 255 args: ['/data/Project/ShotSense/data/tools/rawtherap...&gt;
+args = ['/data/Project/ShotSense/data/tools/rawtherapee-5.11/rawtherapee-cli', '-q', '-O', '/tmp/shotsense-engine-082zr8ie/natural.png', '-p', '/data/Project/ShotSense/artifacts/photo_engine/neutral.pp3', ...]
+executable = b'/data/Project/ShotSense/data/tools/rawtherapee-5.11/rawtherapee-cli'
+preexec_fn = None, close_fds = True, pass_fds = (), cwd = None
+env = {'AI_AGENT': 'claude-code_2-1-330_agent', 'ANTHROPIC_BASE_URL': 'https://api.anthropic.com', 'API_TIMEOUT_MS': '900000...blic_key=2f98127cbffe4740b1f767a2de77d23b,sentry-trace_id=e95ce8c9dcc54b9cbe90f731884965a7,sentry-org_id=1158394', ...}
+startupinfo = None, creationflags = 0, shell = False, p2cread = -1
+p2cwrite = -1, c2pread = 25, c2pwrite = 26, errread = 27, errwrite = 28
+restore_signals = True, gid = None, gids = None, uid = None, umask = -1
+start_new_session = False
+
+    def _execute_child(self, args, executable, preexec_fn, close_fds,
+                       pass_fds, cwd, env,
+                       startupinfo, creationflags, shell,
+                       p2cread, p2cwrite,
+                       c2pread, c2pwrite,
+                       errread, errwrite,
+                       restore_signals,
+                       gid, gids, uid, umask,
+                       start_new_session):
+        """Execute program (POSIX version)"""
+    
+        if isinstance(args, (str, bytes)):
+            args = [args]
+        elif isinstance(args, os.PathLike):
+            if shell:
+                raise TypeError('path-like args is not allowed when '
+                                'shell is true')
+            args = [args]
+        else:
+            args = list(args)
+    
+        if shell:
+            # On Android the default shell is at '/system/bin/sh'.
+            unix_shell = ('/system/bin/sh' if
+                      hasattr(sys, 'getandroidapilevel') else '/bin/sh')
+            args = [unix_shell, "-c"] + args
+            if executable:
+                args[0] = executable
+    
+        if executable is None:
+            executable = args[0]
+    
+        sys.audit("subprocess.Popen", executable, args, cwd, env)
+    
+        if (_USE_POSIX_SPAWN
+                and os.path.dirname(executable)
+                and preexec_fn is None
+                and not close_fds
+                and not pass_fds
+                and cwd is None
+                and (p2cread == -1 or p2cread &gt; 2)
+                and (c2pwrite == -1 or c2pwrite &gt; 2)
+                and (errwrite == -1 or errwrite &gt; 2)
+                and not start_new_session
+                and gid is None
+                and gids is None
+                and uid is None
+                and umask &lt; 0):
+            self._posix_spawn(args, executable, env, restore_signals,
+                              p2cread, p2cwrite,
+                              c2pread, c2pwrite,
+                              errread, errwrite)
+            return
+    
+        orig_executable = executable
+    
+        # For transferring possible exec failure from child to parent.
+        # Data format: "exception name:hex errno:description"
+        # Pickle is not used; it is complex and involves memory allocation.
+        errpipe_read, errpipe_write = os.pipe()
+        # errpipe_write must not be in the standard io 0, 1, or 2 fd range.
+        low_fds_to_close = []
+        while errpipe_write &lt; 3:
+            low_fds_to_close.append(errpipe_write)
+            errpipe_write = os.dup(errpipe_write)
+        for low_fd in low_fds_to_close:
+            os.close(low_fd)
+        try:
+            try:
+                # We must avoid complex work that could involve
+                # malloc or free in the child process to avoid
+                # potential deadlocks, thus we do all this here.
+                # and pass it to fork_exec()
+    
+                if env is not None:
+                    env_list = []
+                    for k, v in env.items():
+                        k = os.fsencode(k)
+                        if b'=' in k:
+                            raise ValueError("illegal environment variable name")
+                        env_list.append(k + b'=' + os.fsencode(v))
+                else:
+                    env_list = None  # Use execv instead of execve.
+                executable = os.fsencode(executable)
+                if os.path.dirname(executable):
+                    executable_list = (executable,)
+                else:
+                    # This matches the behavior of os._execvpe().
+                    executable_list = tuple(
+                        os.path.join(os.fsencode(dir), executable)
+                        for dir in os.get_exec_path(env))
+                fds_to_keep = set(pass_fds)
+                fds_to_keep.add(errpipe_write)
+                self.pid = _posixsubprocess.fork_exec(
+                        args, executable_list,
+                        close_fds, tuple(sorted(map(int, fds_to_keep))),
+                        cwd, env_list,
+                        p2cread, p2cwrite, c2pread, c2pwrite,
+                        errread, errwrite,
+                        errpipe_read, errpipe_write,
+                        restore_signals, start_new_session,
+                        gid, gids, uid, umask,
+                        preexec_fn)
+                self._child_created = True
+            finally:
+                # be sure the FD is closed no matter what
+                os.close(errpipe_write)
+    
+            self._close_pipe_fds(p2cread, p2cwrite,
+                                 c2pread, c2pwrite,
+                                 errread, errwrite)
+    
+            # Wait for exec to fail or succeed; possibly raising an
+            # exception (limited in size)
+            errpipe_data = bytearray()
+            while True:
+                part = os.read(errpipe_read, 50000)
+                errpipe_data += part
+                if not part or len(errpipe_data) &gt; 50000:
+                    break
+        finally:
+            # be sure the FD is closed no matter what
+            os.close(errpipe_read)
+    
+        if errpipe_data:
+            try:
+                pid, sts = os.waitpid(self.pid, 0)
+                if pid == self.pid:
+                    self._handle_exitstatus(sts)
+                else:
+                    self.returncode = sys.maxsize
+            except ChildProcessError:
+                pass
+    
+            try:
+                exception_name, hex_errno, err_msg = (
+                        errpipe_data.split(b':', 2))
+                # The encoding here should match the encoding
+                # written in by the subprocess implementations
+                # like _posixsubprocess
+                err_msg = err_msg.decode()
+            except ValueError:
+                exception_name = b'SubprocessError'
+                hex_errno = b'0'
+                err_msg = 'Bad exception data from child: {!r}'.format(
+                              bytes(errpipe_data))
+            child_exception_type = getattr(
+                    builtins, exception_name.decode('ascii'),
+                    SubprocessError)
+            if issubclass(child_exception_type, OSError) and hex_errno:
+                errno_num = int(hex_errno, 16)
+                child_exec_never_called = (err_msg == "noexec")
+                if child_exec_never_called:
+                    err_msg = ""
+                    # The error must be from chdir(cwd).
+                    err_filename = cwd
+                else:
+                    err_filename = orig_executable
+                if errno_num != 0:
+                    err_msg = os.strerror(errno_num)
+&gt;               raise child_exception_type(errno_num, err_msg, err_filename)
+E               OSError: [Errno 8] Exec format error: '/data/Project/ShotSense/data/tools/rawtherapee-5.11/rawtherapee-cli'
+
+.local/python/cpython-3.9-linux-x86_64-gnu/lib/python3.9/subprocess.py:1837: OSError</failure></testcase><testcase classname="tests.test_photo_engine" name="test_app_engine_downloads_strength_and_stale_results" time="0.450"><failure message="ValueError: OSError: [Errno 8] Exec format error: '/data/Project/ShotSense/data/tools/rawtherapee-5.11/rawtherapee-cli'">data = b'\xff\xd8\xff\xe0\x00\x10JFIF\x00\x01\x01\x00\x00\x01\x00\x01\x00\x00\xff\xdb\x00C\x00\x08\x06\x06\x07\x06\x05\x08\x0...a0\x02\x8a(\xa0\x02\x8a(\xa0\x02\x8a(\xa0\x02\x8a(\xa0\x02\x8a(\xa0\x02\x8a(\xa0\x02\x8a(\xa0\x02\x8a(\xa0\x0f\xff\xd9'
+suffix = '.jpg', enhance = False, natural = True, recipe = 'auto', color = False
+scene_aware = False, lighting = False
+
+    def run_job(data,suffix='.dng',enhance=False,natural=False,recipe='auto',color=False,scene_aware=False,lighting=False):
+        started=time.perf_counter()
+        if not 0 &lt; len(data) &lt;= 128 * 1024 * 1024:
+            raise ValueError('The file must be nonempty and no larger than 128 MB.')
+        suffix=suffix.lower()
+        if suffix not in ('.dng','.jpg','.jpeg','.png','.webp'): raise ValueError('Supported inputs are DNG, JPG, JPEG, PNG and WebP.')
+        if color and suffix=='.dng': raise ValueError('Natural color supports rendered photos, not DNG.')
+        if suffix in ('.png','.webp') and not color: raise ValueError('PNG and WebP require automatic or natural color processing.')
+        if scene_aware and not color: raise ValueError('Scene-aware adjustment currently supports the JPEG color workflow only.')
+        if lighting and (not color or suffix=='.dng'):
+            raise ValueError('Experimental color and lighting requires a rendered photo color workflow.')
+        with job_lock(), tempfile.TemporaryDirectory(prefix='shotsense-') as directory:
+            folder = Path(directory)
+            source, result, preview = [folder / name for name in ('input'+suffix,'result.json','preview-source.npz')]
+            source.write_bytes(data)
+            restoration = enhance and suffix != '.dng' and not natural and not color
+            module='src.color_lighting_candidate' if lighting else 'src.lut_natural' if color else 'src.photo_engine' if natural else ('src.inference' if suffix=='.dng' else ('src.jpeg_restoration' if restoration else 'src.jpeg_inference'))
+            bundle=ROOT/'artifacts/jpeg_restoration' if restoration else BUNDLE
+            arguments=([] if lighting else ['--automatic-color'] if scene_aware else []) if color else ['--recipe',recipe] if natural else ['--bundle',str(bundle)]
+            try:
+&gt;               run_worker([sys.executable,'-m',module,str(source),*arguments,
+                            '--output',str(result),'--preview-source',str(preview)])
+
+app/streamlit_app.py:315: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+command = ['/data/Project/ShotSense/venv/bin/python', '-m', 'src.photo_engine', '/tmp/shotsense-63_jlvpr/input.jpg', '--recipe', 'auto', ...]
+
+    def run_worker(command):
+        env=dict(os.environ,OMP_NUM_THREADS='1',OPENBLAS_NUM_THREADS='1')
+        with subprocess.Popen(command,cwd=ROOT,env=env,stdout=subprocess.PIPE,stderr=subprocess.PIPE,
+                              text=True,start_new_session=True) as process:
+            try:
+                _,stderr=process.communicate(timeout=60)
+            except subprocess.TimeoutExpired:
+                os.killpg(process.pid,signal.SIGKILL)
+                process.communicate()
+                raise
+        if process.returncode:
+&gt;           raise ValueError(stderr.strip().splitlines()[-1] if stderr.strip() else 'Unable to process the image.')
+E           ValueError: OSError: [Errno 8] Exec format error: '/data/Project/ShotSense/data/tools/rawtherapee-5.11/rawtherapee-cli'
+
+app/streamlit_app.py:272: ValueError
+
+During handling of the above exception, another exception occurred:
+
+tmp_path = PosixPath('/tmp/pytest-of-evan/pytest-4/test_app_engine_downloads_stre0')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7eb2439e7a00&gt;
+
+    def test_app_engine_downloads_strength_and_stale_results(tmp_path, monkeypatch):
+        if not engine.CLI.exists(): pytest.skip('Prepare the pinned RawTherapee engine')
+        import streamlit as st
+        from streamlit.testing.v1 import AppTest
+        from app.streamlit_app import run_job
+        exports = {}
+        original_download = st.download_button
+        def capture(label, data, *args, **kwargs):
+            exports[label] = data
+            return original_download(label, data, *args, **kwargs)
+        monkeypatch.setattr(st, 'download_button', capture)
+        path = tmp_path / 'input.jpg'; Image.new('RGB', (1733,37), (65,80,95)).save(path)
+&gt;       payload, pixels = run_job(path.read_bytes(), '.jpg', natural=True)
+
+tests/test_photo_engine.py:135: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+data = b'\xff\xd8\xff\xe0\x00\x10JFIF\x00\x01\x01\x00\x00\x01\x00\x01\x00\x00\xff\xdb\x00C\x00\x08\x06\x06\x07\x06\x05\x08\x0...a0\x02\x8a(\xa0\x02\x8a(\xa0\x02\x8a(\xa0\x02\x8a(\xa0\x02\x8a(\xa0\x02\x8a(\xa0\x02\x8a(\xa0\x02\x8a(\xa0\x0f\xff\xd9'
+suffix = '.jpg', enhance = False, natural = True, recipe = 'auto', color = False
+scene_aware = False, lighting = False
+
+    def run_job(data,suffix='.dng',enhance=False,natural=False,recipe='auto',color=False,scene_aware=False,lighting=False):
+        started=time.perf_counter()
+        if not 0 &lt; len(data) &lt;= 128 * 1024 * 1024:
+            raise ValueError('The file must be nonempty and no larger than 128 MB.')
+        suffix=suffix.lower()
+        if suffix not in ('.dng','.jpg','.jpeg','.png','.webp'): raise ValueError('Supported inputs are DNG, JPG, JPEG, PNG and WebP.')
+        if color and suffix=='.dng': raise ValueError('Natural color supports rendered photos, not DNG.')
+        if suffix in ('.png','.webp') and not color: raise ValueError('PNG and WebP require automatic or natural color processing.')
+        if scene_aware and not color: raise ValueError('Scene-aware adjustment currently supports the JPEG color workflow only.')
+        if lighting and (not color or suffix=='.dng'):
+            raise ValueError('Experimental color and lighting requires a rendered photo color workflow.')
+        with job_lock(), tempfile.TemporaryDirectory(prefix='shotsense-') as directory:
+            folder = Path(directory)
+            source, result, preview = [folder / name for name in ('input'+suffix,'result.json','preview-source.npz')]
+            source.write_bytes(data)
+            restoration = enhance and suffix != '.dng' and not natural and not color
+            module='src.color_lighting_candidate' if lighting else 'src.lut_natural' if color else 'src.photo_engine' if natural else ('src.inference' if suffix=='.dng' else ('src.jpeg_restoration' if restoration else 'src.jpeg_inference'))
+            bundle=ROOT/'artifacts/jpeg_restoration' if restoration else BUNDLE
+            arguments=([] if lighting else ['--automatic-color'] if scene_aware else []) if color else ['--recipe',recipe] if natural else ['--bundle',str(bundle)]
+            try:
+                run_worker([sys.executable,'-m',module,str(source),*arguments,
+                            '--output',str(result),'--preview-source',str(preview)])
+            except ValueError as error:
+                detail=str(error)
+                if 'UnidentifiedImageError' in detail or 'cannot identify image file' in detail:
+                    detail='Cannot read this photo. The file may be damaged or use an unsupported format.'
+                elif 'camera white balance' in detail:
+                    detail='This DNG lacks valid camera white balance information and is not supported by the current model.'
+                elif 'megapixel limit' in detail:
+                    label='JPEG' if suffix in ('.jpg','.jpeg') else 'PNG' if suffix=='.png' else 'WebP'
+                    detail=('DNG exceeds the 40-megapixel processing limit.' if suffix=='.dng'
+                            else f'{label} exceeds the 64-megapixel processing limit.')
+&gt;               raise ValueError(detail)
+E               ValueError: OSError: [Errno 8] Exec format error: '/data/Project/ShotSense/data/tools/rawtherapee-5.11/rawtherapee-cli'
+
+app/streamlit_app.py:327: ValueError</failure></testcase><testcase classname="tests.test_photo_engine" name="test_app_timeout_kills_the_worker_process_group" time="0.001" /><testcase classname="tests.test_photo_engine" name="test_app_pixel_limit_error_reports_the_input_format" time="0.001" /><testcase classname="tests.test_photo_engine" name="test_app_explains_unchanged_and_applies_gentle_to_the_same_source" time="0.749"><failure message="KeyError: 'st.session_state has no key &quot;prediction&quot;. Did you forget to initialize it? More info: https://docs.streamlit.io/develop/concepts/architecture/session-state#initialization'">self = SessionState(_old_state={'$$STREAMLIT_INTERNAL_KEY_TESTING': {'$$ID-0c150bb1a304792243b7cc36c732ad80-photo_workflow_v2...e', '$$ID-77b001151cebe20099f267d96723cf3f-photo_upload': 'photo_upload'}), query_params=QueryParams(_query_params={}))
+key = 'prediction'
+
+    def __getitem__(self, key: str) -&gt; Any:
+        wid_key_map = self._key_id_mapper.id_key_mapping
+        widget_id = self._get_widget_id(key)
+    
+        if widget_id in wid_key_map and widget_id == key:
+            # the "key" is a raw widget id, so get its associated user key for lookup
+            key = wid_key_map[widget_id]
+        try:
+&gt;           return self._getitem(widget_id, key)
+
+venv/lib/python3.9/site-packages/streamlit/runtime/state/session_state.py:469: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = SessionState(_old_state={'$$STREAMLIT_INTERNAL_KEY_TESTING': {'$$ID-0c150bb1a304792243b7cc36c732ad80-photo_workflow_v2...e', '$$ID-77b001151cebe20099f267d96723cf3f-photo_upload': 'photo_upload'}), query_params=QueryParams(_query_params={}))
+widget_id = 'prediction', user_key = 'prediction'
+
+    def _getitem(self, widget_id: str | None, user_key: str | None) -&gt; Any:
+        """Get the value of an entry in Session State, using either the
+        user-provided key or a widget id as appropriate for the internal dict
+        being accessed.
+    
+        At least one of the arguments must have a value.
+        """
+        if user_key is None and widget_id is None:
+            raise ValueError(
+                "user_key and widget_id cannot both be None. This should never happen."
+            )
+    
+        if user_key is not None:
+            try:
+                return self._new_session_state[user_key]
+            except KeyError:
+                pass
+    
+        if widget_id is not None:
+            try:
+                return self._new_widget_state[widget_id]
+            except KeyError:
+                pass
+    
+        # Typically, there won't be both a widget id and an associated state key in
+        # old state at the same time, so the order we check is arbitrary.
+        # The exception is if session state is set and then a later run has
+        # a widget created, so the widget id entry should be newer.
+        # The opposite case shouldn't happen, because setting the value of a widget
+        # through session state will result in the next widget state reflecting that
+        # value.
+        if widget_id is not None:
+            try:
+                return self._old_state[widget_id]
+            except KeyError:
+                pass
+    
+        if user_key is not None:
+            try:
+                return self._old_state[user_key]
+            except KeyError:
+                pass
+    
+        # We'll never get here
+&gt;       raise KeyError
+E       KeyError
+
+venv/lib/python3.9/site-packages/streamlit/runtime/state/session_state.py:517: KeyError
+
+During handling of the above exception, another exception occurred:
+
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7eb243bfa700&gt;
+
+    def test_app_explains_unchanged_and_applies_gentle_to_the_same_source(monkeypatch):
+        if not engine.CLI.exists(): pytest.skip('Prepare the pinned RawTherapee engine')
+        from streamlit.testing.v1 import AppTest
+        import streamlit as st
+        exports={}; download=st.download_button
+        def capture(label,data,*args,**kwargs):
+            exports[label]=data
+            return download(label,data,*args,**kwargs)
+        monkeypatch.setattr(st,'download_button',capture)
+        at=AppTest.from_file(str(engine.ROOT/'app/streamlit_app.py')).run(timeout=30)
+        at.radio[0].set_value('Natural adjustment (experimental)').run(timeout=30)
+        next(b for b in at.button if b.label=='Use project sample').click().run(timeout=60)
+&gt;       payload,pixels=at.session_state['prediction']; original_hash=payload['input_sha256']
+
+tests/test_photo_engine.py:224: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+venv/lib/python3.9/site-packages/streamlit/runtime/state/safe_session_state.py:104: in __getitem__
+    return self._state[key]
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = SessionState(_old_state={'$$STREAMLIT_INTERNAL_KEY_TESTING': {'$$ID-0c150bb1a304792243b7cc36c732ad80-photo_workflow_v2...e', '$$ID-77b001151cebe20099f267d96723cf3f-photo_upload': 'photo_upload'}), query_params=QueryParams(_query_params={}))
+key = 'prediction'
+
+    def __getitem__(self, key: str) -&gt; Any:
+        wid_key_map = self._key_id_mapper.id_key_mapping
+        widget_id = self._get_widget_id(key)
+    
+        if widget_id in wid_key_map and widget_id == key:
+            # the "key" is a raw widget id, so get its associated user key for lookup
+            key = wid_key_map[widget_id]
+        try:
+            return self._getitem(widget_id, key)
+        except KeyError:
+&gt;           raise KeyError(_missing_key_error_message(key))
+E           KeyError: 'st.session_state has no key "prediction". Did you forget to initialize it? More info: https://docs.streamlit.io/develop/concepts/architecture/session-state#initialization'
+
+venv/lib/python3.9/site-packages/streamlit/runtime/state/session_state.py:471: KeyError</failure></testcase><testcase classname="tests.test_photo_engine" name="test_shadow_recipe_targets_dark_tones_through_real_jpeg_worker" time="0.445"><failure message="ValueError: OSError: [Errno 8] Exec format error: '/data/Project/ShotSense/data/tools/rawtherapee-5.11/rawtherapee-cli'">data = b'\xff\xd8\xff\xe0\x00\x10JFIF\x00\x01\x01\x00\x00\x01\x00\x01\x00\x00\xff\xdb\x00C\x00\x01\x01\x01\x01\x01\x01\x01\x0...(\x00\xa0\x02\x80\n\x00(\x00\xa0\x02\x80\n\x00(\x00\xa0\x02\x80\n\x00(\x00\xa0\x02\x80\n\x00(\x00\xa0\x02\x80?\xff\xd9'
+suffix = '.jpg', enhance = False, natural = True, recipe = 'shadows'
+color = False, scene_aware = False, lighting = False
+
+    def run_job(data,suffix='.dng',enhance=False,natural=False,recipe='auto',color=False,scene_aware=False,lighting=False):
+        started=time.perf_counter()
+        if not 0 &lt; len(data) &lt;= 128 * 1024 * 1024:
+            raise ValueError('The file must be nonempty and no larger than 128 MB.')
+        suffix=suffix.lower()
+        if suffix not in ('.dng','.jpg','.jpeg','.png','.webp'): raise ValueError('Supported inputs are DNG, JPG, JPEG, PNG and WebP.')
+        if color and suffix=='.dng': raise ValueError('Natural color supports rendered photos, not DNG.')
+        if suffix in ('.png','.webp') and not color: raise ValueError('PNG and WebP require automatic or natural color processing.')
+        if scene_aware and not color: raise ValueError('Scene-aware adjustment currently supports the JPEG color workflow only.')
+        if lighting and (not color or suffix=='.dng'):
+            raise ValueError('Experimental color and lighting requires a rendered photo color workflow.')
+        with job_lock(), tempfile.TemporaryDirectory(prefix='shotsense-') as directory:
+            folder = Path(directory)
+            source, result, preview = [folder / name for name in ('input'+suffix,'result.json','preview-source.npz')]
+            source.write_bytes(data)
+            restoration = enhance and suffix != '.dng' and not natural and not color
+            module='src.color_lighting_candidate' if lighting else 'src.lut_natural' if color else 'src.photo_engine' if natural else ('src.inference' if suffix=='.dng' else ('src.jpeg_restoration' if restoration else 'src.jpeg_inference'))
+            bundle=ROOT/'artifacts/jpeg_restoration' if restoration else BUNDLE
+            arguments=([] if lighting else ['--automatic-color'] if scene_aware else []) if color else ['--recipe',recipe] if natural else ['--bundle',str(bundle)]
+            try:
+&gt;               run_worker([sys.executable,'-m',module,str(source),*arguments,
+                            '--output',str(result),'--preview-source',str(preview)])
+
+app/streamlit_app.py:315: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+command = ['/data/Project/ShotSense/venv/bin/python', '-m', 'src.photo_engine', '/tmp/shotsense-uleyv_v0/input.jpg', '--recipe', 'shadows', ...]
+
+    def run_worker(command):
+        env=dict(os.environ,OMP_NUM_THREADS='1',OPENBLAS_NUM_THREADS='1')
+        with subprocess.Popen(command,cwd=ROOT,env=env,stdout=subprocess.PIPE,stderr=subprocess.PIPE,
+                              text=True,start_new_session=True) as process:
+            try:
+                _,stderr=process.communicate(timeout=60)
+            except subprocess.TimeoutExpired:
+                os.killpg(process.pid,signal.SIGKILL)
+                process.communicate()
+                raise
+        if process.returncode:
+&gt;           raise ValueError(stderr.strip().splitlines()[-1] if stderr.strip() else 'Unable to process the image.')
+E           ValueError: OSError: [Errno 8] Exec format error: '/data/Project/ShotSense/data/tools/rawtherapee-5.11/rawtherapee-cli'
+
+app/streamlit_app.py:272: ValueError
+
+During handling of the above exception, another exception occurred:
+
+tmp_path = PosixPath('/tmp/pytest-of-evan/pytest-4/test_shadow_recipe_targets_dar0')
+
+    def test_shadow_recipe_targets_dark_tones_through_real_jpeg_worker(tmp_path):
+        if not engine.CLI.exists(): pytest.skip('Prepare the pinned RawTherapee engine')
+        from app.streamlit_app import run_job
+        rgb=np.full((256,513,3),[180,185,190],dtype=np.uint8)
+        rgb[128:]=[30,35,25];rgb[144:224:8,32:480:8]=[40,45,35]
+        rgb[200:224,480:]=0
+        path=tmp_path/'backlight.jpg';Image.fromarray(rgb).save(path,quality=100,subsampling=0)
+        original_bytes=path.read_bytes()
+&gt;       result,pixels=run_job(original_bytes,'.jpg',natural=True,recipe='shadows')
+
+tests/test_photo_engine.py:273: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+data = b'\xff\xd8\xff\xe0\x00\x10JFIF\x00\x01\x01\x00\x00\x01\x00\x01\x00\x00\xff\xdb\x00C\x00\x01\x01\x01\x01\x01\x01\x01\x0...(\x00\xa0\x02\x80\n\x00(\x00\xa0\x02\x80\n\x00(\x00\xa0\x02\x80\n\x00(\x00\xa0\x02\x80\n\x00(\x00\xa0\x02\x80?\xff\xd9'
+suffix = '.jpg', enhance = False, natural = True, recipe = 'shadows'
+color = False, scene_aware = False, lighting = False
+
+    def run_job(data,suffix='.dng',enhance=False,natural=False,recipe='auto',color=False,scene_aware=False,lighting=False):
+        started=time.perf_counter()
+        if not 0 &lt; len(data) &lt;= 128 * 1024 * 1024:
+            raise ValueError('The file must be nonempty and no larger than 128 MB.')
+        suffix=suffix.lower()
+        if suffix not in ('.dng','.jpg','.jpeg','.png','.webp'): raise ValueError('Supported inputs are DNG, JPG, JPEG, PNG and WebP.')
+        if color and suffix=='.dng': raise ValueError('Natural color supports rendered photos, not DNG.')
+        if suffix in ('.png','.webp') and not color: raise ValueError('PNG and WebP require automatic or natural color processing.')
+        if scene_aware and not color: raise ValueError('Scene-aware adjustment currently supports the JPEG color workflow only.')
+        if lighting and (not color or suffix=='.dng'):
+            raise ValueError('Experimental color and lighting requires a rendered photo color workflow.')
+        with job_lock(), tempfile.TemporaryDirectory(prefix='shotsense-') as directory:
+            folder = Path(directory)
+            source, result, preview = [folder / name for name in ('input'+suffix,'result.json','preview-source.npz')]
+            source.write_bytes(data)
+            restoration = enhance and suffix != '.dng' and not natural and not color
+            module='src.color_lighting_candidate' if lighting else 'src.lut_natural' if color else 'src.photo_engine' if natural else ('src.inference' if suffix=='.dng' else ('src.jpeg_restoration' if restoration else 'src.jpeg_inference'))
+            bundle=ROOT/'artifacts/jpeg_restoration' if restoration else BUNDLE
+            arguments=([] if lighting else ['--automatic-color'] if scene_aware else []) if color else ['--recipe',recipe] if natural else ['--bundle',str(bundle)]
+            try:
+                run_worker([sys.executable,'-m',module,str(source),*arguments,
+                            '--output',str(result),'--preview-source',str(preview)])
+            except ValueError as error:
+                detail=str(error)
+                if 'UnidentifiedImageError' in detail or 'cannot identify image file' in detail:
+                    detail='Cannot read this photo. The file may be damaged or use an unsupported format.'
+                elif 'camera white balance' in detail:
+                    detail='This DNG lacks valid camera white balance information and is not supported by the current model.'
+                elif 'megapixel limit' in detail:
+                    label='JPEG' if suffix in ('.jpg','.jpeg') else 'PNG' if suffix=='.png' else 'WebP'
+                    detail=('DNG exceeds the 40-megapixel processing limit.' if suffix=='.dng'
+                            else f'{label} exceeds the 64-megapixel processing limit.')
+&gt;               raise ValueError(detail)
+E               ValueError: OSError: [Errno 8] Exec format error: '/data/Project/ShotSense/data/tools/rawtherapee-5.11/rawtherapee-cli'
+
+app/streamlit_app.py:327: ValueError</failure></testcase><testcase classname="tests.test_photo_engine" name="test_actual_png_image_and_download_file_bindings_and_detail_crop" time="0.036"><failure message="OSError: [Errno 8] Exec format error: '/data/Project/ShotSense/data/tools/rawtherapee-5.11/rawtherapee-cli'">tmp_path = PosixPath('/tmp/pytest-of-evan/pytest-4/test_actual_png_image_and_down0')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7eb243bf3370&gt;
+
+    def test_actual_png_image_and_download_file_bindings_and_detail_crop(tmp_path, monkeypatch):
+        if not engine.CLI.exists(): pytest.skip('Prepare the pinned RawTherapee engine')
+        from streamlit.testing.v1 import AppTest
+        from streamlit.runtime.memory_media_file_storage import MemoryMediaFileStorage
+        from streamlit.runtime.media_file_storage import MediaFileKind
+        stored={};load=MemoryMediaFileStorage.load_and_get_id
+        def capture(self,*args,**kwargs):
+            file_id=load(self,*args,**kwargs)
+            stored[file_id]=self.get_file(file_id)
+            return file_id
+        monkeypatch.setattr(MemoryMediaFileStorage,'load_and_get_id',capture)
+        path=tmp_path/'detail.jpg'
+        rgb=np.full((91,1801,3),[55,70,80],dtype=np.uint8);rgb[::2,::2]=[100,110,130]
+        Image.fromarray(rgb).save(path,quality=100,subsampling=0)
+&gt;       result,pixels=engine.process_photo(path,'shadows')
+
+tests/test_photo_engine.py:306: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/photo_engine.py:174: in process_photo
+    adjusted = original.copy() if selected == 'unchanged' or (is_raw and selected == 'neutral') else run(selected)
+src/photo_engine.py:159: in run
+    completed = subprocess.run(command + ['-n', '-b8', '-c', str(source)], env=env,
+.local/python/cpython-3.9-linux-x86_64-gnu/lib/python3.9/subprocess.py:505: in run
+    with Popen(*popenargs, **kwargs) as process:
+.local/python/cpython-3.9-linux-x86_64-gnu/lib/python3.9/subprocess.py:951: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;Popen: returncode: 255 args: ['/data/Project/ShotSense/data/tools/rawtherap...&gt;
+args = ['/data/Project/ShotSense/data/tools/rawtherapee-5.11/rawtherapee-cli', '-q', '-O', '/tmp/shotsense-engine-m2iptlva/shadows.png', '-p', '/data/Project/ShotSense/artifacts/photo_engine/neutral.pp3', ...]
+executable = b'/data/Project/ShotSense/data/tools/rawtherapee-5.11/rawtherapee-cli'
+preexec_fn = None, close_fds = True, pass_fds = (), cwd = None
+env = {'AI_AGENT': 'claude-code_2-1-330_agent', 'ANTHROPIC_BASE_URL': 'https://api.anthropic.com', 'API_TIMEOUT_MS': '900000...blic_key=2f98127cbffe4740b1f767a2de77d23b,sentry-trace_id=e95ce8c9dcc54b9cbe90f731884965a7,sentry-org_id=1158394', ...}
+startupinfo = None, creationflags = 0, shell = False, p2cread = -1
+p2cwrite = -1, c2pread = 25, c2pwrite = 26, errread = 27, errwrite = 28
+restore_signals = True, gid = None, gids = None, uid = None, umask = -1
+start_new_session = False
+
+    def _execute_child(self, args, executable, preexec_fn, close_fds,
+                       pass_fds, cwd, env,
+                       startupinfo, creationflags, shell,
+                       p2cread, p2cwrite,
+                       c2pread, c2pwrite,
+                       errread, errwrite,
+                       restore_signals,
+                       gid, gids, uid, umask,
+                       start_new_session):
+        """Execute program (POSIX version)"""
+    
+        if isinstance(args, (str, bytes)):
+            args = [args]
+        elif isinstance(args, os.PathLike):
+            if shell:
+                raise TypeError('path-like args is not allowed when '
+                                'shell is true')
+            args = [args]
+        else:
+            args = list(args)
+    
+        if shell:
+            # On Android the default shell is at '/system/bin/sh'.
+            unix_shell = ('/system/bin/sh' if
+                      hasattr(sys, 'getandroidapilevel') else '/bin/sh')
+            args = [unix_shell, "-c"] + args
+            if executable:
+                args[0] = executable
+    
+        if executable is None:
+            executable = args[0]
+    
+        sys.audit("subprocess.Popen", executable, args, cwd, env)
+    
+        if (_USE_POSIX_SPAWN
+                and os.path.dirname(executable)
+                and preexec_fn is None
+                and not close_fds
+                and not pass_fds
+                and cwd is None
+                and (p2cread == -1 or p2cread &gt; 2)
+                and (c2pwrite == -1 or c2pwrite &gt; 2)
+                and (errwrite == -1 or errwrite &gt; 2)
+                and not start_new_session
+                and gid is None
+                and gids is None
+                and uid is None
+                and umask &lt; 0):
+            self._posix_spawn(args, executable, env, restore_signals,
+                              p2cread, p2cwrite,
+                              c2pread, c2pwrite,
+                              errread, errwrite)
+            return
+    
+        orig_executable = executable
+    
+        # For transferring possible exec failure from child to parent.
+        # Data format: "exception name:hex errno:description"
+        # Pickle is not used; it is complex and involves memory allocation.
+        errpipe_read, errpipe_write = os.pipe()
+        # errpipe_write must not be in the standard io 0, 1, or 2 fd range.
+        low_fds_to_close = []
+        while errpipe_write &lt; 3:
+            low_fds_to_close.append(errpipe_write)
+            errpipe_write = os.dup(errpipe_write)
+        for low_fd in low_fds_to_close:
+            os.close(low_fd)
+        try:
+            try:
+                # We must avoid complex work that could involve
+                # malloc or free in the child process to avoid
+                # potential deadlocks, thus we do all this here.
+                # and pass it to fork_exec()
+    
+                if env is not None:
+                    env_list = []
+                    for k, v in env.items():
+                        k = os.fsencode(k)
+                        if b'=' in k:
+                            raise ValueError("illegal environment variable name")
+                        env_list.append(k + b'=' + os.fsencode(v))
+                else:
+                    env_list = None  # Use execv instead of execve.
+                executable = os.fsencode(executable)
+                if os.path.dirname(executable):
+                    executable_list = (executable,)
+                else:
+                    # This matches the behavior of os._execvpe().
+                    executable_list = tuple(
+                        os.path.join(os.fsencode(dir), executable)
+                        for dir in os.get_exec_path(env))
+                fds_to_keep = set(pass_fds)
+                fds_to_keep.add(errpipe_write)
+                self.pid = _posixsubprocess.fork_exec(
+                        args, executable_list,
+                        close_fds, tuple(sorted(map(int, fds_to_keep))),
+                        cwd, env_list,
+                        p2cread, p2cwrite, c2pread, c2pwrite,
+                        errread, errwrite,
+                        errpipe_read, errpipe_write,
+                        restore_signals, start_new_session,
+                        gid, gids, uid, umask,
+                        preexec_fn)
+                self._child_created = True
+            finally:
+                # be sure the FD is closed no matter what
+                os.close(errpipe_write)
+    
+            self._close_pipe_fds(p2cread, p2cwrite,
+                                 c2pread, c2pwrite,
+                                 errread, errwrite)
+    
+            # Wait for exec to fail or succeed; possibly raising an
+            # exception (limited in size)
+            errpipe_data = bytearray()
+            while True:
+                part = os.read(errpipe_read, 50000)
+                errpipe_data += part
+                if not part or len(errpipe_data) &gt; 50000:
+                    break
+        finally:
+            # be sure the FD is closed no matter what
+            os.close(errpipe_read)
+    
+        if errpipe_data:
+            try:
+                pid, sts = os.waitpid(self.pid, 0)
+                if pid == self.pid:
+                    self._handle_exitstatus(sts)
+                else:
+                    self.returncode = sys.maxsize
+            except ChildProcessError:
+                pass
+    
+            try:
+                exception_name, hex_errno, err_msg = (
+                        errpipe_data.split(b':', 2))
+                # The encoding here should match the encoding
+                # written in by the subprocess implementations
+                # like _posixsubprocess
+                err_msg = err_msg.decode()
+            except ValueError:
+                exception_name = b'SubprocessError'
+                hex_errno = b'0'
+                err_msg = 'Bad exception data from child: {!r}'.format(
+                              bytes(errpipe_data))
+            child_exception_type = getattr(
+                    builtins, exception_name.decode('ascii'),
+                    SubprocessError)
+            if issubclass(child_exception_type, OSError) and hex_errno:
+                errno_num = int(hex_errno, 16)
+                child_exec_never_called = (err_msg == "noexec")
+                if child_exec_never_called:
+                    err_msg = ""
+                    # The error must be from chdir(cwd).
+                    err_filename = cwd
+                else:
+                    err_filename = orig_executable
+                if errno_num != 0:
+                    err_msg = os.strerror(errno_num)
+&gt;               raise child_exception_type(errno_num, err_msg, err_filename)
+E               OSError: [Errno 8] Exec format error: '/data/Project/ShotSense/data/tools/rawtherapee-5.11/rawtherapee-cli'
+
+.local/python/cpython-3.9-linux-x86_64-gnu/lib/python3.9/subprocess.py:1837: OSError</failure></testcase><testcase classname="tests.test_photo_engine" name="test_small_png_overview_preserves_pixels_and_marks_old_shadow_cache" time="0.248" /><testcase classname="tests.test_photo_engine" name="test_local_save_button_delivers_current_png_and_reports_failure" time="0.452" /><testcase classname="tests.test_photo_fine_tuning" name="test_native_fine_tuning_zero_axes_replay_validation_and_worker" time="0.028"><failure message="OSError: [Errno 8] Exec format error: '/data/Project/ShotSense/data/tools/rawtherapee-5.11/rawtherapee-cli'">monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7eb2439e7490&gt;
+
+    def test_native_fine_tuning_zero_axes_replay_validation_and_worker(monkeypatch):
+        if not engine.CLI.exists(): pytest.skip('Prepare pinned photo engine')
+        rgb=np.full((96,180,3),128,dtype=np.uint8); original=rgb.copy()
+        metadata,zero=engine.fine_tune_photo(rgb,{})
+        assert not metadata['engine_applied'] and metadata['input_pixels_sha256']==metadata['output_pixels_sha256']
+        np.testing.assert_array_equal(zero,rgb)
+        outputs={}
+        for name,value in [('warmth',10),('warmth',-10),('tint',10),('tint',-10)]:
+&gt;           _,outputs[(name,value)]=engine.fine_tune_photo(rgb,{name:value})
+
+tests/test_photo_fine_tuning.py:24: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/photo_engine.py:69: in fine_tune_photo
+    completed = subprocess.run([str(CLI), '-q', '-O', str(output), '-p', str(BUNDLE / 'neutral.pp3'),
+.local/python/cpython-3.9-linux-x86_64-gnu/lib/python3.9/subprocess.py:505: in run
+    with Popen(*popenargs, **kwargs) as process:
+.local/python/cpython-3.9-linux-x86_64-gnu/lib/python3.9/subprocess.py:951: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;Popen: returncode: 255 args: ['/data/Project/ShotSense/data/tools/rawtherap...&gt;
+args = ['/data/Project/ShotSense/data/tools/rawtherapee-5.11/rawtherapee-cli', '-q', '-O', '/tmp/shotsense-fine-6p2_9dqv/output.png', '-p', '/data/Project/ShotSense/artifacts/photo_engine/neutral.pp3', ...]
+executable = b'/data/Project/ShotSense/data/tools/rawtherapee-5.11/rawtherapee-cli'
+preexec_fn = None, close_fds = True, pass_fds = (), cwd = None
+env = {'AI_AGENT': 'claude-code_2-1-330_agent', 'ANTHROPIC_BASE_URL': 'https://api.anthropic.com', 'API_TIMEOUT_MS': '900000...blic_key=2f98127cbffe4740b1f767a2de77d23b,sentry-trace_id=e95ce8c9dcc54b9cbe90f731884965a7,sentry-org_id=1158394', ...}
+startupinfo = None, creationflags = 0, shell = False, p2cread = -1
+p2cwrite = -1, c2pread = 25, c2pwrite = 26, errread = 27, errwrite = 28
+restore_signals = True, gid = None, gids = None, uid = None, umask = -1
+start_new_session = False
+
+    def _execute_child(self, args, executable, preexec_fn, close_fds,
+                       pass_fds, cwd, env,
+                       startupinfo, creationflags, shell,
+                       p2cread, p2cwrite,
+                       c2pread, c2pwrite,
+                       errread, errwrite,
+                       restore_signals,
+                       gid, gids, uid, umask,
+                       start_new_session):
+        """Execute program (POSIX version)"""
+    
+        if isinstance(args, (str, bytes)):
+            args = [args]
+        elif isinstance(args, os.PathLike):
+            if shell:
+                raise TypeError('path-like args is not allowed when '
+                                'shell is true')
+            args = [args]
+        else:
+            args = list(args)
+    
+        if shell:
+            # On Android the default shell is at '/system/bin/sh'.
+            unix_shell = ('/system/bin/sh' if
+                      hasattr(sys, 'getandroidapilevel') else '/bin/sh')
+            args = [unix_shell, "-c"] + args
+            if executable:
+                args[0] = executable
+    
+        if executable is None:
+            executable = args[0]
+    
+        sys.audit("subprocess.Popen", executable, args, cwd, env)
+    
+        if (_USE_POSIX_SPAWN
+                and os.path.dirname(executable)
+                and preexec_fn is None
+                and not close_fds
+                and not pass_fds
+                and cwd is None
+                and (p2cread == -1 or p2cread &gt; 2)
+                and (c2pwrite == -1 or c2pwrite &gt; 2)
+                and (errwrite == -1 or errwrite &gt; 2)
+                and not start_new_session
+                and gid is None
+                and gids is None
+                and uid is None
+                and umask &lt; 0):
+            self._posix_spawn(args, executable, env, restore_signals,
+                              p2cread, p2cwrite,
+                              c2pread, c2pwrite,
+                              errread, errwrite)
+            return
+    
+        orig_executable = executable
+    
+        # For transferring possible exec failure from child to parent.
+        # Data format: "exception name:hex errno:description"
+        # Pickle is not used; it is complex and involves memory allocation.
+        errpipe_read, errpipe_write = os.pipe()
+        # errpipe_write must not be in the standard io 0, 1, or 2 fd range.
+        low_fds_to_close = []
+        while errpipe_write &lt; 3:
+            low_fds_to_close.append(errpipe_write)
+            errpipe_write = os.dup(errpipe_write)
+        for low_fd in low_fds_to_close:
+            os.close(low_fd)
+        try:
+            try:
+                # We must avoid complex work that could involve
+                # malloc or free in the child process to avoid
+                # potential deadlocks, thus we do all this here.
+                # and pass it to fork_exec()
+    
+                if env is not None:
+                    env_list = []
+                    for k, v in env.items():
+                        k = os.fsencode(k)
+                        if b'=' in k:
+                            raise ValueError("illegal environment variable name")
+                        env_list.append(k + b'=' + os.fsencode(v))
+                else:
+                    env_list = None  # Use execv instead of execve.
+                executable = os.fsencode(executable)
+                if os.path.dirname(executable):
+                    executable_list = (executable,)
+                else:
+                    # This matches the behavior of os._execvpe().
+                    executable_list = tuple(
+                        os.path.join(os.fsencode(dir), executable)
+                        for dir in os.get_exec_path(env))
+                fds_to_keep = set(pass_fds)
+                fds_to_keep.add(errpipe_write)
+                self.pid = _posixsubprocess.fork_exec(
+                        args, executable_list,
+                        close_fds, tuple(sorted(map(int, fds_to_keep))),
+                        cwd, env_list,
+                        p2cread, p2cwrite, c2pread, c2pwrite,
+                        errread, errwrite,
+                        errpipe_read, errpipe_write,
+                        restore_signals, start_new_session,
+                        gid, gids, uid, umask,
+                        preexec_fn)
+                self._child_created = True
+            finally:
+                # be sure the FD is closed no matter what
+                os.close(errpipe_write)
+    
+            self._close_pipe_fds(p2cread, p2cwrite,
+                                 c2pread, c2pwrite,
+                                 errread, errwrite)
+    
+            # Wait for exec to fail or succeed; possibly raising an
+            # exception (limited in size)
+            errpipe_data = bytearray()
+            while True:
+                part = os.read(errpipe_read, 50000)
+                errpipe_data += part
+                if not part or len(errpipe_data) &gt; 50000:
+                    break
+        finally:
+            # be sure the FD is closed no matter what
+            os.close(errpipe_read)
+    
+        if errpipe_data:
+            try:
+                pid, sts = os.waitpid(self.pid, 0)
+                if pid == self.pid:
+                    self._handle_exitstatus(sts)
+                else:
+                    self.returncode = sys.maxsize
+            except ChildProcessError:
+                pass
+    
+            try:
+                exception_name, hex_errno, err_msg = (
+                        errpipe_data.split(b':', 2))
+                # The encoding here should match the encoding
+                # written in by the subprocess implementations
+                # like _posixsubprocess
+                err_msg = err_msg.decode()
+            except ValueError:
+                exception_name = b'SubprocessError'
+                hex_errno = b'0'
+                err_msg = 'Bad exception data from child: {!r}'.format(
+                              bytes(errpipe_data))
+            child_exception_type = getattr(
+                    builtins, exception_name.decode('ascii'),
+                    SubprocessError)
+            if issubclass(child_exception_type, OSError) and hex_errno:
+                errno_num = int(hex_errno, 16)
+                child_exec_never_called = (err_msg == "noexec")
+                if child_exec_never_called:
+                    err_msg = ""
+                    # The error must be from chdir(cwd).
+                    err_filename = cwd
+                else:
+                    err_filename = orig_executable
+                if errno_num != 0:
+                    err_msg = os.strerror(errno_num)
+&gt;               raise child_exception_type(errno_num, err_msg, err_filename)
+E               OSError: [Errno 8] Exec format error: '/data/Project/ShotSense/data/tools/rawtherapee-5.11/rawtherapee-cli'
+
+.local/python/cpython-3.9-linux-x86_64-gnu/lib/python3.9/subprocess.py:1837: OSError</failure></testcase><testcase classname="tests.test_photo_fine_tuning" name="test_app_tuning_reapplies_base_matches_exports_resets_and_preserves_success_on_failure" time="0.031"><failure message="OSError: [Errno 8] Exec format error: '/data/Project/ShotSense/data/tools/rawtherapee-5.11/rawtherapee-cli'">tmp_path = PosixPath('/tmp/pytest-of-evan/pytest-4/test_app_tuning_reapplies_base0')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7eb2437d74c0&gt;
+
+    def test_app_tuning_reapplies_base_matches_exports_resets_and_preserves_success_on_failure(tmp_path,monkeypatch):
+        if not engine.CLI.exists(): pytest.skip('Prepare pinned photo engine')
+        rgb=np.zeros((360,540,3),dtype=np.uint8)
+        rgb[:,:180]=[45,100,135];rgb[:,180:360]=[110,85,55];rgb[:,360:]=[85,85,85]
+        path=tmp_path/'scene.jpg';Image.fromarray(rgb).save(path)
+&gt;       result,source=engine.process_photo(path,'shadows');result['input_name']='scene.jpg'
+
+tests/test_photo_fine_tuning.py:49: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/photo_engine.py:174: in process_photo
+    adjusted = original.copy() if selected == 'unchanged' or (is_raw and selected == 'neutral') else run(selected)
+src/photo_engine.py:159: in run
+    completed = subprocess.run(command + ['-n', '-b8', '-c', str(source)], env=env,
+.local/python/cpython-3.9-linux-x86_64-gnu/lib/python3.9/subprocess.py:505: in run
+    with Popen(*popenargs, **kwargs) as process:
+.local/python/cpython-3.9-linux-x86_64-gnu/lib/python3.9/subprocess.py:951: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;Popen: returncode: 255 args: ['/data/Project/ShotSense/data/tools/rawtherap...&gt;
+args = ['/data/Project/ShotSense/data/tools/rawtherapee-5.11/rawtherapee-cli', '-q', '-O', '/tmp/shotsense-engine-n5xse7r3/shadows.png', '-p', '/data/Project/ShotSense/artifacts/photo_engine/neutral.pp3', ...]
+executable = b'/data/Project/ShotSense/data/tools/rawtherapee-5.11/rawtherapee-cli'
+preexec_fn = None, close_fds = True, pass_fds = (), cwd = None
+env = {'AI_AGENT': 'claude-code_2-1-330_agent', 'ANTHROPIC_BASE_URL': 'https://api.anthropic.com', 'API_TIMEOUT_MS': '900000...blic_key=2f98127cbffe4740b1f767a2de77d23b,sentry-trace_id=e95ce8c9dcc54b9cbe90f731884965a7,sentry-org_id=1158394', ...}
+startupinfo = None, creationflags = 0, shell = False, p2cread = -1
+p2cwrite = -1, c2pread = 25, c2pwrite = 26, errread = 27, errwrite = 28
+restore_signals = True, gid = None, gids = None, uid = None, umask = -1
+start_new_session = False
+
+    def _execute_child(self, args, executable, preexec_fn, close_fds,
+                       pass_fds, cwd, env,
+                       startupinfo, creationflags, shell,
+                       p2cread, p2cwrite,
+                       c2pread, c2pwrite,
+                       errread, errwrite,
+                       restore_signals,
+                       gid, gids, uid, umask,
+                       start_new_session):
+        """Execute program (POSIX version)"""
+    
+        if isinstance(args, (str, bytes)):
+            args = [args]
+        elif isinstance(args, os.PathLike):
+            if shell:
+                raise TypeError('path-like args is not allowed when '
+                                'shell is true')
+            args = [args]
+        else:
+            args = list(args)
+    
+        if shell:
+            # On Android the default shell is at '/system/bin/sh'.
+            unix_shell = ('/system/bin/sh' if
+                      hasattr(sys, 'getandroidapilevel') else '/bin/sh')
+            args = [unix_shell, "-c"] + args
+            if executable:
+                args[0] = executable
+    
+        if executable is None:
+            executable = args[0]
+    
+        sys.audit("subprocess.Popen", executable, args, cwd, env)
+    
+        if (_USE_POSIX_SPAWN
+                and os.path.dirname(executable)
+                and preexec_fn is None
+                and not close_fds
+                and not pass_fds
+                and cwd is None
+                and (p2cread == -1 or p2cread &gt; 2)
+                and (c2pwrite == -1 or c2pwrite &gt; 2)
+                and (errwrite == -1 or errwrite &gt; 2)
+                and not start_new_session
+                and gid is None
+                and gids is None
+                and uid is None
+                and umask &lt; 0):
+            self._posix_spawn(args, executable, env, restore_signals,
+                              p2cread, p2cwrite,
+                              c2pread, c2pwrite,
+                              errread, errwrite)
+            return
+    
+        orig_executable = executable
+    
+        # For transferring possible exec failure from child to parent.
+        # Data format: "exception name:hex errno:description"
+        # Pickle is not used; it is complex and involves memory allocation.
+        errpipe_read, errpipe_write = os.pipe()
+        # errpipe_write must not be in the standard io 0, 1, or 2 fd range.
+        low_fds_to_close = []
+        while errpipe_write &lt; 3:
+            low_fds_to_close.append(errpipe_write)
+            errpipe_write = os.dup(errpipe_write)
+        for low_fd in low_fds_to_close:
+            os.close(low_fd)
+        try:
+            try:
+                # We must avoid complex work that could involve
+                # malloc or free in the child process to avoid
+                # potential deadlocks, thus we do all this here.
+                # and pass it to fork_exec()
+    
+                if env is not None:
+                    env_list = []
+                    for k, v in env.items():
+                        k = os.fsencode(k)
+                        if b'=' in k:
+                            raise ValueError("illegal environment variable name")
+                        env_list.append(k + b'=' + os.fsencode(v))
+                else:
+                    env_list = None  # Use execv instead of execve.
+                executable = os.fsencode(executable)
+                if os.path.dirname(executable):
+                    executable_list = (executable,)
+                else:
+                    # This matches the behavior of os._execvpe().
+                    executable_list = tuple(
+                        os.path.join(os.fsencode(dir), executable)
+                        for dir in os.get_exec_path(env))
+                fds_to_keep = set(pass_fds)
+                fds_to_keep.add(errpipe_write)
+                self.pid = _posixsubprocess.fork_exec(
+                        args, executable_list,
+                        close_fds, tuple(sorted(map(int, fds_to_keep))),
+                        cwd, env_list,
+                        p2cread, p2cwrite, c2pread, c2pwrite,
+                        errread, errwrite,
+                        errpipe_read, errpipe_write,
+                        restore_signals, start_new_session,
+                        gid, gids, uid, umask,
+                        preexec_fn)
+                self._child_created = True
+            finally:
+                # be sure the FD is closed no matter what
+                os.close(errpipe_write)
+    
+            self._close_pipe_fds(p2cread, p2cwrite,
+                                 c2pread, c2pwrite,
+                                 errread, errwrite)
+    
+            # Wait for exec to fail or succeed; possibly raising an
+            # exception (limited in size)
+            errpipe_data = bytearray()
+            while True:
+                part = os.read(errpipe_read, 50000)
+                errpipe_data += part
+                if not part or len(errpipe_data) &gt; 50000:
+                    break
+        finally:
+            # be sure the FD is closed no matter what
+            os.close(errpipe_read)
+    
+        if errpipe_data:
+            try:
+                pid, sts = os.waitpid(self.pid, 0)
+                if pid == self.pid:
+                    self._handle_exitstatus(sts)
+                else:
+                    self.returncode = sys.maxsize
+            except ChildProcessError:
+                pass
+    
+            try:
+                exception_name, hex_errno, err_msg = (
+                        errpipe_data.split(b':', 2))
+                # The encoding here should match the encoding
+                # written in by the subprocess implementations
+                # like _posixsubprocess
+                err_msg = err_msg.decode()
+            except ValueError:
+                exception_name = b'SubprocessError'
+                hex_errno = b'0'
+                err_msg = 'Bad exception data from child: {!r}'.format(
+                              bytes(errpipe_data))
+            child_exception_type = getattr(
+                    builtins, exception_name.decode('ascii'),
+                    SubprocessError)
+            if issubclass(child_exception_type, OSError) and hex_errno:
+                errno_num = int(hex_errno, 16)
+                child_exec_never_called = (err_msg == "noexec")
+                if child_exec_never_called:
+                    err_msg = ""
+                    # The error must be from chdir(cwd).
+                    err_filename = cwd
+                else:
+                    err_filename = orig_executable
+                if errno_num != 0:
+                    err_msg = os.strerror(errno_num)
+&gt;               raise child_exception_type(errno_num, err_msg, err_filename)
+E               OSError: [Errno 8] Exec format error: '/data/Project/ShotSense/data/tools/rawtherapee-5.11/rawtherapee-cli'
+
+.local/python/cpython-3.9-linux-x86_64-gnu/lib/python3.9/subprocess.py:1837: OSError</failure></testcase><testcase classname="tests.test_preprocess" name="test_histogram_mass_and_empty_brightness_regions" time="0.001" /><testcase classname="tests.test_preprocess" name="test_resuming_damage_and_source_change" time="0.013" /><testcase classname="tests.test_preprocess" name="test_filter_failures_and_zero_success" time="0.001" /><testcase classname="tests.test_preprocess" name="test_limit_is_repeatable_and_configuration_rejected" time="0.007" /><testcase classname="tests.test_preview" name="test_preview_neutral_exposure_highlights_and_idempotence" time="0.003" /><testcase classname="tests.test_preview" name="test_protection_monotonic_preserves_color_and_strong_exposure_headroom" time="0.002" /><testcase classname="tests.test_preview" name="test_raw_source_aspect_and_linear_conversion" time="0.001" /><testcase classname="tests.test_preview" name="test_shoulder_linear_midtones_continuity_and_source_diagnostics" time="0.002" /><testcase classname="tests.test_rating_tool" name="test_bundle_is_balanced_deterministic_blind_and_mapped" time="0.012" /><testcase classname="tests.test_rating_tool" name="test_analysis_maps_sides_to_versions_and_applies_rule" time="0.007" /><testcase classname="tests.test_rating_tool" name="test_binomial_tail_matches_plan_threshold" time="0.000" /><testcase classname="tests.test_scene_policy" name="test_scene_restraint_keeps_night_black_levels_and_handles_intent_ambiguity" time="0.003" /><testcase classname="tests.test_scene_policy" name="test_missing_scene_assets_fall_back_to_exact_existing_pixels" time="0.075" /><testcase classname="tests.test_scene_policy" name="test_scene_onnx_scores_repeat_and_preprocessing_matches_prior_probe" time="0.305" /><testcase classname="tests.test_scene_policy" name="test_final_scene_guard_restores_original_and_consistent_cached_base[clipping]" time="0.012" /><testcase classname="tests.test_scene_policy" name="test_final_scene_guard_restores_original_and_consistent_cached_base[malformed]" time="0.011" /><testcase classname="tests.test_semantic_candidate" name="test_letterbox_preserves_circle_and_full_frame[shape0]" time="0.002" /><testcase classname="tests.test_semantic_candidate" name="test_letterbox_preserves_circle_and_full_frame[shape1]" time="0.002" /><testcase classname="tests.test_semantic_candidate" name="test_letterbox_preserves_circle_and_full_frame[shape2]" time="0.002" /><testcase classname="tests.test_semantic_candidate" name="test_candidate_cache_resume_damage_and_wrong_physical_branch" time="0.004" /><testcase classname="tests.test_semantic_candidate" name="test_bundle_rejects_unknown_geometry_and_validates_candidate_source" time="0.001" /><testcase classname="tests.test_training_protocol" name="test_validation_only_fixed_split_and_explicit_final_access" time="0.451" /><testcase classname="tests.test_training_protocol" name="test_p2_units_and_failed_run_record" time="0.001" /><testcase classname="tests.test_training_protocol" name="test_group_audit_proposes_pairs_without_merging" time="0.000" /><testcase classname="tests.test_validation_failures" name="test_failure_analysis_matches_validation_and_excludes_test" time="0.098" /><testcase classname="tests.test_white_balance" name="test_wb_identity_color_bounds_skin_proxy_luminance_and_headroom" time="0.012" /><testcase classname="tests.test_white_balance" name="test_neutral_support_rejects_identity_and_spatially_conflicting_lighting" time="0.004" /><testcase classname="tests.test_white_balance" name="test_mood_and_scene_failure_skip_wb_before_loading_assets" time="0.001" /><testcase classname="tests.test_white_balance" name="test_warm_color_gate_and_joint_night_evidence_do_not_equate_similarity_with_night" time="0.016" /><testcase classname="tests.test_white_balance" name="test_supported_model_prediction_is_bounded_and_corrupt_assets_recover" time="0.077" /><testcase classname="tests.test_white_balance" name="test_warm_picture_uses_tint_only_and_checks_actual_bounded_pixels" time="0.110" /><testcase classname="tests.test_white_balance" name="test_actual_worker_missing_wb_assets_preserves_scene_v2" time="0.065" /><testcase classname="tests.test_white_balance" name="test_actual_automatic_ui_applies_wb_exports_same_pixels_and_zero_is_original" time="2.380"><failure message="AssertionError: &#10;Arrays are not equal&#10;&#10;Mismatched elements: 2 / 1555200 (0.000129%)&#10;Max absolute difference: 1&#10;Max relative difference: 0.021739130434782608&#10; x: array([[[153, 133, 113],&#10;        [150, 130, 110],&#10;        [148, 128, 108],...&#10; y: array([[[153, 133, 113],&#10;        [150, 130, 110],&#10;        [148, 128, 108],...">tmp_path = PosixPath('/tmp/pytest-of-evan/pytest-4/test_actual_automatic_ui_appli0')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7eb2438e1820&gt;
+
+    def test_actual_automatic_ui_applies_wb_exports_same_pixels_and_zero_is_original(tmp_path,monkeypatch):
+        import streamlit as st
+        from streamlit.testing.v1 import AppTest
+        root=Path(__file__).resolve().parents[1]
+        from src.automatic_color import VERSION as COLOR_VERSION
+        # Frozen independent color-v2 result, before UI/native integration.
+        source=root/'data/user_photo_diagnostics/quality-stage-v2/second/second-indoor-2.jpg'
+        expected=root/'data/user_photo_diagnostics/quality-stage-v2/second/second-indoor-2/candidate.png'
+        if not source.exists() or not expected.exists():pytest.skip('Local WB diagnostic photo not prepared')
+        current=[None];calls=[];exports={}
+        class Upload:
+            name='child.jpg'
+            def getvalue(self):return source.read_bytes()
+        popen=subprocess.Popen;download=st.download_button
+        def spawn(command,**kwargs):
+            if 'src.lut_natural' in command:calls.append(command)
+            return popen(command,**kwargs)
+        def capture(label,data,*args,**kwargs):
+            exports[label]=data
+            return download(label,data,*args,**kwargs)
+        monkeypatch.setattr(st,'file_uploader',lambda *a,**k:current[0])
+        monkeypatch.setattr(st,'download_button',capture)
+        monkeypatch.setattr(subprocess,'Popen',spawn)
+        at=AppTest.from_file(str(root/'app/streamlit_app.py')).run(timeout=30)
+        next(c for c in at.checkbox if c.label=='Use improved automatic color (experimental)').check().run(timeout=30)
+        current[0]=Upload();at.run(timeout=30)
+        assert not at.exception and not at.error and len(calls)==1
+        result,pixels=at.session_state['prediction']
+        assert result['white_balance']['applied']
+        assert result['automatic_color']['wb']=='deepwb_chroma_65pct'
+&gt;       with Image.open(expected) as im:np.testing.assert_array_equal(pixels['adjusted'],np.array(im))
+
+tests/test_white_balance.py:167: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+args = (&lt;built-in function eq&gt;, array([[[153, 133, 113],
+        [150, 130, 110],
+        [148, 128, 108],
+        ..., 
+    ...46, 118,  79],
+        ..., 
+        [110,  75,  69],
+        [117,  85,  79],
+        [118,  86,  79]]], dtype=uint8))
+kwds = {'err_msg': '', 'header': 'Arrays are not equal', 'strict': False, 'verbose': True}
+
+    @wraps(func)
+    def inner(*args, **kwds):
+        with self._recreate_cm():
+&gt;           return func(*args, **kwds)
+E           AssertionError: 
+E           Arrays are not equal
+E           
+E           Mismatched elements: 2 / 1555200 (0.000129%)
+E           Max absolute difference: 1
+E           Max relative difference: 0.021739130434782608
+E            x: array([[[153, 133, 113],
+E                   [150, 130, 110],
+E                   [148, 128, 108],...
+E            y: array([[[153, 133, 113],
+E                   [150, 130, 110],
+E                   [148, 128, 108],...
+
+.local/python/cpython-3.9-linux-x86_64-gnu/lib/python3.9/contextlib.py:79: AssertionError</failure></testcase></testsuite></testsuites>
