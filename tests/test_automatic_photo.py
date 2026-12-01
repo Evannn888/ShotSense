@@ -14,7 +14,7 @@ from streamlit.testing.v1 import AppTest
 from src import adaptive_lut
 from src.photo_engine import ROOT,render_photo
 from src.scene_policy import VERSION as SCENE_VERSION
-from src.white_balance import VERSION as WB_VERSION,PIPELINE_VERSION as WB_PIPELINE_VERSION
+from src.automatic_color import VERSION as COLOR_VERSION
 
 
 def test_upload_automatically_processes_once_exports_current_photo_and_recovers(tmp_path,monkeypatch):
@@ -97,32 +97,31 @@ def test_upload_automatically_processes_once_exports_current_photo_and_recovers(
 
     current[0]=first;at.run(timeout=30)
     assert len(calls)==6
-    next(c for c in at.checkbox if c.label=='Use scene-aware adjustment (experimental)').check().run(timeout=30)
+    next(c for c in at.checkbox if c.label=='Use improved automatic color (experimental)').check().run(timeout=30)
     assert not at.exception and not at.error and len(calls)==7
     scene_result,scene_pixels=at.session_state['prediction']
-    assert '--scene-aware' in calls[-1]
-    assert '--white-balance' in calls[-1]
-    assert scene_result['automatic_workflow']['backend']=='scene-aware-protected-color'
-    assert scene_result['scene_policy']['version']==SCENE_VERSION
-    assert scene_result['processing_version']==WB_PIPELINE_VERSION
+    assert '--automatic-color' in calls[-1]
+    assert scene_result['automatic_workflow']['backend']==COLOR_VERSION
+    assert scene_result['automatic_color']['policy']['version']==SCENE_VERSION
+    assert scene_result['processing_version']==COLOR_VERSION
     _,scene_png,_=render_photo(scene_pixels)
     next(b for b in at.button if b.label=='Prepare PNG download').click().run(timeout=30)
     assert len(calls)==7 and exports['Download full-resolution PNG']==scene_png
     scene_json=json.loads(exports['Download adjustment JSON'])
-    assert scene_json['scene_policy']==scene_result['scene_policy']
+    assert scene_json['automatic_color']==scene_result['automatic_color']
     assert scene_json['white_balance']==scene_result['white_balance']
     # An older policy result for the same upload must be regenerated exactly once.
     identity=at.session_state['automatic_attempt']
-    assert identity[-1]==SCENE_VERSION+':'+WB_VERSION
+    assert identity[-1]==COLOR_VERSION
     at.session_state['automatic_attempt']=identity[:-1]+('scene-aware-natural-v2',)
     at.run(timeout=30)
     assert not at.exception and not at.error and len(calls)==8
-    assert at.session_state['automatic_attempt'][-1]==SCENE_VERSION+':'+WB_VERSION
+    assert at.session_state['automatic_attempt'][-1]==COLOR_VERSION
     at.run(timeout=30)
     assert len(calls)==8
     next(s for s in at.slider if s.label=='Adjustment strength').set_value(50).run(timeout=30)
     assert len(calls)==8 and not at.get('download_button')
-    next(c for c in at.checkbox if c.label=='Use scene-aware adjustment (experimental)').uncheck().run(timeout=30)
+    next(c for c in at.checkbox if c.label=='Use improved automatic color (experimental)').uncheck().run(timeout=30)
     assert len(calls)==9 and 'scene_policy' not in at.session_state['prediction'][0]
     np.testing.assert_array_equal(at.session_state['prediction'][1]['adjusted'],pixels['adjusted'])
     at.radio[0].set_value('Manual exposure').run(timeout=30)

@@ -30,9 +30,21 @@ def job_lock():
 
 def clear_prediction():
     st.session_state.pop('prediction', None)
-    for key in ('automatic_attempt','automatic_error','jpeg_preview_estimates','jpeg_preview_manual','jpeg_manual_exposure','jpeg_manual_recovery','restoration_strength','photo_strength','photo_shadow_strength','photo_shadow_result','photo_export_token','photo_saved_png','photo_inspect_details','photo_detail_x','photo_detail_y'):
+    for key in ('automatic_attempt','automatic_error','jpeg_preview_estimates','jpeg_preview_manual','jpeg_manual_exposure','jpeg_manual_recovery','restoration_strength','photo_strength','photo_shadow_strength','photo_color_strength','photo_lighting_strength','photo_film_technical_strength','photo_film_style_strength','photo_shadow_result','photo_color_lighting_result','photo_film_style_result','photo_export_token','photo_saved_png','photo_inspect_details','photo_detail_x','photo_detail_y','photo_delivery','photo_jpeg_token'):
         st.session_state.pop(key,None)
     reset_fine_tuning()
+
+
+def photo_upload_changed():
+    """Advance the source-generation token only for an actual single-photo upload event."""
+    st.session_state['photo_upload_generation'] = int(
+        st.session_state.get('photo_upload_generation', 0)) + 1
+    clear_prediction()
+    # Clear current stored values; the generation change also prevents stale
+    # browser widget state from binding to this upload, including A→B→A.
+    for key in list(st.session_state.keys()):
+        if key.startswith(('photo_film_technical_strength_', 'photo_film_style_strength_')):
+            st.session_state.pop(key, None)
 
 
 def reset_fine_tuning():
@@ -80,6 +92,10 @@ def prepare_png_download(token):
     st.session_state['photo_export_token']=token
 
 
+def prepare_jpeg_download(token):
+    st.session_state['photo_jpeg_token']=token
+
+
 def png_downloads(data, payload, png_label='Download full-resolution PNG', json_label='Download adjustment JSON'):
     field='export' if 'export' in payload else 'preview'
     metadata=dict(payload[field],output_png_sha256=hashlib.sha256(data).hexdigest())
@@ -89,7 +105,7 @@ def png_downloads(data, payload, png_label='Download full-resolution PNG', json_
     tuned='-finetuned' if payload.get('fine_tuning',{}).get('engine_applied') else ''
     name=f"shotsense-{payload.get('selected_recipe','preview')}{tuned}-s{strength*100:.0f}-{w}x{h}-{metadata['output_png_sha256'][:8]}"
     st.subheader('3 · Save your photo')
-    st.caption(f'PNG · {w} × {h} · Saves the current result to this Mac.')
+    st.caption(f'PNG · {w} × {h} · Saves the current result to this computer.')
     local_png_button(data,name+'.png')
     with st.expander('Other download options',expanded=st.session_state.get('photo_export_token')==token):
         st.caption('Use browser download if you prefer to choose where the file is saved.')
@@ -103,6 +119,136 @@ def png_downloads(data, payload, png_label='Download full-resolution PNG', json_
                                    key='photo_json_'+token,on_click='ignore')
         else:
             st.caption('Prepare the current PNG once. After changing adjustments, prepare it again.')
+
+
+def current_delivery(preview, strength):
+    from src.photo_delivery import PhotoDelivery
+    cached = st.session_state.get('photo_delivery')
+    if cached is None or not cached.matches(preview, strength):
+        cached = PhotoDelivery(preview, strength)
+        st.session_state['photo_delivery'] = cached
+    return cached
+
+
+def clear_batch():
+    batch=st.session_state.pop('photo_batch',None)
+    if batch is not None: batch.close()
+    st.session_state.pop('batch_archive',None)
+
+
+def switch_batch():
+    clear_batch()
+    clear_prediction()
+
+
+def show_batch():
+    from src.photo_batch import PhotoBatch
+    st.subheader('Batch photos')
+    st.caption('Up to 5 photos · Automatic adjustment for each photo · Originals are preserved')
+    uploads=st.file_uploader('Choose batch photos', type=['jpg','jpeg','png','webp'],
+                             accept_multiple_files=True,key='batch_uploads',on_change=clear_batch)
+    output=st.selectbox('Save batch as',['JPEG','PNG'],key='batch_output_format',on_change=clear_batch)
+    st.caption('JPEG creates smaller files for sharing. PNG preserves the adjusted pixels without compression loss.')
+    if st.button('Start batch',type='primary',disabled=not uploads):
+        clear_batch()
+        try:st.session_state['photo_batch']=PhotoBatch([(f.name,f.getvalue()) for f in uploads],output)
+        except (ValueError,OSError) as error:st.error(str(error))
+    batch=st.session_state.get('photo_batch')
+    if batch is None:return
+    left,right=st.columns(2)
+    if batch.running:
+        if left.button('Pause after current photo'):batch.running=False
+    elif any(r['status']=='pending' for r in batch.rows):
+        if left.button('Continue batch'):batch.running=True
+    if any(r['status']=='failed' for r in batch.rows):
+        if right.button('Retry failed photos'):
+            batch.retry_failed();st.session_state.pop('batch_archive',None)
+    completed=sum(r['status'] in ('done','failed') for r in batch.rows)
+    st.progress(completed/len(batch.rows),text=f'{completed} of {len(batch.rows)} processed')
+    for row in batch.rows:
+        with st.container(border=True):
+            st.write(row['name'])
+            if row['status']=='done':
+                st.caption('Ready · '+' × '.join(str(n) for n in row['size']))
+                show_png(Path(row['thumbnail']).read_bytes(),'Adjusted',width=320)
+            elif row['status']=='failed':st.error(row['error'])
+            else:st.caption('Waiting' if not batch.running else 'In queue')
+    if batch.running:
+        pending=next((r for r in batch.rows if r['status']=='pending'),None)
+        if pending:
+            with st.spinner('Adjusting '+pending['name']+'…'):
+                def processor(data,suffix):
+                    result,pixels=run_job(data,suffix,color=True)
+                    result['automatic_workflow']={'version':'automatic-photo-ui-v1','backend':'protected-natural-color'}
+                    return result,pixels
+                batch.step(processor)
+            st.rerun()
+        batch.running=False
+    if any(r['status']=='done' for r in batch.rows):
+        if st.button('Prepare batch download'):
+            try:st.session_state['batch_archive']=batch.archive()
+            except (OSError,ValueError) as error:st.error(str(error))
+        data=st.session_state.get('batch_archive')
+        if data:
+            st.download_button('Download completed photos (ZIP)',data,file_name='shotsense-batch.zip',
+                               mime='application/zip',on_click='ignore',width='stretch')
+
+
+FILM_STYLE_LABELS = {'Natural': None, 'Warm Film': 'warm_film',
+                     'Clean Film': 'clean_film', 'Teal & Orange': 'teal_orange'}
+
+
+def photo_downloads(delivery, payload):
+    token = hashlib.sha256(json.dumps([payload['input_sha256'], id(delivery.original),
+        id(delivery.adjusted), delivery.strength], separators=(',', ':')).encode()).hexdigest()
+    w,h = delivery.metadata['size']
+    tuned = '-finetuned' if payload.get('fine_tuning', {}).get('engine_applied') else ''
+    film = payload.get('film_style')
+    if film:
+        prefix = (f"shotsense-{film['preset']}-style{film['style_strength']*100:.0f}"
+                  f"-tech{film['technical_strength']*100:.0f}-{w}x{h}")
+    else:
+        prefix = f"shotsense-{payload.get('selected_recipe','preview')}{tuned}-s{delivery.strength*100:.0f}-{w}x{h}"
+    st.subheader('3 · Save your photo')
+    st.caption(f'Original resolution · {w} × {h} · PNG is prepared when you save.')
+    if st.button('Save PNG to Downloads', key='local_png_save', type='primary', width='stretch'):
+        st.session_state.pop('photo_saved_png', None)
+        try:
+            with st.spinner('Preparing and saving your original-resolution PNG…'):
+                data = delivery.png(); digest = hashlib.sha256(data).hexdigest()
+                path = save_png_file(data, prefix+'-'+digest[:8]+'.png')
+            st.session_state['photo_saved_png'] = (token, str(path))
+        except (OSError, ValueError) as error:
+            st.error('PNG was not saved: '+str(error))
+    saved = st.session_state.get('photo_saved_png')
+    if saved and saved[0] == token: st.success('PNG saved to '+saved[1])
+    with st.expander('Other download options', expanded=st.session_state.get('photo_export_token')==token or st.session_state.get('photo_jpeg_token')==token):
+        st.button('Prepare PNG download', on_click=prepare_png_download, args=(token,))
+        if st.session_state.get('photo_export_token') == token:
+            data = delivery.png(); metadata = delivery.export_metadata()
+            if film:
+                metadata.pop('strength', None)
+                metadata['delivery_blend_strength'] = 1.0
+                metadata['film_style'] = film
+                metadata['semantics'] = ('The stored output is composed once from the original source: '
+                                         'technical correction blend, then selected film look. '
+                                         'The two strengths are recorded independently in film_style.')
+            export_json = json.dumps(dict(payload, export=metadata, export_ui_version='native-lazy-delivery-v1'),
+                                     ensure_ascii=False, indent=2)
+            name = prefix+'-'+metadata['output_png_sha256'][:8]
+            st.download_button('Download full-resolution PNG', data, file_name=name+'.png',
+                               mime='image/png', key='photo_png_'+token, on_click='ignore', width='stretch')
+            with st.expander('Adjustment metadata (JSON)'):
+                st.caption('JSON contains adjustment settings. Download PNG to save the photo.')
+                st.download_button('Download adjustment JSON', export_json, file_name=name+'.json',
+                                   mime='application/json', key='photo_json_'+token, on_click='ignore')
+        with st.expander('Share as JPEG', expanded=st.session_state.get('photo_jpeg_token')==token):
+            st.caption('A smaller, high-quality photo for sharing. PNG preserves pixels without compression loss.')
+            st.button('Prepare JPEG download', on_click=prepare_jpeg_download, args=(token,))
+            if st.session_state.get('photo_jpeg_token') == token:
+                data = delivery.jpeg(); digest = hashlib.sha256(data).hexdigest()
+                st.download_button('Download full-resolution JPEG', data, file_name=prefix+'-'+digest[:8]+'.jpg',
+                                   mime='image/jpeg', key='photo_jpeg_'+token, on_click='ignore')
 
 
 def choose_recipe(is_sample, input_hash, choice='Gentle lift'):
@@ -146,41 +292,219 @@ def run_fine_tuning(rgb,settings):
         return metadata,adjusted
 
 
-def run_job(data,suffix='.dng',enhance=False,natural=False,recipe='auto',color=False,scene_aware=False):
+def run_job(data,suffix='.dng',enhance=False,natural=False,recipe='auto',color=False,scene_aware=False,lighting=False):
     started=time.perf_counter()
     if not 0 < len(data) <= 128 * 1024 * 1024:
         raise ValueError('The file must be nonempty and no larger than 128 MB.')
     suffix=suffix.lower()
-    if suffix not in ('.dng','.jpg','.jpeg'): raise ValueError('Supported inputs are DNG, JPG and JPEG.')
-    if color and suffix=='.dng': raise ValueError('Natural color currently supports JPG and JPEG only.')
+    if suffix not in ('.dng','.jpg','.jpeg','.png','.webp'): raise ValueError('Supported inputs are DNG, JPG, JPEG, PNG and WebP.')
+    if color and suffix=='.dng': raise ValueError('Natural color supports rendered photos, not DNG.')
+    if suffix in ('.png','.webp') and not color: raise ValueError('PNG and WebP require automatic or natural color processing.')
     if scene_aware and not color: raise ValueError('Scene-aware adjustment currently supports the JPEG color workflow only.')
+    if lighting and (not color or suffix=='.dng'):
+        raise ValueError('Experimental color and lighting requires a rendered photo color workflow.')
     with job_lock(), tempfile.TemporaryDirectory(prefix='shotsense-') as directory:
         folder = Path(directory)
         source, result, preview = [folder / name for name in ('input'+suffix,'result.json','preview-source.npz')]
         source.write_bytes(data)
         restoration = enhance and suffix != '.dng' and not natural and not color
-        module='src.lut_natural' if color else 'src.photo_engine' if natural else ('src.inference' if suffix=='.dng' else ('src.jpeg_restoration' if restoration else 'src.jpeg_inference'))
+        module='src.color_lighting_candidate' if lighting else 'src.lut_natural' if color else 'src.photo_engine' if natural else ('src.inference' if suffix=='.dng' else ('src.jpeg_restoration' if restoration else 'src.jpeg_inference'))
         bundle=ROOT/'artifacts/jpeg_restoration' if restoration else BUNDLE
-        arguments=(['--scene-aware','--white-balance'] if scene_aware else []) if color else ['--recipe',recipe] if natural else ['--bundle',str(bundle)]
+        arguments=([] if lighting else ['--automatic-color'] if scene_aware else []) if color else ['--recipe',recipe] if natural else ['--bundle',str(bundle)]
         try:
             run_worker([sys.executable,'-m',module,str(source),*arguments,
                         '--output',str(result),'--preview-source',str(preview)])
         except ValueError as error:
             detail=str(error)
-            if 'camera white balance' in detail:
+            if 'UnidentifiedImageError' in detail or 'cannot identify image file' in detail:
+                detail='Cannot read this photo. The file may be damaged or use an unsupported format.'
+            elif 'camera white balance' in detail:
                 detail='This DNG lacks valid camera white balance information and is not supported by the current model.'
             elif 'megapixel limit' in detail:
+                label='JPEG' if suffix in ('.jpg','.jpeg') else 'PNG' if suffix=='.png' else 'WebP'
                 detail=('DNG exceeds the 40-megapixel processing limit.' if suffix=='.dng'
-                        else 'JPEG exceeds the 64-megapixel processing limit.')
+                        else f'{label} exceeds the 64-megapixel processing limit.')
             raise ValueError(detail)
         payload=json.loads(result.read_text())
         payload['timing']['local_worker_seconds']=time.perf_counter()-started
         with np.load(preview,allow_pickle=False) as cached:
-            linear=({name:cached[name].copy() for name in ('original','natural_base','adjusted')} if color else
+            linear=({name:cached[name].copy() for name in ('original','color_base','adjusted')} if lighting else
+                    {name:cached[name].copy() for name in ('original','natural_base','adjusted')} if color else
                     {name:cached[name].copy() for name in ('original','adjusted')} if natural else
                     {name:cached[name].copy() for name in ('original','restored')} if restoration
                     else validate_source(cached['linear_rgb'].copy()))
         return payload, linear
+
+
+def invalidate_photo_exports():
+    for key in ('photo_export_token','photo_saved_png','photo_jpeg_token','photo_delivery'):
+        st.session_state.pop(key,None)
+
+
+def _color_lighting_plan_identity(result,preview):
+    from src.global_tone import COLOR_DOMAIN,VERSION as TONE_VERSION
+    original=preview.get('original')
+    color_base=preview.get('color_base')
+    plan=result.get('tone_plan')
+    if (not isinstance(original,np.ndarray) or original.dtype!=np.uint8 or original.ndim!=3
+            or original.shape[-1]!=3 or not isinstance(color_base,np.ndarray)
+            or color_base.dtype!=np.uint8 or color_base.shape!=original.shape
+            or not isinstance(plan,dict) or plan.get('version')!=TONE_VERSION
+            or plan.get('domain')!=COLOR_DOMAIN):
+        return None
+    try:
+        source=plan.get('source');curve=plan.get('curve')
+        if (not isinstance(source,dict) or source.get('size')!=[original.shape[1],original.shape[0]]
+                or source.get('sha256')!=hashlib.sha256(np.ascontiguousarray(original)).hexdigest()
+                or not isinstance(curve,dict) or curve.get('interpolation')!='piecewise-linear'
+                or not isinstance(plan.get('suggestion'),str) or not isinstance(plan.get('reasons'),list)):
+            return None
+        x=np.asarray(curve.get('x'),dtype=np.float64);y=np.asarray(curve.get('y'),dtype=np.float64)
+        if (x.ndim!=1 or y.ndim!=1 or len(x)!=len(y) or len(x)<2 or len(x)>64
+                or not np.isfinite(x).all() or not np.isfinite(y).all()
+                or x[0]!=0 or x[-1]!=1 or y[0]!=0 or y[-1]!=1
+                or (np.diff(x)<=0).any() or (np.diff(y)<=0).any()
+                or (x<0).any() or (x>1).any() or (y<0).any() or (y>1).any()):
+            return None
+        serialized=json.dumps(plan,sort_keys=True,separators=(',',':'),allow_nan=False)
+    except (TypeError,ValueError,OverflowError):
+        return None
+    return hashlib.sha256(serialized.encode()).hexdigest()
+
+
+def film_style_controls(result, preview, preset):
+    """Compose an explicit rendered-photo look from immutable source pixels."""
+    from src.film_style import VERSION as STYLE_VERSION, analyze_style, compose
+
+    source, technical = preview.get('original'), preview.get('adjusted')
+    if (not isinstance(source, np.ndarray) or source.dtype != np.uint8 or source.ndim != 3
+            or source.shape[-1] != 3 or not isinstance(technical, np.ndarray)
+            or technical.dtype != np.uint8 or technical.shape != source.shape):
+        st.error('Film style is unavailable because the rendered-photo pixels are invalid.')
+        return result, preview, 1.0, False
+
+    source_hash = hashlib.sha256(np.ascontiguousarray(source)).hexdigest()
+    source_identity = hashlib.sha256(
+        f"{st.session_state.get('photo_upload_generation', 0)}:{result.get('input_sha256', '')}:{source_hash}"
+        .encode('utf-8')).hexdigest()[:20]
+    technical_strength = st.slider('Technical correction strength', 0, 100, 0, step=5,
+                                   key=f'photo_film_technical_strength_{source_identity}',
+                                   on_change=invalidate_photo_exports) / 100
+    style_strength = st.slider('Style strength', 0, 100, 70, step=5,
+                               key=f'photo_film_style_strength_{source_identity}',
+                               on_change=invalidate_photo_exports) / 100
+    look_descriptions = {
+        'warm_film': 'Warm Film: warm color with olive greens.',
+        'clean_film': 'Clean Film: clear cyan-blue color.',
+        'teal_orange': 'Teal & Orange: cool shadows and warm highlights.',
+    }
+    st.caption(look_descriptions[preset] + ' The 70% default is softer; 100% makes the look more pronounced.')
+    st.caption('Technical correction blends the automatic result with the source. Style strength controls the chosen look separately. Both at 0% returns the source; style at 0% shows only the technical blend. These looks apply to rendered photos, not DNG.')
+
+    technical_hash = hashlib.sha256(np.ascontiguousarray(technical)).hexdigest()
+    technical_version = str(result.get('processing_version')
+                            or result.get('automatic_workflow', {}).get('backend')
+                            or 'automatic-technical-v1')
+    identity = (result.get('input_sha256'), source_hash, list(source.shape), technical_hash, technical_version,
+                STYLE_VERSION, preset, technical_strength, style_strength)
+    cached = st.session_state.get('photo_film_style_result')
+    if cached is None or cached[0] != identity:
+        try:
+            plan = analyze_style(source, preset, technical_base=technical,
+                                 technical_version=technical_version)
+            metadata, pixels = compose(source, plan, technical_base=technical,
+                                       technical_version=technical_version,
+                                       technical_strength=technical_strength,
+                                       style_strength=style_strength)
+            cached = (identity, metadata, pixels)
+            st.session_state['photo_film_style_result'] = cached
+        except (ValueError, TypeError, OSError) as error:
+            st.error('Film style was not applied: ' + str(error))
+            return result, preview, 1.0, False
+    styled_result = dict(result)
+    identity_fields = {'schema_version', 'input_name', 'input_format', 'input_sha256',
+                       'input_size', 'output_size', 'jpeg_color', 'icc', 'timing',
+                       'automatic_workflow'}
+    technical_endpoint = {key: value for key, value in result.items()
+                          if key not in identity_fields and key != 'technical_endpoint'}
+    if isinstance(result.get('technical_endpoint'), dict):
+        technical_endpoint.update(result['technical_endpoint'])
+    technical_endpoint['stored_endpoint_metadata'] = True
+    technical_endpoint['effective_strength'] = technical_strength
+    technical_endpoint['effective_white_balance_applied'] = bool(
+        technical_strength > 0 and result.get('white_balance', {}).get('applied'))
+    styled_result = {key: value for key, value in result.items() if key in identity_fields}
+    styled_result['technical_endpoint'] = technical_endpoint
+    styled_result.update(processing_version=STYLE_VERSION,
+                         version=STYLE_VERSION,
+                         input_status='experimental_film_style',
+                         selected_recipe=preset,
+                         source_sha256=cached[1]['source_sha256'],
+                         output_sha256=cached[1]['output_sha256'],
+                         adjusted_sha256=cached[1]['output_sha256'],
+                         semantics=cached[1]['semantics'],
+                         output_semantics='Opaque uint8 display-sRGB RGB pixels composed from the original source.',
+                         composition=cached[1]['composition'])
+    styled_result['film_style'] = dict(cached[1], label=next(
+        label for label, value in FILM_STYLE_LABELS.items() if value == preset))
+    st.session_state['photo_film_style_result'] = (identity, cached[1], cached[2], styled_result)
+    return styled_result, {'original': source, 'adjusted': cached[2]}, 1.0, True
+
+
+def color_lighting_controls(result,preview):
+    from src.color_lighting_candidate import VERSION as CANDIDATE_VERSION,recompose
+    plan_identity=_color_lighting_plan_identity(result,preview)
+    if plan_identity is None:
+        try:
+            invalid_plan=json.dumps(result.get('tone_plan'),sort_keys=True,separators=(',',':'),
+                                    allow_nan=False,default=repr)
+        except (TypeError,ValueError,OverflowError):
+            invalid_plan=repr(result.get('tone_plan'))
+        fallback_identity=('identity-fallback',result.get('input_sha256'),CANDIDATE_VERSION,
+                           result.get('color_base_sha256'),hashlib.sha256(invalid_plan.encode()).hexdigest())
+        cached=st.session_state.get('photo_color_lighting_result')
+        if not cached or cached[0]!=fallback_identity:
+            invalidate_photo_exports()
+            st.session_state['photo_color_lighting_result']=(fallback_identity,None,None)
+        original=preview['original']
+        source_hash=hashlib.sha256(np.ascontiguousarray(original)).hexdigest()
+        result=dict(result)
+        result.update(color_strength=0.,lighting_strength=0.,output_sha256=source_hash,
+                      adjusted_sha256=source_hash,composition='Identity fallback; tone plan unavailable.',
+                      source_relative_guards={'new_black_after_restore':0,'new_full_after_restore':0})
+        result.pop('tone',None)
+        wb=dict(result.get('white_balance',{}));wb['applied']=False
+        result['white_balance']=wb
+        # Keep the identity result tied to the stable source array across reruns.
+        # photo_downloads uses the delivery arrays in its token; copying here on
+        # every rerun makes the prepared token stale before the button renders.
+        return result,{'original':original,'color_base':original,'adjusted':original},False
+    color_strength=st.slider('Color strength',0,100,100,step=5,key='photo_color_strength',
+                             on_change=invalidate_photo_exports)/100
+    lighting_strength=st.slider('Lighting strength',0,100,100,step=5,key='photo_lighting_strength',
+                                on_change=invalidate_photo_exports)/100
+    identity=(result['input_sha256'],CANDIDATE_VERSION,result['color_base_sha256'],
+              plan_identity,color_strength,lighting_strength)
+    cached=st.session_state.get('photo_color_lighting_result')
+    if not cached or cached[0]!=identity:
+        invalidate_photo_exports()
+        metadata,pixels=recompose(preview['original'],preview['color_base'],result['tone_plan'],
+                                  color_strength,lighting_strength)
+        cached=(identity,metadata,pixels)
+        st.session_state['photo_color_lighting_result']=cached
+    metadata,pixels=cached[1:]
+    result=dict(result)
+    result.update(color_strength=metadata['color_strength'],
+                  lighting_strength=metadata['lighting_strength'],
+                  tone=metadata['tone'],composition=metadata['composition'],
+                  output_sha256=metadata['output_sha256'],adjusted_sha256=metadata['output_sha256'],
+                  source_relative_guards=metadata['source_relative_guards'])
+    wb=dict(result.get('white_balance',{}))
+    wb_base=bool(wb.get('candidate_applied',wb.get('applied')))
+    wb['candidate_applied']=wb_base
+    wb['applied']=bool(wb_base and color_strength>0)
+    result['white_balance']=wb
+    return result,{'original':preview['original'],'color_base':preview['color_base'],'adjusted':pixels},True
 
 
 def fine_tuning_controls(result,preview):
@@ -266,18 +590,39 @@ def photo_detail(preview,strength,w,h):
 
 
 def show_photo_result(result,preview):
-    from src.photo_engine import render_photo
     # Create the visual order first; controls still determine the cached render.
     comparison=st.container(border=True)
     downloads=st.container(border=True)
-    with st.expander('Optional adjustments'):
-        st.caption('Adjust these only if you prefer a different look.')
-        if result['input_status']=='experimental_natural_lut':
-            result,preview=natural_shadow_controls(result,preview)
-        else:
-            result,preview=fine_tuning_controls(result,preview)
-        strength=st.slider('Adjustment strength',0,100,100,step=5,key='photo_strength')/100
-    baseline,rendered,metadata=render_photo(preview,strength)
+    is_automatic = bool(result.get('automatic_workflow'))
+    is_dng = (result.get('input_format') == 'DNG'
+              or Path(result.get('input_name', '')).suffix.lower() == '.dng')
+    style_choice = st.session_state.get('photo_style_choice', 'Natural')
+
+    if is_automatic and not is_dng and FILM_STYLE_LABELS[style_choice]:
+        result,preview,strength,film_applied=film_style_controls(result,preview,FILM_STYLE_LABELS[style_choice])
+        if not film_applied:
+            st.caption('The selected film look was not applied. The existing Automatic result is shown without film-style export metadata.')
+    else:
+        film_applied = False
+        with st.expander('Optional adjustments'):
+            st.caption('Adjust these only if you prefer a different look.')
+            if result['input_status']=='experimental_color_lighting':
+                result,preview,has_plan=color_lighting_controls(result,preview)
+                if has_plan:
+                    st.caption('Experimental · adjust color and lighting separately.')
+                else:
+                    st.caption('Lighting plan unavailable; showing the original.')
+                strength=st.slider('Adjustment strength',0,100,100,step=5,key='photo_strength',
+                                   on_change=invalidate_photo_exports)/100
+                st.session_state.prediction=(result,preview)
+            elif result['input_status']=='experimental_natural_lut':
+                result,preview=natural_shadow_controls(result,preview)
+                strength=st.slider('Adjustment strength',0,100,100,step=5,key='photo_strength')/100
+            else:
+                result,preview=fine_tuning_controls(result,preview)
+                strength=st.slider('Adjustment strength',0,100,100,step=5,key='photo_strength')/100
+    delivery=current_delivery(preview,strength)
+    baseline,rendered=delivery.overview();metadata=delivery.metadata
     if result['input_status']=='experimental_natural_lut':
         metadata['semantics']=result['natural_color']['natural']['semantics']+' '+result['shadow_adjustment']['semantics']+' Overall strength blends the complete result with the original.'
     w,h=metadata['size']
@@ -286,13 +631,16 @@ def show_photo_result(result,preview):
         st.caption(result.get('input_name','Photo')+f' · {w} × {h}')
         before,after=st.columns(2)
         with before:show_png(baseline,'Original')
-        with after:show_png(rendered,'Original retained' if baseline==rendered else 'Adjusted')
-        if baseline==rendered:
+        with after:
+            label=('Adjusted · '+result['film_style']['label'] if film_applied else
+                   'Original retained' if not metadata['changed_pixel_fraction'] else 'Adjusted')
+            show_png(rendered,label)
+        if not metadata['changed_pixel_fraction']:
             st.caption('The current settings retain the original. You can try Optional adjustments below.')
-        if strength and result.get('white_balance',{}).get('applied'):
+        if not film_applied and strength and result.get('white_balance',{}).get('applied'):
             st.caption('A gentle color-cast correction is included.')
     with downloads:
-        png_downloads(rendered,dict(result,export=metadata))
+        photo_downloads(delivery,result)
     with st.expander('Inspect photo details'):
         photo_detail(preview,strength,w,h)
         if w*h<1_000_000:
@@ -313,21 +661,27 @@ st.markdown('''<style>
     }
 </style>''',unsafe_allow_html=True)
 st.title('ShotSense')
-st.write('Natural photo adjustments, made simple.')
-st.caption('Upload → Compare → Save · Processed locally on this Mac')
+st.write('Color, light, and film-inspired looks.')
+st.caption('Upload → Compare → Save · Processed locally on this computer')
 with st.sidebar:
     st.title('Settings')
     st.caption('Automatic works without choosing a mode. Other workflows are available here.')
+    batch_mode=st.toggle('Batch photos',key='batch_mode',on_change=switch_batch)
     advanced=st.expander('Advanced options')
 if 'photo_workflow_v2' not in st.session_state:clear_prediction()
 with advanced:
     jpeg_workflow = st.radio('Photo workflow', ['Automatic (recommended)', 'Manual exposure', 'Natural adjustment (experimental)', 'Natural color (experimental)', 'Legacy parameter estimates'],
                              key='photo_workflow_v2', on_change=clear_prediction,
                              help='Automatic handles brightness and color for JPEG, and conservative brightness for DNG. Other workflows are optional.')
-    scene_aware = st.checkbox('Use scene-aware adjustment (experimental)', key='scene_aware_v1',
+    scene_aware = st.checkbox('Use improved automatic color (experimental)', key='scene_aware_v1',
                              on_change=clear_prediction,
                              disabled=jpeg_workflow not in ('Automatic (recommended)', 'Natural color (experimental)'),
-                             help='JPEG beta: limits changes for night and sunset, and gently corrects color casts when evidence agrees. Personal-photo preference validation is pending.')
+                             help='Automatically corrects supported color casts and preserves night/sunset mood. Sepia and deliberately graded photos may still change; compare the original.')
+    experimental_processing='Color correction'
+    if scene_aware:
+        experimental_processing=st.selectbox('Experimental processing',
+            ['Color correction','Color and lighting'],key='experimental_processing',
+            on_change=clear_prediction)
 automatic=jpeg_workflow=='Automatic (recommended)'
 natural=jpeg_workflow=='Natural adjustment (experimental)'
 color=jpeg_workflow=='Natural color (experimental)'
@@ -348,13 +702,32 @@ with advanced:
         st.caption('AI low-light enhancement has been withdrawn after real-photo color failures. Manual JPEG processing starts with the original image.')
 
 if not automatic: st.caption('Mode: '+jpeg_workflow)
+if batch_mode:
+    show_batch()
+    st.stop()
 upload_panel=st.container(border=True)
 with upload_panel:
     st.subheader('1 · Add a photo')
-    upload = st.file_uploader('Upload a DNG, JPG or JPEG', type=['jpg','jpeg'] if color else ['dng','jpg','jpeg'], on_change=clear_prediction,
+    formats=['jpg','jpeg','png','webp'] if color else ['dng','jpg','jpeg','png','webp'] if automatic else ['dng','jpg','jpeg']
+    upload = st.file_uploader('Upload a photo', type=formats, key='photo_upload',
+                              on_change=photo_upload_changed,
                               label_visibility='collapsed',
                               help='Maximum 128 MB; JPEG up to 64 megapixels, DNG up to 40 megapixels. Processed locally; not uploaded to a remote server.')
-    st.caption(('JPG · JPEG' if color else 'JPG · JPEG · DNG')+'   /   Your original file is preserved.')
+    st.caption(' · '.join(name.upper() for name in formats)+'   /   Your original file is preserved.')
+    if automatic:
+        stored_prediction = st.session_state.get('prediction')
+        stored_result = stored_prediction[0] if stored_prediction else {}
+        is_dng_upload = (bool(upload and Path(upload.name).suffix.lower() == '.dng')
+                         or stored_result.get('input_format') == 'DNG'
+                         or Path(stored_result.get('input_name', '')).suffix.lower() == '.dng')
+        if is_dng_upload and st.session_state.get('photo_style_choice') != 'Natural':
+            st.session_state['photo_style_choice'] = 'Natural'
+        st.subheader('Photo style')
+        st.selectbox('Choose a look', list(FILM_STYLE_LABELS), key='photo_style_choice',
+                     on_change=invalidate_photo_exports, disabled=is_dng_upload,
+                     help='Natural preserves the existing Automatic result. Film looks are explicit and apply to rendered photos.')
+        if is_dng_upload:
+            st.caption('Film looks are available for rendered photos. DNG keeps the existing RAW workflow and Natural result.')
 with advanced if automatic else upload_panel:
     left, right = st.columns(2)
     analyze = left.button('Process image', type='primary', disabled=upload is None,
@@ -367,9 +740,11 @@ if automatic:
     else:
         attempt=(upload.name,Path(upload.name).suffix.lower(),hashlib.sha256(upload.getvalue()).hexdigest())
         if scene_aware and Path(upload.name).suffix.lower()!='.dng':
-            from src.scene_policy import VERSION as scene_version
-            from src.white_balance import VERSION as wb_version
-            attempt += (scene_version+':'+wb_version,)
+            if experimental_processing=='Color and lighting':
+                from src.color_lighting_candidate import VERSION as color_version
+            else:
+                from src.automatic_color import VERSION as color_version
+            attempt += (color_version,)
         # ponytail: one attempt per input prevents rerun loops; explicit retry handles transient failures.
         if attempt!=st.session_state.get('automatic_attempt'):analyze=True
 pending_recipe=st.session_state.pop('pending_recipe',None)
@@ -390,11 +765,15 @@ if analyze or sample:
             job_color=color or (automatic and suffix.lower()!='.dng')
             job_natural=natural or (automatic and suffix.lower()=='.dng')
             job_scene = bool(scene_aware and job_color)
-            st.session_state.prediction = run_job(data,suffix,natural=job_natural,recipe=recipe,color=job_color,scene_aware=job_scene)
+            job_lighting=bool(job_scene and suffix.lower()!='.dng'
+                              and experimental_processing=='Color and lighting')
+            st.session_state.prediction = run_job(data,suffix,natural=job_natural,recipe=recipe,
+                color=job_color,scene_aware=job_scene and not job_lighting,lighting=job_lighting)
             st.session_state.prediction[0]['input_name']=upload.name if analyze else 'Project sample'
             if automatic:
                 st.session_state.prediction[0]['automatic_workflow']={'version':'automatic-photo-ui-v1',
-                    'backend':('scene-aware-protected-color' if job_scene else 'protected-natural-color') if job_color else 'conservative-native-raw'}
+                    'backend':(st.session_state.prediction[0].get('processing_version','protected-natural-color')
+                               if job_scene else 'protected-natural-color') if job_color else 'conservative-native-raw'}
             elif not natural and not color:
                 st.session_state.prediction[0]['jpeg_workflow']='manual' if jpeg_workflow.startswith('Manual') else 'legacy'
     except subprocess.TimeoutExpired:
@@ -418,6 +797,9 @@ if 'prediction' in st.session_state:
     if result.get('input_status') == 'experimental_natural_lut':
         show_photo_result(result,preview)
         st.stop()
+    if result.get('input_status') == 'experimental_color_lighting':
+        show_photo_result(result,preview)
+        st.stop()
     if result.get('input_status') == 'experimental_photo_engine':
         from src.photo_engine import render_photo
         comparison=st.container(border=True)
@@ -425,7 +807,8 @@ if 'prediction' in st.session_state:
         with st.expander('Optional adjustments'):
             strength=st.slider('Adjustment strength',0,100,100,step=5,key='photo_strength')/100
             result,preview=fine_tuning_controls(result,preview)
-        baseline,rendered,metadata=render_photo(preview,strength)
+        delivery=current_delivery(preview,strength)
+        baseline,rendered=delivery.overview();metadata=delivery.metadata
         w,h=metadata['size']
         with comparison:
             st.subheader('2 · Compare the result')
@@ -439,7 +822,7 @@ if 'prediction' in st.session_state:
                 label=('Fine tuning' if result['selected_recipe']=='unchanged' else selected+' + fine tuning') if tuned else selected
                 show_png(rendered,'Unchanged · Original baseline preserved' if baseline==rendered else 'Experimental · '+label)
         with downloads:
-            png_downloads(rendered,dict(result,export=metadata))
+            photo_downloads(delivery,result)
         with st.expander('Recipe choices & processing details'):
             st.caption(f"Full-resolution output: {w} × {h} · Strength {strength:.0%}")
             if result['input_format']=='JPEG' and w*h<1_000_000:

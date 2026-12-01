@@ -184,4 +184,4 @@ def test_natural_color_real_button_worker_png_json_blend_detail_save_and_failure
     next(b for b in at.button if b.label=='Process image').click().run(timeout=30)
     assert not at.exception and at.error and 'prediction' not in at.session_state and not at.get('imgs')
     from app.streamlit_app import run_job
-    with pytest.raises(ValueError,match='JPG and JPEG only'): run_job(b'dng','.dng',color=True)
+    with pytest.raises(ValueError,match='not DNG'): run_job(b'dng','.dng',color=True)

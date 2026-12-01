@@ -138,10 +138,10 @@ def test_actual_automatic_ui_applies_wb_exports_same_pixels_and_zero_is_original
     import streamlit as st
     from streamlit.testing.v1 import AppTest
     root=Path(__file__).resolve().parents[1]
-    # WBv2 retains warm dining-room temperature; use a still-applied fixture for
-    # the positive export contract. The original dining case stays in the audit.
-    source=root/'data/external/fivek_current_effect_v1/input_jpeg/a3442-mb_060909_003.jpg'
-    expected=root/'data/external/white_balance_v2/automatic/a3442-mb_060909_003.png'
+    from src.automatic_color import VERSION as COLOR_VERSION
+    # Frozen independent color-v2 result, before UI/native integration.
+    source=root/'data/user_photo_diagnostics/quality-stage-v2/second/second-indoor-2.jpg'
+    expected=root/'data/user_photo_diagnostics/quality-stage-v2/second/second-indoor-2/candidate.png'
     if not source.exists() or not expected.exists():pytest.skip('Local WB diagnostic photo not prepared')
     current=[None];calls=[];exports={}
     class Upload:
@@ -158,12 +158,12 @@ def test_actual_automatic_ui_applies_wb_exports_same_pixels_and_zero_is_original
     monkeypatch.setattr(st,'download_button',capture)
     monkeypatch.setattr(subprocess,'Popen',spawn)
     at=AppTest.from_file(str(root/'app/streamlit_app.py')).run(timeout=30)
-    next(c for c in at.checkbox if c.label=='Use scene-aware adjustment (experimental)').check().run(timeout=30)
+    next(c for c in at.checkbox if c.label=='Use improved automatic color (experimental)').check().run(timeout=30)
     current[0]=Upload();at.run(timeout=30)
     assert not at.exception and not at.error and len(calls)==1
     result,pixels=at.session_state['prediction']
     assert result['white_balance']['applied']
-    assert result['scene_policy']['white_balance']['status']=='applied'
+    assert result['automatic_color']['wb']=='deepwb_chroma_65pct'
     with Image.open(expected) as im:np.testing.assert_array_equal(pixels['adjusted'],np.array(im))
     assert any('gentle color-cast' in c.value for c in at.caption)
     next(b for b in at.button if b.label=='Prepare PNG download').click().run(timeout=30)
@@ -181,6 +181,6 @@ def test_actual_automatic_ui_applies_wb_exports_same_pixels_and_zero_is_original
     at.session_state['automatic_attempt']=identity[:-1]+(scene_policy.VERSION+':bounded-deepwb-v1',)
     at.run(timeout=30)
     assert not at.exception and not at.error and len(calls)==2
-    assert at.session_state['automatic_attempt'][-1]==scene_policy.VERSION+':'+wb.VERSION
+    assert at.session_state['automatic_attempt'][-1]==COLOR_VERSION
     at.run(timeout=30)
     assert len(calls)==2

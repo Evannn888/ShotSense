@@ -133,11 +133,11 @@ def apply_shadow_lift(rgb,strength):
 
 
 def process_jpeg(path, scene_aware=False, white_balance=False):
-    from src.jpeg_inference import decode_jpeg
+    from src.photo_input import decode_photo, FORMATS
     if white_balance and not scene_aware:
         raise ValueError('Bounded white balance requires scene-aware protection')
     started = time.perf_counter(); path = Path(path)
-    original,profile = decode_jpeg(path)
+    original,profile = decode_photo(path)
     scene = policy = None
     if scene_aware:
         from src.scene_policy import analyze_scene, scene_limits
@@ -175,7 +175,7 @@ def process_jpeg(path, scene_aware=False, white_balance=False):
                 wb.update(applied=False,status='rolled_back',reason='final_endpoint_guard')
             selection['suggested_strength'] = 0.
             shadows, adjusted = apply_shadow_lift(base, 0.)
-    result = {'schema_version':1,'input_format':'JPEG','input_status':'experimental_natural_lut',
+    result = {'schema_version':1,'input_format':FORMATS[path.suffix.lower()],'input_status':'experimental_natural_lut',
         'processing_version':VERSION,'input_sha256':hashlib.sha256(path.read_bytes()).hexdigest(),
         'selected_recipe':'natural-color','natural_color':metadata,'output_size':metadata['natural']['size'],
         'shadow_adjustment':dict(shadows,selection=selection),
@@ -199,7 +199,14 @@ if __name__=='__main__':
     parser.add_argument('--preview-source',type=Path,required=True)
     parser.add_argument('--scene-aware', action='store_true', help='Optional local scene-restraint research beta')
     parser.add_argument('--white-balance', action='store_true', help='Optional bounded AWB; requires --scene-aware')
+    parser.add_argument('--automatic-color', action='store_true', help='Optional scene-gated color v2 research beta')
     args = parser.parse_args(); torch.set_num_threads(1)
-    result,pixels = process_jpeg(args.jpeg, scene_aware=args.scene_aware, white_balance=args.white_balance)
+    if args.automatic_color:
+        if args.scene_aware or args.white_balance:
+            parser.error('Use --automatic-color on its own')
+        from src.automatic_color import process_photo
+        result,pixels=process_photo(args.jpeg)
+    else:
+        result,pixels = process_jpeg(args.jpeg, scene_aware=args.scene_aware, white_balance=args.white_balance)
     np.savez_compressed(args.preview_source,**pixels)
     args.output.write_text(json.dumps(result,indent=2,allow_nan=False)+'\n')

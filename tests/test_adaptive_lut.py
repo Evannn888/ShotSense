@@ -15,6 +15,23 @@ from src import adaptive_lut as engine
 from src.photo_engine import render_photo
 
 
+def test_invalid_device_rejects_loading_and_supplied_model_before_inference(monkeypatch, tmp_path):
+    monkeypatch.setenv('SHOTSENSE_DEVICE', 'invalid')
+    with pytest.raises(ValueError, match='SHOTSENSE_DEVICE must be cpu, cuda or auto'):
+        engine.load_model(tmp_path)
+    with pytest.raises(ValueError, match='SHOTSENSE_DEVICE must be cpu, cuda or auto'):
+        engine.adjust_rgb(np.zeros((1, 1, 3), dtype=np.uint8), model=(None, None, {}))
+
+
+def test_explicit_cuda_unavailable_does_not_silently_fall_back(monkeypatch, tmp_path):
+    monkeypatch.setenv('SHOTSENSE_DEVICE', 'cuda')
+    monkeypatch.setattr(torch.cuda, 'is_available', lambda: False)
+    with pytest.raises(RuntimeError, match='SHOTSENSE_DEVICE=cuda requires an available CUDA GPU'):
+        engine.load_model(tmp_path)
+    with pytest.raises(RuntimeError, match='SHOTSENSE_DEVICE=cuda requires an available CUDA GPU'):
+        engine.adjust_rgb(np.zeros((1, 1, 3), dtype=np.uint8), model=(None, None, {}))
+
+
 def test_predictor_resize_and_weights_match_frozen_author():
     if not (engine.BUNDLE / 'manifest.json').exists(): pytest.skip('Prepare pinned LUT weights')
     torch.set_num_threads(1)

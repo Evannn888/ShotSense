@@ -192,7 +192,7 @@ def process_photo(path, recipe='auto'):
     return result, {'original': original, 'adjusted': adjusted}
 
 
-def render_photo(source, strength=1.):
+def blend_photo(source, strength=1.):
     original, adjusted = source['original'], source['adjusted']
     if (original.dtype != np.uint8 or adjusted.dtype != np.uint8 or original.ndim != 3
             or original.shape[-1] != 3 or adjusted.shape != original.shape
@@ -200,16 +200,25 @@ def render_photo(source, strength=1.):
             or not np.isfinite(strength) or not 0 <= strength <= 1):
         raise ValueError('Invalid photo pixels or strength')
     # ponytail: display-sRGB blending is an interaction control, not a calibrated exposure change.
+    if strength == 0: return original
+    if strength == 1: return adjusted
     pixels = original.copy()
     for row in range(0, len(pixels), 128):
         end = row + 128
         pixels[row:end] = np.rint(original[row:end].astype(np.float32) * (1 - strength)
                                   + adjusted[row:end].astype(np.float32) * strength).astype(np.uint8)
-    def png(rgb):
-        output = io.BytesIO(); info = PngImagePlugin.PngInfo(); info.add(b'sRGB', b'\x00')
-        Image.fromarray(rgb).save(output, format='PNG', pnginfo=info)
-        return output.getvalue()
-    before, after = png(original), png(pixels)
+    return pixels
+
+
+def encode_png(rgb):
+    output = io.BytesIO(); info = PngImagePlugin.PngInfo(); info.add(b'sRGB', b'\x00')
+    Image.fromarray(rgb).save(output, format='PNG', pnginfo=info)
+    return output.getvalue()
+
+
+def render_photo(source, strength=1.):
+    original = source['original']; pixels = blend_photo(source, strength)
+    before, after = encode_png(original), encode_png(pixels)
     metadata = {'renderer_version': VERSION, 'strength': float(strength), 'blend_space': 'display sRGB',
                 'size': [pixels.shape[1], pixels.shape[0]], 'full_resolution': True,
                 'changed_pixel_fraction': float(np.any(pixels != original, axis=-1).mean()),

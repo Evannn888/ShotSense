@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ShotSense · 盲测评分</title>
+  <link rel="stylesheet" href="rating.css">
+  <script src="spec.js"></script>
+  <script src="rating.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <span class="brand">ShotSense</span>
+    <span class="section" id="title">盲测评分</span>
+    <span class="counter" id="counter" aria-live="polite"></span>
+    <span class="progress-text" id="progress"></span>
+  </header>
+  <div class="progress" aria-hidden="true"><div id="progressBar"></div></div>
+  <main>
+    <p class="note">同一张照片的两个版本，左右顺序随机，看不到版本名。选你更喜欢的一边；分不出来就选"差不多"。</p>
+    <section class="pair" aria-label="两个版本">
+      <figure>
+        <button class="image-button" id="leftButton" aria-label="放大左边的版本"><img id="left" alt="左边的版本"></button>
+        <figcaption><span class="side">左</span><label><input type="checkbox" id="severeLeft"> 这一边明显变差</label></figcaption>
+      </figure>
+      <figure>
+        <button class="image-button" id="rightButton" aria-label="放大右边的版本"><img id="right" alt="右边的版本"></button>
+        <figcaption><span class="side">右</span><label><input type="checkbox" id="severeRight"> 这一边明显变差</label></figcaption>
+      </figure>
+    </section>
+    <div class="controls">
+      <input id="reason" maxlength="300" placeholder="原因（可选，一句话）" aria-label="原因，可选">
+      <div class="choices" role="group" aria-label="你的选择">
+        <button class="choice" id="choose-left" aria-pressed="false">左边更好 <kbd>1</kbd></button>
+        <button class="choice" id="choose-same" aria-pressed="false">差不多 <kbd>2</kbd></button>
+        <button class="choice" id="choose-right" aria-pressed="false">右边更好 <kbd>3</kbd></button>
+      </div>
+      <div class="nav">
+        <button id="prev">← 上一张</button>
+        <button id="next">下一张 →</button>
+      </div>
+    </div>
+    <section class="done" id="done" hidden>
+      <p>全部评完了。请导出结果文件并保存好，分析时要用。</p>
+      <button class="primary" id="exportDone">导出结果</button>
+    </section>
+    <footer>
+      <div class="footer-buttons">
+        <button id="export">导出结果</button>
+        <button id="reset">清空重来</button>
+      </div>
+      <p>评分自动保存在这个浏览器里；换浏览器或清除网站数据会丢失，请及时导出。点图片可以放大，放大后按空格键切换左右，按 Esc 关闭。</p>
+    </footer>
+  </main>
+  <div class="zoom" id="zoom" role="dialog" aria-modal="true" aria-label="放大查看" hidden>
+    <img id="zoomImage" alt="">
+    <div class="zoom-bar">
+      <span id="zoomLabel"></span>
+      <button id="zoomFlip">切换左右（空格）</button>
+      <button id="zoomClose">关闭（Esc）</button>
+    </div>
+  </div>
+</body>
+</html>

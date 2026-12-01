@@ -1,4 +1,4 @@
-"""Frozen paired sRGB Image-Adaptive-3DLUT pilot; source-only, bounded CPU work.
+"""Frozen paired sRGB Image-Adaptive-3DLUT pilot; source-only, bounded work.
 
 Classifier architecture adapted from Hui Zeng et al., Image-Adaptive-3DLUT,
 revision b491f6df64a588864739a157db271e5c848e1805 (Apache-2.0).
@@ -8,6 +8,7 @@ input, current row-bounded Torch grid_sample instead of the legacy extension.
 import argparse
 import hashlib
 import json
+import os
 from pathlib import Path
 import time
 
@@ -49,7 +50,21 @@ def validate_rgb(rgb):
     return rgb
 
 
+def _execution_device():
+    requested = os.environ.get('SHOTSENSE_DEVICE', 'cpu')
+    if requested not in ('cpu', 'cuda', 'auto'):
+        raise ValueError('SHOTSENSE_DEVICE must be cpu, cuda or auto')
+    available = requested != 'cpu' and torch.cuda.is_available()
+    if requested == 'cuda' and not available:
+        raise RuntimeError('SHOTSENSE_DEVICE=cuda requires an available CUDA GPU and a CUDA-enabled PyTorch installation; use cpu or auto otherwise')
+    if available:
+        torch.backends.cuda.matmul.allow_tf32 = False
+        torch.backends.cudnn.allow_tf32 = False
+    return requested, torch.device('cuda' if available else 'cpu')
+
+
 def load_model(bundle=BUNDLE):
+    _, device = _execution_device()
     bundle = Path(bundle)
     manifest = json.loads((bundle / 'manifest.json').read_text())
     if manifest['revision'] != REVISION or manifest['variant'] != 'paired-sRGB':
@@ -73,7 +88,7 @@ def load_model(bundle=BUNDLE):
     bases = torch.stack([tables[str(i)]['LUT'] for i in range(3)])
     if bases.dtype != torch.float32 or bases.shape != (3, 3, 33, 33, 33) or not torch.isfinite(bases).all():
         raise ValueError('Unsupported basis LUT pixels')
-    return model, bases, manifest
+    return model.to(device), bases.to(device), manifest
 
 
 def predictor_input(rgb):
@@ -103,9 +118,12 @@ def interpolate(lut, rgb_float):
 
 def adjust_rgb(rgb, model=None):
     started = time.perf_counter(); validate_rgb(rgb)
+    requested, device = _execution_device()
     classifier, bases, manifest = load_model() if model is None else model
+    classifier = classifier.to(device)
+    bases = bases.to(device)
     with torch.inference_mode():
-        weights = classifier(predictor_input(rgb)).flatten()
+        weights = classifier(predictor_input(rgb).to(device)).flatten()
         if weights.shape != (3,) or not torch.isfinite(weights).all(): raise ValueError('Invalid predicted LUT weights')
         lut = weights[0] * bases[0] + weights[1] * bases[1] + weights[2] * bases[2]
         if not torch.isfinite(lut).all(): raise ValueError('Invalid predicted LUT')
@@ -114,18 +132,19 @@ def adjust_rgb(rgb, model=None):
         below = above = new_full = new_black = 0
         for row in range(0, len(rgb), 128):
             chunk = rgb[row:row+128]
-            mapped = interpolate(lut, torch.from_numpy(np.ascontiguousarray(chunk)).float() / 255)
+            mapped = interpolate(lut, torch.from_numpy(np.ascontiguousarray(chunk)).to(device).float() / 255)
             if not torch.isfinite(mapped).all(): raise ValueError('Nonfinite LUT output')
             below += int(torch.any(mapped < 0, dim=-1).sum())
             above += int(torch.any(mapped > 1, dim=-1).sum())
-            pixels = (mapped * 255 + .5).clamp(0, 255).to(torch.uint8).numpy()
+            pixels = (mapped * 255 + .5).clamp(0, 255).to(torch.uint8).cpu().numpy()
             adjusted[row:row+128] = pixels
             new_full += int((np.any(pixels == 255, axis=-1) & ~np.any(chunk == 255, axis=-1)).sum())
             new_black += int((np.all(pixels == 0, axis=-1) & ~np.all(chunk == 0, axis=-1)).sum())
     count = rgb.shape[0] * rgb.shape[1]
     metadata = {'version': VERSION, 'engine': 'Image-Adaptive-3DLUT', 'model': manifest,
-                'weights': weights.tolist(), 'lut_sha256': hashlib.sha256(lut.numpy().tobytes()).hexdigest(),
-                'size': [rgb.shape[1], rgb.shape[0]], 'device': 'cpu', 'row_chunk': 128,
+                'weights': weights.cpu().tolist(), 'lut_sha256': hashlib.sha256(lut.cpu().numpy().tobytes()).hexdigest(),
+                'size': [rgb.shape[1], rgb.shape[0]], 'device': str(bases.device),
+                'requested_device': requested, 'row_chunk': 128,
                 'new_full_channel_fraction': new_full / count, 'new_black_pixel_fraction': new_black / count,
                 'float_below_zero_pixel_fraction': below / count, 'float_above_one_pixel_fraction': above / count,
                 'input_pixels_sha256': hashlib.sha256(np.ascontiguousarray(rgb)).hexdigest(),

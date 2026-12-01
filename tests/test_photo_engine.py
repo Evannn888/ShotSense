@@ -148,7 +148,8 @@ def test_app_engine_downloads_strength_and_stale_results(tmp_path, monkeypatch):
         assert {item.proto.label for item in at.get('download_button')}=={'Download full-resolution PNG','Download adjustment JSON'}
         before, expected, metadata = engine.render_photo(pixels,strength/100)
         assert exports['Download full-resolution PNG']==expected
-        assert base64.b64decode(at.get('imgs')[1].proto.imgs[0].url.split(',',1)[1])==expected
+        from src.photo_delivery import PhotoDelivery
+        assert base64.b64decode(at.get('imgs')[1].proto.imgs[0].url.split(',',1)[1])==PhotoDelivery(pixels,strength/100).overview()[1]
         saved=json.loads(exports['Download adjustment JSON'])
         assert saved['export']==metadata and saved['input_sha256']==hashlib.sha256(path.read_bytes()).hexdigest()
         assert Image.open(io.BytesIO(expected)).size==(1733,37)
@@ -202,9 +203,10 @@ def test_app_pixel_limit_error_reports_the_input_format(monkeypatch):
         def __exit__(self,*args): return False
         def communicate(self,timeout=None): return '', 'ValueError: image exceeds the megapixel limit'
     monkeypatch.setattr(app.subprocess,'Popen',lambda *a,**k: RejectedWorker())
-    for suffix,label in (('.jpeg','JPEG exceeds the 64-megapixel'),('.dng','DNG exceeds the 40-megapixel')):
+    for suffix,label in (('.jpeg','JPEG exceeds the 64-megapixel'),('.dng','DNG exceeds the 40-megapixel'),
+                         ('.png','PNG exceeds the 64-megapixel'),('.webp','WebP exceeds the 64-megapixel')):
         with pytest.raises(ValueError,match=label):
-            app.run_job(b'rejected image',suffix,natural=True)
+            app.run_job(b'rejected image',suffix,natural=suffix in ('.jpeg','.dng'),color=suffix in ('.png','.webp'))
 
 
 def test_app_explains_unchanged_and_applies_gentle_to_the_same_source(monkeypatch):
@@ -313,15 +315,18 @@ def test_actual_png_image_and_download_file_bindings_and_detail_crop(tmp_path, m
         assert url.startswith('data:image/png;base64,')
         return base64.b64decode(url.split(',',1)[1])
     before,after,_=engine.render_photo(pixels)
-    assert displayed(0)==before and displayed(1)==after
-    assert Image.open(io.BytesIO(displayed(1))).size==(1801,91)
+    from src.photo_delivery import PhotoDelivery
+    overview=PhotoDelivery(pixels).overview()
+    assert displayed(0)==overview[0] and displayed(1)==overview[1]
+    assert Image.open(io.BytesIO(displayed(1))).size==(1600,81)
     next(b for b in at.button if b.label=='Prepare PNG download').click().run(timeout=30)
     downloads={b.proto.label:b.proto for b in at.get('download_button')}
     png_proto=downloads['Download full-resolution PNG'];json_proto=downloads['Download adjustment JSON']
     assert png_proto.url.endswith('.png') and json_proto.url.endswith('.json') and png_proto.url!=json_proto.url
     png=stored[Path(png_proto.url).stem];parameters=stored[Path(json_proto.url).stem]
     assert png.kind==parameters.kind==MediaFileKind.DOWNLOADABLE
-    assert png.mimetype=='image/png' and png.filename.endswith('.png') and png.content==after==displayed(1)
+    assert png.mimetype=='image/png' and png.filename.endswith('.png') and png.content==after
+    assert Image.open(io.BytesIO(png.content)).size==(1801,91)
     assert png.content.startswith(b'\x89PNG\r\n\x1a\n') and png_proto.ignore_rerun and json_proto.ignore_rerun
     saved=json.loads(parameters.content)
     assert parameters.mimetype=='application/json' and parameters.filename.endswith('.json')
@@ -331,12 +336,12 @@ def test_actual_png_image_and_download_file_bindings_and_detail_crop(tmp_path, m
     assert not at.get('download_button')
     next(b for b in at.button if b.label=='Prepare PNG download').click().run(timeout=30)
     new_png=next(b.proto for b in at.get('download_button') if b.proto.label=='Download full-resolution PNG')
-    assert new_png.url!=png_proto.url and stored[Path(new_png.url).stem].content==displayed(1)
+    assert new_png.url!=png_proto.url and stored[Path(new_png.url).stem].content==engine.render_photo(pixels,.5)[1]
     next(c for c in at.checkbox if c.label=='Inspect detail at original size').check().run(timeout=30)
     next(s for s in at.slider if s.label=='Detail horizontal position').set_value(100).run(timeout=30)
     next(s for s in at.slider if s.label=='Detail vertical position').set_value(0).run(timeout=30)
     assert Image.open(io.BytesIO(displayed(3))).size==(320,91)
-    full=np.asarray(Image.open(io.BytesIO(displayed(1))))
+    full=np.asarray(Image.open(io.BytesIO(stored[Path(new_png.url).stem].content)))
     np.testing.assert_array_equal(np.asarray(Image.open(io.BytesIO(displayed(3)))),full[:91,-320:])
     changed=dict(result,input_sha256='different-source-with-identical-pixels')
     at.session_state['prediction']=(changed,pixels);at.run(timeout=30)
@@ -390,7 +395,8 @@ def test_local_save_button_delivers_current_png_and_reports_failure(tmp_path, mo
     saved=files[0];before,expected,_=engine.render_photo(pixels)
     assert saved.read_bytes()==expected and Image.open(saved).size==(1801,39)
     assert any(str(saved) in message.value for message in at.success)
-    assert base64.b64decode(at.get('imgs')[1].proto.imgs[0].url.split(',',1)[1])==saved.read_bytes()
+    from src.photo_delivery import PhotoDelivery
+    assert base64.b64decode(at.get('imgs')[1].proto.imgs[0].url.split(',',1)[1])==PhotoDelivery(pixels).overview()[1]
     original_mtime=saved.stat().st_mtime_ns
     next(b for b in at.button if b.label=='Save PNG to Downloads').click().run(timeout=30)
     assert saved.stat().st_mtime_ns==original_mtime and len(list((home/'Downloads').glob('*.png')))==1
