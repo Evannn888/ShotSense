@@ -56,9 +56,10 @@ def test_predictor_resize_and_weights_match_frozen_author():
 
 def test_trilinear_axes_endpoints_and_random_values_match_author_cpu():
     reference = engine.BUNDLE / 'trilinear-reference.dylib'
-    if not reference.exists(): pytest.skip('Build isolated author CPU reference')
+    try: library = ctypes.CDLL(str(reference))
+    except OSError: pytest.skip('Author CPU reference is missing or cannot load on this machine (macOS build)')
     torch.set_num_threads(1)
-    function = ctypes.CDLL(str(reference)).TriLinearForwardCpu
+    function = library.TriLinearForwardCpu
     pointer = ctypes.POINTER(ctypes.c_float)
     function.argtypes = [pointer, pointer, pointer, ctypes.c_int, ctypes.c_int, ctypes.c_float,
                          ctypes.c_int, ctypes.c_int, ctypes.c_int]

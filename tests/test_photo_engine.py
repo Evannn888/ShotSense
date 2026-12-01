@@ -14,7 +14,7 @@ from src import photo_engine as engine
 
 
 def test_real_engine_orientation_color_full_resolution_identity_and_replay(tmp_path, monkeypatch):
-    if not engine.CLI.exists(): pytest.skip('Prepare the pinned RawTherapee engine')
+    if not engine.engine_runs(): pytest.skip('Pinned RawTherapee engine is missing or cannot run on this machine')
     path = tmp_path / 'oriented.jpeg'
     rgb = np.zeros((41, 65, 3), dtype=np.uint8)
     rgb[:] = [65, 80, 95]; rgb[:10, :10] = [4, 3, 2]
@@ -90,8 +90,20 @@ def test_engine_subprocess_failure_and_timeout_propagate(tmp_path, monkeypatch):
     with pytest.raises(subprocess.TimeoutExpired): engine.process_photo(path)
 
 
+def test_engine_runs_only_where_the_cli_executes(tmp_path, monkeypatch):
+    runnable = tmp_path / 'runnable'; runnable.write_text('#!/bin/sh\nexit 3\n'); runnable.chmod(0o755)
+    foreign = tmp_path / 'foreign'; foreign.write_bytes(b'\xcf\xfa\xed\xfe' + bytes(28)); foreign.chmod(0o755)
+    try:
+        # Any exit status counts as running; a binary for another platform or a missing file does not.
+        for path, expected in ((runnable, True), (foreign, False), (tmp_path / 'absent', False)):
+            monkeypatch.setattr(engine, 'CLI', path); engine.engine_runs.cache_clear()
+            assert engine.engine_runs() is expected
+    finally:
+        engine.engine_runs.cache_clear()
+
+
 def test_real_dng_engine_is_separate_and_preserves_dimensions(tmp_path):
-    if not engine.CLI.exists(): pytest.skip('Prepare the pinned RawTherapee engine')
+    if not engine.engine_runs(): pytest.skip('Pinned RawTherapee engine is missing or cannot run on this machine')
     path = next(iter(sorted((engine.ROOT / 'data/raw/dngs').glob('*.dng'))), None)
     if path is None: pytest.skip('Locally retained DNG required')
     payload, pixels = engine.process_photo(path, 'neutral')
@@ -105,7 +117,7 @@ def test_real_dng_engine_is_separate_and_preserves_dimensions(tmp_path):
 
 
 def test_real_engine_neutral_ramp_and_dark_color_patches(tmp_path):
-    if not engine.CLI.exists(): pytest.skip('Prepare the pinned RawTherapee engine')
+    if not engine.engine_runs(): pytest.skip('Pinned RawTherapee engine is missing or cannot run on this machine')
     ramp=np.repeat(np.arange(256,dtype=np.uint8)[None,:,None],3,axis=2)
     path=tmp_path/'ramp.jpg'; Image.fromarray(np.repeat(ramp,65,axis=0)).save(path,quality=100)
     payload,pixels=engine.process_photo(path,'natural')
@@ -121,7 +133,7 @@ def test_real_engine_neutral_ramp_and_dark_color_patches(tmp_path):
 
 
 def test_app_engine_downloads_strength_and_stale_results(tmp_path, monkeypatch):
-    if not engine.CLI.exists(): pytest.skip('Prepare the pinned RawTherapee engine')
+    if not engine.engine_runs(): pytest.skip('Pinned RawTherapee engine is missing or cannot run on this machine')
     import streamlit as st
     from streamlit.testing.v1 import AppTest
     from app.streamlit_app import run_job
@@ -210,7 +222,7 @@ def test_app_pixel_limit_error_reports_the_input_format(monkeypatch):
 
 
 def test_app_explains_unchanged_and_applies_gentle_to_the_same_source(monkeypatch):
-    if not engine.CLI.exists(): pytest.skip('Prepare the pinned RawTherapee engine')
+    if not engine.engine_runs(): pytest.skip('Pinned RawTherapee engine is missing or cannot run on this machine')
     from streamlit.testing.v1 import AppTest
     import streamlit as st
     exports={}; download=st.download_button
@@ -263,7 +275,7 @@ def test_app_explains_unchanged_and_applies_gentle_to_the_same_source(monkeypatc
 
 
 def test_shadow_recipe_targets_dark_tones_through_real_jpeg_worker(tmp_path):
-    if not engine.CLI.exists(): pytest.skip('Prepare the pinned RawTherapee engine')
+    if not engine.engine_runs(): pytest.skip('Pinned RawTherapee engine is missing or cannot run on this machine')
     from app.streamlit_app import run_job
     rgb=np.full((256,513,3),[180,185,190],dtype=np.uint8)
     rgb[128:]=[30,35,25];rgb[144:224:8,32:480:8]=[40,45,35]
@@ -290,7 +302,7 @@ def test_shadow_recipe_targets_dark_tones_through_real_jpeg_worker(tmp_path):
 
 
 def test_actual_png_image_and_download_file_bindings_and_detail_crop(tmp_path, monkeypatch):
-    if not engine.CLI.exists(): pytest.skip('Prepare the pinned RawTherapee engine')
+    if not engine.engine_runs(): pytest.skip('Pinned RawTherapee engine is missing or cannot run on this machine')
     from streamlit.testing.v1 import AppTest
     from streamlit.runtime.memory_media_file_storage import MemoryMediaFileStorage
     from streamlit.runtime.media_file_storage import MediaFileKind

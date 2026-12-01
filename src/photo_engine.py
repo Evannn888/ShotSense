@@ -1,5 +1,6 @@
 """Bounded, offline RawTherapee recipes; separate from Adobe parameter prediction."""
 import argparse
+import functools
 import hashlib
 import io
 import json
@@ -94,6 +95,18 @@ def engine_identity():
     if manifest['version'] != '5.11' or hashlib.sha256(CLI.read_bytes()).hexdigest() != manifest['cli_sha256']:
         raise ValueError('Photo engine version/checksum mismatch; prepare the verified engine again.')
     return manifest
+
+
+@functools.lru_cache(maxsize=None)
+def engine_runs():
+    """Whether the pinned RawTherapee CLI executes on this machine; the bundled 5.11 build is macOS-only."""
+    try:
+        with tempfile.TemporaryDirectory(prefix='shotsense-engine-') as folder:
+            env = dict(os.environ, RT_SETTINGS=folder + '/settings', RT_CACHE=folder + '/cache')
+            subprocess.run([str(CLI), '-v'], env=env, capture_output=True, timeout=45)
+    except (OSError, subprocess.TimeoutExpired):
+        return False
+    return True
 
 
 def select_recipe(rgb):

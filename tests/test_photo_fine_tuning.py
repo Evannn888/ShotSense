@@ -14,7 +14,7 @@ from src import photo_engine as engine
 
 
 def test_native_fine_tuning_zero_axes_replay_validation_and_worker(monkeypatch):
-    if not engine.CLI.exists(): pytest.skip('Prepare pinned photo engine')
+    if not engine.engine_runs(): pytest.skip('Pinned RawTherapee engine is missing or cannot run on this machine')
     rgb=np.full((96,180,3),128,dtype=np.uint8); original=rgb.copy()
     metadata,zero=engine.fine_tune_photo(rgb,{})
     assert not metadata['engine_applied'] and metadata['input_pixels_sha256']==metadata['output_pixels_sha256']
@@ -42,7 +42,7 @@ def test_native_fine_tuning_zero_axes_replay_validation_and_worker(monkeypatch):
 
 
 def test_app_tuning_reapplies_base_matches_exports_resets_and_preserves_success_on_failure(tmp_path,monkeypatch):
-    if not engine.CLI.exists(): pytest.skip('Prepare pinned photo engine')
+    if not engine.engine_runs(): pytest.skip('Pinned RawTherapee engine is missing or cannot run on this machine')
     rgb=np.zeros((360,540,3),dtype=np.uint8)
     rgb[:,:180]=[45,100,135];rgb[:,180:360]=[110,85,55];rgb[:,360:]=[85,85,85]
     path=tmp_path/'scene.jpg';Image.fromarray(rgb).save(path)

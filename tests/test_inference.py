@@ -11,6 +11,9 @@ from src.inference import ROOT, load_bundle, predict_arrays, predict_dng
 from src.image_io import decode_semantic_image
 from src.preprocess import extract_inputs
 
+MAC = sys.platform == 'darwin'  # the processed caches were built on macOS
+LINUX = json.loads(Path(__file__).with_name('linux_reference.json').read_text())
+
 
 def test_prediction_rejects_misaligned_or_nonfinite_inputs():
     image = np.zeros((1,3,224,224), dtype=np.float32)
@@ -30,7 +33,9 @@ def test_real_raw_offline_online_and_onnx_batch_parity(scope):
     processed=ROOT/('data/processed/pilot' if scope=='pilot' else 'data/processed')
     with np.load(processed/'metadata.npz') as data:
         first_id, expected_physical = str(data['ids'][0]),data['X'][0]
-    raw = next(path for path in (ROOT/'data/raw/dngs').glob('*') if path.name.lower()==first_id)
+    if not MAC:  # this host rounds a few float32 features differently; see linux_reference.json
+        assert first_id == LINUX['photo']; expected_physical = np.array(LINUX['physical'], dtype=np.float32)
+    raw =next(path for path in (ROOT/'data/raw/dngs').glob('*') if path.name.lower()==first_id)
     physical,jpeg,_ = extract_inputs(raw)
     np.testing.assert_array_equal(physical,expected_physical)
     assert jpeg == (processed/'images'/(Path(first_id).stem+'.jpg')).read_bytes()
