@@ -1,0 +1,78 @@
+{
+  "scope": "Post-training replay and gate recomputation; no image or test-pixel access.",
+  "freeze_files_match": true,
+  "report_bound_to_freeze": true,
+  "counts": {
+    "train": 79,
+    "val": 20,
+    "train_groups": 79,
+    "val_groups": 20,
+    "train_val_group_overlap": 0
+  },
+  "normalisation_max_difference": 0.0,
+  "constant_choice_matches_saved": true,
+  "replay": {
+    "42": {
+      "predicted_max_abs_difference": 2.9802322387695312e-08,
+      "selected_mismatches": 0,
+      "cost_max_difference": 0.0,
+      "ids_match": true,
+      "groups_match": true,
+      "all_selected_legal": true,
+      "mean_cost": 0.08950071511790156
+    },
+    "43": {
+      "predicted_max_abs_difference": 2.9802322387695312e-08,
+      "selected_mismatches": 0,
+      "cost_max_difference": 0.0,
+      "ids_match": true,
+      "groups_match": true,
+      "all_selected_legal": true,
+      "mean_cost": 0.0855249430052936
+    },
+    "44": {
+      "predicted_max_abs_difference": 2.9802322387695312e-08,
+      "selected_mismatches": 0,
+      "cost_max_difference": 0.0,
+      "ids_match": true,
+      "groups_match": true,
+      "all_selected_legal": true,
+      "mean_cost": 0.0857534029521048
+    }
+  },
+  "replay_within_tolerance": true,
+  "recomputed": {
+    "constant_relative_improvement": 0.04264790416274017,
+    "constant_interval95": [
+      -0.04169797619769482,
+      0.12143809961727661
+    ],
+    "rule_relative_improvement": 0.2610056150432167,
+    "rule_interval95": [
+      0.14248604901043385,
+      0.36227549597820347
+    ],
+    "three_seed_mean_cost": 0.08692635369176667,
+    "per_seed_worse_than_original_fraction": [
+      0.05,
+      0.05,
+      0.05
+    ],
+    "gates": {
+      "three_seeds": true,
+      "five_pct_vs_constant": false,
+      "five_pct_vs_rule": true,
+      "two_of_three_vs_each": true,
+      "group_interval_positive_constant": false,
+      "group_interval_positive_rule": true,
+      "worse_than_original_25pct_at_most_10pct": true,
+      "every_seed_tail_at_most_10pct": true,
+      "all_selected_legal": true
+    },
+    "all_gates_pass": false
+  },
+  "gates_match_saved_report": true,
+  "interval_max_difference_vs_report": 9.293309263802563e-08,
+  "baseline_mean_max_difference_vs_report": 5.2154064122955646e-09,
+  "verified": false
+}

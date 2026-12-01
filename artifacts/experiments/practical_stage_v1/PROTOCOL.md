@@ -1,0 +1,27 @@
+# Practical-tool stage v1 · frozen 2026-10-07
+
+Authorization: autonomous substantial stage implementing the researched roadmap. No sharpening, generative restoration, model training, new dependencies or default promotion of scene/WB.
+
+## Delivery
+
+Reuse current exact display-sRGB uint8 blend, 128-row chunks and tagged PNG encoder. Cache one current native blend per session using actual source array references plus strength; controls create a new delivery when either array or strength changes. Browser overview is an aspect-preserving, no-upscale, tagged PNG thumbnail with maximum edge1600. Native crops still come from original pixels. Encode native PNG only on explicit save/download preparation; retain the current export while its identity matches. JPEG uses quality95/subsampling0, explicit sRGB ICC, no copied EXIF/GPS. It is lossy and has its own SHA/MIME/name. Measurements distinguish inference, overview, export and unchanged page updates; do not promise subsecond first inference.
+
+Extend only automatic/natural-color rendered-photo processing to opaque8-bit PNG/WebP through a shared decoder, matching actual file type, orientation, color profile and64MP/128MB limits. Reject animated, nonopaque or unsupported16-bit inputs clearly; old JPEG decoding remains exact. RAW/manual/legacy contracts remain unchanged.
+
+Small batches use the existing bounded worker sequentially, keep files/metadata/thumbnail paths on disk, preserve originals, isolate failed files, check duplicate/same-name identities, and allow boundary cancellation/retry. Explicit batch processing creates temporary outputs; no automatic writes to personal Downloads. Bound batch count/total input and ZIP size. Verify same-settings single/batch equality.
+
+## Frozen regional shadow candidate
+
+Use the unchanged scene-only v2 processing as the common comparison base (WB off). Original source determines every region weight. Resize source to maximum edge512 using area interpolation; compute display-sRGB luminance with existing LUMA. OpenCV bilateralFilter d9, sigmaColor0.10, sigmaSpace12 estimates a low-resolution illumination field. Regional weight is clip((0.45-field)/0.35,0,1). Upsample this weight to native size linearly in bounded rows. Multiply the existing scene-limited shadow strength by this weight; apply the unchanged current shadow_curve/headroom/common-RGB gain. Zero strength is exact identity, no new black/full-channel positions or darker base pixels. This is spatial luminance weighting, not subject/sky/skin recognition, illuminant truth or restored texture. It can under-lift foreground or create spatial artifacts; retain all failures. Do not alter these constants after reviewing candidate images.
+
+Compare decoded input, default automatic, scene-only v2 and spatial candidate. Old inspected pictures are regressions. Select fresh Commons photographs from six source-metadata categories (people, indoor, backlight, night, sunset, landscape), ideally five per category, excluding prior source titles/hashes and burst duplicates. Freeze selected originals, author/license/source revisions and deterministic split before candidate inference: first three per category development, remaining two held out. Unavailable sources stay recorded. Selection is metadata-based; labels are not semantic/illuminant truth. No expert-edited pixels as inputs or training labels. A small held-out diagnostic set is not human/camera population acceptance.
+
+Review every acquired output plus native crops and fixed old counterexamples. Record by-image visibility, preserved mood/color, lifted blacks/noise, border halos and worse/neutral/better judgments by this agent. Numeric changes/clipping/cast proxies are descriptive screens, not aesthetic scores. Hold-out is evaluated once after freezing; no photographic retuning. Keep the candidate out of the default; optional integration requires finite/export/function checks and a defensible visual result. Mixed-illuminant WB author methods are feasibility references, not an automatically accepted replacement.
+
+## Verification
+
+Meaningful decoder/export/cache/batch/spatial controls, current project regression suite, pip/diff checks, actual browser upload/download and high-resolution timing/identity. Preserve prior data/models/Catalog/splits and immutable experiment hashes. Report source acquisition failures, performance costs, compressed-output differences and unresolved photographic quality.
+
+## Acquisition amendment before candidate inference
+
+The30frozen original requests returned3originals and27HTTP429responses. Preserve those failures and do not retry blocked originals. The server explicitly recommends published standard thumbnails; official [MediaWiki guidance](https://www.mediawiki.org/wiki/Common_thumbnail_sizes/en) includes960px. Request imageinfo for the same frozen titles at standard width960 (500 for the one source narrower than960), then attempt each distinct published thumbnail once. Keep preview acquisition separate from original records and record actual byte hashes/dimensions/API revision. OriginalSHA1 checks do not apply to thumbnail bytes. These added views remain resized/compressed diagnostics; native photographic-quality evidence is limited to acquired originals and old native controls. Source/split/candidate constants stay frozen, and no missing title is replaced. The shortlink guidance request failed403 and is retained in the acquisition notes.

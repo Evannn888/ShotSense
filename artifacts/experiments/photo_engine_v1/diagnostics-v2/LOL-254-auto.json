@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "input_format": "JPEG",
+  "input_status": "experimental_photo_engine",
+  "processing_version": "rawtherapee-conservative-v1",
+  "input_sha256": "0c5f760612fdd0e6ce74a2e8dbcab5845a4102ba845606747c1f5d03fa61fa45",
+  "requested_recipe": "auto",
+  "selected_recipe": "natural",
+  "selection": {
+    "median_linear_luminance": 0.03525848686695099,
+    "p95_linear_luminance": 0.10224174708127975,
+    "reason": "moderately dim",
+    "semantics": "Provisional fixed rule, not calibrated aesthetic confidence.",
+    "candidate_new_full_channel_fraction": 0.0
+  },
+  "engine": {
+    "engine": "RawTherapee",
+    "version": "5.11",
+    "pp3_version": 351,
+    "archive_url": "https://rawtherapee.com/shared/builds/mac/RawTherapee_macOS_12.3_Universal_5.11.zip",
+    "archive_sha256": "a3e928cafc7a00a090dcf50b84cd45af48ce8f457269d601d301072df7e0f7af",
+    "cli_sha256": "7d1e2d68a89f7f425f618acd4b515dce623326b8579237e560885ba9c58aa928",
+    "application_sha256": "c8473f8f97ba7a5650c2fe46d49f58dfee9154a66482cd559adaaacc80f18b38",
+    "platform": "macOS universal, minimum 12.3",
+    "license": "GPL-3.0-or-later; separate unmodified application",
+    "source": "https://github.com/RawTherapee/RawTherapee/tree/5.11"
+  },
+  "profile_sha256": {
+    "neutral.pp3": "904abf3572800e525dc45d2da8c36c0fb441672dc17d196a1c198ee7108f373c",
+    "natural.pp3": "54800ec174d1befdd2e7f9a2232c31245e5d7cf55b495941477474941a5f6b8b"
+  },
+  "output_size": [
+    600,
+    400
+  ],
+  "recommended_absolute": {},
+  "experimental_absolute": {},
+  "source_semantics": "EXIF-oriented, color-managed decoded JPEG",
+  "jpeg_color": {
+    "embedded_icc_converted_to_srgb": false,
+    "without_icc": "assumed sRGB"
+  },
+  "quality_status": "experimental; independent personal-photo preference acceptance pending",
+  "timing": {
+    "engine_runs": [
+      {
+        "recipe": "natural",
+        "seconds": 0.17169341700000018
+      }
+    ],
+    "end_to_end_seconds": 0.21379341699999976
+  },
+  "export": {
+    "renderer_version": "rawtherapee-conservative-v1",
+    "strength": 1.0,
+    "blend_space": "display sRGB",
+    "size": [
+      600,
+      400
+    ],
+    "full_resolution": true,
+    "changed_pixel_fraction": 1.0,
+    "output_png_sha256": "5d230423b4c04ffe10169449b724d8a36dbda8cad142d2c66a176f5164243365",
+    "semantics": "Engine recipe blended with decoded JPEG or neutral RAW baseline; not Adobe parameters."
+  }
+}

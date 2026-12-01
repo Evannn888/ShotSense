@@ -1,0 +1,63 @@
+{
+  "status": "passed",
+  "initial_input_and_source_hashes_match": true,
+  "per_run": [
+    {
+      "run": "control-seed42",
+      "numpy_vs_saved_max_normalized_difference": 1.1920928955078125e-07,
+      "metric_max_difference": 0.0,
+      "artifact_hashes_match": true,
+      "head_parameters": 789894
+    },
+    {
+      "run": "candidate-seed42",
+      "numpy_vs_saved_max_normalized_difference": 1.4901161193847656e-07,
+      "metric_max_difference": 0.0,
+      "artifact_hashes_match": true,
+      "head_parameters": 789894
+    },
+    {
+      "run": "control-seed43",
+      "numpy_vs_saved_max_normalized_difference": 1.7136335372924805e-07,
+      "metric_max_difference": 0.0,
+      "artifact_hashes_match": true,
+      "head_parameters": 789894
+    },
+    {
+      "run": "candidate-seed43",
+      "numpy_vs_saved_max_normalized_difference": 1.7881393432617188e-07,
+      "metric_max_difference": 0.0,
+      "artifact_hashes_match": true,
+      "head_parameters": 789894
+    },
+    {
+      "run": "control-seed44",
+      "numpy_vs_saved_max_normalized_difference": 1.1920928955078125e-07,
+      "metric_max_difference": 0.0,
+      "artifact_hashes_match": true,
+      "head_parameters": 789894
+    },
+    {
+      "run": "candidate-seed44",
+      "numpy_vs_saved_max_normalized_difference": 1.564621925354004e-07,
+      "metric_max_difference": 0.0,
+      "artifact_hashes_match": true,
+      "head_parameters": 789894
+    }
+  ],
+  "matched_initial_heads_and_batch_orders": true,
+  "independent_float64_bootstrap_interval": [
+    -0.02028950344509066,
+    0.014183801802207468
+  ],
+  "float32_bootstrap_replay_exact": true,
+  "float64_bootstrap_max_absolute_difference": 3.6089109372618167e-07,
+  "test_pixels_accessed": false,
+  "test_predictions_computed": false,
+  "initial_completion_manifest_differences": [
+    "training.log"
+  ],
+  "initial_verification_failure": "verify_results.py required float64 interval agreement <=1e-7; actual 3.60891e-7 reflects float32 per-photo arithmetic in the frozen implementation. Preserved original verifier and verification.log; v2 exactly replays float32 and independently reports float64. No training or gates changed.",
+  "difference_explanation": "training.log was hashed while stdout was open; final summary print appended afterward. All model/config/prediction/source hashes match. Final artifact manifest is created after process exit.",
+  "thread_accounting": "Training explicitly sets Torch intraop threads=2; no GPU used. NumPy/BLAS thread count for the separate physical-linear context baseline was not explicitly constrained or measured."
+}

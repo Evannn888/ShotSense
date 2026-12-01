@@ -1,0 +1,147 @@
+{
+  "stage": "artifacts/experiments/color_lighting_v3",
+  "baseline_root": "/tmp/shotsense-before-audit-20261019",
+  "baseline_snapshot": "artifacts/experiments/color_lighting_v3/before_source.zip",
+  "manifest_entries_verified": 75,
+  "manifest_mismatches": 0,
+  "python": "/data/Project/ShotSense/venv/bin/python (Python 3.9 venv)",
+  "module_root_proof": {
+    "src.inference": "/tmp/shotsense-before-audit-20261019",
+    "src.photo_engine": "/tmp/shotsense-before-audit-20261019"
+  },
+  "invocation": "cd /tmp/shotsense-before-audit-20261019 && PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/tmp/shotsense-before-audit-20261019 /data/Project/ShotSense/venv/bin/python -m pytest -q -vv --tb=short <the 14 node IDs from /tmp/shotsense-before-failed-nodes.txt>",
+  "baseline_result": {
+    "failed": 14,
+    "passed": 0,
+    "skipped": 0,
+    "duration_seconds": 16.53
+  },
+  "current_full_suite_result_from_full_tests_log": {
+    "failed": 14,
+    "passed": 118,
+    "skipped": 0
+  },
+  "regression_assessment": "All 14 current failing node IDs were rerun against the verified pre-change snapshot and failed there as well. No new failure among these 14 is attributable to the stage change.",
+  "groups": [
+    {
+      "name": "macOS-only author LUT reference binary",
+      "count": 1
+    },
+    {
+      "name": "RAW-derived floating cache mismatch",
+      "count": 3
+    },
+    {
+      "name": "macOS-only RawTherapee executable",
+      "count": 9
+    },
+    {
+      "name": "WB result golden pixel quantization drift",
+      "count": 1
+    }
+  ],
+  "failures": [
+    {
+      "node": "tests/test_adaptive_lut.py::test_trilinear_axes_endpoints_and_random_values_match_author_cpu",
+      "baseline": "failed",
+      "group": "macOS-only author LUT reference binary",
+      "root_cause": "The referenced trilinear-reference.dylib is Mach-O arm64; this Linux x86_64 host cannot load it (invalid ELF header).",
+      "evidence": "Baseline failure is ctypes.CDLL on the .dylib. The binary format was confirmed with file."
+    },
+    {
+      "node": "tests/test_inference.py::test_real_raw_offline_online_and_onnx_batch_parity[pilot]",
+      "baseline": "failed",
+      "group": "RAW-derived floating cache mismatch",
+      "root_cause": "Exact feature-vector equality fails against stored processed/candidate metadata: 30/132 values differ by at most 1.1444091796875e-05. The same original snapshot code and assets reproduce it in both full and pilot RAW parity checks and the letterbox candidate check.",
+      "evidence": "Each traceback fails at np.testing.assert_array_equal before model prediction/parity. This is a pre-existing RAW extraction versus cached feature precision difference; not attributable to the color-lighting change."
+    },
+    {
+      "node": "tests/test_inference.py::test_real_raw_offline_online_and_onnx_batch_parity[full]",
+      "baseline": "failed",
+      "group": "RAW-derived floating cache mismatch",
+      "root_cause": "Exact feature-vector equality fails against stored processed/candidate metadata: 30/132 values differ by at most 1.1444091796875e-05. The same original snapshot code and assets reproduce it in both full and pilot RAW parity checks and the letterbox candidate check.",
+      "evidence": "Each traceback fails at np.testing.assert_array_equal before model prediction/parity. This is a pre-existing RAW extraction versus cached feature precision difference; not attributable to the color-lighting change."
+    },
+    {
+      "node": "tests/test_letterbox_pipeline.py::test_real_candidate_physical_and_cached_online_parity",
+      "baseline": "failed",
+      "group": "RAW-derived floating cache mismatch",
+      "root_cause": "Exact feature-vector equality fails against stored processed/candidate metadata: 30/132 values differ by at most 1.1444091796875e-05. The same original snapshot code and assets reproduce it in both full and pilot RAW parity checks and the letterbox candidate check.",
+      "evidence": "Each traceback fails at np.testing.assert_array_equal before model prediction/parity. This is a pre-existing RAW extraction versus cached feature precision difference; not attributable to the color-lighting change."
+    },
+    {
+      "node": "tests/test_photo_engine.py::test_real_engine_orientation_color_full_resolution_identity_and_replay",
+      "baseline": "failed",
+      "group": "macOS-only RawTherapee executable",
+      "root_cause": "The configured rawtherapee-cli is a macOS Mach-O universal binary, incompatible with this Linux x86_64 host; direct invocations raise Exec format error.",
+      "evidence": "Direct photo/fine-tuning paths show OSError Errno 8. The sample-based Streamlit case lacks prediction after the sample action; it enters the DNG path and is consistent with this same native executable failure, though pytest only exposes the ensuing missing prediction."
+    },
+    {
+      "node": "tests/test_photo_engine.py::test_real_dng_engine_is_separate_and_preserves_dimensions",
+      "baseline": "failed",
+      "group": "macOS-only RawTherapee executable",
+      "root_cause": "The configured rawtherapee-cli is a macOS Mach-O universal binary, incompatible with this Linux x86_64 host; direct invocations raise Exec format error.",
+      "evidence": "Direct photo/fine-tuning paths show OSError Errno 8. The sample-based Streamlit case lacks prediction after the sample action; it enters the DNG path and is consistent with this same native executable failure, though pytest only exposes the ensuing missing prediction."
+    },
+    {
+      "node": "tests/test_photo_engine.py::test_real_engine_neutral_ramp_and_dark_color_patches",
+      "baseline": "failed",
+      "group": "macOS-only RawTherapee executable",
+      "root_cause": "The configured rawtherapee-cli is a macOS Mach-O universal binary, incompatible with this Linux x86_64 host; direct invocations raise Exec format error.",
+      "evidence": "Direct photo/fine-tuning paths show OSError Errno 8. The sample-based Streamlit case lacks prediction after the sample action; it enters the DNG path and is consistent with this same native executable failure, though pytest only exposes the ensuing missing prediction."
+    },
+    {
+      "node": "tests/test_photo_engine.py::test_app_engine_downloads_strength_and_stale_results",
+      "baseline": "failed",
+      "group": "macOS-only RawTherapee executable",
+      "root_cause": "The configured rawtherapee-cli is a macOS Mach-O universal binary, incompatible with this Linux x86_64 host; direct invocations raise Exec format error.",
+      "evidence": "Direct photo/fine-tuning paths show OSError Errno 8. The sample-based Streamlit case lacks prediction after the sample action; it enters the DNG path and is consistent with this same native executable failure, though pytest only exposes the ensuing missing prediction."
+    },
+    {
+      "node": "tests/test_photo_engine.py::test_app_explains_unchanged_and_applies_gentle_to_the_same_source",
+      "baseline": "failed",
+      "group": "macOS-only RawTherapee executable",
+      "root_cause": "The configured rawtherapee-cli is a macOS Mach-O universal binary, incompatible with this Linux x86_64 host; direct invocations raise Exec format error.",
+      "evidence": "Direct photo/fine-tuning paths show OSError Errno 8. The sample-based Streamlit case lacks prediction after the sample action; it enters the DNG path and is consistent with this same native executable failure, though pytest only exposes the ensuing missing prediction."
+    },
+    {
+      "node": "tests/test_photo_engine.py::test_shadow_recipe_targets_dark_tones_through_real_jpeg_worker",
+      "baseline": "failed",
+      "group": "macOS-only RawTherapee executable",
+      "root_cause": "The configured rawtherapee-cli is a macOS Mach-O universal binary, incompatible with this Linux x86_64 host; direct invocations raise Exec format error.",
+      "evidence": "Direct photo/fine-tuning paths show OSError Errno 8. The sample-based Streamlit case lacks prediction after the sample action; it enters the DNG path and is consistent with this same native executable failure, though pytest only exposes the ensuing missing prediction."
+    },
+    {
+      "node": "tests/test_photo_engine.py::test_actual_png_image_and_download_file_bindings_and_detail_crop",
+      "baseline": "failed",
+      "group": "macOS-only RawTherapee executable",
+      "root_cause": "The configured rawtherapee-cli is a macOS Mach-O universal binary, incompatible with this Linux x86_64 host; direct invocations raise Exec format error.",
+      "evidence": "Direct photo/fine-tuning paths show OSError Errno 8. The sample-based Streamlit case lacks prediction after the sample action; it enters the DNG path and is consistent with this same native executable failure, though pytest only exposes the ensuing missing prediction."
+    },
+    {
+      "node": "tests/test_photo_fine_tuning.py::test_native_fine_tuning_zero_axes_replay_validation_and_worker",
+      "baseline": "failed",
+      "group": "macOS-only RawTherapee executable",
+      "root_cause": "The configured rawtherapee-cli is a macOS Mach-O universal binary, incompatible with this Linux x86_64 host; direct invocations raise Exec format error.",
+      "evidence": "Direct photo/fine-tuning paths show OSError Errno 8. The sample-based Streamlit case lacks prediction after the sample action; it enters the DNG path and is consistent with this same native executable failure, though pytest only exposes the ensuing missing prediction."
+    },
+    {
+      "node": "tests/test_photo_fine_tuning.py::test_app_tuning_reapplies_base_matches_exports_resets_and_preserves_success_on_failure",
+      "baseline": "failed",
+      "group": "macOS-only RawTherapee executable",
+      "root_cause": "The configured rawtherapee-cli is a macOS Mach-O universal binary, incompatible with this Linux x86_64 host; direct invocations raise Exec format error.",
+      "evidence": "Direct photo/fine-tuning paths show OSError Errno 8. The sample-based Streamlit case lacks prediction after the sample action; it enters the DNG path and is consistent with this same native executable failure, though pytest only exposes the ensuing missing prediction."
+    },
+    {
+      "node": "tests/test_white_balance.py::test_actual_automatic_ui_applies_wb_exports_same_pixels_and_zero_is_original",
+      "baseline": "failed",
+      "group": "WB result golden pixel quantization drift",
+      "root_cause": "The WB semantic assertions pass, including applied=true and wb=deepwb_chroma_65pct. Only exact pixel equality to the saved candidate PNG fails: 2 channel values out of 1,555,200 differ, maximum absolute difference 1.",
+      "evidence": "Same exact failure occurs with the pre-change source snapshot. This indicates pre-existing one-level output quantization/runtime float drift against a frozen PNG golden; precise operation producing the two rounded values is not localized by this test."
+    }
+  ],
+  "logs": {
+    "baseline": "artifacts/experiments/color_lighting_v3/baseline_audit.log",
+    "current": "artifacts/experiments/color_lighting_v3/full_tests.log"
+  }
+}

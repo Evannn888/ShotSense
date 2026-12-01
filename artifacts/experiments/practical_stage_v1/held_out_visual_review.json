@@ -1,0 +1,80 @@
+{
+  "reviewer": "Codex visual inspection, not a human preference study",
+  "scope": "All 12 held-out contact-sheet outputs after a single frozen inference pass. No human or expert target; already edited sources are possible.",
+  "frozen_candidate_unchanged": true,
+  "rows": [
+    {
+      "id": "people-4",
+      "default_vs_decoded": "tie",
+      "spatial_vs_scene": "tie",
+      "reason": "Well-lit studio portrait; all changes are modest and no additional correction is clearly needed."
+    },
+    {
+      "id": "people-5",
+      "default_vs_decoded": "tie",
+      "spatial_vs_scene": "tie",
+      "reason": "Wall and clothing are readable already; slight floor/skin warmth changes do not establish an improvement."
+    },
+    {
+      "id": "indoor-4",
+      "default_vs_decoded": "worse",
+      "spatial_vs_scene": "tie",
+      "reason": "The bright restaurant becomes slightly yellower/warmer, especially white surfaces, with little visibility benefit."
+    },
+    {
+      "id": "indoor-5",
+      "default_vs_decoded": "tie",
+      "spatial_vs_scene": "tie",
+      "reason": "More interior visibility comes with flatter dark atmosphere and retained warm haze; spatial is almost indistinguishable from scene."
+    },
+    {
+      "id": "backlight-4",
+      "default_vs_decoded": "tie",
+      "spatial_vs_scene": "tie",
+      "reason": "The mushroom silhouette and luminous sky remain readable; modest warmth/lift gives no clear local benefit."
+    },
+    {
+      "id": "backlight-5",
+      "default_vs_decoded": "tie",
+      "spatial_vs_scene": "tie",
+      "reason": "Default reveals more ground but flattens it; scene/spatial preserve stronger sunlit separation. Preference is ambiguous."
+    },
+    {
+      "id": "night-4",
+      "default_vs_decoded": "worse",
+      "spatial_vs_scene": "tie",
+      "reason": "Already bright neon street has unnecessary warmth and stronger color; spatial is pixel-identical to scene."
+    },
+    {
+      "id": "night-5",
+      "default_vs_decoded": "tie",
+      "spatial_vs_scene": "tie",
+      "reason": "The snowy street keeps detail; a small warmth change is not clearly beneficial, and local shadow differences are subtle."
+    },
+    {
+      "id": "sunset-4",
+      "default_vs_decoded": "tie",
+      "spatial_vs_scene": "tie",
+      "reason": "Both source and warmer default preserve the sea/sky sunset; there is no decisive improvement."
+    },
+    {
+      "id": "sunset-5",
+      "default_vs_decoded": "worse",
+      "spatial_vs_scene": "tie",
+      "reason": "Default shifts the vivid orange sky toward yellow and diminishes the original color mood; silhouettes remain dark."
+    },
+    {
+      "id": "landscape-4",
+      "default_vs_decoded": "tie",
+      "spatial_vs_scene": "tie",
+      "reason": "Small foreground lift cannot recover the source motion blur; the color/luminance shift is an ambiguous tradeoff."
+    },
+    {
+      "id": "landscape-5",
+      "default_vs_decoded": "worse",
+      "spatial_vs_scene": "tie",
+      "reason": "The already saturated blue sky shifts brighter/cyan with little shadow need; spatial versus scene remains small."
+    }
+  ],
+  "decision": "No local-tone promotion or optional UI integration: 12/12 held-out cases have no clear visual advantage over scene-only. Retain offline reproducible pilot. Current global LUT warmth and silhouette/indoor intent remain unresolved."
+}

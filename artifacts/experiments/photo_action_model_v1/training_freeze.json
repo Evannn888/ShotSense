@@ -1,0 +1,42 @@
+{
+  "before_training": true,
+  "config": {
+    "features": 51,
+    "actions": 9,
+    "hidden": 32,
+    "learning_rate": 0.001,
+    "weight_decay": 0.01,
+    "batch_size": 16,
+    "epochs": 400,
+    "patience": 50,
+    "checkpoint": "validation_delta_mse",
+    "min_improvement": 1e-08,
+    "decision_margin": 0.005,
+    "threads": 2,
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "bootstrap_seed": 20261025,
+    "bootstrap_samples": 2000
+  },
+  "files": {
+    "PROTOCOL.md": "f3ff7c58ccb6f15871fba97cc4d217e947bc19d982212fe0c2e2687a1a2a833e",
+    "source_manifest.json": "62b3d5122cbb5fca401dfd4c182fa9dca41a4ea32d45876fc36644532e882a1f",
+    "data_pipeline.py": "57a3393cea2ed97720c246352ba10d22b1954c08e0ec283bfda3490687703c56",
+    "test_data_pipeline.py": "88bbdc7b03ed2de75358db1872b256937449a9dbd7110f2691f18dd9c8990852",
+    "model.py": "f39c81a8c22b917b8c333fe441032aed67b1bd1b7e4503c9693e12613c0a34cf",
+    "test_model.py": "2b4c34853dee7a90a9008f224f69b125f32cba1420d6d7e5552ccb5d0d850aac",
+    "train_model.py": "e2b9e85aaeafccff22b33d978b6e258d7b1c5c13039025a27563b7ba820f40db",
+    "test_training.py": "301a26fe70d257664e2f8436777c18a3cc54ce3841bdfefb6246c9d36414b36f",
+    "model_tests.json": "db2109a21f5c5932dd2fda9f0f64e0a9ffa1e790a4299d60fd53080011b55400",
+    "data_freeze.json": "7afdf8d8478b11cd06f2c1aa10ad65135055e09c621ac305394596d8a6b48158",
+    "prepared/dataset.npz": "22afdd7cf3bbdc07aa75c970c70aebfe9795d6df052277cf1c4773b8eaa41538",
+    "prepared/receipt.json": "aa381544a6ec6fca1bb3840928b9f16405cddb0f4175a57cd041e206abbe563a"
+  },
+  "python": "3.9.25 (main, Oct 31 2025, 23:00:23) \n[Clang 21.1.4 ]",
+  "numpy": "1.26.4",
+  "torch": "2.8.0+cu128",
+  "time_utc": "2026-12-01T05:07:07.040385+00:00"
+}

@@ -1,0 +1,133 @@
+{
+  "scope": "read-only retrospective attribution of saved color_lighting_v3 development records; all 50 are reused development/regression photos, not new-photo acceptance",
+  "source_records": "artifacts/experiments/color_lighting_v3/development/*/record.json",
+  "record_count": 50,
+  "candidate_version": "color-lighting-candidate-v1",
+  "default_ui_enabled": false,
+  "observed": {
+    "color_only_changed_images": 12,
+    "color_only_exact_identity_images": 38,
+    "tone_only_changed_images": 1,
+    "tone_only_exact_identity_images": 49,
+    "combined_changed_images": 13,
+    "combined_exact_identity_images": 37,
+    "combined_new_black_or_full_positions": 0,
+    "wb_candidate_applied_images": 12,
+    "wb_reason_counts": {
+      "consistent_bounded_neutral_correction": 12,
+      "no_supported_neutral_improvement": 25,
+      "insufficient_neutral_candidates": 3,
+      "white_balance_unavailable_or_rejected": 4,
+      "near_gray_source": 2,
+      "two_view_dark_night_retained": 4
+    },
+    "tone_reason_counts": {
+      "uncertain_lighting_preserved": 22,
+      "sunset_silhouette_preserved": 11,
+      "no_clear_global_tone_need": 9,
+      "night_scene_preserved": 7,
+      "low_median_and_limited_highlights": 1
+    },
+    "tone_changed_image_ids": [
+      "people-3"
+    ],
+    "wb_applied_image_ids": [
+      "backlight-1",
+      "backlight-4",
+      "fresh-night-1",
+      "landscape-3",
+      "landscape-5",
+      "people-1",
+      "second-backlight-1",
+      "second-night-1",
+      "second-night-2",
+      "second-people-1",
+      "second-sunset-1",
+      "second-sunset-2"
+    ],
+    "bounded_wb_guard_error_records": [
+      {
+        "id": "fresh-backlight-1",
+        "reason": "white_balance_unavailable_or_rejected",
+        "error": "ValueError: Bounded WB guard failed"
+      },
+      {
+        "id": "fresh-indoor-1",
+        "reason": "white_balance_unavailable_or_rejected",
+        "error": "ValueError: Bounded WB guard failed"
+      },
+      {
+        "id": "people-3",
+        "reason": "white_balance_unavailable_or_rejected",
+        "error": "ValueError: Bounded WB guard failed"
+      },
+      {
+        "id": "sunset-2",
+        "reason": "white_balance_unavailable_or_rejected",
+        "error": "ValueError: Bounded WB guard failed"
+      }
+    ]
+  },
+  "interpretation": {
+    "coded_no_change_causes": "The 37 combined exact identities include 38 color-only identities (25 no_supported_neutral_improvement, 4 two_view_dark_night_retained, 3 insufficient_neutral_candidates, 2 near_gray_source, and 4 WB guard/rejection fallbacks) plus a single tone-only change on people-3; overlap means 37 combined identities, not 38+49.",
+    "tone_gate": "40/50 were blocked by scene-preservation gates (22 uncertain, 11 sunset/silhouette, 7 night); 9 more failed the narrow global-distribution rule; only people-3 satisfied it.",
+    "strength_clamp": "Frozen v3 comparisons recompose color_strength=1.0 and lighting_strength=1.0. Therefore low color strength slider is not an explanation for historical candidate identities. Internally the learned WB proposal is still blended 0.5 and channel-capped at 0.04 (skin proxy 0.025), with headroom and luma guards.",
+    "scope_limit": "These counts prove that the coded gates suppressed or rejected proposals on this reused set. They cannot determine whether the rejected adjustment would have been preferred, or whether each source was already good."
+  },
+  "code_locations": {
+    "default_and_opt_in": "app/streamlit_app.py:555-563, 606-635; automatic rendered JPEG defaults to src.lut_natural unless the advanced experimental checkbox is enabled; Color and lighting is a second explicit selector.",
+    "color_candidate_and_exception_fallback": "src/color_lighting_candidate.py:97-151",
+    "WB_evidence_and_bounds": "src/white_balance.py:32-61, 90-116, 140-213",
+    "legacy_scene_limits": "src/scene_policy.py:68-108; these are used by automatic_color route, not passed into color_lighting_candidate WB as a general strength clamp.",
+    "tone_gates_and_histogram_thresholds": "src/global_tone.py:20-44, 62-100",
+    "legacy_automatic_color_branch": "src/automatic_color.py:24-73"
+  },
+  "ui_observation_correction": {
+    "static_expectation_retracted": "Do not claim workflow changes always refresh the result or that overall strength resets to 100.",
+    "higher_weight_browser_evidence": "artifacts/experiments/color_lighting_v3/browser_20261019/REPORT.zh-CN.md records overall strength 0 carrying across upload of a second same-name decoded.png, and mode switch to Color and lighting leaving the old result visible until Process image was clicked.",
+    "diagnostic_implication": "For fresh algorithm comparisons, run each route directly with a frozen source hash and log displayed route/strength/source identity separately from worker output."
+  },
+  "tone_curve_analytic_diagnostic": {
+    "method": "Evaluate global_tone._curve controls (0.010,0.014,0.018) at the actual 10 fixed anchors, then piecewise-linear interpolation. Pure math only; no photo inference.",
+    "encoded_luma_delta_codes_by_anchor": {
+      "0.00": 0.0,
+      "0.02": 1.691374,
+      "0.08": 2.352363,
+      "0.20": 2.686495,
+      "0.38": 3.179337,
+      "0.58": 3.349402,
+      "0.78": 1.164461,
+      "0.92": -0.035593,
+      "0.98": -0.070418,
+      "1.00": 0.0
+    },
+    "min_max_delta_codes_including_fixed_anchors": [
+      -0.070418,
+      3.349402
+    ],
+    "delta_negative_range_approx": [
+      0.915848,
+      0.98
+    ],
+    "segment_slope_min_max": [
+      0.957158,
+      1.331642
+    ],
+    "shoulder_basis_max_compression_code_at_anchor": 0.286064,
+    "midtone_basis_max_lift_code_at_anchor": 3.349207,
+    "shadow_basis_max_lift_code_at_anchor": 2.131571,
+    "quantized_uint8_neutral_gray_lookup": {
+      "unchanged_values": 39,
+      "increase_by_1": 30,
+      "increase_by_2": 53,
+      "increase_by_3": 134,
+      "decrease_values": 0
+    },
+    "interpretation": "Trigger coverage and triggered curve amplitude are separate limits. Curve has local contrast rolloff, but net highlight lowering is under 0.071 code and no neutral uint8 gray level quantizes downward; midtone lift dominates."
+  },
+  "bounded_primary_reference_context": {
+    "adobe_lightroom_auto": "https://helpx.adobe.com/lightroom/mobile/adjust-light-and-color/apply-auto-settings.html",
+    "darktable_sigmoid": "https://docs.darktable.org/usermanual/development/en/module-reference/processing-modules/sigmoid/",
+    "scope": "Conceptual control-dimension and domain context only; no adoption claim, no evidence that more edits improve preference, and no transfer of a linear scene-referred RAW tone mapper directly to display-encoded JPEG."
+  }
+}

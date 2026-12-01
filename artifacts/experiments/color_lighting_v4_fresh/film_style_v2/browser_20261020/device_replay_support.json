@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "status": "prepared_pending_actual_browser_export",
+  "checker_path": "artifacts/experiments/color_lighting_v4_fresh/film_style_v2/browser_20261020/verify_film_style_export.py",
+  "checker_sha256": "39e28996946519dcbde3739559eec1d587b574ea9ffb19dc277f1e807e58bfc0",
+  "technical_endpoint_device_replay": {
+    "device_provenance": "Reads technical_endpoint.natural_color.requested_device and device from exported JSON (recursively); sets SHOTSENSE_DEVICE to the recorded request before recomputing Automatic.",
+    "verification": "Requires replayed actual device to match recorded actual device, and checks declared technical endpoint output/adjusted pixel hashes when present.",
+    "unavailable_or_mismatch": "Fails explicitly; does not treat CPU/CUDA output differences as a pass."
+  },
+  "checks_completed": [
+    "py_compile",
+    "--help",
+    "nested CUDA provenance extraction",
+    "PNG/JSON-only export verification"
+  ],
+  "actual_browser_export_checked": false,
+  "note": "Root has not provided downloaded v2 browser export files yet. This is verifier capability evidence, not a product/browser acceptance receipt.",
+  "jpeg_argument_optional": true,
+  "jpeg_omitted_behavior": "Reports jpeg_validation=not_provided; no synthetic JPEG is used."
+}

@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "kind": "postfix_actual_browser_upload_reset_observation",
+  "source_of_observation": "root-reported actual IAB accessibility-tree state; no screenshot claimed",
+  "app_sha256": "7576938deadbb48009da2ded554a3354bd4ce705127fa62795add399894b9fa7",
+  "streamlit_service": {
+    "unit": "shotsense-streamlit-v2.service",
+    "pid": 12588,
+    "url": "http://127.0.0.1:8501",
+    "health": "ok"
+  },
+  "transition": {
+    "source_a": "portrait_skin-07, previously adjusted at technical strength 25 and style strength 100",
+    "source_b": "portrait_skin-02, same filename as prior? no; preview reported 4975x3395",
+    "observed_new_strengths": {
+      "technical": 0,
+      "style": 70
+    },
+    "state": "composition in progress; export not yet verified"
+  },
+  "scope": "Confirms the observed new-upload slider reset in the actual browser after the UI-only fix. Does not verify exported pixels or metadata; those remain pending downloaded files.",
+  "browser_connection_event": {
+    "old_tab": "tab2 showed ERR_CONNECTION_REFUSED after the prior transient service was absent; subsequent getTab rejected the data:text/html error page",
+    "recovery": "a fresh normal HTTP tab opened the restored localhost service",
+    "security_or_permission_change": false,
+    "historic_oct19_cause_established": false
+  }
+}

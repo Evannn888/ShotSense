@@ -1,0 +1,31 @@
+{
+  "current_app": {
+    "path": "app/streamlit_app.py",
+    "sha256": "cc7c22f13d0eb5162edffe78b090f2c26cfb89a338eabe444b6790ca1ccecafd",
+    "bytes": 60867
+  },
+  "candidate_app": {
+    "path": "artifacts/experiments/color_lighting_v4_fresh/film_style_v2/browser_20261020/upload_reset_failure/candidate/streamlit_app.py",
+    "sha256": "7576938deadbb48009da2ded554a3354bd4ce705127fa62795add399894b9fa7",
+    "bytes": 61752
+  },
+  "current_test": {
+    "path": "tests/test_photo_delivery_stage.py",
+    "sha256": "82592f6be0c80e88fb415087a3e9a488ff424dc17bdf257fa9e372d265b2cf28",
+    "bytes": 16514
+  },
+  "candidate_test": {
+    "path": "artifacts/experiments/color_lighting_v4_fresh/film_style_v2/browser_20261020/upload_reset_failure/candidate/test_photo_delivery_stage.py",
+    "sha256": "ba7b59d9d181f1c19f375ca09e2459aadf604edebef6c9c6b30ae5525126fbb8",
+    "bytes": 19463
+  },
+  "candidate_validation": {
+    "result": "2 passed",
+    "tests": [
+      "test_automatic_film_style_is_separate_cached_and_recomposed_from_source",
+      "test_automatic_film_style_ui_leaves_dng_natural_and_batch_route_separate"
+    ]
+  },
+  "reset_contract": "Increment photo_upload_generation only from the actual photo_upload_changed callback; include generation, input bytes SHA, and decoded RGB SHA in slider keys. Keep generic clear_prediction/process retry from advancing generation so same-upload strengths persist. Actual upload event clears stored old slider keys and generation isolates stale frontend values, including A\u2192B\u2192A same-byte reupload.",
+  "current_production_modified": false
+}

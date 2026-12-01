@@ -1,0 +1,90 @@
+{
+  "stage": "independent_pretraining_static_and_synthetic_review",
+  "created_utc": "2026-10-25T11:22:49.074284+00:00",
+  "reviewer": "methods_research subagent",
+  "scope": "No preparation/training performed; no real prepared costs, real source/target/heldout image files or original expert pixels opened. Reviewed code/protocol only; ran seven model helper tests on synthetic arrays.",
+  "source_sha256": {
+    "PROTOCOL.md": "f3ff7c58ccb6f15871fba97cc4d217e947bc19d982212fe0c2e2687a1a2a833e",
+    "model.py": "f39c81a8c22b917b8c333fe441032aed67b1bd1b7e4503c9693e12613c0a34cf",
+    "train_model.py": "bd722d07df216d54fcc4af71c29dd47cf311604095c3af85421a6b17f2a3c002",
+    "test_model.py": "2b4c34853dee7a90a9008f224f69b125f32cba1420d6d7e5552ccb5d0d850aac",
+    "data_pipeline.py": "57a3393cea2ed97720c246352ba10d22b1954c08e0ec283bfda3490687703c56",
+    "test_data_pipeline.py": "88bbdc7b03ed2de75358db1872b256937449a9dbd7110f2691f18dd9c8990852"
+  },
+  "decision": "conditional; core objective/leakage route matches protocol; resolve or explicitly report per-seed-tail issue before interpreting acceptance",
+  "checks": {
+    "cost_delta_target": "costs[:,1:]-costs[:,:1]; eight MSE targets; identity exact zero",
+    "normalization": "training_stats(x[tr]) only, buffers saved with checkpoint, inference standardized features clipped [-5,5]",
+    "epoch_zero": "zero output weights and train-mean delta output bias produce analytic constant exactly, eligible best checkpoint at epoch0",
+    "checkpoint_selection": "validation delta MSE with >1e-8 improvement, patience50/max400, no action cost used to choose checkpoint",
+    "conditional_seeds": "seed42 must achieve lower actual selected validation cost than both matched constant and fixed rule before43/44",
+    "bootstrap": "2000 fixed-seed20261025 group resamples; average seed costs per photo first; photo-weighted group draws; separate ratios vs constant/rule",
+    "five_percent_and_repeatability": "Both mean relative cost improvements >=5%, at least2/3 seeds jointly beat both baselines, both CI lower bounds positive",
+    "legality_and_source_binding": "Source-only guards before target decode; exact source file/pixel/size and scene model/text/code binding; fixed action IDs agree with renderer order",
+    "test_access": "Trainer opens only prepared numeric npz; split labels limited train/val; no image decoder or generic dataset feature extraction invoked",
+    "cost_formula": "Normalized32x32 RGB L1 *.60 + normalized luma quantile L1 *.25 + normalized mean-RGB L1 *.15; matches written formula",
+    "data_tests": "Synthetic orchestration checks exact target decode order after source feature/action computation and absence of target pixels in array cache"
+  },
+  "findings": [
+    {
+      "id": "tail_aggregation",
+      "severity": "medium",
+      "location": "train_model.py:187-195",
+      "description": "Bad-change gate applies only after averaging actual selected costs across seeds. A single deployed/displayed checkpoint can exceed the10% >25%tail bound while other seed outcomes hide it.",
+      "recommendation": "Report severe regression fraction for every seed and require each seed, or at least fixed display seed42, to satisfy the existing tail limit. Keep averaged metric as additional summary. This is stricter evidence, not permission to change actions after cost inspection."
+    },
+    {
+      "id": "trainer_tests",
+      "severity": "medium",
+      "location": "test_model.py",
+      "description": "Existing seven tests cover model helpers but not actual trainer epoch0 retention, best-MSE selection, conditional seed stop, grouped bootstrap or prepared source-row binding.",
+      "recommendation": "Add synthetic trainer/orchestration tests before freeze or clearly record missing coverage; no real cost inspection needed."
+    },
+    {
+      "id": "prepared_binding",
+      "severity": "low",
+      "location": "train_model.py:load_data",
+      "description": "Dataset shape/split/group checks do not independently match ids/splits/groups/action order and receipt.dataset_sha256 to the frozen source manifest. Construction itself is manifest-ordered and frozen hashes protect files, so no present target leak was found.",
+      "recommendation": "Validate manifest row order/membership and receipt dataset hash before fitting; add scalar vector/dtype/range checks for costs/rule_costs."
+    }
+  ],
+  "synthetic_tests": {
+    "command": "PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=2 venv/bin/python -m unittest discover -s artifacts/experiments/photo_action_model_v1 -p test_model.py -v",
+    "passed": 7,
+    "unittest_seconds": 0.076,
+    "optimizer_steps": 0,
+    "real_data_read": false
+  },
+  "post_training_review": "pending; later compare frozen code/checkpoint buffers/predictions/selected actions/metrics/bootstrap and every negative case from saved numeric artifacts without reading image pixels.",
+  "revisions": [
+    {
+      "stage": "pretraining_revision_2",
+      "created_utc": "2026-10-25T11:25:53.806760+00:00",
+      "decision": "original acceptance/binding concerns resolved; add test_training.py to training freeze before real fitting",
+      "files_sha256": {
+        "PROTOCOL.md": "f3ff7c58ccb6f15871fba97cc4d217e947bc19d982212fe0c2e2687a1a2a833e",
+        "model.py": "f39c81a8c22b917b8c333fe441032aed67b1bd1b7e4503c9693e12613c0a34cf",
+        "train_model.py": "e2b9e85aaeafccff22b33d978b6e258d7b1c5c13039025a27563b7ba820f40db",
+        "test_model.py": "2b4c34853dee7a90a9008f224f69b125f32cba1420d6d7e5552ccb5d0d850aac",
+        "test_training.py": "301a26fe70d257664e2f8436777c18a3cc54ce3841bdfefb6246c9d36414b36f"
+      },
+      "resolved": {
+        "tail_aggregation": "Each trained seed now has bad-change IDs/count/fraction and every_seed_tail_at_most_10pct gate; across-seed average retained separately. Protocol explicitly updated before data freeze.",
+        "prepared_binding": "load_data checks manifest ids/groups/splits exact membership and order, receipt dataset SHA/count, confined record paths/hashes and source ID/features/cost/legal/rule numeric agreement.",
+        "trainer_tests": "New synthetic tests exercise real epoch0 retention and learned checkpoint replay, fixed grouped bootstrap effect, conditional seed decisions and membership errors."
+      },
+      "tests": {
+        "command": "PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=2 /data/Project/ShotSense/venv/bin/python -m unittest test_model test_training -v",
+        "working_directory": "/data/Project/ShotSense/artifacts/experiments/photo_action_model_v1",
+        "passed": 12,
+        "seconds": 0.558,
+        "scope": "Synthetic arrays and temporary synthetic checkpoints only; no real prepared costs or photos."
+      },
+      "remaining_minor_item": {
+        "location": "train_model.py freeze required list",
+        "description": "New test_training.py is not yet listed among frozen files; requested root add it before training freeze. No implementation changes made by reviewer."
+      },
+      "data_access": "No prepared real numeric data/costs, source/target photographs, heldout pixels or original expert pixels opened. Did not prepare or fit real data."
+    }
+  ]
+}

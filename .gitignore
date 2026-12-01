@@ -5,6 +5,7 @@ __pycache__/
 *.py[cod]
 .pytest_cache/
 .DS_Store
+handoff_packages/
 
 # Credentials and machine-local agent plugins
 .env
@@ -25,15 +26,13 @@ artifacts/experiments/**/*.pt
 artifacts/experiments/**/*.npz
 artifacts/experiments/**/*.log
 
-# External dataset images remain local; commit manifests/metrics instead
-artifacts/experiments/jpeg_pilot/*-comparison.jpg
-artifacts/experiments/jpeg_pilot/overview.jpg
-artifacts/experiments/jpeg_curve/*.jpg
-artifacts/experiments/jpeg_shadow_guard/*.jpg
-artifacts/experiments/jpeg_noise_v1/*.jpg
-artifacts/experiments/jpeg_spatial_v1/*.jpg
+# Experiment images and generated galleries stay local (about 1.3 GB by 2026-11-30,
+# many derived from research-only datasets); commit scripts, manifests and reports.
+# Images committed before 2026-11-30 remain tracked.
+artifacts/experiments/**/*.jpg
+artifacts/experiments/**/*.html
 
-# Keep reports, comparison JPGs and source snapshots; skip duplicate PNGs/logs
+# Keep reports and source snapshots; skip duplicate PNGs/logs
 artifacts/**/*.png
 artifacts/**/run.log
 artifacts/**/candidates.jpg
@@ -44,11 +43,9 @@ artifacts/model/source_snapshot.zip
 artifacts/preview_v2/source_snapshot.zip
 artifacts/preview_v3/source_snapshot.zip
 artifacts/model/app-preview.jpg
-artifacts/experiments/jpeg_illumination_v1/*.jpg
 
 artifacts/jpeg_restoration/*.safetensors
 artifacts/jpeg_restoration/*.jpg
 
-# Engine diagnostic photos/exports remain local; commit recipes and evidence.
-artifacts/experiments/photo_engine_v1/**/*.jpg
-artifacts/experiments/photo_engine_shadow_v2/**/*.jpg
+# Machine-specific SSH public configuration and retained verification receipts
+/.local/

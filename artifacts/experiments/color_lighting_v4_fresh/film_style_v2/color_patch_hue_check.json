@@ -1,0 +1,330 @@
+{
+  "version": "film-style-v2",
+  "method": "Synthetic moderate-chroma RGB patches passed through film_style.compose(style_strength=1); OKLab computed with the same transform. Hue is normalized to [0,360).",
+  "interpretation": "Numeric hue direction check only; not evidence of photo aesthetics or quality. In this OKLab convention, cyanward blue shifts decrease hue angle; positive shifts tend toward violet.",
+  "source_sha256": "0f0c9703cb051b5c5273e1fd7605540f621b10693a6cf34be8037d006a6b8e34",
+  "film_style_py_sha256": "11486b89ff116882cef6ce5d6ca86bb662dfd940d959ce6bfde5a748befe12dc",
+  "inputs": [
+    {
+      "name": "blue_mid",
+      "rgb": [
+        90,
+        115,
+        145
+      ],
+      "oklab_hue_deg": 253.326,
+      "oklab_chroma": 0.05556
+    },
+    {
+      "name": "cyan_mid",
+      "rgb": [
+        70,
+        150,
+        170
+      ],
+      "oklab_hue_deg": 216.5658,
+      "oklab_chroma": 0.08317
+    },
+    {
+      "name": "green_mid",
+      "rgb": [
+        110,
+        150,
+        110
+      ],
+      "oklab_hue_deg": 144.642,
+      "oklab_chroma": 0.07372
+    },
+    {
+      "name": "fresh_green",
+      "rgb": [
+        80,
+        170,
+        105
+      ],
+      "oklab_hue_deg": 150.5625,
+      "oklab_chroma": 0.12953
+    },
+    {
+      "name": "skin_a",
+      "rgb": [
+        190,
+        125,
+        95
+      ],
+      "oklab_hue_deg": 45.4525,
+      "oklab_chroma": 0.0919
+    },
+    {
+      "name": "skin_b",
+      "rgb": [
+        170,
+        120,
+        90
+      ],
+      "oklab_hue_deg": 51.807,
+      "oklab_chroma": 0.07612
+    },
+    {
+      "name": "white_endpoint",
+      "rgb": [
+        255,
+        255,
+        255
+      ],
+      "oklab_hue_deg": 90.0,
+      "oklab_chroma": 0.0
+    }
+  ],
+  "presets": {
+    "warm_film": {
+      "patches": [
+        {
+          "name": "blue_mid",
+          "rgb": [
+            107,
+            121,
+            137
+          ],
+          "oklab_hue_deg": 251.8308,
+          "hue_delta_deg": -1.4952,
+          "oklab_chroma": 0.02986
+        },
+        {
+          "name": "cyan_mid",
+          "rgb": [
+            70,
+            159,
+            180
+          ],
+          "oklab_hue_deg": 215.7365,
+          "hue_delta_deg": -0.8293,
+          "oklab_chroma": 0.08957
+        },
+        {
+          "name": "green_mid",
+          "rgb": [
+            122,
+            159,
+            99
+          ],
+          "oklab_hue_deg": 134.1278,
+          "hue_delta_deg": -10.5142,
+          "oklab_chroma": 0.09417
+        },
+        {
+          "name": "fresh_green",
+          "rgb": [
+            83,
+            181,
+            100
+          ],
+          "oklab_hue_deg": 147.3808,
+          "hue_delta_deg": -3.1817,
+          "oklab_chroma": 0.14878
+        },
+        {
+          "name": "skin_a",
+          "rgb": [
+            201,
+            132,
+            100
+          ],
+          "oklab_hue_deg": 45.5393,
+          "hue_delta_deg": 0.0868,
+          "oklab_chroma": 0.09666
+        },
+        {
+          "name": "skin_b",
+          "rgb": [
+            181,
+            127,
+            93
+          ],
+          "oklab_hue_deg": 52.9329,
+          "hue_delta_deg": 1.1259,
+          "oklab_chroma": 0.08242
+        },
+        {
+          "name": "white_endpoint",
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "oklab_hue_deg": 90.0,
+          "hue_delta_deg": 0.0,
+          "oklab_chroma": 0.0
+        }
+      ],
+      "near_monochrome": false,
+      "output_sha256": "07838d9271305d2c2da34e751a90df5731a12c7344b08f03fe5df089fb9b86f9"
+    },
+    "clean_film": {
+      "patches": [
+        {
+          "name": "blue_mid",
+          "rgb": [
+            81,
+            124,
+            167
+          ],
+          "oklab_hue_deg": 249.4328,
+          "hue_delta_deg": -3.8932,
+          "oklab_chroma": 0.08214
+        },
+        {
+          "name": "cyan_mid",
+          "rgb": [
+            51,
+            166,
+            187
+          ],
+          "oklab_hue_deg": 212.5752,
+          "hue_delta_deg": -3.9906,
+          "oklab_chroma": 0.10341
+        },
+        {
+          "name": "green_mid",
+          "rgb": [
+            107,
+            166,
+            122
+          ],
+          "oklab_hue_deg": 151.444,
+          "hue_delta_deg": 6.802,
+          "oklab_chroma": 0.08975
+        },
+        {
+          "name": "fresh_green",
+          "rgb": [
+            67,
+            189,
+            114
+          ],
+          "oklab_hue_deg": 152.8401,
+          "hue_delta_deg": 2.2776,
+          "oklab_chroma": 0.15386
+        },
+        {
+          "name": "skin_a",
+          "rgb": [
+            207,
+            135,
+            102
+          ],
+          "oklab_hue_deg": 45.262,
+          "hue_delta_deg": -0.1904,
+          "oklab_chroma": 0.10016
+        },
+        {
+          "name": "skin_b",
+          "rgb": [
+            184,
+            129,
+            97
+          ],
+          "oklab_hue_deg": 51.0024,
+          "hue_delta_deg": -0.8046,
+          "oklab_chroma": 0.08189
+        },
+        {
+          "name": "white_endpoint",
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "oklab_hue_deg": 90.0,
+          "hue_delta_deg": 0.0,
+          "oklab_chroma": 0.0
+        }
+      ],
+      "near_monochrome": false,
+      "output_sha256": "e8aedf64d223a152049e5beb451fe15525bdb954972e89a3af60a4e1c64e50b4"
+    },
+    "teal_orange": {
+      "patches": [
+        {
+          "name": "blue_mid",
+          "rgb": [
+            85,
+            125,
+            161
+          ],
+          "oklab_hue_deg": 246.572,
+          "hue_delta_deg": -6.754,
+          "oklab_chroma": 0.07158
+        },
+        {
+          "name": "cyan_mid",
+          "rgb": [
+            54,
+            168,
+            190
+          ],
+          "oklab_hue_deg": 213.3611,
+          "hue_delta_deg": -3.2047,
+          "oklab_chroma": 0.10369
+        },
+        {
+          "name": "green_mid",
+          "rgb": [
+            111,
+            169,
+            123
+          ],
+          "oklab_hue_deg": 149.9756,
+          "hue_delta_deg": 5.3336,
+          "oklab_chroma": 0.09089
+        },
+        {
+          "name": "fresh_green",
+          "rgb": [
+            70,
+            192,
+            119
+          ],
+          "oklab_hue_deg": 153.5992,
+          "hue_delta_deg": 3.0366,
+          "oklab_chroma": 0.15204
+        },
+        {
+          "name": "skin_a",
+          "rgb": [
+            211,
+            138,
+            104
+          ],
+          "oklab_hue_deg": 45.606,
+          "hue_delta_deg": 0.1535,
+          "oklab_chroma": 0.10147
+        },
+        {
+          "name": "skin_b",
+          "rgb": [
+            187,
+            131,
+            98
+          ],
+          "oklab_hue_deg": 51.3013,
+          "hue_delta_deg": -0.5056,
+          "oklab_chroma": 0.08342
+        },
+        {
+          "name": "white_endpoint",
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "oklab_hue_deg": 90.0,
+          "hue_delta_deg": 0.0,
+          "oklab_chroma": 0.0
+        }
+      ],
+      "near_monochrome": false,
+      "output_sha256": "888ae4fd03d385af59e0a7ebe724159c92a04bdbd875dd13911dcdf556c92720"
+    }
+  }
+}

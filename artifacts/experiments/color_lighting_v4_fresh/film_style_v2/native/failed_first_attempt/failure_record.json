@@ -1,0 +1,11 @@
+{
+  "case": "warm_film",
+  "candidate_version": "film-style-v2",
+  "outcome": "failed_checker_assertion_only",
+  "failed_assertion": "new_black_positions == 0 and new_black_channels == 0",
+  "interpretation": "The checker extended the pixel contract (no newly all-black pixels) to forbid every individual channel reaching zero. The v2 renderer only restores newly all-black pixels; individual zero channels are separately measured. Pixel core was not changed. A subsequent independent process completed all integrity checks using the corrected checker.",
+  "failed_script": "verify_native_profile_failed.py",
+  "failed_script_sha256": "1b2299605862adf6721111cc624ca30f6c718591fae9f0125795b011b1f50a3d",
+  "failed_log": "warm_film_failed.log",
+  "warm_success_receipt": "../warm_film.json"
+}

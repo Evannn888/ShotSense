@@ -1,0 +1,83 @@
+{
+  "revision": "d70afa227c94152fd8421db75b3ee6ac06a417dc",
+  "model": "Deep White-Balance Editing single-task AWB",
+  "authors": "Mahmoud Afifi and Michael S. Brown, CVPR2020",
+  "copyright": "Copyright (c)2019Samsung Electronics Co., Ltd.",
+  "license": "CC BY-NC-SA4.0; retained LICENSE.md",
+  "files": {
+    "LICENSE.md": {
+      "sha256": "e66c269d4819aaab34b49ef5220c4ddab6756f21bb5180761a4eb8561f2b7bbd",
+      "bytes": 20850,
+      "url": "https://raw.githubusercontent.com/mahmoudnafifi/Deep_White_Balance/d70afa227c94152fd8421db75b3ee6ac06a417dc/LICENSE.md"
+    },
+    "README.md": {
+      "sha256": "a5c85a004cd1cad20ac563ddd70049978002077a30030afb06ab51f0f0511741",
+      "bytes": 8930,
+      "url": "https://raw.githubusercontent.com/mahmoudnafifi/Deep_White_Balance/d70afa227c94152fd8421db75b3ee6ac06a417dc/README.md"
+    },
+    "PyTorch/arch/__init__.py": {
+      "sha256": "872cc052c1b6431666bb9deb621c64ace9171ac2e048b745043f280cb910d4cf",
+      "bytes": 37,
+      "url": "https://raw.githubusercontent.com/mahmoudnafifi/Deep_White_Balance/d70afa227c94152fd8421db75b3ee6ac06a417dc/PyTorch/arch/__init__.py"
+    },
+    "PyTorch/arch/deep_wb_blocks.py": {
+      "sha256": "05118cefbe5b92d0d509c12971abed41da81db1620ff091ea62c13016fa4e1ed",
+      "bytes": 2966,
+      "url": "https://raw.githubusercontent.com/mahmoudnafifi/Deep_White_Balance/d70afa227c94152fd8421db75b3ee6ac06a417dc/PyTorch/arch/deep_wb_blocks.py"
+    },
+    "PyTorch/arch/deep_wb_single_task.py": {
+      "sha256": "581bfcbe73921c20b45c4b51e250886f9c828646625404b02e4aca274f0bfb12",
+      "bytes": 1399,
+      "url": "https://raw.githubusercontent.com/mahmoudnafifi/Deep_White_Balance/d70afa227c94152fd8421db75b3ee6ac06a417dc/PyTorch/arch/deep_wb_single_task.py"
+    },
+    "PyTorch/arch/deep_wb_model.py": {
+      "sha256": "7b4cfbeada747efde616bd275257da45ce6d7c4fc533d171884c1388ed2f4f17",
+      "bytes": 2510,
+      "url": "https://raw.githubusercontent.com/mahmoudnafifi/Deep_White_Balance/d70afa227c94152fd8421db75b3ee6ac06a417dc/PyTorch/arch/deep_wb_model.py"
+    },
+    "PyTorch/utilities/deepWB.py": {
+      "sha256": "558def9dcddd52f9d0c617cfe778e3256446a35c245ee8bb8112e6988655046a",
+      "bytes": 4056,
+      "url": "https://raw.githubusercontent.com/mahmoudnafifi/Deep_White_Balance/d70afa227c94152fd8421db75b3ee6ac06a417dc/PyTorch/utilities/deepWB.py"
+    },
+    "PyTorch/utilities/utils.py": {
+      "sha256": "56a568c0822a432d8ae92610342597418511cf4362cbd443a86f08df3ac81657",
+      "bytes": 4636,
+      "url": "https://raw.githubusercontent.com/mahmoudnafifi/Deep_White_Balance/d70afa227c94152fd8421db75b3ee6ac06a417dc/PyTorch/utilities/utils.py"
+    },
+    "PyTorch/models/net_awb.pth": {
+      "sha256": "b70f4cfab8cc788d137836bdc54af7c9d7f329eaf83538c1bf616d34bedeb801",
+      "bytes": 17474846,
+      "url": "https://raw.githubusercontent.com/mahmoudnafifi/Deep_White_Balance/d70afa227c94152fd8421db75b3ee6ac06a417dc/PyTorch/models/net_awb.pth"
+    },
+    "awb_fp32.onnx": {
+      "sha256": "f237c85fb6fd4f49857a18026dbdb93e57e9871c4e5a505417dfc393c21cc3bb",
+      "bytes": 17480315
+    }
+  },
+  "cpu_onnx_parity": [
+    {
+      "size": [
+        384,
+        256
+      ],
+      "max_absolute_error": 7.152557373046875e-07
+    },
+    {
+      "size": [
+        256,
+        384
+      ],
+      "max_absolute_error": 5.960464477539062e-07
+    },
+    {
+      "size": [
+        256,
+        256
+      ],
+      "max_absolute_error": 5.662441253662109e-07
+    }
+  ],
+  "opset": 17,
+  "runtime": "CPU FP32; local assets only; dynamic dimensions divisible by16"
+}

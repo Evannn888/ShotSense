@@ -1,0 +1,87 @@
+{
+  "bundle_id": "m1-trial-2d71d59c",
+  "versions": {
+    "baseline": "原图（解码后）",
+    "candidate": "现有默认 Natural（natural-adaptive-lut-v2）"
+  },
+  "items_total": 5,
+  "items_rated": 5,
+  "complete": true,
+  "counts": {
+    "candidate_wins": 2,
+    "baseline_wins": 2,
+    "ties": 1,
+    "candidate_clearly_worse": 0,
+    "baseline_clearly_worse": 1
+  },
+  "candidate_left_count": 2,
+  "p_value_one_sided": 0.6875,
+  "rule": {
+    "min_items": 30,
+    "alpha": 0.05,
+    "max_candidate_clearly_worse": 2
+  },
+  "decision": "not_a_formal_test",
+  "rows": [
+    {
+      "item_id": "item-01",
+      "source": "sets/dev/backlight_hdr__hdrplus_0047_20160609_110125_873.jpg",
+      "label": "backlight_hdr",
+      "left_version": "A",
+      "choice": "left",
+      "winner": "baseline",
+      "candidate_clearly_worse": false,
+      "baseline_clearly_worse": false,
+      "reason": "",
+      "seconds_on_item": 27.1
+    },
+    {
+      "item_id": "item-02",
+      "source": "sets/dev/indoor__spaq_01291.jpg",
+      "label": "indoor",
+      "left_version": "B",
+      "choice": "left",
+      "winner": "candidate",
+      "candidate_clearly_worse": false,
+      "baseline_clearly_worse": true,
+      "reason": "工具测试：右边标记明显变差",
+      "seconds_on_item": 12.7
+    },
+    {
+      "item_id": "item-03",
+      "source": "sets/dev/sunset__hdrplus_0043_20160825_193900_964.jpg",
+      "label": "sunset",
+      "left_version": "B",
+      "choice": "same",
+      "winner": "tie",
+      "candidate_clearly_worse": false,
+      "baseline_clearly_worse": false,
+      "reason": "",
+      "seconds_on_item": 0
+    },
+    {
+      "item_id": "item-04",
+      "source": "sets/dev/night__spaq_00002.jpg",
+      "label": "night",
+      "left_version": "A",
+      "choice": "left",
+      "winner": "baseline",
+      "candidate_clearly_worse": false,
+      "baseline_clearly_worse": false,
+      "reason": "",
+      "seconds_on_item": 0
+    },
+    {
+      "item_id": "item-05",
+      "source": "sets/dev/human__spaq_01352.jpg",
+      "label": "human",
+      "left_version": "A",
+      "choice": "right",
+      "winner": "candidate",
+      "candidate_clearly_worse": false,
+      "baseline_clearly_worse": false,
+      "reason": "",
+      "seconds_on_item": 0
+    }
+  ]
+}

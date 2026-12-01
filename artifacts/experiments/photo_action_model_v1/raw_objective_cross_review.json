@@ -1,0 +1,911 @@
+{
+  "version": "raw-objective-cross-agent-review-v1",
+  "created_utc": "2026-10-25T11:27:29.324072+00:00",
+  "status": "passed_negative_result_confirmed",
+  "review_scope": "Independent arithmetic and metadata/weight/hash review only. No fitting, image opens, model forward inference, network, Catalog or full-data cache verifier. Existing checkpoint replay receipts inspected, not rerun.",
+  "raw_experiment_path": "artifacts/experiments/model_vnext/objective_alignment_v1",
+  "raw_final_manifest_sha256": "4a1e44db09e6f67956e1c1c7462329a85cc788abe313e7c38544cf425df0dea3",
+  "immutable_raw_artifact_count": 76,
+  "checks_count": 107,
+  "failure_count": 0,
+  "failures": [],
+  "fields": [
+    "Exposure",
+    "Contrast",
+    "Saturation",
+    "Temperature",
+    "Tint",
+    "HighlightRecovery"
+  ],
+  "metric_definition": "P2=(MAE of normalized [-1,1] Exposure + MAE of normalized HighlightRecovery)/4. Raw-unit MAE uses normalized absolute error * (max-min)/2; targets recreated from existing metadata train/val indices with frozen float32 normalization.",
+  "per_run": [
+    {
+      "run": "control-seed42",
+      "p2": 0.052958301071846625,
+      "normalized_mae": [
+        0.06901946207673072,
+        0.07718497473944091,
+        0.02762673811145089,
+        0.02607617811723189,
+        0.05297437542438348,
+        0.1428137422106558
+      ],
+      "mae": [
+        0.2760778483069229,
+        5.788873105458069,
+        2.7626738111450893,
+        625.8282748135654,
+        7.9461563136575215,
+        7.14068711053279
+      ],
+      "rmse": [
+        0.35861335863107313,
+        7.385038474892433,
+        3.797070278262235,
+        948.7709172378063,
+        10.898653290226942,
+        9.510270157709526
+      ],
+      "macro_normalized_mae": 0.06594924511331561,
+      "best_epoch": 3,
+      "epochs_run": 23,
+      "metrics_max_abs_difference_vs_report": 6.938893903907228e-18
+    },
+    {
+      "run": "candidate-seed42",
+      "p2": 0.0528282270212352,
+      "normalized_mae": [
+        0.07028902854718681,
+        0.07739902811614101,
+        0.02842559455970368,
+        0.030638643226238212,
+        0.054014511126910976,
+        0.141023879537754
+      ],
+      "mae": [
+        0.28115611418874725,
+        5.804927108710576,
+        2.842559455970368,
+        735.3274374297171,
+        8.102176669036647,
+        7.0511939768877
+      ],
+      "rmse": [
+        0.3625932268051962,
+        7.381398760875842,
+        4.043931611192181,
+        1113.798700904053,
+        10.972574036358177,
+        9.754382084821259
+      ],
+      "macro_normalized_mae": 0.06696511418565577,
+      "best_epoch": 2,
+      "epochs_run": 22,
+      "metrics_max_abs_difference_vs_report": 8.881784197001252e-16
+    },
+    {
+      "run": "control-seed43",
+      "p2": 0.05206255203100024,
+      "normalized_mae": [
+        0.06913797078169694,
+        0.07532366004283304,
+        0.02617689736700156,
+        0.02514684669899218,
+        0.05359581710348941,
+        0.13911223734230405
+      ],
+      "mae": [
+        0.27655188312678775,
+        5.649274503212478,
+        2.617689736700156,
+        603.5243207758124,
+        8.039372565523411,
+        6.955611867115202
+      ],
+      "rmse": [
+        0.3564928674160925,
+        7.381540044647983,
+        3.696981951577024,
+        941.0745957614724,
+        10.759991239717456,
+        9.482777969301278
+      ],
+      "macro_normalized_mae": 0.06474890488938619,
+      "best_epoch": 3,
+      "epochs_run": 23,
+      "metrics_max_abs_difference_vs_report": 1.1368683772161603e-13
+    },
+    {
+      "run": "candidate-seed43",
+      "p2": 0.052686363095982056,
+      "normalized_mae": [
+        0.07045373304939895,
+        0.07654572392371718,
+        0.02889416908035102,
+        0.028294172672310262,
+        0.053444497885934056,
+        0.14029171933452927
+      ],
+      "mae": [
+        0.2818149321975958,
+        5.740929294278788,
+        2.889416908035102,
+        679.0601441354463,
+        8.016674682890109,
+        7.014585966726464
+      ],
+      "rmse": [
+        0.37019525857668184,
+        7.257886189340688,
+        4.409354901571655,
+        1031.1525764383616,
+        10.626013657204943,
+        9.525044824632069
+      ],
+      "macro_normalized_mae": 0.06632066932437346,
+      "best_epoch": 3,
+      "epochs_run": 23,
+      "metrics_max_abs_difference_vs_report": 0.0
+    },
+    {
+      "run": "control-seed44",
+      "p2": 0.052369065229331775,
+      "normalized_mae": [
+        0.06968366616532545,
+        0.07805553252592382,
+        0.027814302687307425,
+        0.025206874476538764,
+        0.05262891757325872,
+        0.13979259475200165
+      ],
+      "mae": [
+        0.2787346646613018,
+        5.854164939444286,
+        2.7814302687307424,
+        604.9649874369303,
+        7.894337635988808,
+        6.989629737600082
+      ],
+      "rmse": [
+        0.3607840405634488,
+        7.446570718941444,
+        3.8042567922763912,
+        946.5760124966105,
+        10.37973875926373,
+        9.521861270810833
+      ],
+      "macro_normalized_mae": 0.06553031469672597,
+      "best_epoch": 3,
+      "epochs_run": 23,
+      "metrics_max_abs_difference_vs_report": 8.881784197001252e-16
+    },
+    {
+      "run": "candidate-seed44",
+      "p2": 0.05237835062631862,
+      "normalized_mae": [
+        0.07055706746706908,
+        0.07762845541359951,
+        0.027863471528557553,
+        0.029519038248543787,
+        0.053843791733353755,
+        0.1389563350382054
+      ],
+      "mae": [
+        0.2822282698682763,
+        5.822134156019963,
+        2.7863471528557553,
+        708.4569179650509,
+        8.076568760003063,
+        6.94781675191027
+      ],
+      "rmse": [
+        0.36336129936415085,
+        7.422646879713969,
+        3.8392200052592935,
+        1108.5809587530334,
+        10.721006192422761,
+        9.612957477747457
+      ],
+      "macro_normalized_mae": 0.06639469323822152,
+      "best_epoch": 3,
+      "epochs_run": 23,
+      "metrics_max_abs_difference_vs_report": 8.881784197001252e-16
+    }
+  ],
+  "paired_conditions": [
+    {
+      "seed": 42,
+      "shared_epoch_count": 22,
+      "initial_file_sha256": "195ffe1c4a87b42522d5a758d316b09657bab50896eebf464dee78b8462cabab",
+      "control_epoch_count": 23,
+      "candidate_epoch_count": 22,
+      "batch_order_identity_scope": "all shared epochs; early stopping may differ"
+    },
+    {
+      "seed": 43,
+      "shared_epoch_count": 23,
+      "initial_file_sha256": "5012d27ac50ff5e543114590d6c76353469301eb65ece7282483a6f88c5f6fd0",
+      "control_epoch_count": 23,
+      "candidate_epoch_count": 23,
+      "batch_order_identity_scope": "all shared epochs; early stopping may differ"
+    },
+    {
+      "seed": 44,
+      "shared_epoch_count": 23,
+      "initial_file_sha256": "0f5da3a286290afcd961e0a84cf0d792a286ede6d77503d9e75b2efab93b05dd",
+      "control_epoch_count": 23,
+      "candidate_epoch_count": 23,
+      "batch_order_identity_scope": "all shared epochs; early stopping may differ"
+    }
+  ],
+  "summary": {
+    "control_mean_p2": 0.052463306110726214,
+    "candidate_mean_p2": 0.052630980247845294,
+    "relative_mean_p2_improvement": -0.00319602689097015,
+    "relative_mean_p2_worsening_percent": 0.319602689097015,
+    "control_sample_sd_p2": 0.0004552500344193335,
+    "candidate_sample_sd_p2": 0.00022999486423959487,
+    "seed_improvement_count": 1,
+    "per_seed_relative_improvement": [
+      0.0024561598083548963,
+      -0.011981953259040612,
+      -0.00017730690716333264
+    ],
+    "control_mean_mae": {
+      "Exposure": 0.27712146536500415,
+      "Contrast": 5.764104182704944,
+      "Saturation": 2.720597938858663,
+      "Temperature": 611.4391943421027,
+      "Tint": 7.9599555050565804,
+      "HighlightRecovery": 7.028642905082691
+    },
+    "candidate_mean_mae": {
+      "Exposure": 0.28173310541820645,
+      "Contrast": 5.789330186336443,
+      "Saturation": 2.8394411722870756,
+      "Temperature": 707.6148331767381,
+      "Tint": 8.06514003730994,
+      "HighlightRecovery": 7.004532231841478
+    },
+    "relative_mae_change_percent": {
+      "Exposure": 1.6641222819488988,
+      "Contrast": 0.4376396198248589,
+      "Saturation": 4.368276242915536,
+      "Temperature": 15.72938727588744,
+      "Tint": 1.3214211082780647,
+      "HighlightRecovery": -0.3430345454565331
+    }
+  },
+  "bootstrap": {
+    "resamples": 10000,
+    "seed": 20261002,
+    "validation_group_count": 495,
+    "interval_relative_improvement": {
+      "float32_frozen_cost": [
+        -0.020289146845963932,
+        0.014184162693301194
+      ],
+      "float64_independent_cost": [
+        -0.02028950344509066,
+        0.014183801802207468
+      ]
+    },
+    "positive_lower_bound": false,
+    "float32_vs_float64_max_absolute_difference": 3.6089109372618167e-07,
+    "selection_bias_corrected": false
+  },
+  "gates": {
+    "improved_two_of_three": false,
+    "mean_improvement_at_least_5_percent": false,
+    "delivered_fields_within_2_percent": true,
+    "positive_bootstrap_interval": false
+  },
+  "decision": "retain_control_do_not_promote",
+  "documented_receipt_caveat": {
+    "initial_completion_differences": [
+      "training.log"
+    ],
+    "meaning": "only training.log appended final stdout after early completion receipt; final 76-file post-process manifest fully matches",
+    "initial_verifier_failure": "retained float64 bootstrap tolerance failure; float32 exact and independent float64 intervals cross zero with unchanged decision"
+  },
+  "split_counts": {
+    "train": 3957,
+    "val": 495,
+    "test": 494
+  },
+  "test_predictions_recomputed": false,
+  "full_retraining_reproduced": false,
+  "limits": [
+    "Repeatedly inspected development validation and incomplete grouping; not new blind acceptance.",
+    "RAW legacy parameter MAE/P2 does not establish rendered photo quality.",
+    "Data features cache originally contains all-photo embeddings; audit only byte-hashes this immutable file and never opens its arrays or performs old cache verification.",
+    "Stored no-image/no-network guard records are consistent with source and receipts; retrospective arithmetic does not independently reconstruct every historical OS access."
+  ],
+  "checks": [
+    {
+      "name": "final_76_artifacts_match",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "all_13_pretraining_input_source_files_match",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "integrity_before_after_reference_current_all_match",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "early_completion_only_documented_open_stdout_difference",
+      "passed": true,
+      "detail": [
+        "training.log"
+      ]
+    },
+    {
+      "name": "frozen_before_training_and_no_test_predictions",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "reference_split_byte_identity",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "partitions_disjoint_by_id_and_group",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "counts_3957_495_494",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "selected_ids_hashes",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "train_only_physical_normalization_hashes",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "control-seed42_per_run_frozen_files",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "control-seed42_config_freeze_binding",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "control-seed42_validation_only_exact_ids_groups",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "control-seed42_predictions_finite_bounded",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "control-seed42_recomputed_metrics_match_evaluation_report",
+      "passed": true,
+      "detail": 6.938893903907228e-18
+    },
+    {
+      "name": "control-seed42_head_weights_finite_shape_count",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "control-seed42_initial_selected_state_digest",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "control-seed42_checkpoint_train_only_scaling",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "control-seed42_initial_training_mean_bias",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "control-seed42_batch_order_recreated_without_training",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "control-seed42_checkpoint_selection_and_patience",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "control-seed42_recorded_loss_algebra",
+      "passed": true,
+      "detail": 1.0815358886251403e-09
+    },
+    {
+      "name": "control-seed42_existing_checkpoint_replay_receipt",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "candidate-seed42_per_run_frozen_files",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "candidate-seed42_config_freeze_binding",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "candidate-seed42_validation_only_exact_ids_groups",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "candidate-seed42_predictions_finite_bounded",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "candidate-seed42_recomputed_metrics_match_evaluation_report",
+      "passed": true,
+      "detail": 8.881784197001252e-16
+    },
+    {
+      "name": "candidate-seed42_head_weights_finite_shape_count",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "candidate-seed42_initial_selected_state_digest",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "candidate-seed42_checkpoint_train_only_scaling",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "candidate-seed42_initial_training_mean_bias",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "candidate-seed42_batch_order_recreated_without_training",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "candidate-seed42_checkpoint_selection_and_patience",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "candidate-seed42_recorded_loss_algebra",
+      "passed": true,
+      "detail": 3.755332989019422e-10
+    },
+    {
+      "name": "candidate-seed42_existing_checkpoint_replay_receipt",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "seed42_paired_initial_sha",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "seed42_paired_initial_digest",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "seed42_only_auxiliary_weight_changes",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "seed42_paired_common_epoch_batch_order",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "control-seed43_per_run_frozen_files",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "control-seed43_config_freeze_binding",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "control-seed43_validation_only_exact_ids_groups",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "control-seed43_predictions_finite_bounded",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "control-seed43_recomputed_metrics_match_evaluation_report",
+      "passed": true,
+      "detail": 1.1368683772161603e-13
+    },
+    {
+      "name": "control-seed43_head_weights_finite_shape_count",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "control-seed43_initial_selected_state_digest",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "control-seed43_checkpoint_train_only_scaling",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "control-seed43_initial_training_mean_bias",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "control-seed43_batch_order_recreated_without_training",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "control-seed43_checkpoint_selection_and_patience",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "control-seed43_recorded_loss_algebra",
+      "passed": true,
+      "detail": 1.0214505630212756e-09
+    },
+    {
+      "name": "control-seed43_existing_checkpoint_replay_receipt",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "candidate-seed43_per_run_frozen_files",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "candidate-seed43_config_freeze_binding",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "candidate-seed43_validation_only_exact_ids_groups",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "candidate-seed43_predictions_finite_bounded",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "candidate-seed43_recomputed_metrics_match_evaluation_report",
+      "passed": true,
+      "detail": 0.0
+    },
+    {
+      "name": "candidate-seed43_head_weights_finite_shape_count",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "candidate-seed43_initial_selected_state_digest",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "candidate-seed43_checkpoint_train_only_scaling",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "candidate-seed43_initial_training_mean_bias",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "candidate-seed43_batch_order_recreated_without_training",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "candidate-seed43_checkpoint_selection_and_patience",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "candidate-seed43_recorded_loss_algebra",
+      "passed": true,
+      "detail": 4.0557596170387455e-10
+    },
+    {
+      "name": "candidate-seed43_existing_checkpoint_replay_receipt",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "seed43_paired_initial_sha",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "seed43_paired_initial_digest",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "seed43_only_auxiliary_weight_changes",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "seed43_paired_common_epoch_batch_order",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "control-seed44_per_run_frozen_files",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "control-seed44_config_freeze_binding",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "control-seed44_validation_only_exact_ids_groups",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "control-seed44_predictions_finite_bounded",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "control-seed44_recomputed_metrics_match_evaluation_report",
+      "passed": true,
+      "detail": 8.881784197001252e-16
+    },
+    {
+      "name": "control-seed44_head_weights_finite_shape_count",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "control-seed44_initial_selected_state_digest",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "control-seed44_checkpoint_train_only_scaling",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "control-seed44_initial_training_mean_bias",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "control-seed44_batch_order_recreated_without_training",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "control-seed44_checkpoint_selection_and_patience",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "control-seed44_recorded_loss_algebra",
+      "passed": true,
+      "detail": 7.811092606058168e-10
+    },
+    {
+      "name": "control-seed44_existing_checkpoint_replay_receipt",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "candidate-seed44_per_run_frozen_files",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "candidate-seed44_config_freeze_binding",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "candidate-seed44_validation_only_exact_ids_groups",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "candidate-seed44_predictions_finite_bounded",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "candidate-seed44_recomputed_metrics_match_evaluation_report",
+      "passed": true,
+      "detail": 8.881784197001252e-16
+    },
+    {
+      "name": "candidate-seed44_head_weights_finite_shape_count",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "candidate-seed44_initial_selected_state_digest",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "candidate-seed44_checkpoint_train_only_scaling",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "candidate-seed44_initial_training_mean_bias",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "candidate-seed44_batch_order_recreated_without_training",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "candidate-seed44_checkpoint_selection_and_patience",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "candidate-seed44_recorded_loss_algebra",
+      "passed": true,
+      "detail": 4.506399559067731e-10
+    },
+    {
+      "name": "candidate-seed44_existing_checkpoint_replay_receipt",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "seed44_paired_initial_sha",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "seed44_paired_initial_digest",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "seed44_only_auxiliary_weight_changes",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "seed44_paired_common_epoch_batch_order",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "conditional_confirmation_seed42_trigger",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "float32_bootstrap_recomputed_exact",
+      "passed": true,
+      "detail": {
+        "float32_frozen_cost": [
+          -0.020289146845963932,
+          0.014184162693301194
+        ],
+        "float64_independent_cost": [
+          -0.02028950344509066,
+          0.014183801802207468
+        ]
+      }
+    },
+    {
+      "name": "all_four_gates_match_report",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "negative_decision_consistent",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "relative_mean_change_matches_report",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "all_76_raw_artifacts_unchanged_after_review",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "final_manifest_itself_unchanged",
+      "passed": true,
+      "detail": null
+    }
+  ],
+  "read_metadata_sha256": {
+    "artifacts/experiments/model_vnext/objective_alignment_v1/FINAL_ARTIFACT_MANIFEST.json": "4a1e44db09e6f67956e1c1c7462329a85cc788abe313e7c38544cf425df0dea3",
+    "artifacts/experiments/model_vnext/objective_alignment_v1/freeze.json": "70016113e811bfd09cf04761d5b296a2de0cfc763181a552b0415fb4f8d933b5",
+    "artifacts/experiments/model_vnext/objective_alignment_v1/report.json": "bcb3a06316a66906eaf366d6c2e50791fdf334cee47110dc582a8a74c9b59191",
+    "artifacts/experiments/model_vnext/objective_alignment_v1/integrity.json": "7e65fd3e3bf1a16eaf7b64a6975104cbc8be58743bfca66249b853308bd3042f",
+    "artifacts/experiments/model_vnext/objective_alignment_v1/completion_freeze.json": "96ff08a1086b81d19f586a6339ca38f33313e80b6322fe5f3f45793ae4f353a4",
+    "data/processed/model_vnext/splits.json": "a409c9fde89d6ea3117decfd2b41fd4ead115361b16589ab76cef8287c4a1a07",
+    "data/processed/model_vnext/groups.json": "3bd76a2cb439c14f75754185818c4d1c1d397f5918e3a720a70d391c88821d17",
+    "artifacts/experiments/model_vnext/objective_alignment_v1/control-seed42/config.json": "6706cbeb1d41cde430b36ebeb535939bcdd80e1cd7a7ac3d61b26c64e4e3a6ee",
+    "artifacts/experiments/model_vnext/objective_alignment_v1/control-seed42/evaluation.json": "9f1a5186e12f231541ace26444a7ca6e393c93b096c2e08a06e8c4ab4c02aea0",
+    "artifacts/experiments/model_vnext/objective_alignment_v1/control-seed42/history.json": "f9d0df978b03803c2cab9d908ced5e23985d841c4f680f0e35fde905a6ffc428",
+    "artifacts/experiments/model_vnext/objective_alignment_v1/control-seed42/frozen_run.json": "50b0a748385f22e0868cdb7c1c7ef08a64563d16fdb731efb9b6b743f9d3155b",
+    "artifacts/experiments/model_vnext/objective_alignment_v1/control-seed42/checkpoint_replay.json": "5c2de9b69457881f710e180f3046e7b817a8f9b570cbe995fb65b567dbf7ac72",
+    "artifacts/experiments/model_vnext/objective_alignment_v1/candidate-seed42/config.json": "73ef7ee85e7392bb4f0c0e3ee693bcb12b1c55e5e0e1726f86173b91aed93ff4",
+    "artifacts/experiments/model_vnext/objective_alignment_v1/candidate-seed42/evaluation.json": "c84e133df25cd3b488189aa2debf9a8547bae02cb91842fadea3489a158b3d04",
+    "artifacts/experiments/model_vnext/objective_alignment_v1/candidate-seed42/history.json": "99de62949119ba7d63ff3b165c0025cf79ea8d98d779d1b54255419b3519e856",
+    "artifacts/experiments/model_vnext/objective_alignment_v1/candidate-seed42/frozen_run.json": "61e6d68149ee3484c95eedd48d2bc5d3586c4042f77c92b7800664be224273cc",
+    "artifacts/experiments/model_vnext/objective_alignment_v1/candidate-seed42/checkpoint_replay.json": "5c2de9b69457881f710e180f3046e7b817a8f9b570cbe995fb65b567dbf7ac72",
+    "artifacts/experiments/model_vnext/objective_alignment_v1/control-seed43/config.json": "deeec05a736173ea353a87b4300d991a6cded6aa31f7eac0bf6032599f9835e3",
+    "artifacts/experiments/model_vnext/objective_alignment_v1/control-seed43/evaluation.json": "5054e1a29a04765241dc1004bac74dbd98c9d47cfa92d5f562e81c125c5105c1",
+    "artifacts/experiments/model_vnext/objective_alignment_v1/control-seed43/history.json": "dbf3d029cfd166bab4ee1ef1073293e83ed3840d010fb220a1d73ace6a272ff9",
+    "artifacts/experiments/model_vnext/objective_alignment_v1/control-seed43/frozen_run.json": "fc125200fd06017c7f48b1c3dd4f594de7a48d234790423dab848fb64903005f",
+    "artifacts/experiments/model_vnext/objective_alignment_v1/control-seed43/checkpoint_replay.json": "5c2de9b69457881f710e180f3046e7b817a8f9b570cbe995fb65b567dbf7ac72",
+    "artifacts/experiments/model_vnext/objective_alignment_v1/candidate-seed43/config.json": "cbdb03259aec525ad122628d3dc0feb38acb0947699f7e6082c34434be540bef",
+    "artifacts/experiments/model_vnext/objective_alignment_v1/candidate-seed43/evaluation.json": "6cfb61166f2d37a466f8219e2d1346e6859f993ab7ee7dc6e32870636ceef2aa",
+    "artifacts/experiments/model_vnext/objective_alignment_v1/candidate-seed43/history.json": "a98fef3b356372d7a2c6d6d874d9e80015105fc6932bf93800e2d8b3c303c5a9",
+    "artifacts/experiments/model_vnext/objective_alignment_v1/candidate-seed43/frozen_run.json": "67c15106687ecc367b527494dcf85d57b83b5eb916c1d0310d2878fe8f15d2d5",
+    "artifacts/experiments/model_vnext/objective_alignment_v1/candidate-seed43/checkpoint_replay.json": "5c2de9b69457881f710e180f3046e7b817a8f9b570cbe995fb65b567dbf7ac72",
+    "artifacts/experiments/model_vnext/objective_alignment_v1/control-seed44/config.json": "0e9a3532bf2a56e3c70c1a6ce1be5750549a464b997cc7812f3c412e23d4d0b9",
+    "artifacts/experiments/model_vnext/objective_alignment_v1/control-seed44/evaluation.json": "359ec66a3271282cee4640b142b1ec491e0de90a9fc413c78e9e105fae875548",
+    "artifacts/experiments/model_vnext/objective_alignment_v1/control-seed44/history.json": "885989ea6093ed115625ec9ab7c014fca975d6d3bdb3ea9ba9bf575333c06519",
+    "artifacts/experiments/model_vnext/objective_alignment_v1/control-seed44/frozen_run.json": "34146f49b2f308ac01d5ee18ea0db87ecf0cc017a785cd8eff373b3038af7d0a",
+    "artifacts/experiments/model_vnext/objective_alignment_v1/control-seed44/checkpoint_replay.json": "5c2de9b69457881f710e180f3046e7b817a8f9b570cbe995fb65b567dbf7ac72",
+    "artifacts/experiments/model_vnext/objective_alignment_v1/candidate-seed44/config.json": "2b79bd26fb5cb346f08c4384da24b74eebd685245d2978d386817ddcdfd852a4",
+    "artifacts/experiments/model_vnext/objective_alignment_v1/candidate-seed44/evaluation.json": "e851dd1b5699da2ffba02c2b0ee8cdb3dd4008c041fbbfa75a0c7729f439cd48",
+    "artifacts/experiments/model_vnext/objective_alignment_v1/candidate-seed44/history.json": "291cf6914449ed082043baa431ce40dd14048e96d02fe6530b7b06b0aea60e96",
+    "artifacts/experiments/model_vnext/objective_alignment_v1/candidate-seed44/frozen_run.json": "a762bd98fd35c383956d9dc4210a6b2aeb904cdc3035a00833e1675e65063d27",
+    "artifacts/experiments/model_vnext/objective_alignment_v1/candidate-seed44/checkpoint_replay.json": "5c2de9b69457881f710e180f3046e7b817a8f9b570cbe995fb65b567dbf7ac72"
+  }
+}

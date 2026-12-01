@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "input_format": "JPEG",
+  "input_status": "experimental_photo_engine",
+  "processing_version": "rawtherapee-conservative-v1",
+  "input_sha256": "2a918ad488cd715cda8479a51072628999e5969096ec7a60fad0b7380e031fc8",
+  "requested_recipe": "auto",
+  "selected_recipe": "unchanged",
+  "selection": {
+    "median_linear_luminance": 0.001841862453147769,
+    "p95_linear_luminance": 0.001841862453147769,
+    "reason": "preserve ordinary, bright or extreme-dark intent",
+    "semantics": "Provisional fixed rule, not calibrated aesthetic confidence.",
+    "candidate_new_full_channel_fraction": 0.0
+  },
+  "engine": {
+    "engine": "RawTherapee",
+    "version": "5.11",
+    "pp3_version": 351,
+    "archive_url": "https://rawtherapee.com/shared/builds/mac/RawTherapee_macOS_12.3_Universal_5.11.zip",
+    "archive_sha256": "a3e928cafc7a00a090dcf50b84cd45af48ce8f457269d601d301072df7e0f7af",
+    "cli_sha256": "7d1e2d68a89f7f425f618acd4b515dce623326b8579237e560885ba9c58aa928",
+    "application_sha256": "c8473f8f97ba7a5650c2fe46d49f58dfee9154a66482cd559adaaacc80f18b38",
+    "platform": "macOS universal, minimum 12.3",
+    "license": "GPL-3.0-or-later; separate unmodified application",
+    "source": "https://github.com/RawTherapee/RawTherapee/tree/5.11"
+  },
+  "profile_sha256": {},
+  "output_size": [
+    256,
+    192
+  ],
+  "recommended_absolute": {},
+  "experimental_absolute": {},
+  "source_semantics": "EXIF-oriented, color-managed decoded JPEG",
+  "jpeg_color": {
+    "embedded_icc_converted_to_srgb": false,
+    "without_icc": "assumed sRGB"
+  },
+  "quality_status": "experimental; independent personal-photo preference acceptance pending",
+  "timing": {
+    "engine_runs": [],
+    "end_to_end_seconds": 0.01258745800001293
+  },
+  "export": {
+    "renderer_version": "rawtherapee-conservative-v1",
+    "strength": 1.0,
+    "blend_space": "display sRGB",
+    "size": [
+      256,
+      192
+    ],
+    "full_resolution": true,
+    "changed_pixel_fraction": 0.0,
+    "output_png_sha256": "2486ecd96f06d47f62486cec4da17081c25121f308e9f4c88ac99ddc98c8bf55",
+    "semantics": "Engine recipe blended with decoded JPEG or neutral RAW baseline; not Adobe parameters."
+  }
+}

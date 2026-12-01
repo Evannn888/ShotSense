@@ -1,0 +1,59 @@
+{
+  "baseline_source_freeze_sha256": "0a022240b8b525ee5147b34c5e93e9b20fe5265eebb9e514303c71cf10b6254d",
+  "candidate": {
+    "api": "analyze_style(source_rgb, preset); compose(source_rgb, plan, technical_base=None, technical_strength=0.0, style_strength=1.0)",
+    "core_path": "src/film_style.py",
+    "core_sha256": "9bdadd9b3c8a089d0dd68ffe182b9f24341dc9a4d8897c6ea073c272a35c7951",
+    "evaluator_sha256": "d7d1cb8d2e105ccd2672c6d21e3602b5f65412edd64eb9c2b118549c9f0deb7c",
+    "pillow_version": "11.3.0",
+    "preset_order": [
+      "warm_film",
+      "clean_film",
+      "teal_orange"
+    ],
+    "render_decode_helper_sha256": {
+      "src/adaptive_lut.py": "5c0f15ba762a92d1d267ca3350ee9084bfd2b49c12ad8cd4caa7b0411de117fe",
+      "src/film_style.py": "9bdadd9b3c8a089d0dd68ffe182b9f24341dc9a4d8897c6ea073c272a35c7951",
+      "src/photo_engine.py": "24876de270047da0a9fd48487df886a55a6dd2cf5ed6fa7d7da563be3166291e",
+      "src/photo_input.py": "13669725f519a9f69398bd4d507688d1debd7c0c384f571b08610202f14ddc9b"
+    },
+    "torch_version": "2.8.0+cu128",
+    "version": "film-style-v1"
+  },
+  "created_unix": 1792479887.7248724,
+  "development_source_hashes": {
+    "backlight_highcontrast-10352672": "e65b769d36fb5c10b298efbc9dd00bd9a6e95d65b4f67442eb54d9862a17697d",
+    "backlight_highcontrast-12453842": "7f65c3921f3593dbfd005615adf21b1750d8e7d0c6ad7ef41c8a29401194af2b",
+    "backlight_highcontrast-32171770": "b676a2d1b702a3c3c61fe9bcbfd136394d8169802e1e452e4cf1c5b63ee13d0e",
+    "backlight_highcontrast-33661761": "b0e89af159d988a6e6406d53b47919c73071c49537c2e1a53e7f7de71c6c05a3",
+    "indoor_mixedlight-14101039": "1d28c7a9d3fb79973bdde510c1dafb334891e0dbec4494866dd1c48128dd78ba",
+    "indoor_mixedlight-28830218": "515695e2611f78b413bd801da942a7e56df2fd78516b8fe580c8c77c5d628e71",
+    "indoor_mixedlight-32608379": "6d31df7bd6ad472ba745411c06bb80232a4edf24026ba63d4dde0e4af50d8360",
+    "indoor_mixedlight-6598868": "8d2f36d3036145b9293d3d3387c90603545fa0c3beec7bccee7f4f8f793c91a8",
+    "landscape_flatlight-28787309": "fc3452d81c9d9a32b34e88b9619919d7b27ace9d3087b26563abc2d5ad9c3af5",
+    "landscape_flatlight-33321648": "ada6e738b5443682f938e99506e3a09c36c9fad7edaa8082dcc291570158beb5",
+    "landscape_flatlight-34988840": "e632f540ce6d294565d5a35e5fbe4c874b196d6e9e1bcd3fb6a97b2fa6a9e506",
+    "landscape_flatlight-7241978": "c717151a6f51ec3899d02e4bbff97f14016de7e5376efc3d222bab53dcd4c3d7",
+    "night_dimintent-11866546": "03005d9401e1553f38cbfaddcde7e8dec6ff765e6bf35b9f97954fb4d7c83309",
+    "night_dimintent-12944863": "1e4708ba4a63b91a6be38d0013d932e9f540dac6f16c01962bc4854567954645",
+    "night_dimintent-30315841": "f4f95f3e071b0d17ca7ee9eea7f467daafd62803821522a2046d65278753cc57",
+    "night_dimintent-30750084": "cb856d438bcac112973cbb6de098ae03cdea45c9b26ee856952f68b4264fb720",
+    "portrait_skin-02": "224d48f7720322ca3fd12ded31c63e1578f6db2dba2713dade030d22fbe00fd9",
+    "portrait_skin-06": "92379e496a56c69d266b59ad6639129ad527a43f8a0bf48ea7fa8ebcf9a55953",
+    "portrait_skin-07": "5a715e151a821d04d28203e23440d52ed83b4816f4af56efdd8f1d9596fdaadb",
+    "portrait_skin-08": "68a702e5b03868b9a8051ed392a6b77b742b4ff1261f18c01e05c44dc5c4f0ac",
+    "sunset_warmintent-27823667": "51525631d1051803dccd6750f188d6eab3cce3f3aae9b95e65623d06bc540f4b",
+    "sunset_warmintent-36378131": "bd9fa96083da3c09fc40d3b97b9192d625676b2d2abab23ab14e8e73eb4b0ae6",
+    "sunset_warmintent-37575352": "7d2b126f05b841e2c99e82c3ad04fafd2a4cd74455e1ca6e2e04eb3b488d5946",
+    "sunset_warmintent-8502349": "4a44d4e4b8025f0f29600b15b874e288177b8446e1d6c17984161a989756a153"
+  },
+  "evaluation_protocol_sha256": "0c4a7fe031ae295c1d08278ec009acb4f6c3d994cd526ceaf124527d8b878351",
+  "execution": {
+    "numpy": "1.26.4",
+    "platform": "linux",
+    "python": "3.9.25 (main, Oct 31 2025, 23:00:23) \n[Clang 21.1.4 ]"
+  },
+  "manifest_sha256": "55e1f952b7dec54928e8132f494ea33ce70b8066ae875d09fa4555c72c5b5272",
+  "schema_version": 1,
+  "scope": "film-style candidate code/development source freeze; no held-out access"
+}

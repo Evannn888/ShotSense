@@ -1,0 +1,1432 @@
+--- before/src/automatic_color.py
++++ after/src/automatic_color.py
+@@ -5,7 +5,16 @@
+ from src.scene_policy import analyze_scene, scene_limits
+ from src.lut_natural import shadow_settings, apply_shadow_lift
+ 
+-VERSION = 'automatic-color-v2'
++VERSION = 'automatic-color-v2.1'
++
++
++def _endpoint_counts(source, result):
++    if (not isinstance(result, np.ndarray) or result.dtype != np.uint8
++            or result.shape != source.shape):
++        raise ValueError('Final automatic-color output is malformed')
++    new_black = int((np.all(result == 0, axis=-1) & ~np.all(source == 0, axis=-1)).sum())
++    new_full = int((np.any(result == 255, axis=-1) & ~np.any(source == 255, axis=-1)).sum())
++    return new_black, new_full
+ 
+ def correct(rgb, evidence=None, return_base=False):
+     validate_rgb(rgb)
+@@ -13,7 +22,8 @@
+         return _correct(rgb,evidence,return_base)
+     except Exception as error:
+         meta={'version':VERSION,'wb':'fallback','reason':type(error).__name__+': '+str(error)[:200],
+-              'shadow_strength':0.}
++              'shadow_strength':0.,'wb_quantization_restored_pixel_positions':0,
++              'final_new_black_pixel_positions':0,'final_new_full_pixel_positions':0}
+         return (meta,rgb.copy(),rgb.copy()) if return_base else (meta,rgb.copy())
+ 
+ 
+@@ -21,10 +31,12 @@
+     validate_rgb(rgb)
+     evidence = analyze_scene(rgb) if evidence is None else evidence
+     policy = scene_limits(rgb,evidence)
+-    meta = {'version':VERSION,'policy':policy,'wb':'preserved','scene_analysis':evidence}
++    meta = {'version':VERSION,'policy':policy,'wb':'preserved','scene_analysis':evidence,
++            'wb_quantization_restored_pixel_positions':0}
+     result=rgb
+     if evidence['status']!='available':
+-        meta.update(wb='fallback',reason='recognition_unavailable',shadow_strength=0.)
++        meta.update(wb='fallback',reason='recognition_unavailable',shadow_strength=0.,
++                    final_new_black_pixel_positions=0,final_new_full_pixel_positions=0)
+         return (meta,rgb.copy(),rgb.copy()) if return_base else (meta,rgb.copy())
+     if evidence['status']=='available':
+         views=list(evidence['views'].values())
+@@ -41,7 +53,7 @@
+                 raise ValueError('Invalid white-balance prediction')
+             coeff,_,rank,sv=np.linalg.lstsq(polynomial(sample),np.clip(predicted,0,1).reshape(-1,3),rcond=1e-6)
+             if rank==11 and sv[0]/max(sv[-1],1e-12)<1e6:
+-                result=np.empty_like(rgb)
++                result=np.empty_like(rgb);restored=0
+                 for row in range(0,len(rgb),128):
+                     source=rgb[row:row+128];a=source.astype(np.float32)/255
+                     b=np.clip((polynomial(a)@coeff).reshape(a.shape),0,1)
+@@ -51,12 +63,23 @@
+                     ceiling=np.where(np.any(source==255,axis=-1),1.,254/255)
+                     room=np.where(delta>0,(ceiling[...,None]-a)/np.maximum(delta,1e-12),np.where(delta<0,a/np.maximum(-delta,1e-12),1))
+                     delta*=np.clip(room.min(axis=-1),0,1)[...,None]
+-                    result[row:row+128]=np.uint8(np.clip((a+delta)*255+.5,0,255))
++                    pixels=np.uint8(np.clip((a+delta)*255+.5,0,255))
++                    newly_black=np.all(pixels==0,axis=-1)&~np.all(source==0,axis=-1)
++                    restored+=int(newly_black.sum())
++                    pixels[newly_black]=source[newly_black]
++                    result[row:row+128]=pixels
++                meta['wb_quantization_restored_pixel_positions']=restored
+                 meta['wb']='deepwb_chroma_65pct'
+     strength=min(shadow_settings(rgb)['suggested_strength'],policy['limits']['shadow_strength'])
+     base=result
+     tone,result=apply_shadow_lift(base,strength)
++    new_black,new_full=_endpoint_counts(rgb,result)
++    if new_black or new_full:
++        raise ValueError('Final automatic-color endpoint guard failed')
++    meta['final_new_black_pixel_positions']=new_black
++    meta['final_new_full_pixel_positions']=new_full
+     meta['shadow_strength']=strength
++    meta['shadow_adjustment']=tone
+     return (meta,base,result) if return_base else (meta,result)
+ 
+ 
+@@ -67,14 +90,33 @@
+     start=time.perf_counter();path=Path(path)
+     original,profile=decode_photo(path)
+     meta,base,adjusted=correct(original,return_base=True)
+-    shadows,_=apply_shadow_lift(base,meta['shadow_strength'])
++    shadows=meta.pop('shadow_adjustment',None)
++    if shadows is None:
++        # Build UI-compatible identity metadata without retrying failed model
++        # inference or any nonzero image processing.
++        from src.lut_natural import SHADOW_VERSION
++        try:
++            shadows,identity=apply_shadow_lift(original,0.)
++            if (identity.dtype!=np.uint8 or identity.shape!=original.shape
++                    or not np.array_equal(identity,original)):
++                raise ValueError('Shadow identity fallback was not exact')
++        except Exception:
++            import hashlib
++            digest=hashlib.sha256(np.ascontiguousarray(original)).hexdigest()
++            shadows={'version':SHADOW_VERSION,'strength':0.,
++                     'size':[original.shape[1],original.shape[0]],
++                     'new_black_pixel_fraction':0.,'new_full_channel_fraction':0.,
++                     'input_pixels_sha256':digest,'output_pixels_sha256':digest,
++                     'seconds':0.,'row_chunk':128,
++                     'semantics':'Identity fallback after automatic-color processing error.'}
+     semantics='Scene-gated learned chroma correction without a second LUT grade; no sharpening or invented detail.'
+     result={'schema_version':1,'input_format':FORMATS[path.suffix.lower()],
+             'input_status':'experimental_natural_lut','processing_version':VERSION,
+             'input_sha256':hashlib.sha256(path.read_bytes()).hexdigest(),
+-            'selected_recipe':'automatic-color-v2','output_size':[original.shape[1],original.shape[0]],
++            'selected_recipe':VERSION,'output_size':[original.shape[1],original.shape[0]],
+             'natural_color':{'natural':{'semantics':semantics}},'automatic_color':meta,
+-            'shadow_adjustment':dict(shadows,selection={'suggested_strength':meta['shadow_strength']}),
++            'shadow_adjustment':dict(shadows,
++                                     selection={'suggested_strength':meta['shadow_strength']}),
+             'white_balance':{'applied':meta['wb']=='deepwb_chroma_65pct'},
+             'jpeg_color':{'embedded_icc_converted_to_srgb':profile,'without_icc':'assumed sRGB'},
+             'quality_status':'research beta; sepia/intent and broad preference acceptance unresolved',
+--- before/src/global_tone.py
++++ after/src/global_tone.py
+@@ -0,0 +1,222 @@
++"""Deterministic, source-bound global tone candidate for rendered display-sRGB pixels."""
++from __future__ import annotations
++
++import hashlib
++
++import numpy as np
++
++from src.adaptive_lut import validate_rgb
++
++VERSION = 'global-tone-v1'
++COLOR_DOMAIN = 'display-sRGB encoded channel values; weighted encoded-luma proxy, not physical EV'
++LUMA = np.array([0.2126, 0.7152, 0.0722], dtype=np.float32)
++ROW_CHUNK = 128
++
++
++def _hash(rgb: np.ndarray) -> str:
++    digest = hashlib.sha256()
++    if rgb.flags.c_contiguous:
++        digest.update(memoryview(rgb))
++    else:
++        for row in rgb:
++            digest.update(memoryview(np.ascontiguousarray(row)))
++    return digest.hexdigest()
++
++
++_LIGHTING_LABELS = ('daylight', 'overcast', 'sunset_sunrise', 'night',
++                    'indoor_artificial', 'indoor_natural', 'underexposed_daylight')
++
++
++def _scene_restriction(evidence):
++    """Validate scene_policy evidence and return a conservative intent restriction."""
++    if evidence is None:
++        return None, 'not_supplied'
++    if not isinstance(evidence, dict) or evidence.get('status') != 'available':
++        return 'invalid_or_unavailable_scene_evidence', None
++    views = evidence.get('views')
++    if not isinstance(views, dict):
++        return 'invalid_or_unavailable_scene_evidence', None
++    scores = []
++    for name in ('full_frame', 'center_crop'):
++        view = views.get(name)
++        lighting = view.get('lighting') if isinstance(view, dict) else None
++        if not isinstance(lighting, dict) or any(label not in lighting for label in _LIGHTING_LABELS):
++            return 'invalid_or_unavailable_scene_evidence', None
++        values = []
++        for label in _LIGHTING_LABELS:
++            value = lighting[label]
++            if (isinstance(value, (bool, np.bool_))
++                    or not isinstance(value, (int, float, np.integer, np.floating))
++                    or not np.isfinite(value)):
++                return 'invalid_or_unavailable_scene_evidence', None
++            values.append(float(value))
++        scores.append(dict(zip(_LIGHTING_LABELS, values)))
++    ranks = [sorted(view, key=view.get, reverse=True) for view in scores]
++    if all(rank[0] == 'night' for rank in ranks):
++        return 'night_scene_preserved', 'night'
++    if any(max(view.values()) - view['sunset_sunrise'] <= 0.04 for view in scores):
++        return 'sunset_silhouette_preserved', 'sunset'
++    if (ranks[0][0] != ranks[1][0]
++            or 'underexposed_daylight' in [rank[0] for rank in ranks]
++            or any(view[rank[0]] - view[rank[1]] < 0.015 for view, rank in zip(scores, ranks))):
++        return 'uncertain_lighting_preserved', 'uncertain'
++    return None, 'available'
++
++
++def _sample(rgb: np.ndarray) -> np.ndarray:
++    h, w = rgb.shape[:2]
++    return rgb[::max(1, (h + 255) // 256), ::max(1, (w + 255) // 256)].astype(np.float32) / 255.0
++
++
++def _curve(shadow_lift: float = 0.0, midtone_lift: float = 0.0,
++           shoulder_compression: float = 0.0) -> tuple[list[float], list[float]]:
++    """Build a small fixed-anchor curve; all controls are bounded to preserve positive slope."""
++    x = [0.0, 0.02, 0.08, 0.20, 0.38, 0.58, 0.78, 0.92, 0.98, 1.0]
++    xx = np.asarray(x, dtype=np.float64)
++    # Smooth, localized contributions keep controls interpretable and endpoints fixed.
++    shadow = np.exp(-((xx - 0.12) / 0.16) ** 2) * (1 - xx) ** 1.4
++    mid = np.sin(np.pi * xx) ** 2
++    shoulder = np.maximum(0.0, (xx - 0.58) / 0.42) ** 1.7 * (1 - xx)
++    y = xx + shadow_lift * shadow + midtone_lift * mid - shoulder_compression * shoulder
++    y[0], y[-1] = 0.0, 1.0
++    return x, np.clip(y, 0.0, 1.0).tolist()
++
++
++def _check_curve(x, y) -> tuple[np.ndarray, np.ndarray]:
++    if (not isinstance(x, list) or not isinstance(y, list) or len(x) != len(y)
++            or len(x) < 2 or len(x) > 64):
++        raise ValueError('Plan curve must contain matching x/y lists')
++    xx = np.asarray(x, dtype=np.float64)
++    yy = np.asarray(y, dtype=np.float64)
++    if (not np.isfinite(xx).all() or not np.isfinite(yy).all()
++            or (xx < 0).any() or (xx > 1).any() or (yy < 0).any() or (yy > 1).any()
++            or xx[0] != 0 or xx[-1] != 1 or yy[0] != 0 or yy[-1] != 1
++            or (np.diff(xx) <= 0).any() or (np.diff(yy) <= 0).any()):
++        raise ValueError('Plan curve must be finite, strictly increasing, and anchored at 0/1')
++    return xx, yy
++
++
++def analyze_tone(rgb, evidence=None):
++    """Return a JSON-serializable, immutable-by-convention plan bound to this source image."""
++    validate_rgb(rgb)
++    evidence_reason, evidence_kind = _scene_restriction(evidence)
++    sample = _sample(rgb)
++    luminance = sample @ LUMA
++    q10, q30, q50, q90 = [float(v) for v in np.percentile(luminance, [10, 30, 50, 90])]
++    shadow_fraction = float((luminance < 0.18).mean())
++    clipped_fraction = float((sample.max(axis=-1) >= 254.5 / 255).mean())
++    reasons = []
++    suggestion = 'identity'
++    controls = (0.0, 0.0, 0.0)
++    if evidence_reason:
++        reasons.append(evidence_reason)
++    elif q50 < 0.06:
++        reasons.append('very_dark_source_preserved')
++    elif q50 < 0.17 and q90 < 0.82 and clipped_fraction < 0.005 and shadow_fraction > 0.45:
++        # Conservative distribution rule; avoids targeting a universal mean or lifting night scenes.
++        controls = (0.010, 0.014, 0.018)
++        suggestion = 'restrained_shadow_midtone_lift_with_highlight_shoulder'
++        reasons.append('low_median_and_limited_highlights')
++    else:
++        reasons.append('no_clear_global_tone_need')
++    x, y = _curve(*controls)
++    plan = {
++        'version': VERSION,
++        'source': {'sha256': _hash(rgb), 'size': [int(rgb.shape[1]), int(rgb.shape[0])]},
++        'domain': COLOR_DOMAIN,
++        'curve': {'x': x, 'y': y, 'interpolation': 'piecewise-linear'},
++        'controls': {'shadow_lift': controls[0], 'midtone_lift': controls[1],
++                     'shoulder_compression': controls[2]},
++        'suggestion': suggestion,
++        'reasons': reasons,
++        'source_stats': {'sample_size': [int(sample.shape[1]), int(sample.shape[0])],
++                         'encoded_luma_q10': q10, 'encoded_luma_q30': q30,
++                         'encoded_luma_q50': q50, 'encoded_luma_q90': q90,
++                         'shadow_fraction_below_0_18': shadow_fraction,
++                         'near_full_fraction': clipped_fraction},
++        'automatic_rule': 'Lift only when sampled encoded-luma q50 is at least 0.06 and below 0.17, q90<0.82, near-full<0.005, and shadow fraction>0.45; explicit night/sunset/uncertain-lighting or invalid supplied evidence yields identity. This is not physical exposure/EV.',
++        'scene_evidence': evidence_kind,
++    }
++    return plan
++
++
++def apply_tone(rgb, plan, strength=1.0, source_rgb=None):
++    """Apply a source-bound plan via common RGB gain, quantize once, and guard endpoints.
++
++    ``source_rgb`` is an explicit lineage assertion for a working image derived from the
++    analyzed source (for example, a bounded color-adjusted base). The plan is validated
++    against it; the working image must have the same dimensions. Omitting it requires
++    ``rgb`` itself to match the plan exactly.
++    """
++    validate_rgb(rgb)
++    if source_rgb is not None:
++        validate_rgb(source_rgb)
++        if source_rgb.shape != rgb.shape:
++            raise ValueError('Working image and analysis source dimensions differ')
++        validation_source = source_rgb
++    else:
++        validation_source = rgb
++    if (isinstance(strength, (bool, np.bool_)) or not isinstance(strength, (int, float, np.integer, np.floating))
++            or not np.isfinite(strength) or not 0 <= strength <= 1):
++        raise ValueError('Strength must be finite and between 0 and 1')
++    if not isinstance(plan, dict) or plan.get('version') != VERSION:
++        raise ValueError('Unsupported global-tone plan version')
++    source = plan.get('source')
++    if (not isinstance(source, dict) or source.get('sha256') != _hash(validation_source)
++            or source.get('size') != [int(validation_source.shape[1]), int(validation_source.shape[0])]):
++        raise ValueError('Plan source hash/size does not match input')
++    if plan.get('domain') != COLOR_DOMAIN:
++        raise ValueError('Unsupported global-tone color domain')
++    curve = plan.get('curve')
++    if not isinstance(curve, dict) or curve.get('interpolation') != 'piecewise-linear':
++        raise ValueError('Unsupported global-tone curve')
++    xx, yy = _check_curve(curve.get('x'), curve.get('y'))
++    if not isinstance(plan.get('suggestion'), str) or not isinstance(plan.get('reasons'), list):
++        raise ValueError('Malformed plan rationale')
++    # JSON round-trip is the supported interchange contract; no source mutation or cumulative edits.
++    output = rgb.copy()
++    endpoint_reference = validation_source
++    attempted_black = attempted_full = restored_positions = 0
++    if strength > 0:
++        for row in range(0, rgb.shape[0], ROW_CHUNK):
++            original = rgb[row:row + ROW_CHUNK]
++            pix = original.astype(np.float32) / 255.0
++            lum = pix @ LUMA
++            mapped = np.interp(lum, xx, yy).astype(np.float32)
++            target = lum + (mapped - lum) * float(strength)
++            gain = target / np.maximum(lum, 1e-8)
++            ceiling = np.where(np.any(original == 255, axis=-1), 1.0, 254.0 / 255.0)
++            gain = np.minimum(gain, ceiling / np.maximum(np.max(pix, axis=-1), 1e-8))
++            quantized = (np.clip(pix * gain[..., None], 0.0, 1.0) * 255.0 + 0.5).astype(np.uint8)
++            reference = endpoint_reference[row:row + ROW_CHUNK]
++            bad_black = np.all(quantized == 0, axis=-1) & ~np.all(reference == 0, axis=-1)
++            bad_full = np.any(quantized == 255, axis=-1) & ~np.any(reference == 255, axis=-1)
++            bad = bad_black | bad_full
++            attempted_black += int(bad_black.sum())
++            attempted_full += int(bad_full.sum())
++            restored_positions += int(bad.sum())
++            quantized[bad] = reference[bad]
++            output[row:row + ROW_CHUNK] = quantized
++    n = int(rgb.shape[0] * rgb.shape[1])
++    final_black = final_full = 0
++    for row in range(0, rgb.shape[0], ROW_CHUNK):
++        final = output[row:row + ROW_CHUNK]
++        reference = endpoint_reference[row:row + ROW_CHUNK]
++        final_black += int((np.all(final == 0, axis=-1) & ~np.all(reference == 0, axis=-1)).sum())
++        final_full += int((np.any(final == 255, axis=-1) & ~np.any(reference == 255, axis=-1)).sum())
++    unchanged_from_working = np.array_equal(output, rgb)
++    meta = {
++        'version': VERSION, 'source_sha256': source['sha256'],
++        'working_base_sha256': _hash(rgb), 'output_sha256': _hash(output),
++        'size': source['size'], 'strength': float(strength), 'domain': COLOR_DOMAIN,
++        'row_chunk': ROW_CHUNK, 'quantization': 'single uint8 round-to-nearest after common RGB gain',
++        'new_black_pixel_positions': final_black, 'new_full_pixel_positions': final_full,
++        'attempted_new_black_pixel_positions': attempted_black,
++        'attempted_new_full_pixel_positions': attempted_full,
++        'endpoint_guard_restored_positions': restored_positions,
++        'source_relative_new_endpoint_fraction': float((final_black + final_full) / n),
++        'identity': bool(unchanged_from_working),
++        'identity_reference': 'working_base',
++        'semantics': 'Global monotone display-sRGB encoded-luma curve with common RGB gain and channel headroom; source identifies analyzed lineage, working_base identifies pixels transformed. Encoded-luma is not physical EV or recovered scene radiance.',
++    }
++    return meta, output
+--- before/src/color_lighting_candidate.py
++++ after/src/color_lighting_candidate.py
+@@ -0,0 +1,226 @@
++"""Experimental source-only bounded color and global-lighting candidate.
++
++This module is opt-in. It leaves the current photo pipeline and its defaults alone.
++Recomposition blends the cached bounded-WB endpoint from the source, then applies
++one fixed tone plan analyzed on the original source to that color-strength blend.
++"""
++from __future__ import annotations
++
++import argparse
++import hashlib
++import json
++from pathlib import Path
++import time
++
++import numpy as np
++
++from src.adaptive_lut import validate_rgb
++from src.scene_policy import analyze_scene, scene_limits
++from src.white_balance import correct_white_balance
++from src.global_tone import analyze_tone, apply_tone
++
++VERSION = 'color-lighting-candidate-v1'
++LUMA = np.array([0.2126, 0.7152, 0.0722], dtype=np.float32)
++
++
++def _sha(array: np.ndarray) -> str:
++    contiguous = np.ascontiguousarray(array)
++    return hashlib.sha256(memoryview(contiguous).cast('B')).hexdigest()
++
++
++def _strength(value, name):
++    if (isinstance(value, (bool, np.bool_))
++            or not isinstance(value, (int, float, np.integer, np.floating))
++            or not np.isfinite(value) or not 0 <= value <= 1):
++        raise ValueError(f'{name} must be finite and between 0 and 1')
++    return float(value)
++
++
++def _near_gray(rgb):
++    # Match the conservative channel-spread gate used by the existing WB candidate.
++    sample = rgb[::max(1, (rgb.shape[0] + 255) // 256),
++                 ::max(1, (rgb.shape[1] + 255) // 256)].astype(np.float32) / 255.0
++    return float(np.percentile(np.ptp(sample, axis=-1), 95)) < 2 / 255
++
++
++def _finalize(original, color_base, tone_plan, color_strength, lighting_strength):
++    color_strength = _strength(color_strength, 'color_strength')
++    lighting_strength = _strength(lighting_strength, 'lighting_strength')
++    # The curve is analyzed on original once. The tone module verifies that
++    # exact analysis source while safely applying the same plan to this
++    # strength-specific color blend.
++    color_working = np.empty_like(original)
++    for row in range(0, original.shape[0], 128):
++        source_chunk = original[row:row + 128]
++        base_chunk = color_base[row:row + 128]
++        blended = source_chunk.astype(np.float32) + color_strength * (
++            base_chunk.astype(np.float32) - source_chunk.astype(np.float32))
++        color_working[row:row + 128] = np.clip(np.floor(blended + 0.5), 0, 255).astype(np.uint8)
++    tone_meta, toned = apply_tone(color_working, tone_plan, lighting_strength,
++                                  source_rgb=original)
++    if color_strength == 0 and lighting_strength == 0:
++        output = original.copy()
++        composition = 'exact source identity; neither adjustment is applied'
++    else:
++        output = toned
++        composition = ('cached bounded-WB endpoint blended from original at color_strength, '
++                       'then the fixed source-analyzed tone curve applied at lighting_strength')
++
++    new_black_count = new_full_count = post_black = post_full = 0
++    for row in range(0, original.shape[0], 128):
++        source_chunk = original[row:row + 128]
++        output_chunk = output[row:row + 128]
++        new_black = np.all(output_chunk == 0, axis=-1) & ~np.all(source_chunk == 0, axis=-1)
++        new_full = np.any(output_chunk == 255, axis=-1) & ~np.any(source_chunk == 255, axis=-1)
++        new_black_count += int(new_black.sum())
++        new_full_count += int(new_full.sum())
++        bad = new_black | new_full
++        output_chunk[bad] = source_chunk[bad]
++        post_black += int((np.all(output_chunk == 0, axis=-1) & ~np.all(source_chunk == 0, axis=-1)).sum())
++        post_full += int((np.any(output_chunk == 255, axis=-1) & ~np.any(source_chunk == 255, axis=-1)).sum())
++    guarded_count = new_black_count + new_full_count
++    metadata = {
++        'version': VERSION,
++        'color_strength': color_strength,
++        'lighting_strength': lighting_strength,
++        'tone': tone_meta,
++        'composition': composition,
++        'source_sha256': _sha(original),
++        'color_base_sha256': _sha(color_base),
++        'output_sha256': _sha(output),
++        'source_relative_guards': {
++            'new_black_before_restore': new_black_count,
++            'new_full_before_restore': new_full_count,
++            'restored_positions': guarded_count,
++            'new_black_after_restore': post_black,
++            'new_full_after_restore': post_full,
++        },
++        'quality_status': 'experimental; frozen photographic comparison and aesthetic acceptance pending',
++        'semantics': ('Source-only bounded learned display-sRGB WB and source-bound '
++                      'global encoded-luma tone adjustments with separate strengths; no LUT chain, '
++                      'no sharpening or detail generation.'),
++    }
++    return metadata, output
++
++
++def correct(rgb, evidence=None):
++    """Analyze source once and return ``(metadata, color_base, adjusted)``."""
++    validate_rgb(rgb)
++    original = np.ascontiguousarray(rgb).copy()
++    started = time.perf_counter()
++    try:
++        scene = analyze_scene(original) if evidence is None else evidence
++        policy = scene_limits(original, scene)
++        wb_meta = {'version': 'bounded-deepwb-v2', 'status': 'skipped',
++                   'applied': False, 'reason': 'near_gray_source'}
++        color_base = original.copy()
++        if not _near_gray(original):
++            wb_meta, candidate = correct_white_balance(original, scene, policy)
++            if wb_meta.get('applied'):
++                color_base = candidate.copy()
++        # Reuse the existing source scene evidence for intent protection. The
++        # tone analyzer interprets the two source views conservatively.
++        tone_plan = analyze_tone(original, scene)
++        final_meta, adjusted = _finalize(original, color_base, tone_plan, 1., 1.)
++        metadata = {
++            **final_meta,
++            'processing_version': VERSION,
++            'selected_recipe': VERSION,
++            'input_status': 'experimental_color_lighting',
++            'scene_analysis': scene,
++            'scene_policy': policy,
++            'white_balance': wb_meta,
++            'tone_plan': tone_plan,
++            'processing_seconds': time.perf_counter() - started,
++        }
++        return metadata, color_base, adjusted
++    except Exception as error:
++        # Safe source-preserving failure; metadata records why no candidate was made.
++        try:
++            tone_plan = analyze_tone(original, {'status': 'unavailable'})
++        except Exception:
++            tone_plan = None
++        return {
++            'version': VERSION,
++            'processing_version': VERSION,
++            'selected_recipe': VERSION,
++            'input_status': 'experimental_color_lighting',
++            'status': 'fallback',
++            'error': type(error).__name__ + ': ' + str(error)[:200],
++            'source_sha256': _sha(original),
++            'color_base_sha256': _sha(original),
++            'output_sha256': _sha(original),
++            'white_balance': {'version': 'bounded-deepwb-v2', 'status': 'skipped',
++                              'applied': False, 'reason': 'candidate_fallback'},
++            'tone_plan': tone_plan,
++            'quality_status': 'experimental; processing fallback to exact source',
++            'source_relative_guards': {'new_black_after_restore': 0,
++                                       'new_full_after_restore': 0},
++            'processing_seconds': time.perf_counter() - started,
++        }, original.copy(), original.copy()
++
++
++def recompose(original, color_base, tone_plan, color_strength=1., lighting_strength=1.):
++    """Recompose any strengths from source and cached color endpoint/plan."""
++    validate_rgb(original)
++    validate_rgb(color_base)
++    if color_base.shape != original.shape:
++        raise ValueError('color_base must have the same shape as original')
++    return _finalize(np.ascontiguousarray(original), np.ascontiguousarray(color_base),
++                     tone_plan, color_strength, lighting_strength)
++
++
++def process_photo(path):
++    """Decode one supported rendered photo and return metadata plus cached arrays."""
++    from src.photo_input import decode_photo, FORMATS
++
++    started = time.perf_counter()
++    path = Path(path)
++    original, profile = decode_photo(path)
++    metadata, color_base, adjusted = correct(original)
++    file_hash = hashlib.sha256(path.read_bytes()).hexdigest()
++    metadata.update({
++        'schema_version': 1,
++        'processing_version': VERSION,
++        'input_status': 'experimental_color_lighting',
++        'input_format': FORMATS[path.suffix.lower()],
++        'input_sha256': file_hash,
++        'input_size': [int(original.shape[1]), int(original.shape[0])],
++        'output_size': [int(original.shape[1]), int(original.shape[0])],
++        'icc': {'embedded_icc_converted_to_srgb': bool(profile),
++                'without_icc': 'assumed sRGB'},
++        'output_semantics': 'opaque 8-bit display-sRGB pixels; source-relative endpoint guard',
++        'original_sha256': _sha(original),
++        'color_base_sha256': _sha(color_base),
++        'adjusted_sha256': _sha(adjusted),
++        'selected_recipe': VERSION,
++        'quality_status': metadata.get('quality_status',
++            'experimental; frozen photographic comparison and aesthetic acceptance pending'),
++        'timing': {'end_to_end_seconds': time.perf_counter() - started},
++    })
++    return metadata, {'original': original, 'color_base': color_base, 'adjusted': adjusted}
++
++
++def main(argv=None):
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument('photo', help='JPG, PNG or WebP input')
++    parser.add_argument('--output', metavar='JSON', help='write metadata JSON to this path')
++    parser.add_argument('--preview-source', metavar='NPZ',
++                        help='write source, color_base, adjusted and cached plan to this NPZ')
++    args = parser.parse_args(argv)
++    metadata, images = process_photo(args.photo)
++    payload = json.dumps(metadata, indent=2, sort_keys=True, allow_nan=False)
++    if args.output:
++        Path(args.output).write_text(payload + '\n', encoding='utf-8')
++    else:
++        print(payload)
++    if args.preview_source:
++        Path(args.preview_source).parent.mkdir(parents=True, exist_ok=True)
++        np.savez_compressed(args.preview_source,
++                            original=images['original'], color_base=images['color_base'],
++                            adjusted=images['adjusted'],
++                            tone_plan_json=np.asarray(json.dumps(metadata.get('tone_plan'))))
++
++
++if __name__ == '__main__':
++    main()
+--- before/app/streamlit_app.py
++++ after/app/streamlit_app.py
+@@ -30,7 +30,7 @@
+ 
+ def clear_prediction():
+     st.session_state.pop('prediction', None)
+-    for key in ('automatic_attempt','automatic_error','jpeg_preview_estimates','jpeg_preview_manual','jpeg_manual_exposure','jpeg_manual_recovery','restoration_strength','photo_strength','photo_shadow_strength','photo_shadow_result','photo_export_token','photo_saved_png','photo_inspect_details','photo_detail_x','photo_detail_y','photo_delivery','photo_jpeg_token'):
++    for key in ('automatic_attempt','automatic_error','jpeg_preview_estimates','jpeg_preview_manual','jpeg_manual_exposure','jpeg_manual_recovery','restoration_strength','photo_strength','photo_shadow_strength','photo_color_strength','photo_lighting_strength','photo_shadow_result','photo_color_lighting_result','photo_export_token','photo_saved_png','photo_inspect_details','photo_detail_x','photo_detail_y','photo_delivery','photo_jpeg_token'):
+         st.session_state.pop(key,None)
+     reset_fine_tuning()
+ 
+@@ -264,7 +264,7 @@
+         return metadata,adjusted
+ 
+ 
+-def run_job(data,suffix='.dng',enhance=False,natural=False,recipe='auto',color=False,scene_aware=False):
++def run_job(data,suffix='.dng',enhance=False,natural=False,recipe='auto',color=False,scene_aware=False,lighting=False):
+     started=time.perf_counter()
+     if not 0 < len(data) <= 128 * 1024 * 1024:
+         raise ValueError('The file must be nonempty and no larger than 128 MB.')
+@@ -273,14 +273,16 @@
+     if color and suffix=='.dng': raise ValueError('Natural color supports rendered photos, not DNG.')
+     if suffix in ('.png','.webp') and not color: raise ValueError('PNG and WebP require automatic or natural color processing.')
+     if scene_aware and not color: raise ValueError('Scene-aware adjustment currently supports the JPEG color workflow only.')
++    if lighting and (not color or suffix=='.dng'):
++        raise ValueError('Experimental color and lighting requires a rendered photo color workflow.')
+     with job_lock(), tempfile.TemporaryDirectory(prefix='shotsense-') as directory:
+         folder = Path(directory)
+         source, result, preview = [folder / name for name in ('input'+suffix,'result.json','preview-source.npz')]
+         source.write_bytes(data)
+         restoration = enhance and suffix != '.dng' and not natural and not color
+-        module='src.lut_natural' if color else 'src.photo_engine' if natural else ('src.inference' if suffix=='.dng' else ('src.jpeg_restoration' if restoration else 'src.jpeg_inference'))
++        module='src.color_lighting_candidate' if lighting else 'src.lut_natural' if color else 'src.photo_engine' if natural else ('src.inference' if suffix=='.dng' else ('src.jpeg_restoration' if restoration else 'src.jpeg_inference'))
+         bundle=ROOT/'artifacts/jpeg_restoration' if restoration else BUNDLE
+-        arguments=(['--automatic-color'] if scene_aware else []) if color else ['--recipe',recipe] if natural else ['--bundle',str(bundle)]
++        arguments=([] if lighting else ['--automatic-color'] if scene_aware else []) if color else ['--recipe',recipe] if natural else ['--bundle',str(bundle)]
+         try:
+             run_worker([sys.executable,'-m',module,str(source),*arguments,
+                         '--output',str(result),'--preview-source',str(preview)])
+@@ -298,11 +300,104 @@
+         payload=json.loads(result.read_text())
+         payload['timing']['local_worker_seconds']=time.perf_counter()-started
+         with np.load(preview,allow_pickle=False) as cached:
+-            linear=({name:cached[name].copy() for name in ('original','natural_base','adjusted')} if color else
++            linear=({name:cached[name].copy() for name in ('original','color_base','adjusted')} if lighting else
++                    {name:cached[name].copy() for name in ('original','natural_base','adjusted')} if color else
+                     {name:cached[name].copy() for name in ('original','adjusted')} if natural else
+                     {name:cached[name].copy() for name in ('original','restored')} if restoration
+                     else validate_source(cached['linear_rgb'].copy()))
+         return payload, linear
++
++
++def invalidate_photo_exports():
++    for key in ('photo_export_token','photo_saved_png','photo_jpeg_token','photo_delivery'):
++        st.session_state.pop(key,None)
++
++
++def _color_lighting_plan_identity(result,preview):
++    from src.global_tone import COLOR_DOMAIN,VERSION as TONE_VERSION
++    original=preview.get('original')
++    color_base=preview.get('color_base')
++    plan=result.get('tone_plan')
++    if (not isinstance(original,np.ndarray) or original.dtype!=np.uint8 or original.ndim!=3
++            or original.shape[-1]!=3 or not isinstance(color_base,np.ndarray)
++            or color_base.dtype!=np.uint8 or color_base.shape!=original.shape
++            or not isinstance(plan,dict) or plan.get('version')!=TONE_VERSION
++            or plan.get('domain')!=COLOR_DOMAIN):
++        return None
++    try:
++        source=plan.get('source');curve=plan.get('curve')
++        if (not isinstance(source,dict) or source.get('size')!=[original.shape[1],original.shape[0]]
++                or source.get('sha256')!=hashlib.sha256(np.ascontiguousarray(original)).hexdigest()
++                or not isinstance(curve,dict) or curve.get('interpolation')!='piecewise-linear'
++                or not isinstance(plan.get('suggestion'),str) or not isinstance(plan.get('reasons'),list)):
++            return None
++        x=np.asarray(curve.get('x'),dtype=np.float64);y=np.asarray(curve.get('y'),dtype=np.float64)
++        if (x.ndim!=1 or y.ndim!=1 or len(x)!=len(y) or len(x)<2 or len(x)>64
++                or not np.isfinite(x).all() or not np.isfinite(y).all()
++                or x[0]!=0 or x[-1]!=1 or y[0]!=0 or y[-1]!=1
++                or (np.diff(x)<=0).any() or (np.diff(y)<=0).any()
++                or (x<0).any() or (x>1).any() or (y<0).any() or (y>1).any()):
++            return None
++        serialized=json.dumps(plan,sort_keys=True,separators=(',',':'),allow_nan=False)
++    except (TypeError,ValueError,OverflowError):
++        return None
++    return hashlib.sha256(serialized.encode()).hexdigest()
++
++
++def color_lighting_controls(result,preview):
++    from src.color_lighting_candidate import VERSION as CANDIDATE_VERSION,recompose
++    plan_identity=_color_lighting_plan_identity(result,preview)
++    if plan_identity is None:
++        try:
++            invalid_plan=json.dumps(result.get('tone_plan'),sort_keys=True,separators=(',',':'),
++                                    allow_nan=False,default=repr)
++        except (TypeError,ValueError,OverflowError):
++            invalid_plan=repr(result.get('tone_plan'))
++        fallback_identity=('identity-fallback',result.get('input_sha256'),CANDIDATE_VERSION,
++                           result.get('color_base_sha256'),hashlib.sha256(invalid_plan.encode()).hexdigest())
++        cached=st.session_state.get('photo_color_lighting_result')
++        if not cached or cached[0]!=fallback_identity:
++            invalidate_photo_exports()
++            st.session_state['photo_color_lighting_result']=(fallback_identity,None,None)
++        original=preview['original']
++        source_hash=hashlib.sha256(np.ascontiguousarray(original)).hexdigest()
++        result=dict(result)
++        result.update(color_strength=0.,lighting_strength=0.,output_sha256=source_hash,
++                      adjusted_sha256=source_hash,composition='Identity fallback; tone plan unavailable.',
++                      source_relative_guards={'new_black_after_restore':0,'new_full_after_restore':0})
++        result.pop('tone',None)
++        wb=dict(result.get('white_balance',{}));wb['applied']=False
++        result['white_balance']=wb
++        # Keep the identity result tied to the stable source array across reruns.
++        # photo_downloads uses the delivery arrays in its token; copying here on
++        # every rerun makes the prepared token stale before the button renders.
++        return result,{'original':original,'color_base':original,'adjusted':original},False
++    color_strength=st.slider('Color strength',0,100,100,step=5,key='photo_color_strength',
++                             on_change=invalidate_photo_exports)/100
++    lighting_strength=st.slider('Lighting strength',0,100,100,step=5,key='photo_lighting_strength',
++                                on_change=invalidate_photo_exports)/100
++    identity=(result['input_sha256'],CANDIDATE_VERSION,result['color_base_sha256'],
++              plan_identity,color_strength,lighting_strength)
++    cached=st.session_state.get('photo_color_lighting_result')
++    if not cached or cached[0]!=identity:
++        invalidate_photo_exports()
++        metadata,pixels=recompose(preview['original'],preview['color_base'],result['tone_plan'],
++                                  color_strength,lighting_strength)
++        cached=(identity,metadata,pixels)
++        st.session_state['photo_color_lighting_result']=cached
++    metadata,pixels=cached[1:]
++    result=dict(result)
++    result.update(color_strength=metadata['color_strength'],
++                  lighting_strength=metadata['lighting_strength'],
++                  tone=metadata['tone'],composition=metadata['composition'],
++                  output_sha256=metadata['output_sha256'],adjusted_sha256=metadata['output_sha256'],
++                  source_relative_guards=metadata['source_relative_guards'])
++    wb=dict(result.get('white_balance',{}))
++    wb_base=bool(wb.get('candidate_applied',wb.get('applied')))
++    wb['candidate_applied']=wb_base
++    wb['applied']=bool(wb_base and color_strength>0)
++    result['white_balance']=wb
++    return result,{'original':preview['original'],'color_base':preview['color_base'],'adjusted':pixels},True
+ 
+ 
+ def fine_tuning_controls(result,preview):
+@@ -393,11 +488,21 @@
+     downloads=st.container(border=True)
+     with st.expander('Optional adjustments'):
+         st.caption('Adjust these only if you prefer a different look.')
+-        if result['input_status']=='experimental_natural_lut':
++        if result['input_status']=='experimental_color_lighting':
++            result,preview,has_plan=color_lighting_controls(result,preview)
++            if has_plan:
++                st.caption('Experimental · adjust color and lighting separately.')
++            else:
++                st.caption('Lighting plan unavailable; showing the original.')
++            strength=st.slider('Adjustment strength',0,100,100,step=5,key='photo_strength',
++                               on_change=invalidate_photo_exports)/100
++            st.session_state.prediction=(result,preview)
++        elif result['input_status']=='experimental_natural_lut':
+             result,preview=natural_shadow_controls(result,preview)
++            strength=st.slider('Adjustment strength',0,100,100,step=5,key='photo_strength')/100
+         else:
+             result,preview=fine_tuning_controls(result,preview)
+-        strength=st.slider('Adjustment strength',0,100,100,step=5,key='photo_strength')/100
++            strength=st.slider('Adjustment strength',0,100,100,step=5,key='photo_strength')/100
+     delivery=current_delivery(preview,strength)
+     baseline,rendered=delivery.overview();metadata=delivery.metadata
+     if result['input_status']=='experimental_natural_lut':
+@@ -451,6 +556,11 @@
+                              on_change=clear_prediction,
+                              disabled=jpeg_workflow not in ('Automatic (recommended)', 'Natural color (experimental)'),
+                              help='Automatically corrects supported color casts and preserves night/sunset mood. Sepia and deliberately graded photos may still change; compare the original.')
++    experimental_processing='Color correction'
++    if scene_aware:
++        experimental_processing=st.selectbox('Experimental processing',
++            ['Color correction','Color and lighting'],key='experimental_processing',
++            on_change=clear_prediction)
+ automatic=jpeg_workflow=='Automatic (recommended)'
+ natural=jpeg_workflow=='Natural adjustment (experimental)'
+ color=jpeg_workflow=='Natural color (experimental)'
+@@ -494,7 +604,10 @@
+     else:
+         attempt=(upload.name,Path(upload.name).suffix.lower(),hashlib.sha256(upload.getvalue()).hexdigest())
+         if scene_aware and Path(upload.name).suffix.lower()!='.dng':
+-            from src.automatic_color import VERSION as color_version
++            if experimental_processing=='Color and lighting':
++                from src.color_lighting_candidate import VERSION as color_version
++            else:
++                from src.automatic_color import VERSION as color_version
+             attempt += (color_version,)
+         # ponytail: one attempt per input prevents rerun loops; explicit retry handles transient failures.
+         if attempt!=st.session_state.get('automatic_attempt'):analyze=True
+@@ -516,11 +629,15 @@
+             job_color=color or (automatic and suffix.lower()!='.dng')
+             job_natural=natural or (automatic and suffix.lower()=='.dng')
+             job_scene = bool(scene_aware and job_color)
+-            st.session_state.prediction = run_job(data,suffix,natural=job_natural,recipe=recipe,color=job_color,scene_aware=job_scene)
++            job_lighting=bool(job_scene and suffix.lower()!='.dng'
++                              and experimental_processing=='Color and lighting')
++            st.session_state.prediction = run_job(data,suffix,natural=job_natural,recipe=recipe,
++                color=job_color,scene_aware=job_scene and not job_lighting,lighting=job_lighting)
+             st.session_state.prediction[0]['input_name']=upload.name if analyze else 'Project sample'
+             if automatic:
+                 st.session_state.prediction[0]['automatic_workflow']={'version':'automatic-photo-ui-v1',
+-                    'backend':('automatic-color-v2' if job_scene else 'protected-natural-color') if job_color else 'conservative-native-raw'}
++                    'backend':(st.session_state.prediction[0].get('processing_version','protected-natural-color')
++                               if job_scene else 'protected-natural-color') if job_color else 'conservative-native-raw'}
+             elif not natural and not color:
+                 st.session_state.prediction[0]['jpeg_workflow']='manual' if jpeg_workflow.startswith('Manual') else 'legacy'
+     except subprocess.TimeoutExpired:
+@@ -542,6 +659,9 @@
+         show_photo_result(result,preview)
+         st.stop()
+     if result.get('input_status') == 'experimental_natural_lut':
++        show_photo_result(result,preview)
++        st.stop()
++    if result.get('input_status') == 'experimental_color_lighting':
+         show_photo_result(result,preview)
+         st.stop()
+     if result.get('input_status') == 'experimental_photo_engine':
+--- before/tests/test_automatic_color_v2.py
++++ after/tests/test_automatic_color_v2.py
+@@ -1,4 +1,5 @@
+ import io
++import hashlib
+ import numpy as np
+ from PIL import Image
+ import pytest
+@@ -19,6 +20,13 @@
+         a=feed['image'].copy();a[:,0]+=.1;a[:,2]-=.1
+         return [a]
+ 
++class LowCodeModel:
++    def get_inputs(self):return [type('Input',(),{'name':'image'})()]
++    def run(self,_,feed):
++        a=feed['image']
++        y=.2126*a[:,0:1]+.7152*a[:,1:2]+.0722*a[:,2:3]
++        return [np.repeat(y,3,axis=1)]
++
+ def test_native_chroma_bounds_luminance_and_export(monkeypatch,tmp_path):
+     monkeypatch.setattr(ac,'load_wb_model',lambda:Model())
+     monkeypatch.setattr(ac,'analyze_scene',lambda _:scene())
+@@ -30,6 +38,7 @@
+     path=tmp_path/'input.png';Image.fromarray(rgb).save(path)
+     result,pixels=ac.process_photo(path)
+     assert result['processing_version']==ac.VERSION
++    assert result['selected_recipe']==ac.VERSION
+     np.testing.assert_array_equal(pixels['adjusted'],out)
+     _,zero,_=render_photo(pixels,0)
+     np.testing.assert_array_equal(np.asarray(Image.open(io.BytesIO(zero))),rgb)
+@@ -47,6 +56,9 @@
+     rgb=photo()
+     meta,out=ac.correct(rgb,{'status':'unavailable'})
+     assert meta['wb']=='fallback';np.testing.assert_array_equal(out,rgb)
++    assert meta['version']==ac.VERSION=='automatic-color-v2.1'
++    assert meta['wb_quantization_restored_pixel_positions']==0
++    assert meta['final_new_black_pixel_positions']==meta['final_new_full_pixel_positions']==0
+     class Bad(Model):
+         def run(self,*args):return [np.full((1,3,384,384),np.nan,dtype=np.float32)]
+     monkeypatch.setattr(ac,'load_wb_model',lambda:Bad())
+@@ -54,9 +66,96 @@
+     assert meta['wb']=='fallback';np.testing.assert_array_equal(out,rgb)
+     with pytest.raises(ValueError):ac.correct(rgb.astype(float))
+ 
++def test_missing_wb_model_retains_source_with_compatible_guards(monkeypatch):
++    monkeypatch.setattr(ac,'load_wb_model',lambda:(_ for _ in ()).throw(FileNotFoundError('model unavailable')))
++    rgb=photo()
++    meta,base,out=ac.correct(rgb,scene(),True)
++    assert meta['wb']=='fallback'
++    assert meta['version']==ac.VERSION
++    np.testing.assert_array_equal(base,rgb)
++    np.testing.assert_array_equal(out,rgb)
++    assert meta['final_new_black_pixel_positions']==meta['final_new_full_pixel_positions']==0
++
+ def test_monochrome_and_gray_mapping_preserve_chroma(monkeypatch):
+     monkeypatch.setattr(ac,'load_wb_model',lambda:pytest.fail('gray should bypass model'))
+     gray=np.repeat(photo()[...,:1],3,axis=-1)
+     meta,base,out=ac.correct(gray,scene(),True)
+     np.testing.assert_array_equal(base,gray)
+     assert np.all(out[...,0]==out[...,1]) and np.all(out[...,1]==out[...,2])
++
++def test_low_code_wb_quantization_restores_only_new_black_positions(monkeypatch):
++    monkeypatch.setattr(ac,'load_wb_model',lambda:LowCodeModel())
++    monkeypatch.setattr(ac,'analyze_scene',lambda _:scene())
++    rgb=photo()
++    rgb[:8,:8]=[1,0,0]
++    rgb[8:12,:4]=[2,1,0]
++    rgb[8:12,4:8]=[0,0,0]
++    rgb[12,0]=[120,80,40]
++    rgb[12,1]=[254,254,254]
++    rgb[12,2]=[255,255,255]
++    meta,base,out=ac.correct(rgb,return_base=True)
++    assert meta['wb']=='deepwb_chroma_65pct'
++    # This model maps [1,0,0] below half a code in every channel before
++    # uint8 rounding; the entire 8x8 patch is restored to its exact source.
++    np.testing.assert_array_equal(base[:8,:8],rgb[:8,:8])
++    assert meta['wb_quantization_restored_pixel_positions']>=64
++    assert np.all(base[8:12,:8][~np.all(rgb[8:12,:8]==0,axis=-1)].any(axis=-1))
++    assert not np.any(np.all(base==0,axis=-1)&~np.all(rgb==0,axis=-1))
++    assert not np.any(np.any(base[12,1:2]==255,axis=-1))
++    assert meta['final_new_black_pixel_positions']==meta['final_new_full_pixel_positions']==0
++    # This unrelated midtone retains the pre-fix mapping result exactly.
++    np.testing.assert_array_equal(base[12,0],[98,84,70])
++    assert np.array_equal(base[12,2],rgb[12,2])
++    assert np.all(out>=base)
++
++def test_final_chain_guard_falls_back_to_exact_source(monkeypatch):
++    monkeypatch.setattr(ac,'load_wb_model',lambda:Model())
++    monkeypatch.setattr(ac,'analyze_scene',lambda _:scene())
++    def broken_shadow(base,strength):
++        return {'version':'test','strength':strength},np.zeros_like(base)
++    monkeypatch.setattr(ac,'apply_shadow_lift',broken_shadow)
++    rgb=photo()
++    meta,base,out=ac.correct(rgb,return_base=True)
++    assert meta['wb']=='fallback'
++    assert 'Final automatic-color endpoint guard failed' in meta['reason']
++    np.testing.assert_array_equal(base,rgb)
++    np.testing.assert_array_equal(out,rgb)
++    assert meta['final_new_black_pixel_positions']==meta['final_new_full_pixel_positions']==0
++
++@pytest.mark.parametrize('identity_shadow_fails',[False,True])
++def test_process_photo_model_fallback_keeps_shadow_controls_usable(monkeypatch,tmp_path,identity_shadow_fails):
++    monkeypatch.setattr(ac,'analyze_scene',lambda _:scene())
++    calls=[]
++    def missing_model():
++        calls.append('model')
++        raise FileNotFoundError('model unavailable')
++    monkeypatch.setattr(ac,'load_wb_model',missing_model)
++    native_shadow=ac.apply_shadow_lift
++    if identity_shadow_fails:
++        monkeypatch.setattr(ac,'apply_shadow_lift',lambda *_:(_ for _ in ()).throw(RuntimeError('shadow unavailable')))
++    rgb=photo();path=tmp_path/'fallback.png';Image.fromarray(rgb).save(path)
++    result,pixels=ac.process_photo(path)
++    assert calls==['model']
++    np.testing.assert_array_equal(pixels['natural_base'],rgb)
++    np.testing.assert_array_equal(pixels['adjusted'],rgb)
++    shadows=result['shadow_adjustment']
++    assert shadows['version']=='natural-shadow-curve-v1'
++    assert shadows['strength']==shadows['selection']['suggested_strength']==0
++    assert shadows['size']==[rgb.shape[1],rgb.shape[0]]
++    assert shadows['row_chunk']==128 and shadows['seconds']>=0
++    assert shadows['new_black_pixel_fraction']==shadows['new_full_channel_fraction']==0
++    source_hash=hashlib.sha256(np.ascontiguousarray(pixels['natural_base'])).hexdigest()
++    assert shadows['input_pixels_sha256']==shadows['output_pixels_sha256']==source_hash
++    # The UI's changed-slider path uses the saved input hash then processes
++    # the fixed natural base at the chosen nonzero strength.
++    tuned_meta,tuned=native_shadow(pixels['natural_base'],.25)
++    assert tuned_meta['input_pixels_sha256']==source_hash
++    assert tuned_meta['strength']==.25 and tuned.shape==rgb.shape
++
++def test_zero_strength_is_exact_identity(monkeypatch):
++    monkeypatch.setattr(ac,'load_wb_model',lambda:pytest.fail('gray should bypass model'))
++    rgb=np.zeros((32,40,3),dtype=np.uint8)
++    meta,base,out=ac.correct(rgb,scene(),True)
++    assert meta['shadow_strength']==0
++    np.testing.assert_array_equal(base,rgb)
++    np.testing.assert_array_equal(out,rgb)
+--- before/tests/test_global_tone.py
++++ after/tests/test_global_tone.py
+@@ -0,0 +1,165 @@
++import copy
++import json
++
++import numpy as np
++import pytest
++
++from src.global_tone import analyze_tone, apply_tone
++
++
++def explicit_lift_plan(source):
++    plan = analyze_tone(source)
++    plan['curve'] = {
++        'x': [0.0, 0.2, 0.5, 0.78, 1.0],
++        'y': [0.0, 0.24, 0.57, 0.82, 1.0],
++        'interpolation': 'piecewise-linear',
++    }
++    return plan
++
++
++def test_json_round_trip_zero_strength_and_source_immutability():
++    source = np.arange(8 * 19 * 3, dtype=np.uint8).reshape(8, 19, 3)
++    before = source.copy()
++    plan = json.loads(json.dumps(analyze_tone(source), allow_nan=False))
++    metadata, result = apply_tone(source, plan, strength=0.0)
++    assert np.array_equal(result, source)
++    assert np.array_equal(source, before)
++    assert metadata['identity'] is True
++    assert metadata['source_sha256'] == metadata['output_sha256']
++
++
++def test_tone_keeps_gray_pixels_neutral_and_ramp_monotone_with_fixed_endpoints():
++    ramp = np.linspace(0, 255, 256, dtype=np.uint8)
++    source = np.repeat(ramp[:, None, None], 3, axis=2)
++    plan = explicit_lift_plan(source)
++    metadata, result = apply_tone(source, plan)
++    assert np.array_equal(result[:, :, 0], result[:, :, 1])
++    assert np.array_equal(result[:, :, 1], result[:, :, 2])
++    assert np.all(np.diff(result[:, 0, 0].astype(np.int16)) >= 0)
++    assert result[0, 0, 0] == 0
++    assert result[-1, 0, 0] == 255
++    assert metadata['new_black_pixel_positions'] == 0
++    assert metadata['new_full_pixel_positions'] == 0
++
++
++def test_saturated_colors_are_bounded_without_creating_unintended_full_pixels():
++    colors = np.array([[255, 0, 0], [0, 255, 0], [0, 0, 255],
++                       [240, 20, 12], [14, 238, 35], [9, 18, 241]], dtype=np.uint8)
++    source = np.tile(colors, (3, 1, 1))
++    original = source.copy()
++    _, result = apply_tone(source, explicit_lift_plan(source))
++    assert np.array_equal(source, original)
++    assert not np.any(np.any(result == 255, axis=-1) & ~np.any(source == 255, axis=-1))
++    assert np.all((result >= 0) & (result <= 255))
++    # Existing full-channel colors remain valid and cannot exceed the uint8 gamut.
++    assert np.array_equal(result[:, :3], source[:, :3])
++
++
++def test_plan_is_source_bound_and_rejects_invalid_version_curve_and_strength():
++    source = np.full((5, 7, 3), 90, dtype=np.uint8)
++    plan = explicit_lift_plan(source)
++    with pytest.raises(ValueError, match='source hash/size'):
++        apply_tone(source + np.uint8(1), plan)
++    bad = copy.deepcopy(plan)
++    bad['version'] = 'future'
++    with pytest.raises(ValueError, match='version'):
++        apply_tone(source, bad)
++    bad = copy.deepcopy(plan)
++    bad['curve']['y'] = [0.0, 0.3, 0.29, 0.8, 1.0]
++    with pytest.raises(ValueError, match='strictly increasing'):
++        apply_tone(source, bad)
++    bad = copy.deepcopy(plan)
++    bad['curve']['y'][2] = float('nan')
++    with pytest.raises(ValueError, match='finite'):
++        apply_tone(source, bad)
++    for invalid in (-0.01, 1.01, float('nan'), float('inf'), True):
++        with pytest.raises(ValueError, match='Strength'):
++            apply_tone(source, plan, strength=invalid)
++
++
++def test_automatic_selection_is_conservative_and_emits_json_reasons():
++    ordinary = np.full((24, 32, 3), 112, dtype=np.uint8)
++    night = np.full((24, 32, 3), 14, dtype=np.uint8)
++    very_dark = np.full((24, 32, 3), 10, dtype=np.uint8)
++    dim = np.full((24, 32, 3), 32, dtype=np.uint8)
++    assert analyze_tone(ordinary)['suggestion'] == 'identity'
++    assert analyze_tone(night)['suggestion'] == 'identity'
++    assert 'very_dark_source_preserved' in analyze_tone(very_dark)['reasons']
++    assert analyze_tone(dim)['suggestion'] != 'identity'
++    unavailable = {'status': 'unavailable', 'error': 'recognizer offline'}
++    malformed = {'status': 'available', 'views': {'full_frame': {}}}
++    assert analyze_tone(dim, evidence=unavailable)['suggestion'] == 'identity'
++    assert analyze_tone(dim, evidence=malformed)['suggestion'] == 'identity'
++    json.dumps(analyze_tone(dim), allow_nan=False)
++
++
++def test_scene_policy_views_protect_night_sunset_and_uncertain_light():
++    def evidence_for(first, second=None):
++        def view(label):
++            scores = {name: -0.1 for name in (
++                'daylight', 'overcast', 'sunset_sunrise', 'night',
++                'indoor_artificial', 'indoor_natural', 'underexposed_daylight')}
++            scores[label] = 0.4
++            return {'lighting': scores}
++        return {'status': 'available', 'views': {
++            'full_frame': view(first), 'center_crop': view(second or first)}}
++
++    dim = np.full((24, 32, 3), 32, dtype=np.uint8)
++    assert analyze_tone(dim, evidence=evidence_for('daylight'))['suggestion'] != 'identity'
++    night = analyze_tone(dim, evidence=evidence_for('night'))
++    sunset = analyze_tone(dim, evidence=evidence_for('sunset_sunrise'))
++    uncertain = analyze_tone(dim, evidence=evidence_for('daylight', 'overcast'))
++    assert 'night_scene_preserved' in night['reasons']
++    assert 'sunset_silhouette_preserved' in sunset['reasons']
++    assert 'uncertain_lighting_preserved' in uncertain['reasons']
++    assert night['suggestion'] == sunset['suggestion'] == uncertain['suggestion'] == 'identity'
++
++
++def test_identity_curve_at_full_strength_is_reported_as_identity():
++    source = np.full((8, 9, 3), 112, dtype=np.uint8)
++    plan = analyze_tone(source)
++    metadata, result = apply_tone(source, plan, strength=1.0)
++    assert np.array_equal(result, source)
++    assert metadata['identity'] is True
++    assert metadata['identity_reference'] == 'working_base'
++
++
++def test_endpoint_guard_metadata_reports_post_restore_final_counts():
++    source = np.tile(np.array([1, 0, 0], dtype=np.uint8), (4, 5, 1))
++    plan = analyze_tone(source)
++    plan['curve'] = {
++        'x': [0.0, 0.01, 0.2, 0.5, 1.0],
++        'y': [0.0, 0.000001, 0.05, 0.3, 1.0],
++        'interpolation': 'piecewise-linear',
++    }
++    metadata, result = apply_tone(source, plan)
++    assert np.array_equal(result, source)
++    assert metadata['attempted_new_black_pixel_positions'] == source.shape[0] * source.shape[1]
++    assert metadata['endpoint_guard_restored_positions'] == source.shape[0] * source.shape[1]
++    assert metadata['new_black_pixel_positions'] == 0
++    assert metadata['new_full_pixel_positions'] == 0
++    assert metadata['identity'] is True
++
++
++def test_128_row_boundary_is_seamless_and_repeated_application_is_deterministic():
++    ramp = np.tile(np.arange(256, dtype=np.uint8), (260, 1))
++    source = np.repeat(ramp[..., None], 3, axis=2)
++    plan = explicit_lift_plan(source)
++    meta_a, result_a = apply_tone(source, plan)
++    meta_b, result_b = apply_tone(source, json.loads(json.dumps(plan)))
++    assert np.array_equal(result_a, result_b)
++    assert meta_a['output_sha256'] == meta_b['output_sha256']
++    assert np.array_equal(result_a[126:130], np.repeat(result_a[126:127], 4, axis=0))
++
++
++def test_working_base_requires_explicit_matching_analysis_source():
++    source = np.full((6, 9, 3), 90, dtype=np.uint8)
++    plan = explicit_lift_plan(source)
++    working = np.full_like(source, 100)
++    with pytest.raises(ValueError, match='source hash/size'):
++        apply_tone(working, plan)
++    meta, result = apply_tone(working, plan, source_rgb=source)
++    assert meta['source_sha256'] != meta['working_base_sha256']
++    assert np.all(result >= working)
++    _, tone_identity = apply_tone(working, plan, strength=0.0, source_rgb=source)
++    assert np.array_equal(tone_identity, working)
+--- before/tests/test_color_lighting_candidate.py
++++ after/tests/test_color_lighting_candidate.py
+@@ -0,0 +1,158 @@
++import hashlib
++import json
++
++import numpy as np
++from PIL import Image
++import pytest
++
++from src import color_lighting_candidate as candidate
++from src import white_balance
++from src.scene_policy import LIGHTING, SUBJECTS
++
++
++def _scene(light='daylight', subject='people'):
++    view = {
++        'lighting': {key: .1 if key == light else 0. for key in LIGHTING},
++        'subject': {key: .1 if key == subject else 0. for key in SUBJECTS},
++    }
++    return {'status': 'available', 'views': {'full_frame': view, 'center_crop': view}}
++
++
++def _photo():
++    # Avoid endpoints and include low, middle, and highlight values for numeric controls.
++    rng = np.random.default_rng(43)
++    return rng.integers(8, 76, (64, 80, 3), dtype=np.uint8)
++
++
++def _base_from_stub(monkeypatch):
++    calls = {'count': 0}
++
++    def wb_stub(rgb, scene, policy):
++        calls['count'] += 1
++        base = rgb.copy()
++        # Small, deterministic bounded warm-cast correction; no accumulated edits.
++        base[..., 0] = np.maximum(base[..., 0].astype(np.int16) - 2, 0).astype(np.uint8)
++        base[..., 2] = np.minimum(base[..., 2].astype(np.int16) + 2, 255).astype(np.uint8)
++        return {'version': 'bounded-deepwb-v2', 'status': 'applied', 'applied': True,
++                'reason': 'stub_supported_cast', 'output_pixels_sha256': hashlib.sha256(base.tobytes()).hexdigest()}, base
++
++    monkeypatch.setattr(candidate, 'analyze_scene', lambda _: _scene())
++    monkeypatch.setattr(candidate, 'correct_white_balance', wb_stub)
++    return calls
++
++
++def test_source_only_analysis_and_independent_strengths(monkeypatch):
++    calls = _base_from_stub(monkeypatch)
++    source = _photo()
++    before = source.copy()
++    metadata, base, adjusted = candidate.correct(source)
++    plan = metadata['tone_plan']
++    assert calls['count'] == 1
++    assert plan['source']['sha256'] == hashlib.sha256(source.tobytes()).hexdigest()
++
++    # Recomposition uses the same cached base/plan and does not invoke WB again.
++    no_change_meta, no_change = candidate.recompose(source, base, plan, 0., 0.)
++    np.testing.assert_array_equal(no_change, source)
++    color_only_meta, color_only = candidate.recompose(source, base, plan, 1., 0.)
++    tone_only_meta, tone_only = candidate.recompose(source, base, plan, 0., 1.)
++    combined_meta, combined = candidate.recompose(source, base, plan, 1., 1.)
++    assert calls['count'] == 1
++    assert not np.array_equal(color_only, source)
++    assert not np.array_equal(tone_only, source)
++    assert not np.array_equal(combined, color_only)
++    assert not np.array_equal(combined, tone_only)
++    np.testing.assert_array_equal(source, before)
++    assert adjusted.dtype == np.uint8
++    assert no_change_meta['tone']['identity']
++    assert color_only_meta['lighting_strength'] == 0.
++    assert tone_only_meta['color_strength'] == 0.
++    assert combined_meta['source_relative_guards']['new_black_after_restore'] == 0
++    assert combined_meta['source_relative_guards']['new_full_after_restore'] == 0
++
++
++def test_bounded_wbv2_integration_uses_cpu_model_stub(monkeypatch):
++    class ModelStub:
++        def run(self, _, feed):
++            sample = feed['image']
++            y = (sample[:, 0:1] * .2126 + sample[:, 1:2] * .7152
++                 + sample[:, 2:3] * .0722)
++            # Simulated conservative neutral improvement, with no external model load.
++            return [np.clip(y + .45 * (sample - y), 0, 1)]
++
++    monkeypatch.setattr(candidate, 'analyze_scene', lambda _: _scene())
++    monkeypatch.setattr(white_balance, 'load_wb_model', lambda: ModelStub())
++    rng = np.random.default_rng(91)
++    source = rng.integers(30, 190, (96, 128, 3), dtype=np.int16)
++    source[..., 0] = np.clip(source[..., 0] + 18, 0, 255)
++    source[..., 2] = np.clip(source[..., 2] - 12, 0, 255)
++    source = source.astype(np.uint8)
++    metadata, base, adjusted = candidate.correct(source)
++    wb_meta = metadata['white_balance']
++    assert wb_meta['version'] == 'bounded-deepwb-v2'
++    assert wb_meta['applied']
++    assert wb_meta['mode'] in ('full_chroma', 'tint_only')
++    assert base.dtype == adjusted.dtype == np.uint8
++    assert not np.shares_memory(base, source)
++    assert np.all(np.abs(base.astype(np.int16) - source.astype(np.int16)) <= 10)
++
++
++def test_processing_failure_returns_recomposable_identity_plan(monkeypatch):
++    source = _photo()
++    monkeypatch.setattr(candidate, 'scene_limits',
++                        lambda *_: (_ for _ in ()).throw(RuntimeError('stub failure')))
++    metadata, base, output = candidate.correct(source, evidence={'status': 'available'})
++    assert metadata['status'] == 'fallback'
++    assert metadata['white_balance']['applied'] is False
++    assert metadata['tone_plan'] is not None
++    _, lighting_only = candidate.recompose(source, base, metadata['tone_plan'], 0., 1.)
++    _, all_off = candidate.recompose(source, base, metadata['tone_plan'], 0., 0.)
++    np.testing.assert_array_equal(output, source)
++    np.testing.assert_array_equal(lighting_only, source)
++    np.testing.assert_array_equal(all_off, source)
++
++
++def test_tone_plan_rejects_another_source():
++    source = _photo()
++    metadata, base, _ = candidate.correct(source, evidence={'status': 'unavailable'})
++    wrong = source.copy()
++    wrong[0, 0, 0] ^= 1
++    with pytest.raises(ValueError, match='source|Source|hash'):
++        candidate.recompose(wrong, base, metadata['tone_plan'], 0., 1.)
++
++
++def test_near_gray_skips_wb_exactly(monkeypatch):
++    monkeypatch.setattr(candidate, 'analyze_scene', lambda _: _scene())
++    monkeypatch.setattr(candidate, 'correct_white_balance', lambda *args: pytest.fail('gray should skip WB'))
++    gray = np.repeat(_photo()[..., :1], 3, axis=-1)
++    metadata, base, _ = candidate.correct(gray)
++    np.testing.assert_array_equal(base, gray)
++    assert metadata['white_balance']['reason'] == 'near_gray_source'
++
++
++@pytest.mark.parametrize('value,name', [(-.1, 'color_strength'), (1.1, 'lighting_strength'),
++                                         (float('nan'), 'color_strength')])
++def test_strength_validation(value, name):
++    source = _photo()
++    metadata, base, _ = candidate.correct(source, evidence={'status': 'unavailable'})
++    args = {'color_strength': 1., 'lighting_strength': 1.}
++    args[name] = value
++    with pytest.raises(ValueError, match='strength|Strength'):
++        candidate.recompose(source, base, metadata['tone_plan'], **args)
++
++
++def test_process_photo_records_input_icc_size_hash_and_arrays(monkeypatch, tmp_path):
++    monkeypatch.setattr(candidate, 'analyze_scene', lambda _: {'status': 'unavailable'})
++    source = _photo()
++    path = tmp_path / 'source.png'
++    Image.fromarray(source).save(path)
++    metadata, arrays = candidate.process_photo(path)
++    assert metadata['input_status'] == 'experimental_color_lighting'
++    assert metadata['processing_version'] == candidate.VERSION
++    assert metadata['selected_recipe'] == candidate.VERSION
++    assert metadata['input_size'] == [80, 64]
++    assert metadata['input_sha256'] == hashlib.sha256(path.read_bytes()).hexdigest()
++    assert metadata['icc']['embedded_icc_converted_to_srgb'] is False
++    assert metadata['original_sha256'] == hashlib.sha256(arrays['original'].tobytes()).hexdigest()
++    assert metadata['quality_status'].startswith('experimental')
++    assert set(arrays) == {'original', 'color_base', 'adjusted'}
++    json.dumps(metadata, allow_nan=False)
+--- before/tests/test_color_lighting_ui.py
++++ after/tests/test_color_lighting_ui.py
+@@ -0,0 +1,161 @@
++import hashlib
++import io
++import json
++from pathlib import Path
++import subprocess
++
++import numpy as np
++from PIL import Image
++import streamlit as st
++from streamlit.testing.v1 import AppTest
++
++from src.photo_engine import ROOT
++from src.color_lighting_candidate import VERSION as COLOR_LIGHTING_VERSION
++
++
++def test_color_lighting_ui_recomposes_and_exports_without_rerunning_worker(tmp_path,monkeypatch):
++    calls={'color':[],'lighting':[]}
++    exports={}
++
++    class Upload:
++        name='small.png'
++        def __init__(self):
++            y,x=np.mgrid[:48,:64]
++            rgb=np.stack((32+x//8,40+y//5,36+(x+y)//10),axis=-1).clip(0,255).astype(np.uint8)
++            self.rgb=rgb
++            buffer=io.BytesIO();Image.fromarray(rgb).save(buffer,format='PNG')
++            self.data=buffer.getvalue()
++        def getvalue(self):return self.data
++
++    upload=Upload();current=[upload]
++    popen=subprocess.Popen;download=st.download_button
++    def spawn(command,**kwargs):
++        if 'src.color_lighting_candidate' in command:calls['lighting'].append(command)
++        if 'src.lut_natural' in command and '--automatic-color' in command:calls['color'].append(command)
++        return popen(command,**kwargs)
++    def capture(label,data,*args,**kwargs):
++        exports[label]=data
++        return download(label,data,*args,**kwargs)
++    monkeypatch.setattr(st,'file_uploader',lambda *args,**kwargs:current[0])
++    monkeypatch.setattr(st,'download_button',capture)
++    monkeypatch.setattr(subprocess,'Popen',spawn)
++    monkeypatch.setattr(Path,'home',lambda:tmp_path/'temporary-home')
++
++    at=AppTest.from_file(str(ROOT/'app/streamlit_app.py'))
++    at.session_state['scene_aware_v1']=True
++    at.run(timeout=30)
++    assert not at.exception and not at.error
++    mode=next(s for s in at.selectbox if s.label=='Experimental processing')
++    assert mode.value=='Color correction'
++    assert len(calls['color'])==1 and not calls['lighting']
++
++    mode.set_value('Color and lighting').run(timeout=30)
++    assert not at.exception and not at.error
++    assert len(calls['lighting'])==1
++    result,pixels=at.session_state['prediction']
++    assert result['input_status']=='experimental_color_lighting'
++    assert result['processing_version']==COLOR_LIGHTING_VERSION
++    assert result['automatic_workflow']['backend']==COLOR_LIGHTING_VERSION
++    assert result['tone_plan'] and result['selected_recipe']==COLOR_LIGHTING_VERSION
++    assert next(s for s in at.slider if s.label=='Color strength').value==100
++    assert next(s for s in at.slider if s.label=='Lighting strength').value==100
++
++    next(s for s in at.slider if s.label=='Color strength').set_value(65).run(timeout=30)
++    assert not at.exception and len(calls['lighting'])==1
++    next(s for s in at.slider if s.label=='Lighting strength').set_value(35).run(timeout=30)
++    assert not at.exception and len(calls['lighting'])==1
++    next(s for s in at.slider if s.label=='Adjustment strength').set_value(0).run(timeout=30)
++    assert not at.exception and len(calls['lighting'])==1
++    result,pixels=at.session_state['prediction']
++    assert result['color_strength']==.65 and result['lighting_strength']==.35
++    assert result['tone']['strength']==.35
++    assert result['adjusted_sha256']==hashlib.sha256(np.ascontiguousarray(pixels['adjusted'])).hexdigest()
++
++    next(b for b in at.button if b.label=='Prepare PNG download').click().run(timeout=30)
++    assert len(calls['lighting'])==1
++    png=exports['Download full-resolution PNG']
++    with Image.open(io.BytesIO(png)) as image:
++        np.testing.assert_array_equal(np.asarray(image.convert('RGB')),upload.rgb)
++    payload=json.loads(exports['Download adjustment JSON'])
++    assert payload['color_strength']==.65 and payload['lighting_strength']==.35
++    assert payload['tone']['strength']==.35
++    assert payload['export']['strength']==0
++    assert payload['export']['output_png_sha256']==hashlib.sha256(png).hexdigest()
++    assert payload['adjusted_sha256']==result['adjusted_sha256']
++    assert payload['automatic_workflow']['backend']==COLOR_LIGHTING_VERSION
++
++    previous_identity=at.session_state['photo_color_lighting_result'][0]
++    changed_plan=json.loads(json.dumps(result['tone_plan']))
++    changed_plan['reasons'].append('cache identity regression probe')
++    changed_result=dict(result,tone_plan=changed_plan)
++    at.session_state.prediction=(changed_result,pixels)
++    at.run(timeout=30)
++    assert not at.exception and len(calls['lighting'])==1
++    next_identity=at.session_state['photo_color_lighting_result'][0]
++    assert next_identity!=previous_identity and next_identity[3]!=previous_identity[3]
++
++
++def test_color_lighting_ui_missing_plan_preserves_source_and_downloads(tmp_path,monkeypatch):
++    calls=[];exports={}
++
++    class Upload:
++        name='fallback.png'
++        def __init__(self):
++            self.rgb=np.full((36,52,3),[42,57,68],dtype=np.uint8)
++            buffer=io.BytesIO();Image.fromarray(self.rgb).save(buffer,format='PNG')
++            self.data=buffer.getvalue()
++        def getvalue(self):return self.data
++
++    class FinishedProcess:
++        returncode=0
++        def __enter__(self):return self
++        def __exit__(self,*_):return False
++        def communicate(self,timeout=None):return '', ''
++
++    upload=Upload();current=[upload];download=st.download_button
++    def spawn(command,**kwargs):
++        if 'src.color_lighting_candidate' not in command:
++            raise AssertionError('Fallback UI should dispatch only the selected candidate worker')
++        calls.append(command)
++        source=Path(command[3]);output=Path(command[command.index('--output')+1])
++        preview=Path(command[command.index('--preview-source')+1])
++        rgb=np.asarray(Image.open(source).convert('RGB'))
++        digest=hashlib.sha256(np.ascontiguousarray(rgb)).hexdigest()
++        metadata={'schema_version':1,'input_status':'experimental_color_lighting',
++            'processing_version':COLOR_LIGHTING_VERSION,'selected_recipe':COLOR_LIGHTING_VERSION,
++            'input_format':'PNG','input_sha256':hashlib.sha256(source.read_bytes()).hexdigest(),
++            'output_size':[rgb.shape[1],rgb.shape[0]],'original_sha256':digest,
++            'color_base_sha256':digest,'adjusted_sha256':digest,'output_sha256':digest,
++            'tone_plan':None,'white_balance':{'applied':False,'status':'skipped'},
++            'timing':{},'quality_status':'fallback'}
++        output.write_text(json.dumps(metadata))
++        np.savez_compressed(preview,original=rgb,color_base=rgb,adjusted=rgb)
++        return FinishedProcess()
++    def capture(label,data,*args,**kwargs):
++        exports[label]=data
++        return download(label,data,*args,**kwargs)
++    monkeypatch.setattr(st,'file_uploader',lambda *args,**kwargs:current[0])
++    monkeypatch.setattr(st,'download_button',capture)
++    monkeypatch.setattr(subprocess,'Popen',spawn)
++    monkeypatch.setattr(Path,'home',lambda:tmp_path/'temporary-home')
++
++    at=AppTest.from_file(str(ROOT/'app/streamlit_app.py'))
++    at.session_state['scene_aware_v1']=True
++    at.session_state['experimental_processing']='Color and lighting'
++    at.run(timeout=30)
++    assert not at.exception and not at.error and len(calls)==1
++    assert not any(s.label in ('Color strength','Lighting strength') for s in at.slider)
++    assert next(s for s in at.slider if s.label=='Adjustment strength').value==100
++    assert any('Lighting plan unavailable; showing the original.' in c.value for c in at.caption)
++    result,pixels=at.session_state['prediction']
++    np.testing.assert_array_equal(pixels['adjusted'],upload.rgb)
++    assert result['color_strength']==result['lighting_strength']==0
++    next(s for s in at.slider if s.label=='Adjustment strength').set_value(0).run(timeout=30)
++    assert not at.exception and len(calls)==1
++    next(b for b in at.button if b.label=='Prepare PNG download').click().run(timeout=30)
++    png=exports['Download full-resolution PNG']
++    with Image.open(io.BytesIO(png)) as image:
++        np.testing.assert_array_equal(np.asarray(image.convert('RGB')),upload.rgb)
++    payload=json.loads(exports['Download adjustment JSON'])
++    assert payload['color_strength']==payload['lighting_strength']==0
++    assert payload['export']['output_png_sha256']==hashlib.sha256(png).hexdigest()
+--- before/tests/test_automatic_photo.py
++++ after/tests/test_automatic_photo.py
+@@ -101,7 +101,7 @@
+     assert not at.exception and not at.error and len(calls)==7
+     scene_result,scene_pixels=at.session_state['prediction']
+     assert '--automatic-color' in calls[-1]
+-    assert scene_result['automatic_workflow']['backend']=='automatic-color-v2'
++    assert scene_result['automatic_workflow']['backend']==COLOR_VERSION
+     assert scene_result['automatic_color']['policy']['version']==SCENE_VERSION
+     assert scene_result['processing_version']==COLOR_VERSION
+     _,scene_png,_=render_photo(scene_pixels)

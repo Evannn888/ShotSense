@@ -1,0 +1,174 @@
+--- a/app/streamlit_app.py
++++ b/app/streamlit_app.py
+@@ -33,6 +33,18 @@
+     for key in ('automatic_attempt','automatic_error','jpeg_preview_estimates','jpeg_preview_manual','jpeg_manual_exposure','jpeg_manual_recovery','restoration_strength','photo_strength','photo_shadow_strength','photo_color_strength','photo_lighting_strength','photo_film_technical_strength','photo_film_style_strength','photo_shadow_result','photo_color_lighting_result','photo_film_style_result','photo_export_token','photo_saved_png','photo_inspect_details','photo_detail_x','photo_detail_y','photo_delivery','photo_jpeg_token'):
+         st.session_state.pop(key,None)
+     reset_fine_tuning()
++
++
++def photo_upload_changed():
++    """Advance the source-generation token only for an actual single-photo upload event."""
++    st.session_state['photo_upload_generation'] = int(
++        st.session_state.get('photo_upload_generation', 0)) + 1
++    clear_prediction()
++    # Clear current stored values; the generation change also prevents stale
++    # browser widget state from binding to this upload, including A→B→A.
++    for key in list(st.session_state.keys()):
++        if key.startswith(('photo_film_technical_strength_', 'photo_film_style_strength_')):
++            st.session_state.pop(key, None)
+ 
+ 
+ def reset_fine_tuning():
+@@ -371,11 +383,15 @@
+         st.error('Film style is unavailable because the rendered-photo pixels are invalid.')
+         return result, preview, 1.0, False
+ 
++    source_hash = hashlib.sha256(np.ascontiguousarray(source)).hexdigest()
++    source_identity = hashlib.sha256(
++        f"{st.session_state.get('photo_upload_generation', 0)}:{result.get('input_sha256', '')}:{source_hash}"
++        .encode('utf-8')).hexdigest()[:20]
+     technical_strength = st.slider('Technical correction strength', 0, 100, 0, step=5,
+-                                   key='photo_film_technical_strength',
++                                   key=f'photo_film_technical_strength_{source_identity}',
+                                    on_change=invalidate_photo_exports) / 100
+     style_strength = st.slider('Style strength', 0, 100, 70, step=5,
+-                               key='photo_film_style_strength',
++                               key=f'photo_film_style_strength_{source_identity}',
+                                on_change=invalidate_photo_exports) / 100
+     look_descriptions = {
+         'warm_film': 'Warm Film: warm color with olive greens.',
+@@ -385,7 +401,6 @@
+     st.caption(look_descriptions[preset] + ' The 70% default is softer; 100% makes the look more pronounced.')
+     st.caption('Technical correction blends the automatic result with the source. Style strength controls the chosen look separately. Both at 0% returns the source; style at 0% shows only the technical blend. These looks apply to rendered photos, not DNG.')
+ 
+-    source_hash = hashlib.sha256(np.ascontiguousarray(source)).hexdigest()
+     technical_hash = hashlib.sha256(np.ascontiguousarray(technical)).hexdigest()
+     technical_version = str(result.get('processing_version')
+                             or result.get('automatic_workflow', {}).get('backend')
+@@ -694,7 +709,8 @@
+ with upload_panel:
+     st.subheader('1 · Add a photo')
+     formats=['jpg','jpeg','png','webp'] if color else ['dng','jpg','jpeg','png','webp'] if automatic else ['dng','jpg','jpeg']
+-    upload = st.file_uploader('Upload a photo', type=formats, on_change=clear_prediction,
++    upload = st.file_uploader('Upload a photo', type=formats, key='photo_upload',
++                              on_change=photo_upload_changed,
+                               label_visibility='collapsed',
+                               help='Maximum 128 MB; JPEG up to 64 megapixels, DNG up to 40 megapixels. Processed locally; not uploaded to a remote server.')
+     st.caption(' · '.join(name.upper() for name in formats)+'   /   Your original file is preserved.')
+--- a/tests/test_photo_delivery_stage.py
++++ b/tests/test_photo_delivery_stage.py
+@@ -122,7 +122,7 @@
+     result={'input_status':'experimental_photo_engine','input_format':'JPEG','input_name':'large.jpg',
+             'input_sha256':'large-fixture','requested_recipe':'shadows','selected_recipe':'shadows',
+             'engine':{'version':'5.11'},'timing':{'local_worker_seconds':0}}
+-    at=AppTest.from_file('app/streamlit_app.py').run(timeout=30)
++    at=AppTest.from_file('artifacts/experiments/color_lighting_v4_fresh/film_style_v2/browser_20261020/upload_reset_failure/candidate/streamlit_app.py').run(timeout=30)
+     at.radio[0].set_value('Natural adjustment (experimental)').run(timeout=30)
+     at.session_state['prediction']=(result,pixels);at.run(timeout=30)
+     assert not at.exception
+@@ -162,7 +162,7 @@
+             'output_semantics':'old technical output contract','composition':'old technical composition',
+             'scene_analysis':{'old_scene':'metadata'},'scene_policy':{'old_policy':'metadata'},
+             'timing':{'local_worker_seconds':0}}
+-    at=AppTest.from_file('app/streamlit_app.py').run(timeout=30)
++    at=AppTest.from_file('artifacts/experiments/color_lighting_v4_fresh/film_style_v2/browser_20261020/upload_reset_failure/candidate/streamlit_app.py').run(timeout=30)
+     at.session_state['prediction']=(result,{'original':source,'adjusted':technical})
+     at.run(timeout=30)
+     assert not at.exception
+@@ -234,30 +234,70 @@
+     at.slider[-2].set_value(0).run(timeout=30)
+     np.testing.assert_array_equal(at.session_state['photo_delivery'].pixels,source)
+ 
+-    # Reusing the same filename and upload byte hash cannot reuse a previous source-bound style render.
++    # AppTest does not expose file_uploader. Simulate its on_change callback sequence
++    # through the same clear_prediction workflow callback, then advance the dedicated
++    # upload generation as photo_upload_changed does.
++    at.slider[-1].set_value(100).run(timeout=30)
++    at.slider[-2].set_value(25).run(timeout=30)
++    source_hash=hashlib.sha256(np.ascontiguousarray(source)).hexdigest()
++    old_a_identity=hashlib.sha256(f"0:{result['input_sha256']}:{source_hash}".encode()).hexdigest()[:20]
++    old_a_style_key=f'photo_film_style_strength_{old_a_identity}'
++    old_a_technical_key=f'photo_film_technical_strength_{old_a_identity}'
++    stale_a_values=(at.session_state[old_a_style_key],at.session_state[old_a_technical_key])
++    assert stale_a_values==(100,25)
++
++    at.radio[0].set_value('Manual exposure').run(timeout=30)
++    at.radio[0].set_value('Automatic (recommended)').run(timeout=30)
++    # This is the file-uploader callback's generation bump for a same-name file
++    # with different bytes; stale state from A is restored to model frontend replay.
++    at.session_state['photo_upload_generation']=1
+     changed=source.copy();changed[...,2]=155
+-    at.session_state['prediction']=(result,{'original':changed,'adjusted':technical.copy()})
++    changed_result=dict(result,input_sha256='new-upload-fixture-bytes',input_name='fixture.jpg')
++    at.session_state['prediction']=(changed_result,{'original':changed,'adjusted':technical.copy()})
++    at.session_state[old_a_style_key]=stale_a_values[0]
++    at.session_state[old_a_technical_key]=stale_a_values[1]
+     at.run(timeout=30)
++    assert not at.exception
++    at.selectbox[0].set_value('Warm Film').run(timeout=30)
+     assert not at.exception
+     assert at.session_state['photo_film_style_result'][0][1] != hashlib.sha256(source).hexdigest()
+     assert at.session_state['photo_film_style_result'][0][5]==STYLE_VERSION
+-    np.testing.assert_array_equal(at.session_state['photo_delivery'].pixels,changed)
+-
+-    # Leaving and returning to Automatic models a new-upload reset: the new source gets fresh strengths.
+-    at.session_state['photo_film_style_strength']=100
+-    at.session_state['photo_film_technical_strength']=35
+-    at.radio[0].set_value('Manual exposure').run(timeout=30)
+-    assert not at.exception
+-    assert 'photo_film_style_strength' not in at.session_state
+-    assert 'photo_film_technical_strength' not in at.session_state
+-    at.radio[0].set_value('Automatic (recommended)').run(timeout=30)
+-    at.session_state['prediction']=(result,{'original':changed,'adjusted':technical.copy()})
+-    at.run(timeout=30)
+-    assert not at.exception
+-    at.selectbox[0].set_value('Warm Film').run(timeout=30)
+-    assert not at.exception
+     assert [(widget.label,widget.value) for widget in at.slider[-2:]]==[
+         ('Technical correction strength',0),('Style strength',70)]
++    changed_plan=analyze_style(changed,'warm_film',technical_base=technical,
++                               technical_version='fixture-tech-v1')
++    changed_meta,changed_expected=compose(changed,changed_plan,technical_base=technical,
++                                           technical_version='fixture-tech-v1',
++                                           technical_strength=0,style_strength=.7)
++    np.testing.assert_array_equal(at.session_state['photo_delivery'].pixels,changed_expected)
++
++    # A -> B -> A, including the original exact bytes again, is a fresh upload too.
++    at.slider[-1].set_value(100).run(timeout=30)
++    at.slider[-2].set_value(25).run(timeout=30)
++    changed_hash=hashlib.sha256(np.ascontiguousarray(changed)).hexdigest()
++    old_b_identity=hashlib.sha256(
++        f"1:{changed_result['input_sha256']}:{changed_hash}".encode()).hexdigest()[:20]
++    old_b_style_key=f'photo_film_style_strength_{old_b_identity}'
++    old_b_technical_key=f'photo_film_technical_strength_{old_b_identity}'
++    stale_b_values=(at.session_state[old_b_style_key],at.session_state[old_b_technical_key])
++    assert stale_b_values==(100,25)
++    at.radio[0].set_value('Manual exposure').run(timeout=30)
++    assert not at.exception
++    at.radio[0].set_value('Automatic (recommended)').run(timeout=30)
++    at.session_state['photo_upload_generation']=2
++    at.session_state['prediction']=(result,{'original':source,'adjusted':technical.copy()})
++    # A stale browser value keyed for the previous upload must not target the new widget IDs.
++    at.session_state[old_a_style_key]=stale_a_values[0]
++    at.session_state[old_a_technical_key]=stale_a_values[1]
++    at.session_state[old_b_style_key]=stale_b_values[0]
++    at.session_state[old_b_technical_key]=stale_b_values[1]
++    at.run(timeout=30)
++    assert not at.exception
++    at.selectbox[0].set_value('Warm Film').run(timeout=30)
++    assert not at.exception
++    assert [(widget.label,widget.value) for widget in at.slider[-2:]]==[
++        ('Technical correction strength',0),('Style strength',70)]
++    assert at.session_state['photo_film_style_result'][3]['film_style']['style_strength']==.7
+ 
+ 
+ def test_automatic_film_style_ui_leaves_dng_natural_and_batch_route_separate():
+@@ -267,7 +307,7 @@
+             'input_sha256':'raw-fixture','selected_recipe':'auto',
+             'automatic_workflow':{'version':'automatic-photo-ui-v1','backend':'fixture-raw'},
+             'timing':{'local_worker_seconds':0}}
+-    at=AppTest.from_file('app/streamlit_app.py').run(timeout=30)
++    at=AppTest.from_file('artifacts/experiments/color_lighting_v4_fresh/film_style_v2/browser_20261020/upload_reset_failure/candidate/streamlit_app.py').run(timeout=30)
+     at.session_state['prediction']=(result,{'original':rgb,'adjusted':rgb+4})
+     at.run(timeout=30)
+     assert not at.exception

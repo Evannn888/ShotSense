@@ -1,0 +1,15 @@
+# Supervised color and lighting execution — 2026-10-18
+
+User requests execution by lightweight subagents supervised by the parent. Pre-change sources and hashes are preserved in before_source.zip / before_manifest.json. Existing dirty changes, models, photos, labels, Catalog, splits and old experiments remain intact.
+
+Stage A: fix the known automatic-color-v2 WB quantization defect by retaining each source pixel when a newly all-black uint8 result occurs. Record restored pixel count and final source-relative black/full endpoint counts, bump processing version and cache identity. Preserve the floating mapping, learned assets, shadow formula and unaffected pixels. Test real [1,0,0] failures plus dark/high-code controls and final native PNGs. Do not relax historical endpoint gates.
+
+Stage B: independent opt-in deterministic color/lighting candidate. Reuse bounded-WB-v2 evidence and warm/skin restrictions; all model input remains source-only. Source analysis produces one immutable plan; color and lighting strengths recompose from source without neural reinference. Lighting is a finite monotone global curve with fixed black/white anchors, positive slopes and explicit color domain; apply common RGB gain with gamut headroom, quantize at a documented point and retain source on new unintended endpoints. Pure tone must retain gray neutrality. No semantic masks, local exposure model, sharpening, detail or noise reconstruction in this increment.
+
+Interface contracts fixed before implementation: `global_tone.analyze_tone(rgb, evidence=None)` returns a JSON plan, `global_tone.apply_tone(rgb, plan, strength=1.)` returns `(metadata, uint8)`. `color_lighting_candidate.correct(rgb, evidence=None)` returns `(metadata, color_base, adjusted)` and `process_photo(path)` returns compatible source/adjusted arrays plus plan and provenance. Candidate remains separate from default/RAW/batch; optional controls change the cached baseline only.
+
+Freeze implemented source hashes and exact selection rules before first candidate photo evaluation. No retuning after this frozen50development run; preserve failed candidates if further revisions are justified. Existing50,99FiveK and previously viewed public photos are development/regression only. Fresh24development+24untouched acceptance and independent human preference cannot be claimed from them. No new photos or model assets are downloaded in this initial execution stage.
+
+Required checks: meaningful low-code regression, quantized final source-relative endpoints, monotone ramp and gray neutrality, hue/gamut controls, strength0exact decoded identity, source immutability, original-size PNG/ICC and JSON/cache consistency, representative full-image/native-crop review. Report actual test failures separately from known Ubuntu/Mac frozen WB/RAW differences. Do not overwrite expected frozen images or loosen test thresholds to obtain a pass.
+
+Decision: engineering-complete candidates can ship only behind explicit optional control; default promotion requires fresh preference and broader quality evidence. Regional-lighting/model work depends on the remaining failures after this stage.

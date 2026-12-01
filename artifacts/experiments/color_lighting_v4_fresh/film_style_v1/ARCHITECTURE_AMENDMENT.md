@@ -1,0 +1,26 @@
+# Film style v1 architecture amendment
+
+Date: 2026-10-19. This amendment precedes implementation of `src/film_style.py` and does not change the v4 natural-correction baseline or app defaults.
+
+## Product goal
+
+The clarified goal is a visibly styled, coherent, shareable result. A style is an explicit creative choice, separate from technical cast/exposure correction. The first isolated version exposes `warm_film`, `clean_film`, and `teal_orange`. A preset is not an automatic scene label and is not blocked by night/sunset intent policy; explicit style selection itself communicates intent.
+
+“Film” is not one universal orange, gray, or desaturated effect. Fujifilm describes NOSTALGIC Neg. as amber warmth across the frame and notes that a strong amber look cannot be made natural by white balance alone; CLASSIC Neg. describes cyan-green shadows and magenta highlights. Adobe documents tonal-range color balance as a way to change shadows, midtones, and highlights independently. These are evidence for distinct palette directions and separate tonal/color controls, not evidence that ShotSense can reproduce any proprietary film simulation. References: [NOSTALGIC Neg.](https://www.fujifilm-x.com/global/products/film-simulation/nostalgic-neg/), [CLASSIC Neg.](https://www.fujifilm-x.com/global/products/film-simulation/classic-neg/), [Adobe Color Balance](https://helpx.adobe.com/photoshop/desktop/adjust-color/color-corrections/apply-color-balance-and-photo-filter-adjustments.html).
+
+## Data/API contract
+
+- The module is source-only and versioned `film-style-v1`; it must not modify the current automatic, LUT, WB, tone, scene-policy, or app paths.
+- `analyze_style(source_rgb, preset, technical_base=None, technical_version=None)` creates a JSON-serializable plan bound to exact native uint8 RGB source dimensions and SHA-256. If a technical endpoint is supplied, require a same-size uint8 RGB array and a nonempty explicit pipeline version; bind both its pixel hash and version into the plan.
+- `compose(source_rgb, plan, *, technical_base=None, technical_version=None, technical_strength=0, style_strength=0)` always recomputes from source. Blend the optional technical endpoint with source at `technical_strength`, then render the preset from that base and blend style output at `style_strength`. Strength zero is exact identity at its axis: both zero returns the source exactly; style zero returns the current technical blend exactly. Validate source, optional endpoint, version, plan version, preset and hashes before any processing. Never pass a prior styled output as the technical endpoint.
+- Process the source-sized uint8 image in bounded row chunks. Apply a monotone, endpoint-anchored luma curve with restrained toe/shoulder shaping, then bounded palette/hue/chroma controls. The three presets should be visibly distinct at full strength but remain in gamut. Preserve grayscale by detecting truly gray inputs and by suppressing palette changes on low-chroma pixels. Protect warm skin-like colors with a named hue/chroma heuristic only; this is not face detection, and its limitations must be in metadata/docs. Preserve pure-black pixels and neutral grayscale endpoints; prevent new chromatic 255 values. Existing 255 channels in colored pixels may be compressed to avoid a discontinuity at 254→255. Report endpoint mapping counts. No scene gate blocks an explicitly selected look.
+- Emit metadata for version, preset, plan/source/technical-base identities, dimensions, both strengths, output hash, composition order, low-chroma/skin heuristic protection counts and endpoint attempt/restore counts.
+- No app integration, default promotion, new dependencies/model/training, grain, sharpening, upscaling, held-out processing or private blind-key access in this stage.
+
+## Review repair before development rendering
+
+Root review identified that restoring a clipped output channel from the source created a discontinuity, and that hard chroma/skin thresholds could introduce banding. The implementation now maps the OKLab palette target through a neutral-anchored linear-sRGB gamut compression; that interpolation does not claim to preserve exact OKLab lightness or hue. It caps chromatic 255 output values at 254 while preserving only pure black and exact-gray white endpoints. Palette influence fades smoothly at high source chroma to avoid large one-code changes at the gamut boundary; skin hue/chroma/luma protection uses smooth masks. Plan validation also pins each curve to its preset and rejects malformed endpoint identities and prior film-style endpoints. The focused contract suite sweeps each channel across all 256 values for six RGB/CMY color directions on three dim backgrounds. This repair is awaiting parent source review; no development photographs were rendered by this change.
+
+## Development preview gate
+
+After contract tests pass, render the three looks for six representative entries selected from the frozen 24-image development split only. Save untouched native originals and resulting native-resolution PNGs plus a clearly labeled contact sheet. Do not open held-out sources or mapping/private blind key. Let the supervising parent review the previews before a full development batch, candidate freeze, UI integration, or any held-out gate.

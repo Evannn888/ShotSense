@@ -1,0 +1,71 @@
+# Fresh color and lighting comparison protocol
+
+## Scope and gate
+
+This experiment compares the current Automatic workflow with `automatic-color-v2.1` and `color-lighting-candidate-v1` on the newly acquired 24-image development split. The acquisition manifest at `acquisition/frozen_manifest.json` is the immutable authority for photo identities, licenses, category assignments, source hashes, local original paths, and development/held-out membership. Originals remain at their acquired local paths under `data/color_lighting_fresh_v4/originals/` or `data/color_lighting_fresh_v4/alternate_indoor_backlight/`; the harness never relocates, resizes, or re-encodes them. The evaluator refuses to process anything except entries explicitly marked `dev` / `development`. It never reads held-out image bytes, creates held-out derivatives, or computes held-out metrics. The held-out split remains unopened until the supervising parent explicitly authorizes a later gate.
+
+First run `prepare_dev_sources.py`, which opens only the 24 development originals through the production decoder and emits source-only contact sheets (four photos per page, 1600 pixels wide) and a parent-review template. The parent records each original as `already good`, `needs improvement`, `intentional`, or `uncertain` before any baseline or candidate output is shown. Then all source acquisition and selection, category assignment, development/held-out split, and source SHA-256 values must be frozen before the first inference. `baseline_source_freeze.json` records a second pre-inference verification and the exact production source, model, and bundle identities. Before any later candidate revision, record a new candidate freeze and receive supervising-parent authorization; do not overwrite earlier receipts.
+
+## Compared paths
+
+Run serially, one source at a time, using the application's `run_job` worker entry point and the exact current production decode, color-management, resizing, and processing functions:
+
+1. **Current automatic default**: `run_job(data, suffix, color=True)` with experimental scene-aware processing off. This is the path selected by the current Automatic JPEG UI.
+2. **Automatic color v2.1**: `run_job(data, suffix, color=True, scene_aware=True)`.
+3. **Color and lighting v1**: `run_job(data, suffix, color=True, lighting=True)`.
+
+The evaluator takes each native-size `adjusted` RGB result returned by the worker. It does not resize the input for inference, reconstruct predictions, chain outputs, alter strengths, or substitute a local implementation. Retain the original upload bytes and write only derived artifacts below this experiment directory. Serial execution limits simultaneous native-resolution buffers.
+
+## Frozen visual review
+
+Preserve the licensed-source attribution from the frozen manifest (artist, source page, and license) in each receipt and the final comparison gallery. For every development source, write two review products before any candidate tuning:
+
+- A labeled engineering overview with the untouched decoded source and all three native-result arrays, each displayed as a proportional thumbnail with longest edge at most 520 pixels.
+- A blind overview with the untouched decoded source plus all three result arrays, randomly permuted independently per image and labeled A/B/C/D. The source remains a valid choice. Save the mapping separately under `engineering/private_label_map.json`; do not expose it until the blind review is recorded and do not include it in the blind-review directory or blind contact sheets. The blind layout and pixels are frozen once written. The parent may inspect blind sheets and submit a human review before opening the mapping.
+
+Also save lossless native-size PNGs for original and each path. Save a 256×256 native-pixel crop for the source and each path at a deterministic center coordinate (`left=(width-256)//2`, `top=(height-256)//2`, clipped for smaller images) and record the crop box. Do not resize the crop; it is a 100% source-pixel view. Comparison overview resizing is solely for contact sheets and never feeds processing.
+
+## Measurements
+
+Per image and per path, retain: input file hash; decoder/profile status; native dimensions and RGB dtype; processing/version metadata from the worker; candidate white-balance applied/status/reason and tone-plan suggestion/reasons/controls; source-relative new-black pixel positions, new-full pixel positions/channels, and zero/full endpoint counts; exact source identity; changed-pixel fraction and channel-delta absolute quantiles; descriptive median and q10/q50/q90 changes in CIE Lab L*, chroma C*, and circular hue angle for changed pixels; process wall time; process peak RSS high-water mark; and output PNG SHA-256 / decode-equality result. These statistics describe what changed. They are not a quality score and do not rank images by magnitude of adjustment.
+
+After the parent completes the source-only assessment, first run `venv/bin/python artifacts/experiments/color_lighting_v4_fresh/evaluate_dev.py --smoke-first` on the fixed first development photo. Inspect the preserved smoke receipt/log and verify worker versions before running the full serial development batch. Preserve failures; do not erase or silently replace failed evidence. Store labeled engineering metrics separately from blind sheets. Use an independently recorded photograph-quality review with these categories: `already good`, `needs improvement`, `intentional`, and `uncertain`; add whether the visible need is cast, exposure, or contrast. Record that “unchanged” does not imply correctness and stronger change does not imply improvement. Track visual artifacts, color intent, skin/neutral evidence, and whether a proposed change addresses the stated need in free text. Assistant observations and independent human preference remain separately attributed.
+
+Use a paired-reference metric only if a truly untouched source/target pair is supplied and its calibration subset was set aside separately before experiment selection. Never train, tune, select, or make the sole quality decision from those metrics.
+
+## Frozen-baseline interpretation
+
+First answer on the 24 development images: which photos were already good, where the default or candidates missed a discernible cast/exposure/contrast need, where warm/night color appears intentional, and where intent cannot be inferred. Then characterize v1 conservatism from trigger rates and those independent judgments. Candidate improvements require a new version, written mechanism/rule freeze, and development-only tuning. No tuning may use the untouched 24-photo held-out split.
+
+## Output layout
+
+- `acquisition/`: frozen input manifest and immutable originals (managed by acquisition).
+- `baseline_source_freeze.json`: source/model/worker/dependency baseline identity before any inference.
+- `engineering/`: labeled native outputs, JSON metrics, crops, overviews, and private A/B/C key.
+- `blind_review/`: unlabeled A/B/C/D overview sheets and a review form without the key.
+- `candidate_freeze.json`: only if a later candidate is authorized and frozen before processing.
+- `REPORT.md`: findings, limitations, source provenance, independent review attribution, and explicit development/held-out scope.
+
+## Append-only amendment: updated style objective and baseline completion
+
+**2026-10-19 — supervisor-recorded objective update.** After the frozen current-default / automatic-color-v2.1 / color-lighting-v1 development comparison completed on all 24 development photos, the requested target was clarified as a deliberately styled, film-like, social-media-ready color grade (“类似胶片风格的，网红色彩，能出片那种”), rather than primarily conservative correction toward neutral color. This updates the objective for any future candidate work; it does not change the frozen baseline, source judgments, labels, worker versions, or existing images. The development baseline is complete; the 24-image held-out split remains unprocessed. The first smoke image was partially disclosed during engineering validation, so the blind review must retain that explicit disclosure flag.
+
+For a future candidate review, assess whether the grade feels coherent and intentional across the frame; whether its color palette and tonal curve support a film-like, polished presentation; whether skin and important neutrals remain plausible where present; whether shadows and highlights retain useful detail; whether the treatment preserves the intended warmth, night atmosphere, or other scene cues; and whether visible artifacts or harsh clipping undermine a ready-to-share result. Neutrality is not the default success criterion for this style objective. Reviewers should judge the complete image at overview and native-pixel crop scales, record preference and concrete reasons independently, and distinguish aesthetic taste from technical defects. “More stylized” alone is not evidence of improvement. Keep the existing original-source assessment separate from candidate preference, retain the monochrome negative control, and do not use the held-out split until the future pixel-changing candidate is frozen and a separate source-only review gate is complete.
+
+## Append-only amendment: future style-candidate evaluation design (pending audit)
+
+**2026-10-19 — design only; no candidate implementation authorized here.** The 24-photo development set may support a new candidate intended to produce coordinated film-like, polished, ready-to-share grading. The current baseline review can show the original and current default as context, with three explicitly stylized looks rendered directly from the source; do not automatically stack a style on the current default. Keep `style_strength=1.0` and `technical_strength=0.0` as the default comparison; show adjustment controls such as a 70% style preview separately if requested. Record candidate mechanism and version before evaluation. Keep component ablations in labeled engineering views only. Measure visual preference, reasons, scene intent, skin/neutral plausibility where applicable, detail/clipping and artifacts separately; do not count a tie as a win or turn pixel-change/trigger rates into quality scores. Keep natural-correction baseline reviews and style-target reviews separately attributed.
+
+For an initial development presentation, preselect the first frozen manifest development photo in each of the six categories, without choosing by appearance. Render those six first and obtain review before continuing through the remaining 18; retain all 24 native outputs. Coordinate one evaluator with the candidate-core audit agent to avoid duplicate processing. Use the existing production decoder and PNG encoder, native dimensions, exact source-file hashes, documented per-source profiles, source-relative black/full endpoint checks, and exact zero-strength source identity. Preserve all prior v4 baseline artifacts.
+
+For any later held-out phase, freeze the candidate pixel code and dependencies first. Then obtain a separate parent-only review of held-out originals while candidate outputs remain hidden; lock that source review and confirm the candidate freeze before processing held-out images once. Compare only original, current default, and the three style looks; prior v2.1 and v1 remain available in the old baseline and need not be rerun. A new run must use a fresh output directory, verify the root-approved candidate freeze hash, refuse duplicate or unfrozen held-out runs, and stop on contract failures while preserving partial receipts. This design remains pending root approval of the revised audited core; do not render development or held-out candidate outputs before that gate.
+
+**Audit hold (2026-10-19).** The first style-core draft was rejected in review for hard-gamut clipping that could create single-channel 255-code discontinuities and hard skin/low-chroma gates that could create banding. The audit agent is revising these with smooth gamut compression/masks and continuity tests. The reviewed draft is not a candidate freeze and is not authorized for image rendering.
+
+**Audit hold clarification (2026-10-19).** A further ramp check found that forcing a transformed colored channel back to 255 whenever its source channel was already 255 can itself cause a discontinuity (for example, a dark-blue curve can map input 254 near 220 while input 255 is restored to 255). The required endpoint rule is to prevent newly introduced 255 values while treating the neutral-gray white endpoint separately; existing saturated channel values do not have to remain 255 after a transform. Before any style rendering, audit smooth behavior over all six primary/complement color ramps as well as neutral, skin/low-chroma masks, and exact zero-strength identity. This is an audit criterion only; no image results have been generated for the style candidate.
+
+## Append-only amendment: audited v2 first-six development run
+
+**2026-10-20 — development-only gate.** Root reviewed the corrected `film-style-v2` core and its focused 11-test contract suite, then authorized rendering only the six previously selected first development rows (one per category). Each look is rendered directly from the decoded source with `style_strength=1.0`, `technical_strength=0.0`, matching the UI defaults. The v1 six-image outputs and candidate freeze remain immutable. This review is open and labeled because the v1 examples were already reviewed; it is not a blind preference test. No remaining development photos or held-out source bytes are authorized by this amendment.
+
+Before that render, freeze the candidate core, exact production decode/encode/current-default helpers, focused tests, evaluator files, source-only held-out review generator, protocol documents, runtime, selected source hashes, and a development-only exact-pixel equivalence receipt proving the current-default API reproduces its saved baseline output. `--remaining-dev` must require a root-authored approval receipt binding the exact first-six run receipt and candidate freeze. The separate held-out evaluator must refuse inference until a final candidate freeze, parent source-only review of all 24 held-out originals, and a distinct root inference authorization all bind by SHA-256. This amendment authorizes no held-out decoding or rendering.

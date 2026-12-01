@@ -1,0 +1,394 @@
+{
+  "id": "sunset-3",
+  "scope": "previously inspected development/regression only",
+  "source": "data/user_photo_diagnostics/practical-stage-v1/evaluation/sunset-3/decoded.png",
+  "source_sha256": "21f2e45f0f206fd030c47b015a2b1fae6efc98abed50c7230c33d6824dcac79b",
+  "saved_old_output_sha256": "b2c0fc907793a808f55e08cc701ab9d9a446293967545c7c24033543c4d1e3ce",
+  "size": [
+    960,
+    600
+  ],
+  "repair": {
+    "version": "automatic-color-v2.1",
+    "policy": {
+      "version": "scene-aware-natural-v2",
+      "limits": {
+        "color_strength": 0.15,
+        "tone_lift": 0.025,
+        "shadow_strength": 0.15
+      },
+      "reasons": [
+        "sunset_silhouette",
+        "uncertain_lighting"
+      ],
+      "status": "restricted",
+      "white_balance": "not applied; illuminant/neutral evidence is unvalidated",
+      "source_display_luma_median": 0.41822588443756104
+    },
+    "wb": "preserved",
+    "scene_analysis": {
+      "status": "available",
+      "views": {
+        "center_crop": {
+          "subject": {
+            "people": 0.1681780219078064,
+            "natural_landscape": 0.16298320889472961,
+            "indoor_room": 0.046209245920181274,
+            "urban_architecture": 0.05770768225193024,
+            "animal_pet": 0.12197733670473099,
+            "food": 0.07342031598091125,
+            "object_still_life": 0.09504598379135132,
+            "document_graphic": 0.08019031584262848
+          },
+          "lighting": {
+            "daylight": 0.22767320275306702,
+            "overcast": 0.19442197680473328,
+            "sunset_sunrise": 0.24082747101783752,
+            "night": 0.21650925278663635,
+            "indoor_artificial": 0.12095899879932404,
+            "indoor_natural": 0.14248055219650269,
+            "underexposed_daylight": 0.24624356627464294
+          }
+        },
+        "full_frame": {
+          "subject": {
+            "people": 0.17752444744110107,
+            "natural_landscape": 0.17866921424865723,
+            "indoor_room": 0.05115721374750137,
+            "urban_architecture": 0.06950777769088745,
+            "animal_pet": 0.12896728515625,
+            "food": 0.08206571638584137,
+            "object_still_life": 0.10529772937297821,
+            "document_graphic": 0.09585452079772949
+          },
+          "lighting": {
+            "daylight": 0.23335927724838257,
+            "overcast": 0.20455878973007202,
+            "sunset_sunrise": 0.25012126564979553,
+            "night": 0.21055859327316284,
+            "indoor_artificial": 0.1265578418970108,
+            "indoor_natural": 0.14998534321784973,
+            "underexposed_daylight": 0.2506732940673828
+          }
+        }
+      },
+      "model": "MobileCLIP2-S0",
+      "model_sha256": "3719246574ad6edba0f5c700ed2cea82210d1318f29689355c3db2e165946a90",
+      "text_sha256": "9c08adcf7174338c0d6dcda27d7f8887c7a92c69b11a4048768564f18b40cee7",
+      "semantics": "Source-only cosine similarities; not calibrated probabilities, illuminant or artistic intent.",
+      "seconds": 0.10422325399986221
+    },
+    "wb_quantization_restored_pixel_positions": 0,
+    "final_new_black_pixel_positions": 0,
+    "final_new_full_pixel_positions": 0,
+    "shadow_strength": 0.15,
+    "shadow_adjustment": {
+      "version": "natural-shadow-curve-v1",
+      "strength": 0.15,
+      "size": [
+        960,
+        600
+      ],
+      "new_black_pixel_fraction": 0.0,
+      "new_full_channel_fraction": 0.0,
+      "input_pixels_sha256": "742219659f1ef627abfd13059ee67e9b28563c9514c4dac9c0c95cd31329c633",
+      "output_pixels_sha256": "5b2c618ce914578817ae8ec0b5c6c80d1b8b6bb29318ec021e66b4231705c6fc",
+      "seconds": 0.04729947900023035,
+      "row_chunk": 128,
+      "semantics": "Brightness-only common display-sRGB RGB gain; deep-black and upper-midtone taper, bounded channel headroom. No semantic region detection or spatial processing."
+    }
+  },
+  "candidate": {
+    "version": "color-lighting-candidate-v1",
+    "color_strength": 1.0,
+    "lighting_strength": 1.0,
+    "tone": {
+      "version": "global-tone-v1",
+      "source_sha256": "742219659f1ef627abfd13059ee67e9b28563c9514c4dac9c0c95cd31329c633",
+      "working_base_sha256": "742219659f1ef627abfd13059ee67e9b28563c9514c4dac9c0c95cd31329c633",
+      "output_sha256": "742219659f1ef627abfd13059ee67e9b28563c9514c4dac9c0c95cd31329c633",
+      "size": [
+        960,
+        600
+      ],
+      "strength": 1.0,
+      "domain": "display-sRGB encoded channel values; weighted encoded-luma proxy, not physical EV",
+      "row_chunk": 128,
+      "quantization": "single uint8 round-to-nearest after common RGB gain",
+      "new_black_pixel_positions": 0,
+      "new_full_pixel_positions": 0,
+      "attempted_new_black_pixel_positions": 0,
+      "attempted_new_full_pixel_positions": 0,
+      "endpoint_guard_restored_positions": 0,
+      "source_relative_new_endpoint_fraction": 0.0,
+      "identity": true,
+      "identity_reference": "working_base",
+      "semantics": "Global monotone display-sRGB encoded-luma curve with common RGB gain and channel headroom; source identifies analyzed lineage, working_base identifies pixels transformed. Encoded-luma is not physical EV or recovered scene radiance."
+    },
+    "composition": "cached bounded-WB endpoint blended from original at color_strength, then the fixed source-analyzed tone curve applied at lighting_strength",
+    "source_sha256": "742219659f1ef627abfd13059ee67e9b28563c9514c4dac9c0c95cd31329c633",
+    "color_base_sha256": "742219659f1ef627abfd13059ee67e9b28563c9514c4dac9c0c95cd31329c633",
+    "output_sha256": "742219659f1ef627abfd13059ee67e9b28563c9514c4dac9c0c95cd31329c633",
+    "source_relative_guards": {
+      "new_black_before_restore": 0,
+      "new_full_before_restore": 0,
+      "restored_positions": 0,
+      "new_black_after_restore": 0,
+      "new_full_after_restore": 0
+    },
+    "quality_status": "experimental; frozen photographic comparison and aesthetic acceptance pending",
+    "semantics": "Source-only bounded learned display-sRGB WB and source-bound global encoded-luma tone adjustments with separate strengths; no LUT chain, no sharpening or detail generation.",
+    "processing_version": "color-lighting-candidate-v1",
+    "selected_recipe": "color-lighting-candidate-v1",
+    "input_status": "experimental_color_lighting",
+    "scene_analysis": {
+      "status": "available",
+      "views": {
+        "center_crop": {
+          "subject": {
+            "people": 0.1681780219078064,
+            "natural_landscape": 0.16298320889472961,
+            "indoor_room": 0.046209245920181274,
+            "urban_architecture": 0.05770768225193024,
+            "animal_pet": 0.12197733670473099,
+            "food": 0.07342031598091125,
+            "object_still_life": 0.09504598379135132,
+            "document_graphic": 0.08019031584262848
+          },
+          "lighting": {
+            "daylight": 0.22767320275306702,
+            "overcast": 0.19442197680473328,
+            "sunset_sunrise": 0.24082747101783752,
+            "night": 0.21650925278663635,
+            "indoor_artificial": 0.12095899879932404,
+            "indoor_natural": 0.14248055219650269,
+            "underexposed_daylight": 0.24624356627464294
+          }
+        },
+        "full_frame": {
+          "subject": {
+            "people": 0.17752444744110107,
+            "natural_landscape": 0.17866921424865723,
+            "indoor_room": 0.05115721374750137,
+            "urban_architecture": 0.06950777769088745,
+            "animal_pet": 0.12896728515625,
+            "food": 0.08206571638584137,
+            "object_still_life": 0.10529772937297821,
+            "document_graphic": 0.09585452079772949
+          },
+          "lighting": {
+            "daylight": 0.23335927724838257,
+            "overcast": 0.20455878973007202,
+            "sunset_sunrise": 0.25012126564979553,
+            "night": 0.21055859327316284,
+            "indoor_artificial": 0.1265578418970108,
+            "indoor_natural": 0.14998534321784973,
+            "underexposed_daylight": 0.2506732940673828
+          }
+        }
+      },
+      "model": "MobileCLIP2-S0",
+      "model_sha256": "3719246574ad6edba0f5c700ed2cea82210d1318f29689355c3db2e165946a90",
+      "text_sha256": "9c08adcf7174338c0d6dcda27d7f8887c7a92c69b11a4048768564f18b40cee7",
+      "semantics": "Source-only cosine similarities; not calibrated probabilities, illuminant or artistic intent.",
+      "seconds": 0.10422325399986221
+    },
+    "scene_policy": {
+      "version": "scene-aware-natural-v2",
+      "limits": {
+        "color_strength": 0.15,
+        "tone_lift": 0.025,
+        "shadow_strength": 0.15
+      },
+      "reasons": [
+        "sunset_silhouette",
+        "uncertain_lighting"
+      ],
+      "status": "restricted",
+      "white_balance": "not applied; illuminant/neutral evidence is unvalidated",
+      "source_display_luma_median": 0.41822588443756104
+    },
+    "white_balance": {
+      "version": "bounded-deepwb-v2",
+      "status": "skipped",
+      "applied": false,
+      "reason": "no_supported_neutral_improvement",
+      "source_pixels_sha256": "742219659f1ef627abfd13059ee67e9b28563c9514c4dac9c0c95cd31329c633",
+      "semantics": "Bounded learned display-sRGB chroma correction; presumed neutrals and skin colors are heuristics, not illuminant confidence, face masks or camera Kelvin/Tint.",
+      "warm_evidence": {
+        "protected": false,
+        "candidate_red_minus_blue": -0.0259096622467041,
+        "near_sunset": true,
+        "both_near_indoor_artificial": false
+      },
+      "preview_size": [
+        384,
+        240
+      ],
+      "rank": 11,
+      "condition": 1941.4254150390625,
+      "model_sha256": "f237c85fb6fd4f49857a18026dbdb93e57e9871c4e5a505417dfc393c21cc3bb",
+      "model_revision": "d70afa227c94152fd8421db75b3ee6ac06a417dc",
+      "candidate_attempts": [
+        {
+          "mode": "full_chroma",
+          "reason": "no_supported_neutral_improvement",
+          "evidence": {
+            "candidate_count": 21077,
+            "candidate_fraction": 0.22870008680555556,
+            "source_candidate_chroma": 0.04337586835026741,
+            "predicted_candidate_chroma": 0.04266452044248581,
+            "mean_chroma_correction": [
+              -0.01399958785623312,
+              0.0030064608436077833,
+              0.011443688534200191
+            ]
+          }
+        },
+        {
+          "mode": "tint_only",
+          "reason": "no_supported_neutral_improvement",
+          "evidence": {
+            "candidate_count": 21077,
+            "candidate_fraction": 0.22870008680555556,
+            "source_candidate_chroma": 0.04337586835026741,
+            "predicted_candidate_chroma": 0.04289264604449272,
+            "mean_chroma_correction": [
+              -0.0016232357593253255,
+              0.000646428030449897,
+              -0.0016232357593253255
+            ]
+          }
+        }
+      ],
+      "neutral_evidence": {
+        "candidate_count": 21077,
+        "candidate_fraction": 0.22870008680555556,
+        "source_candidate_chroma": 0.04337586835026741,
+        "predicted_candidate_chroma": 0.04289264604449272,
+        "mean_chroma_correction": [
+          -0.0016232357593253255,
+          0.000646428030449897,
+          -0.0016232357593253255
+        ]
+      },
+      "seconds": 0.2486816649998218
+    },
+    "tone_plan": {
+      "version": "global-tone-v1",
+      "source": {
+        "sha256": "742219659f1ef627abfd13059ee67e9b28563c9514c4dac9c0c95cd31329c633",
+        "size": [
+          960,
+          600
+        ]
+      },
+      "domain": "display-sRGB encoded channel values; weighted encoded-luma proxy, not physical EV",
+      "curve": {
+        "x": [
+          0.0,
+          0.02,
+          0.08,
+          0.2,
+          0.38,
+          0.58,
+          0.78,
+          0.92,
+          0.98,
+          1.0
+        ],
+        "y": [
+          0.0,
+          0.02,
+          0.08,
+          0.2,
+          0.38,
+          0.58,
+          0.78,
+          0.92,
+          0.98,
+          1.0
+        ],
+        "interpolation": "piecewise-linear"
+      },
+      "controls": {
+        "shadow_lift": 0.0,
+        "midtone_lift": 0.0,
+        "shoulder_compression": 0.0
+      },
+      "suggestion": "identity",
+      "reasons": [
+        "sunset_silhouette_preserved"
+      ],
+      "source_stats": {
+        "sample_size": [
+          240,
+          200
+        ],
+        "encoded_luma_q10": 0.0313725508749485,
+        "encoded_luma_q30": 0.0313725508749485,
+        "encoded_luma_q50": 0.41822588443756104,
+        "encoded_luma_q90": 0.7633268117904661,
+        "shadow_fraction_below_0_18": 0.43577083333333333,
+        "near_full_fraction": 0.0060625
+      },
+      "automatic_rule": "Lift only when sampled encoded-luma q50 is at least 0.06 and below 0.17, q90<0.82, near-full<0.005, and shadow fraction>0.45; explicit night/sunset/uncertain-lighting or invalid supplied evidence yields identity. This is not physical exposure/EV.",
+      "scene_evidence": "sunset"
+    },
+    "processing_seconds": 0.3823180629997296
+  },
+  "outputs": {
+    "original": {
+      "new_black": 0,
+      "new_full_positions": 0,
+      "new_full_channels": 0,
+      "png_sha256": "031d8e6ddb613fd89bcbe7fbe2c370bc238af9906fd239328e5bd8e146d8eb34",
+      "changed_positions": 0,
+      "mean_abs_change_codes": 0.0
+    },
+    "default": {
+      "new_black": 0,
+      "new_full_positions": 0,
+      "new_full_channels": 0,
+      "png_sha256": "0b900c0d122e59f697f78029a7ffeb1ec52d4b164808a97d48cea6a484e411b6",
+      "changed_positions": 575653,
+      "mean_abs_change_codes": 6.529903888702393
+    },
+    "repaired_color": {
+      "new_black": 0,
+      "new_full_positions": 0,
+      "new_full_channels": 0,
+      "png_sha256": "510759ee2bc35157a059f4bde40f6a893306b3c193dfe624ab95513a05b14126",
+      "changed_positions": 297246,
+      "mean_abs_change_codes": 0.6606631875038147
+    },
+    "color_only": {
+      "new_black": 0,
+      "new_full_positions": 0,
+      "new_full_channels": 0,
+      "png_sha256": "031d8e6ddb613fd89bcbe7fbe2c370bc238af9906fd239328e5bd8e146d8eb34",
+      "changed_positions": 0,
+      "mean_abs_change_codes": 0.0
+    },
+    "tone_only": {
+      "new_black": 0,
+      "new_full_positions": 0,
+      "new_full_channels": 0,
+      "png_sha256": "031d8e6ddb613fd89bcbe7fbe2c370bc238af9906fd239328e5bd8e146d8eb34",
+      "changed_positions": 0,
+      "mean_abs_change_codes": 0.0
+    },
+    "combined": {
+      "new_black": 0,
+      "new_full_positions": 0,
+      "new_full_channels": 0,
+      "png_sha256": "031d8e6ddb613fd89bcbe7fbe2c370bc238af9906fd239328e5bd8e146d8eb34",
+      "changed_positions": 0,
+      "mean_abs_change_codes": 0.0
+    }
+  },
+  "same_platform_repair_changed_positions": 0,
+  "same_platform_old_new_black": 0,
+  "source_and_old_output_unchanged": true,
+  "seconds": 1.713992922000216
+}

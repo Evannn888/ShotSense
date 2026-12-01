@@ -1,0 +1,25 @@
+{
+  "checked_at_utc": "2026-10-20T07:39:03Z",
+  "old_exec_session_id": 20982,
+  "old_pid": 49711,
+  "old_process_state": "absent",
+  "old_session_exit_code": 0,
+  "old_session_output": "Stopping...",
+  "kernel_oom_evidence": "none found in readable kernel journal for preceding 20 minutes; dmesg access denied",
+  "observed_cause": "The prior Streamlit process was attached to the task exec session; that session later completed cleanly and the server was no longer listening. No OOM or application traceback was observed.",
+  "restart_method": "User systemd transient service independent of task exec-session lifetime",
+  "unit": "shotsense-streamlit-v2.service",
+  "invocation_id": "b0ae39947992415f922714fde5e9872a",
+  "new_pid": 52217,
+  "command": "/data/Project/ShotSense/scripts/run_ubuntu.sh --server.headless=true --browser.gatherUsageStats=false",
+  "environment": {
+    "SHOTSENSE_DEVICE": "auto"
+  },
+  "url": "http://127.0.0.1:8501",
+  "health_path": "/_stcore/health",
+  "health_response": "ok",
+  "film_style_version": "film-style-v2",
+  "film_style_sha256": "11486b89ff116882cef6ce5d6ca86bb662dfd940d959ce6bfde5a748befe12dc",
+  "systemd_status": "active (running)",
+  "logs": "User journal shows startup banner; no traceback."
+}

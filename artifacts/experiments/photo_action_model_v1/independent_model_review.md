@@ -1,0 +1,19 @@
+# Independent pretraining model review
+
+2026-10-25; methods_research subagent. This review opened only implementation/protocol text and ran seven synthetic model tests, all passing (unittest0.076s). It did not start preparation/training or open real prepared costs, source/target/heldout images or original expert pixels. Exact reviewed source hashes are in `independent_model_review.json`.
+
+Core contract matches the protocol: eight action-minus-original cost deltas; source-feature standardization fitted only on training;51→32→8 head and constant-mean epoch0; validation delta MSE selects checkpoints, with epoch0 preserved; fixed loss/optimizer/max400/patience50; seed42 must beat both constant and fixed rule in actual selected validation cost to trigger43/44. The two5% gates,2/3 repeatability and separate positive group-bootstrap intervals are present. Bootstrap averages seed actual costs per photo before grouped draws. The written low-frequency cost weights/units match the implementation. Trainer opens prepared numeric arrays only, and source-feature/action generation precedes target decode in data preparation. No test-pixel or target-feature leakage path was found in the reviewed code.
+
+One acceptance issue needs resolution or explicit limitation: `train_model.py` originally computes its25%-worse/10%-of-photos tail bound after averaging actual costs across seeds. Individual checkpoint harm, including fixed display seed42, can be hidden by other seeds. Report each seed's tail and require the bound per seed (or at minimum on the fixed display seed). Keep the averaged summary additionally. This does not require any renderer/action/target change.
+
+Two robustness improvements are recommended before freezing: add synthetic trainer tests for epoch0/best-checkpoint retention, conditional seed stopping and grouped bootstrap; independently bind prepared ids/splits/groups/action order and dataset receipt hash to the frozen source manifest in the trainer. Existing model tests cover helper invariants but not these orchestration paths. The current data pipeline constructs rows in manifest order and hashes both inputs/outputs, so this is defensive validation rather than an observed leak.
+
+Decision: conditional pretraining review; the objective and data-flow design are coherent, with the per-seed-tail concern and test/binding coverage above to address before interpreting a positive acceptance result. All findings were sent to root immediately. This is not training, dataset preparation, image quality or promotion acceptance. Saved-checkpoint/prediction/metric/bootstrap review remains pending after real training.
+
+## Revision 2 — independent re-review
+
+Root added per-seed severe-regression reporting and a gate requiring every trained seed to meet the original10% limit, while retaining the mean-seed summary. Protocol wording now explicitly matches this stricter check. The previously identified masking issue is resolved. Prepared rows are now independently matched to approved manifest ids/groups/splits in exact order; receipt/dataset SHA, record path/SHA and row features/costs/legal/rule values are also verified.
+
+I actually reran `test_model` plus `test_training`: **12 passed in0.558s**, using synthetic data only. New tests exercise epoch0 retention, actual synthetic learning and exact saved-checkpoint replay, group bootstrap known effects/repeatability, conditional seed logic and membership mismatch rejection. No real prepared cost or image was opened.
+
+One minor freeze omission remains at this reviewed snapshot: add `test_training.py` to `train_model.freeze()` required files before the real training freeze. This was sent to root immediately. Subject to that file inclusion, the reviewed objective/training/data-boundary code is ready for the preregistered training run; this is not approval of actual learned results, image quality or deployment. Post-training numerical review remains pending.

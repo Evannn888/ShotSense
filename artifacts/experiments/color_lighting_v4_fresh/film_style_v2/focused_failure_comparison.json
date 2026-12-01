@@ -1,0 +1,104 @@
+{
+  "run": "artifacts/experiments/color_lighting_v4_fresh/film_style_v2/focused_legacy_integration_tests.xml",
+  "result": "62 passed, 9 failed",
+  "baseline_evidence": "artifacts/experiments/color_lighting_v3/baseline_audit.json",
+  "baseline_snapshot": "artifacts/experiments/color_lighting_v3/before_source.zip",
+  "baseline_manifest_entries_verified": 75,
+  "baseline_manifest_mismatches": 0,
+  "baseline_result": {
+    "failed": 14,
+    "passed": 0,
+    "skipped": 0,
+    "duration_seconds": 16.53
+  },
+  "assessment": "All nine focused integration failures match exact node IDs in the verified pre-change Linux snapshot. They are the same pre-existing Linux failures, not new regressions from film-style-v2. Earlier receipts in different environments may have passed some platform-specific nodes; those are cross-platform history, not a baseline for this Linux run.",
+  "failed_node_comparison": [
+    {
+      "nodeid": "tests/test_adaptive_lut.py::test_trilinear_axes_endpoints_and_random_values_match_author_cpu",
+      "current_status": "failed",
+      "prechange_linux_baseline_status": "failed",
+      "prechange_linux_baseline_group": "macOS-only author LUT reference binary",
+      "prechange_linux_baseline_root_cause": "The referenced trilinear-reference.dylib is Mach-O arm64; this Linux x86_64 host cannot load it (invalid ELF header).",
+      "classification": "same_prechange_linux_failure",
+      "note": "same pre-change Linux failure: macOS-only author LUT reference binary"
+    },
+    {
+      "nodeid": "tests/test_photo_engine.py::test_real_engine_orientation_color_full_resolution_identity_and_replay",
+      "current_status": "failed",
+      "prechange_linux_baseline_status": "failed",
+      "prechange_linux_baseline_group": "macOS-only RawTherapee executable",
+      "prechange_linux_baseline_root_cause": "The configured rawtherapee-cli is a macOS Mach-O universal binary, incompatible with this Linux x86_64 host; direct invocations raise Exec format error.",
+      "classification": "same_prechange_linux_failure",
+      "note": "same pre-change Linux failure: bundled macOS RawTherapee executable (Exec format error)"
+    },
+    {
+      "nodeid": "tests/test_photo_engine.py::test_real_dng_engine_is_separate_and_preserves_dimensions",
+      "current_status": "failed",
+      "prechange_linux_baseline_status": "failed",
+      "prechange_linux_baseline_group": "macOS-only RawTherapee executable",
+      "prechange_linux_baseline_root_cause": "The configured rawtherapee-cli is a macOS Mach-O universal binary, incompatible with this Linux x86_64 host; direct invocations raise Exec format error.",
+      "classification": "same_prechange_linux_failure",
+      "note": "same pre-change Linux failure: bundled macOS RawTherapee executable (Exec format error)"
+    },
+    {
+      "nodeid": "tests/test_photo_engine.py::test_real_engine_neutral_ramp_and_dark_color_patches",
+      "current_status": "failed",
+      "prechange_linux_baseline_status": "failed",
+      "prechange_linux_baseline_group": "macOS-only RawTherapee executable",
+      "prechange_linux_baseline_root_cause": "The configured rawtherapee-cli is a macOS Mach-O universal binary, incompatible with this Linux x86_64 host; direct invocations raise Exec format error.",
+      "classification": "same_prechange_linux_failure",
+      "note": "same pre-change Linux failure: bundled macOS RawTherapee executable (Exec format error)"
+    },
+    {
+      "nodeid": "tests/test_photo_engine.py::test_app_engine_downloads_strength_and_stale_results",
+      "current_status": "failed",
+      "prechange_linux_baseline_status": "failed",
+      "prechange_linux_baseline_group": "macOS-only RawTherapee executable",
+      "prechange_linux_baseline_root_cause": "The configured rawtherapee-cli is a macOS Mach-O universal binary, incompatible with this Linux x86_64 host; direct invocations raise Exec format error.",
+      "classification": "same_prechange_linux_failure",
+      "note": "same pre-change Linux failure: bundled macOS RawTherapee executable (Exec format error)"
+    },
+    {
+      "nodeid": "tests/test_photo_engine.py::test_app_explains_unchanged_and_applies_gentle_to_the_same_source",
+      "current_status": "failed",
+      "prechange_linux_baseline_status": "failed",
+      "prechange_linux_baseline_group": "macOS-only RawTherapee executable",
+      "prechange_linux_baseline_root_cause": "The configured rawtherapee-cli is a macOS Mach-O universal binary, incompatible with this Linux x86_64 host; direct invocations raise Exec format error.",
+      "classification": "same_prechange_linux_failure",
+      "note": "same pre-change Linux failure: bundled macOS RawTherapee executable (Exec format error)"
+    },
+    {
+      "nodeid": "tests/test_photo_engine.py::test_shadow_recipe_targets_dark_tones_through_real_jpeg_worker",
+      "current_status": "failed",
+      "prechange_linux_baseline_status": "failed",
+      "prechange_linux_baseline_group": "macOS-only RawTherapee executable",
+      "prechange_linux_baseline_root_cause": "The configured rawtherapee-cli is a macOS Mach-O universal binary, incompatible with this Linux x86_64 host; direct invocations raise Exec format error.",
+      "classification": "same_prechange_linux_failure",
+      "note": "same pre-change Linux failure: bundled macOS RawTherapee executable (Exec format error)"
+    },
+    {
+      "nodeid": "tests/test_photo_engine.py::test_actual_png_image_and_download_file_bindings_and_detail_crop",
+      "current_status": "failed",
+      "prechange_linux_baseline_status": "failed",
+      "prechange_linux_baseline_group": "macOS-only RawTherapee executable",
+      "prechange_linux_baseline_root_cause": "The configured rawtherapee-cli is a macOS Mach-O universal binary, incompatible with this Linux x86_64 host; direct invocations raise Exec format error.",
+      "classification": "same_prechange_linux_failure",
+      "note": "same pre-change Linux failure: bundled macOS RawTherapee executable (Exec format error)"
+    },
+    {
+      "nodeid": "tests/test_white_balance.py::test_actual_automatic_ui_applies_wb_exports_same_pixels_and_zero_is_original",
+      "current_status": "failed",
+      "prechange_linux_baseline_status": "failed",
+      "prechange_linux_baseline_group": "WB result golden pixel quantization drift",
+      "prechange_linux_baseline_root_cause": "The WB semantic assertions pass, including applied=true and wb=deepwb_chroma_65pct. Only exact pixel equality to the saved candidate PNG fails: 2 channel values out of 1,555,200 differ, maximum absolute difference 1.",
+      "classification": "same_prechange_linux_failure",
+      "note": "same pre-change Linux failure: 2/1,555,200 values differ, max abs diff 1"
+    }
+  ],
+  "counts_by_prechange_failure_group": {
+    "macOS-only author LUT reference binary": 1,
+    "macOS-only RawTherapee executable": 7,
+    "WB result golden pixel quantization drift": 1
+  },
+  "cross_platform_history_note": "Earlier macOS-era receipts were retained as historical context only and are not used to classify these Linux failures."
+}

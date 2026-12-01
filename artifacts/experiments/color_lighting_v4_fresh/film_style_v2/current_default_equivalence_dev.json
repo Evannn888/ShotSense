@@ -1,0 +1,42 @@
+{
+  "actual_output_rgb_sha256": "03362077aa992d3106ae78e227cc0132d8f0bb2a8af24d1c1efaec176944b3f0",
+  "environment": {
+    "numpy": "1.26.4",
+    "pillow": "11.3.0",
+    "platform": "Linux-7.0.0-38-generic-x86_64-with-glibc2.43",
+    "python": "3.9.25 (main, Oct 31 2025, 23:00:23) \n[Clang 21.1.4 ]",
+    "torch": "2.8.0+cu128"
+  },
+  "native_size": [
+    4975,
+    3395
+  ],
+  "photo_id": "portrait_skin-02",
+  "pixelwise_exact_match": true,
+  "processing_version": "natural-adaptive-lut-v2",
+  "production_source_hashes": {
+    "src/adaptive_lut.py": "5c0f15ba762a92d1d267ca3350ee9084bfd2b49c12ad8cd4caa7b0411de117fe",
+    "src/lut_natural.py": "f5cef48dd599ed6c5af1bf575106ffd12adcb3cc91e95de8b365a3f3020fdf51",
+    "src/photo_engine.py": "24876de270047da0a9fd48487df886a55a6dd2cf5ed6fa7d7da563be3166291e",
+    "src/photo_input.py": "13669725f519a9f69398bd4d507688d1debd7c0c384f571b08610202f14ddc9b"
+  },
+  "route": "src.lut_natural.process_jpeg(path, scene_aware=False, white_balance=False)",
+  "route_end_to_end_seconds": 7.7022014430003765,
+  "runner_total_seconds_including_decode_and_model": 7.7022014430003765,
+  "saved_baseline_decoded_rgb_sha256": "03362077aa992d3106ae78e227cc0132d8f0bb2a8af24d1c1efaec176944b3f0",
+  "saved_baseline_png_sha256": "48d79e6252f6a24847d795ffa822f0e5294c8c2b50174af1eb5f3a185a37410d",
+  "schema_version": 1,
+  "scope": "one development-only exact current-default equivalence check before style candidate freeze",
+  "source_sha256": "224d48f7720322ca3fd12ded31c63e1578f6db2dba2713dade030d22fbe00fd9",
+  "worker_backend": {
+    "adaptive_lut_device": "cpu",
+    "current_default_model_version": "image-adaptive-3dlut-paired-srgb-v1",
+    "environment_SHOTSENSE_DEVICE": "cpu (default)",
+    "onnxruntime_available_providers": [
+      "AzureExecutionProvider",
+      "CPUExecutionProvider"
+    ],
+    "requested_device": "cpu",
+    "torch_num_threads": 1
+  }
+}

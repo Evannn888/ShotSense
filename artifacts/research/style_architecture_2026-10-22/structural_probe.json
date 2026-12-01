@@ -1,0 +1,78 @@
+{
+  "scope": "synthetic structural diagnostics only; not photograph quality or user preference",
+  "film_version": "film-style-v2",
+  "shape_hwc": [
+    24,
+    32,
+    3
+  ],
+  "seed": 20261022,
+  "sources_before": {
+    "src/film_style.py": "11486b89ff116882cef6ce5d6ca86bb662dfd940d959ce6bfde5a748befe12dc",
+    "src/lut_natural.py": "f5cef48dd599ed6c5af1bf575106ffd12adcb3cc91e95de8b365a3f3020fdf51",
+    "src/photo_input.py": "13669725f519a9f69398bd4d507688d1debd7c0c384f571b08610202f14ddc9b",
+    "src/photo_delivery.py": "c7faa3ffe159ce585b8146de60ef778bb1ac12dbfb0635244e0e41323fe357f3",
+    "src/global_tone.py": "d9dbe25b191198026290008d6553c4589173c4b82509bf84ab00b92a28a2f530",
+    "app/streamlit_app.py": "7576938deadbb48009da2ded554a3354bd4ce705127fa62795add399894b9fa7"
+  },
+  "film_checks": [
+    {
+      "preset": "warm_film",
+      "sequential_composition_exact": true,
+      "technical_stage_changes_styled_pixels": 768,
+      "position_permutation_equivariance_exact": true,
+      "same_color_different_neighborhood_outputs_equal": true,
+      "both_zero_exact_source": true,
+      "composition_metadata": "source-to-technical blend, then selected look at style strength; both axes recomputed from source"
+    },
+    {
+      "preset": "clean_film",
+      "sequential_composition_exact": true,
+      "technical_stage_changes_styled_pixels": 768,
+      "position_permutation_equivariance_exact": true,
+      "same_color_different_neighborhood_outputs_equal": true,
+      "both_zero_exact_source": true,
+      "composition_metadata": "source-to-technical blend, then selected look at style strength; both axes recomputed from source"
+    },
+    {
+      "preset": "teal_orange",
+      "sequential_composition_exact": true,
+      "technical_stage_changes_styled_pixels": 767,
+      "position_permutation_equivariance_exact": true,
+      "same_color_different_neighborhood_outputs_equal": true,
+      "both_zero_exact_source": true,
+      "composition_metadata": "source-to-technical blend, then selected look at style strength; both axes recomputed from source"
+    }
+  ],
+  "natural_chroma_only_probe": {
+    "input_endpoint": "all channels +10 without clipping; synthetic only",
+    "tone_lift_cap": 0,
+    "endpoint_changed_positions": 768,
+    "protected_changed_positions": 0,
+    "maximum_output_delta_codes": 0,
+    "actual_tone_lift": 0.0
+  },
+  "selective_palette_luma_gate": {
+    "encoded_y": [
+      0.44,
+      0.55,
+      0.66,
+      0.8
+    ],
+    "weight": [
+      1.0,
+      0.4999999999999999,
+      0.0,
+      0.0
+    ],
+    "meaning": "selective hue/chroma moves fade to zero above encoded y=.66; other tone/tint operations remain"
+  },
+  "sources_after": {
+    "src/film_style.py": "11486b89ff116882cef6ce5d6ca86bb662dfd940d959ce6bfde5a748befe12dc",
+    "src/lut_natural.py": "f5cef48dd599ed6c5af1bf575106ffd12adcb3cc91e95de8b365a3f3020fdf51",
+    "src/photo_input.py": "13669725f519a9f69398bd4d507688d1debd7c0c384f571b08610202f14ddc9b",
+    "src/photo_delivery.py": "c7faa3ffe159ce585b8146de60ef778bb1ac12dbfb0635244e0e41323fe357f3",
+    "src/global_tone.py": "d9dbe25b191198026290008d6553c4589173c4b82509bf84ab00b92a28a2f530",
+    "app/streamlit_app.py": "7576938deadbb48009da2ded554a3354bd4ce705127fa62795add399894b9fa7"
+  }
+}

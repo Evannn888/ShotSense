@@ -1,0 +1,697 @@
+{
+  "created_utc": "2026-12-01T06:33:25.891908+00:00",
+  "seed": 20261130,
+  "definitions": {
+    "sunset": "Sun near the horizon, or a warm sunset/sunrise sky (or alpenglow) is the main light.",
+    "backlight_hdr": "Sun, bright sky or window in or just outside the frame with a clearly darker subject or foreground, or a high-contrast scene with a large bright sky and dark foreground; not sunset.",
+    "excluded": "Night scenes and everything else are not sampled from HDR+ (SPAQ covers night)."
+  },
+  "hdr_review": {
+    "backlight_hdr": {
+      "0047_20160609_110125": "zurich_0609",
+      "0127_20161018_111029": "church_interior",
+      "0155_20160923_180141": "cathedral_0923",
+      "0218_20141102_112123": "church_interior",
+      "0382_20150924_093447": "church_interior",
+      "0919_20150906_192348": "canyon_0906",
+      "0919_20150910_144305": "stanford_quad",
+      "33TJ_20150612_193954": "istanbul_0612",
+      "33TJ_20150612_205903": "istanbul_0612",
+      "33TJ_20150613_161602": "istanbul_0613",
+      "33TJ_20150626_104554": "nyc_0626",
+      "33TJ_20150626_164139": "nyc_0626",
+      "33TJ_20150723_184246": "sf_street_0723",
+      "4742_20150918_130425": "mountain_trip_0918",
+      "4742_20150919_084910": "mountain_trip_0918",
+      "4KK2_20150910_145708": "stanford_quad",
+      "5066_20151225_152852": "coast_1225",
+      "5066_20151225_161522": "coast_1225",
+      "5066_20160413_170521": "sea_cave_0413",
+      "5066_20160413_171343": "sea_cave_0413",
+      "5066_20160722_183026": "ridge_0722",
+      "5a9e_20150328_171926": "coast_0328",
+      "5a9e_20150328_173812": "coast_0328",
+      "5a9e_20150403_093136": "kettle_window_0403",
+      "6FHF_20150303_115050": "stanford_statues",
+      "6FHF_20150307_154113": "garden_sun_0307",
+      "6G7M_20150325_113420": "window_portrait_0325",
+      "6G7M_20150404_121844": "napa_0404",
+      "6G7M_20150404_130348": "napa_0404",
+      "6G7M_20150404_132319": "napa_0404",
+      "J6ZC_20150408_180542": "stanford_quad",
+      "JN34_20150328_181324": "wave_0328",
+      "c1b1_20150226_144326": "terminal_0226",
+      "c1b1_20150408_154240": "stanford_statues",
+      "c483_20150901_105412": "lake_glare_0901"
+    },
+    "sunset": {
+      "0043_20160825_193900": "dead_trees_0825",
+      "0127_20161107_171749": "building_1107",
+      "0543_20150918_185854": "mountain_trip_0918",
+      "0543_20150918_191324": "mountain_trip_0918",
+      "0543_20150918_192012": "mountain_trip_0918",
+      "33TJ_20150612_201525": "istanbul_0612",
+      "33TJ_20150625_053111": "nyc_dawn_0625",
+      "33TJ_20150810_194922": "lake_0810",
+      "33TJ_20150817_213745": "palms_0817",
+      "33TJ_20150822_185205": "palms_0822",
+      "4742_20150918_185419": "mountain_trip_0918",
+      "4742_20150918_185622": "mountain_trip_0918",
+      "4742_20150918_190040": "mountain_trip_0918",
+      "4742_20150918_190218": "mountain_trip_0918",
+      "47L8_20150630_200940": "lake_rays_0630",
+      "5a9e_20141010_180937": "desert_dusk_1010",
+      "6G7M_20150410_063210": "sunrise_garden",
+      "6G7M_20150417_063859": "sunrise_garden",
+      "c1b1_20150109_171200": "sky_0109"
+    },
+    "reviewed_originals": 153
+  },
+  "rules": {
+    "hdr_sampling": "seeded shuffle; at most one photo per phone prefix within a bucket and one per scene group overall",
+    "split": "seeded shuffle within each bucket; counts per bucket go to dev, the rest to acceptance",
+    "dev_counts": {
+      "night": 5,
+      "human": 5,
+      "indoor": 5,
+      "landscape_city": 5,
+      "still_plant": 3,
+      "backlight_hdr": 5,
+      "sunset": 2
+    }
+  },
+  "spaq_replacements": {
+    "02560.jpg": {
+      "replacement": "07287.jpg",
+      "reason": "same mural scene as night pick 07128.jpg; first indoor spare used"
+    }
+  },
+  "dev": [
+    {
+      "file": "spaq/07491.jpg",
+      "bucket": "night",
+      "source": "spaq",
+      "sha256": "2c4fd357f58c8ad9c0f5c6d14e3e13eb8fc9cb1abc901c71a41c48c19e7d2ee2",
+      "width": 1920,
+      "height": 2560,
+      "mos": 31.11,
+      "set_file": "sets/dev/night__spaq_07491.jpg"
+    },
+    {
+      "file": "spaq/00002.jpg",
+      "bucket": "night",
+      "source": "spaq",
+      "sha256": "a01f7dc1429764a0c2c44f2024473c1dee74ab83f8241a5e9f6ba68c3a607302",
+      "width": 5488,
+      "height": 4112,
+      "mos": 62.5,
+      "set_file": "sets/dev/night__spaq_00002.jpg"
+    },
+    {
+      "file": "spaq/02166.jpg",
+      "bucket": "night",
+      "source": "spaq",
+      "sha256": "3dfdc5378e79b8671c878776ac1e18d12181f750701144ffdb4d988ad5793f4e",
+      "width": 4160,
+      "height": 3120,
+      "mos": 41.85,
+      "set_file": "sets/dev/night__spaq_02166.jpg"
+    },
+    {
+      "file": "spaq/06668.jpg",
+      "bucket": "night",
+      "source": "spaq",
+      "sha256": "aee9f6504b05a138a9bf3cd1cf2b276f02132353ab060baa0ccbd6b9c3f5f266",
+      "width": 3016,
+      "height": 4032,
+      "mos": 38.33,
+      "set_file": "sets/dev/night__spaq_06668.jpg"
+    },
+    {
+      "file": "spaq/03734.jpg",
+      "bucket": "night",
+      "source": "spaq",
+      "sha256": "fef0a77e6f6b19bc655bfcd7314bc4f47cbbea7c742f8414c081abe8558073ac",
+      "width": 3968,
+      "height": 2976,
+      "mos": 68.08,
+      "set_file": "sets/dev/night__spaq_03734.jpg"
+    },
+    {
+      "file": "spaq/01352.jpg",
+      "bucket": "human",
+      "source": "spaq",
+      "sha256": "b96ad0b069268fcbf50a516743dbcf8ca65a887fec7db51a8e14183c6bf3a3c8",
+      "width": 3968,
+      "height": 2240,
+      "mos": 77.0,
+      "set_file": "sets/dev/human__spaq_01352.jpg"
+    },
+    {
+      "file": "spaq/03681.jpg",
+      "bucket": "human",
+      "source": "spaq",
+      "sha256": "447a5a7dcefb04e394ade8b19ddd46b4e3517dccd0ab6f8727f8f397ba95f13a",
+      "width": 4160,
+      "height": 3120,
+      "mos": 74.85,
+      "set_file": "sets/dev/human__spaq_03681.jpg"
+    },
+    {
+      "file": "spaq/07295.jpg",
+      "bucket": "human",
+      "source": "spaq",
+      "sha256": "ccbb9e464a1eb211477001f14423d8fc9137361d419967aa696f57e1d5b49334",
+      "width": 3024,
+      "height": 4032,
+      "mos": 62.0,
+      "set_file": "sets/dev/human__spaq_07295.jpg"
+    },
+    {
+      "file": "spaq/07680.jpg",
+      "bucket": "human",
+      "source": "spaq",
+      "sha256": "9dbb86b6c4e685ba4171846626ff6e3d43a6d174cde420314709707b4991dbdc",
+      "width": 4032,
+      "height": 3024,
+      "mos": 48.67,
+      "set_file": "sets/dev/human__spaq_07680.jpg"
+    },
+    {
+      "file": "spaq/09994.jpg",
+      "bucket": "human",
+      "source": "spaq",
+      "sha256": "5ff2837103a116ce26c529a6fe6413c40c68ccab35ed1042c6e89426e7bc8f4b",
+      "width": 3016,
+      "height": 4032,
+      "mos": 50.67,
+      "set_file": "sets/dev/human__spaq_09994.jpg"
+    },
+    {
+      "file": "spaq/10931.jpg",
+      "bucket": "indoor",
+      "source": "spaq",
+      "sha256": "0c28f47905dbb307ccc574847ec5c88246284c59ff60c144e1e43b4c391ce724",
+      "width": 4032,
+      "height": 3024,
+      "mos": 80.86,
+      "set_file": "sets/dev/indoor__spaq_10931.jpg"
+    },
+    {
+      "file": "spaq/11066.jpg",
+      "bucket": "indoor",
+      "source": "spaq",
+      "sha256": "3aed36afb6ffcc0e03ff96f6b995d97c728ab96e13117ae6d6ecf9317189d84a",
+      "width": 4160,
+      "height": 3120,
+      "mos": 78.0,
+      "set_file": "sets/dev/indoor__spaq_11066.jpg"
+    },
+    {
+      "file": "spaq/09831.jpg",
+      "bucket": "indoor",
+      "source": "spaq",
+      "sha256": "ab72d09738b4c4b6e0db637b518d925d48e0f5d607c81f1b5b1a8c6d07b3e3dc",
+      "width": 1920,
+      "height": 1080,
+      "mos": 55.0,
+      "set_file": "sets/dev/indoor__spaq_09831.jpg"
+    },
+    {
+      "file": "spaq/01291.jpg",
+      "bucket": "indoor",
+      "source": "spaq",
+      "sha256": "0e01c73aa9813e1896d6806dd76943df8577c8d3084c9a3c03a095201608c6fe",
+      "width": 4032,
+      "height": 3024,
+      "mos": 80.17,
+      "set_file": "sets/dev/indoor__spaq_01291.jpg"
+    },
+    {
+      "file": "spaq/03215.jpg",
+      "bucket": "indoor",
+      "source": "spaq",
+      "sha256": "f1d19c2d5fc2a77ac2ddf29abda0a2a954ddf91fe1bf85261e4f97398775142e",
+      "width": 2976,
+      "height": 3968,
+      "mos": 53.43,
+      "set_file": "sets/dev/indoor__spaq_03215.jpg"
+    },
+    {
+      "file": "spaq/10972.jpg",
+      "bucket": "landscape_city",
+      "source": "spaq",
+      "sha256": "414e352420f202a5c60c24b9c362ed17ee4f191da30c84fd9a6c57989b2c56f9",
+      "width": 4112,
+      "height": 5488,
+      "mos": 83.57,
+      "set_file": "sets/dev/landscape_city__spaq_10972.jpg"
+    },
+    {
+      "file": "spaq/05155.jpg",
+      "bucket": "landscape_city",
+      "source": "spaq",
+      "sha256": "73269cfaa11efb679906485ee3e9d5cc098c7b8a32c6f7a3bcf5028cf12d2737",
+      "width": 4032,
+      "height": 3016,
+      "mos": 44.7,
+      "set_file": "sets/dev/landscape_city__spaq_05155.jpg"
+    },
+    {
+      "file": "spaq/09262.jpg",
+      "bucket": "landscape_city",
+      "source": "spaq",
+      "sha256": "92c82d927bfe62e6a555f4bb635cb5a61c1ced9c622e21ee1d27ffd9c88660f4",
+      "width": 4032,
+      "height": 3024,
+      "mos": 77.43,
+      "set_file": "sets/dev/landscape_city__spaq_09262.jpg"
+    },
+    {
+      "file": "spaq/10268.jpg",
+      "bucket": "landscape_city",
+      "source": "spaq",
+      "sha256": "d53b3d00ec0534c38636af10f7d3d755f194c3187701ccf02695ca6df0a35b2f",
+      "width": 4032,
+      "height": 3024,
+      "mos": 57.75,
+      "set_file": "sets/dev/landscape_city__spaq_10268.jpg"
+    },
+    {
+      "file": "spaq/07363.jpg",
+      "bucket": "landscape_city",
+      "source": "spaq",
+      "sha256": "7ef23efc68d0fd61a1cd6954a825e0cc756b234b8c21d29355d9317d607f3edf",
+      "width": 4032,
+      "height": 3024,
+      "mos": 70.33,
+      "set_file": "sets/dev/landscape_city__spaq_07363.jpg"
+    },
+    {
+      "file": "spaq/06970.jpg",
+      "bucket": "still_plant",
+      "source": "spaq",
+      "sha256": "cad6f18fae17ea6a41f53d16626cd4b8ac654fd28ec52194ef9c1b081455e8e7",
+      "width": 2976,
+      "height": 3968,
+      "mos": 81.1,
+      "set_file": "sets/dev/still_plant__spaq_06970.jpg"
+    },
+    {
+      "file": "spaq/10406.jpg",
+      "bucket": "still_plant",
+      "source": "spaq",
+      "sha256": "19fb3a01fbdcfc5d61d13eb13e1dc134fd584677f3bd915b52322158fc193c34",
+      "width": 4032,
+      "height": 3024,
+      "mos": 75.0,
+      "set_file": "sets/dev/still_plant__spaq_10406.jpg"
+    },
+    {
+      "file": "spaq/01128.jpg",
+      "bucket": "still_plant",
+      "source": "spaq",
+      "sha256": "286d4fe66aff68bd9c899e23c13bfb8502ef5cf268ea2705f712d1a5c0c18ac9",
+      "width": 3968,
+      "height": 2976,
+      "mos": 56.4,
+      "set_file": "sets/dev/still_plant__spaq_01128.jpg"
+    },
+    {
+      "file": "hdrplus/0047_20160609_110125_873.jpg",
+      "bucket": "backlight_hdr",
+      "source": "hdrplus",
+      "scene_group": "zurich_0609",
+      "sha256": "da74e9f9f64574072feb03f80245426223aae64cca423787516d8104e7bac0fa",
+      "width": 4048,
+      "height": 3036,
+      "set_file": "sets/dev/backlight_hdr__hdrplus_0047_20160609_110125_873.jpg"
+    },
+    {
+      "file": "hdrplus/0218_20141102_112123_601.jpg",
+      "bucket": "backlight_hdr",
+      "source": "hdrplus",
+      "scene_group": "church_interior",
+      "sha256": "cf86d1984626e6835dacea48993ffe53460f129c8809d5aa0baef48d51e10061",
+      "width": 3120,
+      "height": 4208,
+      "set_file": "sets/dev/backlight_hdr__hdrplus_0218_20141102_112123_601.jpg"
+    },
+    {
+      "file": "hdrplus/33TJ_20150612_193954_263.jpg",
+      "bucket": "backlight_hdr",
+      "source": "hdrplus",
+      "scene_group": "istanbul_0612",
+      "sha256": "9a655f7d29a5830f8e9e90e921bc1dcf011db14024ef850833d302e80a30cc96",
+      "width": 3120,
+      "height": 4208,
+      "set_file": "sets/dev/backlight_hdr__hdrplus_33TJ_20150612_193954_263.jpg"
+    },
+    {
+      "file": "hdrplus/c483_20150901_105412_265.jpg",
+      "bucket": "backlight_hdr",
+      "source": "hdrplus",
+      "scene_group": "lake_glare_0901",
+      "sha256": "0ca4155cca1eced00c54ea62e58ed7e641bcde92c378983be6e6e1759afaf1d3",
+      "width": 4032,
+      "height": 3024,
+      "set_file": "sets/dev/backlight_hdr__hdrplus_c483_20150901_105412_265.jpg"
+    },
+    {
+      "file": "hdrplus/6FHF_20150303_115050_790.jpg",
+      "bucket": "backlight_hdr",
+      "source": "hdrplus",
+      "scene_group": "stanford_statues",
+      "sha256": "4119fab96b904ff083e195bfdc24a918649ca07f3eb8b32e0a1befdca29e36b0",
+      "width": 4208,
+      "height": 3120,
+      "set_file": "sets/dev/backlight_hdr__hdrplus_6FHF_20150303_115050_790.jpg"
+    },
+    {
+      "file": "hdrplus/0043_20160825_193900_964.jpg",
+      "bucket": "sunset",
+      "source": "hdrplus",
+      "scene_group": "dead_trees_0825",
+      "sha256": "2b5a500bcd7d37ec9d20e748eb9f824116d77d6e9ae79c2c17eae3dacf689c0a",
+      "width": 4048,
+      "height": 3036,
+      "set_file": "sets/dev/sunset__hdrplus_0043_20160825_193900_964.jpg"
+    },
+    {
+      "file": "hdrplus/6G7M_20150410_063210_560.jpg",
+      "bucket": "sunset",
+      "source": "hdrplus",
+      "scene_group": "sunrise_garden",
+      "sha256": "1e43ca347633e9cd79fcca27300f3a23181161c83938a83d15cfa2566daaa00d",
+      "width": 4208,
+      "height": 3120,
+      "set_file": "sets/dev/sunset__hdrplus_6G7M_20150410_063210_560.jpg"
+    }
+  ],
+  "acceptance": [
+    {
+      "file": "spaq/01372.jpg",
+      "bucket": "night",
+      "source": "spaq",
+      "sha256": "3bf474a6506e60b7a20e52de9b402c2758425bda0cefba7895b392207cfb55db",
+      "width": 2976,
+      "height": 3968,
+      "mos": 48.58,
+      "set_file": "sets/acceptance/night__spaq_01372.jpg"
+    },
+    {
+      "file": "spaq/04513.jpg",
+      "bucket": "night",
+      "source": "spaq",
+      "sha256": "d4d69b2b8636bc612c59d921bc053844f6e4cbdb0e6ffb4229a66955660976ec",
+      "width": 4032,
+      "height": 3024,
+      "mos": 57.43,
+      "set_file": "sets/acceptance/night__spaq_04513.jpg"
+    },
+    {
+      "file": "spaq/06325.jpg",
+      "bucket": "night",
+      "source": "spaq",
+      "sha256": "41f1c97d6756b77048f0acaa497c7534ed267ef049c1625e9b50879210343997",
+      "width": 4032,
+      "height": 3024,
+      "mos": 70.14,
+      "set_file": "sets/acceptance/night__spaq_06325.jpg"
+    },
+    {
+      "file": "spaq/03251.jpg",
+      "bucket": "night",
+      "source": "spaq",
+      "sha256": "4c63a4a8babd18cdf2e20ba86c014b936d29dbb911e7abac7ddb3a8bff21b6f3",
+      "width": 5488,
+      "height": 4112,
+      "mos": 44.76,
+      "set_file": "sets/acceptance/night__spaq_03251.jpg"
+    },
+    {
+      "file": "spaq/07128.jpg",
+      "bucket": "night",
+      "source": "spaq",
+      "sha256": "22dd3e52c2a2cc6c13a845f15b00eaa43743eaeca394a2acf7858f72779d3124",
+      "width": 4608,
+      "height": 3456,
+      "mos": 21.0,
+      "set_file": "sets/acceptance/night__spaq_07128.jpg"
+    },
+    {
+      "file": "spaq/04932.jpg",
+      "bucket": "human",
+      "source": "spaq",
+      "sha256": "7f0dc04746b3baab25b5e64074e11ecadc7495f2b7e5ee7849aea6c0c5c17158",
+      "width": 4608,
+      "height": 3456,
+      "mos": 68.71,
+      "set_file": "sets/acceptance/human__spaq_04932.jpg"
+    },
+    {
+      "file": "spaq/00484.jpg",
+      "bucket": "human",
+      "source": "spaq",
+      "sha256": "52afd8cb1b28533dd682d5aa67e0500732b109dd56b335c7517485662c850a27",
+      "width": 3016,
+      "height": 4032,
+      "mos": 65.0,
+      "set_file": "sets/acceptance/human__spaq_00484.jpg"
+    },
+    {
+      "file": "spaq/01300.jpg",
+      "bucket": "human",
+      "source": "spaq",
+      "sha256": "d5a3af0f3dee76763598330af4b43c73c39dd916acb4ec8623a9460342139037",
+      "width": 4160,
+      "height": 3120,
+      "mos": 73.5,
+      "set_file": "sets/acceptance/human__spaq_01300.jpg"
+    },
+    {
+      "file": "spaq/03668.jpg",
+      "bucket": "human",
+      "source": "spaq",
+      "sha256": "1243f47e1ca737a2146c398cefa214988ad7762f0b3379f7bc9f1445cdb3d817",
+      "width": 4112,
+      "height": 5488,
+      "mos": 70.77,
+      "set_file": "sets/acceptance/human__spaq_03668.jpg"
+    },
+    {
+      "file": "spaq/06309.jpg",
+      "bucket": "human",
+      "source": "spaq",
+      "sha256": "e6b3675d4c3eb1d05de31f129ffafd63e1d01f6a1c497bf40f6a03490e922374",
+      "width": 3120,
+      "height": 4160,
+      "mos": 66.71,
+      "set_file": "sets/acceptance/human__spaq_06309.jpg"
+    },
+    {
+      "file": "spaq/09750.jpg",
+      "bucket": "indoor",
+      "source": "spaq",
+      "sha256": "88f971ce48e2367de04eb4cdfabbbd63055be86dd175d3db2ca32942eed91ff1",
+      "width": 3016,
+      "height": 4032,
+      "mos": 59.11,
+      "set_file": "sets/acceptance/indoor__spaq_09750.jpg"
+    },
+    {
+      "file": "spaq/04131.jpg",
+      "bucket": "indoor",
+      "source": "spaq",
+      "sha256": "2eba035b7b71928ef9c95840a9cf1b06281952455bbb94e070bf26197f150692",
+      "width": 2448,
+      "height": 3264,
+      "mos": 73.57,
+      "set_file": "sets/acceptance/indoor__spaq_04131.jpg"
+    },
+    {
+      "file": "spaq/09907.jpg",
+      "bucket": "indoor",
+      "source": "spaq",
+      "sha256": "10f54c19892c4c543a40c515303e0e8fb2ba118e82f6e5ac9c9bfc14b65343cb",
+      "width": 4032,
+      "height": 3024,
+      "mos": 49.25,
+      "set_file": "sets/acceptance/indoor__spaq_09907.jpg"
+    },
+    {
+      "file": "spaq/07287.jpg",
+      "bucket": "indoor",
+      "source": "spaq",
+      "sha256": "227fe2e2053bde27a002c475a36bcb4af6ad1fad36a830e5c7850863c676ad43",
+      "width": 3016,
+      "height": 4032,
+      "mos": 43.67,
+      "replaces": "02560.jpg",
+      "reason": "same mural scene as night pick 07128.jpg; first indoor spare used",
+      "set_file": "sets/acceptance/indoor__spaq_07287.jpg"
+    },
+    {
+      "file": "spaq/09630.jpg",
+      "bucket": "indoor",
+      "source": "spaq",
+      "sha256": "7717770adb936f949abaf9b0763f0eafb3aacfe82e48d0a5187381c14751c2e7",
+      "width": 4032,
+      "height": 3024,
+      "mos": 76.67,
+      "set_file": "sets/acceptance/indoor__spaq_09630.jpg"
+    },
+    {
+      "file": "spaq/02062.jpg",
+      "bucket": "landscape_city",
+      "source": "spaq",
+      "sha256": "5713b79857fd42189a009828fa732518c96e7b19b43d6ab16e0b55f535be1b30",
+      "width": 3016,
+      "height": 4032,
+      "mos": 54.86,
+      "set_file": "sets/acceptance/landscape_city__spaq_02062.jpg"
+    },
+    {
+      "file": "spaq/08793.jpg",
+      "bucket": "landscape_city",
+      "source": "spaq",
+      "sha256": "8c8b91417dccd126e6665506c900646a559244a046d56f75570f256652fd35d7",
+      "width": 3264,
+      "height": 2448,
+      "mos": 54.75,
+      "set_file": "sets/acceptance/landscape_city__spaq_08793.jpg"
+    },
+    {
+      "file": "spaq/01091.jpg",
+      "bucket": "landscape_city",
+      "source": "spaq",
+      "sha256": "d2b1606bef14616ddbd31dfd9b2bc9e97a1198f91239f11d7ffae8862eea7c21",
+      "width": 2336,
+      "height": 4160,
+      "mos": 50.82,
+      "set_file": "sets/acceptance/landscape_city__spaq_01091.jpg"
+    },
+    {
+      "file": "spaq/04532.jpg",
+      "bucket": "landscape_city",
+      "source": "spaq",
+      "sha256": "83c47372f543a0a7ff7ec95311a684959a04cd96de77d43a61f7595f9592402c",
+      "width": 4160,
+      "height": 3120,
+      "mos": 70.38,
+      "set_file": "sets/acceptance/landscape_city__spaq_04532.jpg"
+    },
+    {
+      "file": "spaq/04544.jpg",
+      "bucket": "landscape_city",
+      "source": "spaq",
+      "sha256": "50e9ea2df7d9e7c16d815d37d0f665e849c4d1db16b198d812b95b8b0952abc6",
+      "width": 4032,
+      "height": 3024,
+      "mos": 71.11,
+      "set_file": "sets/acceptance/landscape_city__spaq_04544.jpg"
+    },
+    {
+      "file": "spaq/08701.jpg",
+      "bucket": "still_plant",
+      "source": "spaq",
+      "sha256": "3e0b34201838d4c141c56bd33b33929032b3a6c0862dd5c07f5b26cec41bc2b9",
+      "width": 5312,
+      "height": 2988,
+      "mos": 45.67,
+      "set_file": "sets/acceptance/still_plant__spaq_08701.jpg"
+    },
+    {
+      "file": "spaq/00919.jpg",
+      "bucket": "still_plant",
+      "source": "spaq",
+      "sha256": "ca1b160229f3263e60102056dd32e9e6727b5f12ba3d18fc7ec9bfb25e6d681c",
+      "width": 2976,
+      "height": 3968,
+      "mos": 70.58,
+      "set_file": "sets/acceptance/still_plant__spaq_00919.jpg"
+    },
+    {
+      "file": "hdrplus/5a9e_20150328_171926_643.jpg",
+      "bucket": "backlight_hdr",
+      "source": "hdrplus",
+      "scene_group": "coast_0328",
+      "sha256": "3ab833dd2cee704f7a5fa2b458d91edc5d681d450551027b53e40cd4137de3d4",
+      "width": 2464,
+      "height": 3280,
+      "set_file": "sets/acceptance/backlight_hdr__hdrplus_5a9e_20150328_171926_643.jpg"
+    },
+    {
+      "file": "hdrplus/JN34_20150328_181324_374.jpg",
+      "bucket": "backlight_hdr",
+      "source": "hdrplus",
+      "scene_group": "wave_0328",
+      "sha256": "f955cf470273a11822ac47cc3442c76e1efc70cca1459f4e25ba973b7fa7a061",
+      "width": 4208,
+      "height": 3120,
+      "set_file": "sets/acceptance/backlight_hdr__hdrplus_JN34_20150328_181324_374.jpg"
+    },
+    {
+      "file": "hdrplus/6G7M_20150404_130348_582.jpg",
+      "bucket": "backlight_hdr",
+      "source": "hdrplus",
+      "scene_group": "napa_0404",
+      "sha256": "20d9f1ca06fbf7fe1cb6d473a2bb8fccefefe51bc402cb5896f550366d5e445c",
+      "width": 3120,
+      "height": 4208,
+      "set_file": "sets/acceptance/backlight_hdr__hdrplus_6G7M_20150404_130348_582.jpg"
+    },
+    {
+      "file": "hdrplus/4KK2_20150910_145708_024.jpg",
+      "bucket": "backlight_hdr",
+      "source": "hdrplus",
+      "scene_group": "stanford_quad",
+      "sha256": "c2ec60a267334539670a580c077645faaf0dc9141ef32c753a9b2b27b3448947",
+      "width": 4208,
+      "height": 3120,
+      "set_file": "sets/acceptance/backlight_hdr__hdrplus_4KK2_20150910_145708_024.jpg"
+    },
+    {
+      "file": "hdrplus/5066_20160722_183026_986.jpg",
+      "bucket": "backlight_hdr",
+      "source": "hdrplus",
+      "scene_group": "ridge_0722",
+      "sha256": "737bba44443f3347f2b38f81efa8d92d65bea89e84fda0066d22989f58646452",
+      "width": 4032,
+      "height": 3024,
+      "set_file": "sets/acceptance/backlight_hdr__hdrplus_5066_20160722_183026_986.jpg"
+    },
+    {
+      "file": "hdrplus/0543_20150918_191324_709.jpg",
+      "bucket": "sunset",
+      "source": "hdrplus",
+      "scene_group": "mountain_trip_0918",
+      "sha256": "77a975ec9a26fca398416a53cc33b9194ebec51437802c9329c588ebf3fc17e0",
+      "width": 4032,
+      "height": 3024,
+      "set_file": "sets/acceptance/sunset__hdrplus_0543_20150918_191324_709.jpg"
+    },
+    {
+      "file": "hdrplus/33TJ_20150817_213745_517.jpg",
+      "bucket": "sunset",
+      "source": "hdrplus",
+      "scene_group": "palms_0817",
+      "sha256": "cdc755115df6edc0f99c77976243700939e9be106663529800303eca54be7bbf",
+      "width": 4208,
+      "height": 3120,
+      "set_file": "sets/acceptance/sunset__hdrplus_33TJ_20150817_213745_517.jpg"
+    },
+    {
+      "file": "hdrplus/47L8_20150630_200940_224.jpg",
+      "bucket": "sunset",
+      "source": "hdrplus",
+      "scene_group": "lake_rays_0630",
+      "sha256": "554e6a9104757e0f32f7a891a79639ba82d2b4ce1c93e63f8db00567347bb7c4",
+      "width": 4208,
+      "height": 3120,
+      "set_file": "sets/acceptance/sunset__hdrplus_47L8_20150630_200940_224.jpg"
+    }
+  ],
+  "acceptance_list_sha256": "8a65fa638d0cda666b5874d1c1818ebbfbaeb1019a5a2d44e49ca50867d5e9d9",
+  "acceptance_sealed": "Do not render or view processed outputs of acceptance photos before the M2 comparison is frozen."
+}

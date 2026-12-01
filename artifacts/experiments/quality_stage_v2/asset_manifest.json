@@ -1,0 +1,24 @@
+{
+  "upstream": "https://github.com/mahmoudnafifi/mixedillWB",
+  "revision": "6fa81ac82b1e8f3b67cfbb014d0c77adb2f2ae27",
+  "license": "CC BY-NC-SA 4.0",
+  "adaptations": [
+    "Moved unused matplotlib import into imshow; no model/forward changes",
+    "CPU runner uses weights_only=True; bypasses CUDA-only dataset constructor",
+    "Single-scale256, patch128 D/S/T, no EAS; not authors full ensemble benchmark"
+  ],
+  "isolated_dependencies": [
+    "scikit-learn==1.6.1",
+    "joblib==1.4.2",
+    "threadpoolctl==3.6.0"
+  ],
+  "files": {
+    "models/WB_model_p_128_D_S_T.pth": "067eeaca4ed8c337a1877389c57d8782a45d044cb86ff5e8aeaa08ba34cfe96d",
+    "DeepWB/models/net_t.pth": "6f73aa77a1ec9822c98e88692e1b5529f655ed72a0e33d8d4fcf6f4bcffde838",
+    "DeepWB/models/net_s.pth": "3334bb2fd2794c172689c1f8301a9551f9d97c34d334644e9698e7f9a0ca7c17",
+    "src/gridnet.py": "17931a0ffb10352a577149b83eafbc71eef99d177cea7d8c4e1d42b6a8aa283e",
+    "src/wb_net.py": "9da48b35af33402a40b216d936d03c5015c3ab1cfe5f6411c0e8af863d5609e1",
+    "DeepWB/utilities/utils.py": "b85d30bcc0ded12a7aa18d2d49fbf71ecd3cc9c4ab9e5502c7985087dad048f4",
+    "LICENSE.md": "e66c269d4819aaab34b49ef5220c4ddab6756f21bb5180761a4eb8561f2b7bbd"
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "created_utc": "2026-10-25T11:14:57.397667+00:00",
+  "files": {
+    "data/processed/metadata.npz": "bbf36e2a2278f5f7c38973b30cb7b66c475c3b4807c7b5be94b98e967fe4c5e8",
+    "artifacts/experiments/model_vnext/control-seed42/semantic_features.npz": "b3ffdeb031bae24e88196a2c03ee8da34eb6555f7bed6a8d13593d9c76aa5e32",
+    "artifacts/experiments/model_vnext/control-seed42/config.json": "6892c191c16c4d3bc61966ea0b81e5311a6ef297b93b17c5dc35cb1709e0467f",
+    "artifacts/experiments/model_vnext/control-seed42/frozen_run.json": "9eb164b6287cb9a04a99666391d4609f901370b78e2828ca5823ed0e2e4ede1a",
+    "artifacts/experiments/model_vnext/control-seed42/split_manifest.json": "a409c9fde89d6ea3117decfd2b41fd4ead115361b16589ab76cef8287c4a1a07",
+    "data/processed/model_vnext/groups.json": "3bd76a2cb439c14f75754185818c4d1c1d397f5918e3a720a70d391c88821d17",
+    "data/processed/model_vnext/splits.json": "a409c9fde89d6ea3117decfd2b41fd4ead115361b16589ab76cef8287c4a1a07",
+    "artifacts/experiments/model_vnext/objective_alignment_v1/PROTOCOL.md": "c01d17b149e717e790492e6ec396fb3de28cb16b4290860c770e8eb86a6a1dd1",
+    "artifacts/experiments/model_vnext/objective_alignment_v1/objective_experiment.py": "4f098eef8c825106cdb5f4903d7e1d866039c89a02b0d972984f1c55ed7aa2e9",
+    "artifacts/experiments/model_vnext/objective_alignment_v1/test_objective.py": "95aaa5beab097d45dd27a291baf232daddd34fc629d61ce5be67d8ab75ad22ca",
+    "src/model.py": "eaa72f62b16faa982db71031c615d17dabcd493a2cbf9a9976a720d9aa144a4a",
+    "src/parameters.py": "6a9b1107c04894556069c40019de2660cea7aaaf95ce55eddd2066342cc8439d",
+    "src/train.py": "7b5c469b82da7cb70e9e0637a044977d1c97b0c700769e1ea5c86eeeffeb545b"
+  },
+  "settings": {
+    "epochs": 120,
+    "patience": 20,
+    "batch_size": 128,
+    "learning_rate": 0.001,
+    "weight_decay": 0.01,
+    "beta": 0.1,
+    "min_delta": 1e-06,
+    "threads": 2,
+    "split_seed": 42,
+    "device": "cpu",
+    "checkpoint_selection": "validation_p2"
+  },
+  "inputs": {
+    "counts": {
+      "train": 3957,
+      "val": 495,
+      "test": 494
+    },
+    "semantic_cache_fingerprint": "b04323df3d9f78f7f9b82db941a1b384a6bcba8605527e7d184fc0f757b6d50e",
+    "selected_ids_sha256": {
+      "train": "4949117dce8d3ff66ec3928297f49933fbcdc302087d00219187030a8431abf9",
+      "val": "db1419dcd000c1b68e726a7c4ffe00f0dca188f786683d19b1b24bba0e4d4dc6"
+    },
+    "mean_sha256": "d4b2bc6b9d2dfbe9fd84769b88500c0555003274e1b16d21a6bb1a844233d26a",
+    "scale_sha256": "6f59f5118b29f0d752e340fa6dfe9a100beea7e083ffe3ffdee82fdfcb8a1e0e"
+  },
+  "tests": {
+    "exit_code": 0,
+    "tests": 17,
+    "seconds": 1.899,
+    "scope": "synthetic and frozen metadata only; no optimizer steps, image reads or network",
+    "command": "PYTHONDONTWRITEBYTECODE=1 venv/bin/python -m pytest artifacts/experiments/model_vnext/objective_alignment_v1/test_objective.py -q -p no:cacheprovider --basetemp=artifacts/experiments/model_vnext/objective_alignment_v1/test_tmp --junitxml=artifacts/experiments/model_vnext/objective_alignment_v1/tests.xml"
+  },
+  "runtime": {
+    "torch": "2.8.0+cu128",
+    "torchvision": "0.23.0+cu128",
+    "numpy": "1.26.4"
+  },
+  "test_pixels_accessed": false,
+  "fitting_performed_before_freeze": false
+}

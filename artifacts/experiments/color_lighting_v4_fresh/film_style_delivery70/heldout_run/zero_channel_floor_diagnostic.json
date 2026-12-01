@@ -1,0 +1,314 @@
+{
+  "schema_version": 1,
+  "kind": "heldout_zero_channel_floor_diagnostic",
+  "status": "read_only_existing_artifacts",
+  "created_unix": 1792498349.4585347,
+  "id": "night_dimintent-33321284",
+  "category": "night_dimintent",
+  "split": "heldout",
+  "scope": "Existing source/original/Clean70/Teal70 pixels only; no inference, rerender, tuning, or visual/aesthetic review.",
+  "bindings": {
+    "heldout_run_receipt_sha256": "95d597486945917e7011730cfd970f04ee3d1b6cb60340205d4e18af808d76ab",
+    "heldout_native_artifact_qa_path": "artifacts/experiments/color_lighting_v4_fresh/film_style_delivery70/heldout_run/heldout_native_artifact_qa.json",
+    "heldout_native_artifact_qa_sha256": "e3881d01e5f6b43a5cbfbc3322680e9515f2be783a25c412736f57905b03d79b",
+    "manifest_sha256": "55e1f952b7dec54928e8132f494ea33ce70b8066ae875d09fa4555c72c5b5272",
+    "source_path": "data/color_lighting_fresh_v4/originals/night_dimintent-33321284.jpg",
+    "source_file_sha256": "fe347948ea4716b15fe6e2ca9778550b432e9fcb10428a2f797a17ac60008a81",
+    "source_production_decode_rgb_sha256": "b002473156dd537da25ac4aa2cdbdc60dfb51471d0bea5a9738ec2558ed28ca5",
+    "source_png_path": "artifacts/experiments/color_lighting_v4_fresh/film_style_delivery70/heldout_run/engineering/night_dimintent-33321284/original.png",
+    "source_png_sha256": "ddd86c9590f48b205c8721c45ec665dc6a633f50f8e98a2fe8822dde48297c1b",
+    "source_png_rgb_sha256": "b002473156dd537da25ac4aa2cdbdc60dfb51471d0bea5a9738ec2558ed28ca5"
+  },
+  "image_size": [
+    3379,
+    5069
+  ],
+  "fraction_denominators": "fraction_of_all_pixels is count divided by H×W; fraction_of_nonzero_source_channel_samples is count divided by number of positions with that source channel >0. These are distinct denominators.",
+  "results": {
+    "clean_film": {
+      "style_strength": 0.7,
+      "technical_strength": 0.0,
+      "png_path": "artifacts/experiments/color_lighting_v4_fresh/film_style_delivery70/heldout_run/engineering/night_dimintent-33321284/clean_film.png",
+      "png_sha256": "7b012cb719238a02fb5d2456d03b09c386fb28761a63e461d8863e6e69d386b8",
+      "rgb_sha256": "771a20292d0161332e11409d76bc3c3372758535336fc208316c402a809f55c0",
+      "source_relative_endpoint_counts": {
+        "new_black_pixel_positions": 0,
+        "new_full_channel_values": 0,
+        "new_full_pixel_positions": 0,
+        "result_black_pixel_positions": 2925,
+        "result_full_pixel_positions": 2808,
+        "source_black_pixel_positions": 2925,
+        "source_full_pixel_positions": 74313
+      },
+      "channel_diagnostics": {
+        "R": {
+          "source_positive_output_zero_count": 1884846,
+          "fraction_of_all_pixels": 0.11004375194964126,
+          "fraction_of_nonzero_source_channel_samples": 0.12985493914851742,
+          "source_value_min_at_these_positions": 1,
+          "source_value_max_at_these_positions": 1,
+          "source_value_histogram": {
+            "1": 1884846
+          },
+          "all_events_have_source_value_one": true,
+          "source_channel_quantiles_0_1_5_25_50_75_95_99_100": [
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            9.0,
+            70.0,
+            129.0,
+            236.0,
+            255.0
+          ],
+          "output_channel_quantiles_0_1_5_25_50_75_95_99_100": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            4.0,
+            68.0,
+            134.0,
+            242.0,
+            255.0
+          ]
+        },
+        "G": {
+          "source_positive_output_zero_count": 3198,
+          "fraction_of_all_pixels": 0.00018671017087600408,
+          "fraction_of_nonzero_source_channel_samples": 0.00018717228389341528,
+          "source_value_min_at_these_positions": 1,
+          "source_value_max_at_these_positions": 1,
+          "source_value_histogram": {
+            "1": 3198
+          },
+          "all_events_have_source_value_one": true,
+          "source_channel_quantiles_0_1_5_25_50_75_95_99_100": [
+            0.0,
+            3.0,
+            5.0,
+            8.0,
+            18.0,
+            51.0,
+            102.0,
+            221.0,
+            255.0
+          ],
+          "output_channel_quantiles_0_1_5_25_50_75_95_99_100": [
+            0.0,
+            2.0,
+            4.0,
+            7.0,
+            18.0,
+            52.0,
+            106.0,
+            229.0,
+            255.0
+          ]
+        },
+        "B": {
+          "source_positive_output_zero_count": 122698,
+          "fraction_of_all_pixels": 0.007163528626061272,
+          "fraction_of_nonzero_source_channel_samples": 0.007776578490533271,
+          "source_value_min_at_these_positions": 1,
+          "source_value_max_at_these_positions": 1,
+          "source_value_histogram": {
+            "1": 122698
+          },
+          "all_events_have_source_value_one": true,
+          "source_channel_quantiles_0_1_5_25_50_75_95_99_100": [
+            0.0,
+            0.0,
+            0.0,
+            4.0,
+            8.0,
+            13.0,
+            70.0,
+            216.0,
+            255.0
+          ],
+          "output_channel_quantiles_0_1_5_25_50_75_95_99_100": [
+            0.0,
+            0.0,
+            1.0,
+            6.0,
+            10.0,
+            20.0,
+            78.0,
+            225.0,
+            255.0
+          ]
+        },
+        "luma_rec709_quantiles_0_1_5_25_50_75_95_99_100": {
+          "source": [
+            0.0,
+            2.3582,
+            4.3582,
+            6.4436,
+            18.58,
+            52.4574,
+            102.3012,
+            210.1042,
+            255.0
+          ],
+          "output": [
+            0.0,
+            1.643,
+            3.4304,
+            5.6562,
+            17.6392,
+            53.4322,
+            106.1458,
+            217.8228,
+            255.0
+          ]
+        }
+      },
+      "all_positive_source_to_zero_events_are_source_value_1": true
+    },
+    "teal_orange": {
+      "style_strength": 0.7,
+      "technical_strength": 0.0,
+      "png_path": "artifacts/experiments/color_lighting_v4_fresh/film_style_delivery70/heldout_run/engineering/night_dimintent-33321284/teal_orange.png",
+      "png_sha256": "70dcd138014bc777a4fb4fd196069ed1568a76454cbb6755e0f35f23ff3c57ca",
+      "rgb_sha256": "b3d409900cd1c72a7f5900890f9264eaaf079af53baf17210573171188799411",
+      "source_relative_endpoint_counts": {
+        "new_black_pixel_positions": 0,
+        "new_full_channel_values": 0,
+        "new_full_pixel_positions": 0,
+        "result_black_pixel_positions": 2925,
+        "result_full_pixel_positions": 2808,
+        "source_black_pixel_positions": 2925,
+        "source_full_pixel_positions": 74313
+      },
+      "channel_diagnostics": {
+        "R": {
+          "source_positive_output_zero_count": 2206059,
+          "fraction_of_all_pixels": 0.12879726480692516,
+          "fraction_of_nonzero_source_channel_samples": 0.15198464872092424,
+          "source_value_min_at_these_positions": 1,
+          "source_value_max_at_these_positions": 1,
+          "source_value_histogram": {
+            "1": 2206059
+          },
+          "all_events_have_source_value_one": true,
+          "source_channel_quantiles_0_1_5_25_50_75_95_99_100": [
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            9.0,
+            70.0,
+            129.0,
+            236.0,
+            255.0
+          ],
+          "output_channel_quantiles_0_1_5_25_50_75_95_99_100": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            3.0,
+            64.0,
+            133.0,
+            243.0,
+            255.0
+          ]
+        },
+        "G": {
+          "source_positive_output_zero_count": 4033,
+          "fraction_of_all_pixels": 0.0002354603249352484,
+          "fraction_of_nonzero_source_channel_samples": 0.00023604309597940706,
+          "source_value_min_at_these_positions": 1,
+          "source_value_max_at_these_positions": 1,
+          "source_value_histogram": {
+            "1": 4033
+          },
+          "all_events_have_source_value_one": true,
+          "source_channel_quantiles_0_1_5_25_50_75_95_99_100": [
+            0.0,
+            3.0,
+            5.0,
+            8.0,
+            18.0,
+            51.0,
+            102.0,
+            221.0,
+            255.0
+          ],
+          "output_channel_quantiles_0_1_5_25_50_75_95_99_100": [
+            0.0,
+            2.0,
+            4.0,
+            6.0,
+            18.0,
+            51.0,
+            106.0,
+            230.0,
+            255.0
+          ]
+        },
+        "B": {
+          "source_positive_output_zero_count": 135983,
+          "fraction_of_all_pixels": 0.007939152334656554,
+          "fraction_of_nonzero_source_channel_samples": 0.00861857954390606,
+          "source_value_min_at_these_positions": 1,
+          "source_value_max_at_these_positions": 1,
+          "source_value_histogram": {
+            "1": 135983
+          },
+          "all_events_have_source_value_one": true,
+          "source_channel_quantiles_0_1_5_25_50_75_95_99_100": [
+            0.0,
+            0.0,
+            0.0,
+            4.0,
+            8.0,
+            13.0,
+            70.0,
+            216.0,
+            255.0
+          ],
+          "output_channel_quantiles_0_1_5_25_50_75_95_99_100": [
+            0.0,
+            0.0,
+            1.0,
+            5.0,
+            9.0,
+            18.0,
+            74.0,
+            217.0,
+            255.0
+          ]
+        },
+        "luma_rec709_quantiles_0_1_5_25_50_75_95_99_100": {
+          "source": [
+            0.0,
+            2.3582,
+            4.3582,
+            6.4436,
+            18.58,
+            52.4574,
+            102.3012,
+            210.1042,
+            255.0
+          ],
+          "output": [
+            0.0,
+            1.643,
+            3.3582,
+            5.1536,
+            16.521,
+            51.1972,
+            106.0678,
+            220.657,
+            255.0
+          ]
+        }
+      },
+      "all_positive_source_to_zero_events_are_source_value_1": true
+    }
+  },
+  "interpretation": "Counts describe channel values in saved rasters. They are not a clipping label, quality claim, or request to change the style. Existing UI/user review occurred before this diagnostic."
+}

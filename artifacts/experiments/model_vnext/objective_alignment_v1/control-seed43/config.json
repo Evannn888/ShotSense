@@ -1,0 +1,38 @@
+{
+  "epochs": 120,
+  "patience": 20,
+  "batch_size": 128,
+  "learning_rate": 0.001,
+  "weight_decay": 0.01,
+  "beta": 0.1,
+  "min_delta": 1e-06,
+  "threads": 2,
+  "split_seed": 42,
+  "device": "cpu",
+  "checkpoint_selection": "validation_p2",
+  "seed": 43,
+  "auxiliary_weight": 2.0,
+  "primary_weight": 1.0,
+  "input_freeze_sha256": "70016113e811bfd09cf04761d5b296a2de0cfc763181a552b0415fb4f8d933b5",
+  "architecture": "1412->512->128->6,Tanh; frozen semantic features",
+  "parameter_order": [
+    "Exposure",
+    "Contrast",
+    "Saturation",
+    "Temperature",
+    "Tint",
+    "HighlightRecovery"
+  ],
+  "loss": "mean SmoothL1 primary + auxiliary_weight * mean SmoothL1 auxiliary",
+  "primary_indices": [
+    0,
+    5
+  ],
+  "auxiliary_indices": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "test_predictions": false
+}

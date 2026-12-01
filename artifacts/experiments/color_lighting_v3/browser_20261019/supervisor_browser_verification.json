@@ -1,0 +1,130 @@
+{
+  "status": "passed",
+  "reviewer": "root independent receipt/decoded-pixel audit",
+  "cases": [
+    {
+      "fixture": "backlight-1",
+      "case": "full",
+      "strengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "size_px": [
+        960,
+        720
+      ],
+      "changed_pixel_positions": 668669,
+      "png_sha256": "edb72c2c3690d11ea69a292998b05a0d81eaa846492797521f09f9dd7ac8dce8",
+      "json_sha256": "4696c46924beeea1432583aa0b0f467b9356addefd5bb95360a541d50f54d214",
+      "passed": true
+    },
+    {
+      "fixture": "backlight-1",
+      "case": "color-zero-lighting-full",
+      "strengths": [
+        0.0,
+        1.0,
+        1.0
+      ],
+      "size_px": [
+        960,
+        720
+      ],
+      "changed_pixel_positions": 0,
+      "png_sha256": "d2542aa4f5caf0de9ab62b7aa5ffdc0cefd7d1531387010bae80d07b61e580c1",
+      "json_sha256": "bc70beb431138e9746eeb67046a8d6ca17089cd8e31713502cb76c0022c789ea",
+      "passed": true
+    },
+    {
+      "fixture": "backlight-1",
+      "case": "overall-zero",
+      "strengths": [
+        1.0,
+        1.0,
+        0.0
+      ],
+      "size_px": [
+        960,
+        720
+      ],
+      "changed_pixel_positions": 0,
+      "png_sha256": "d2542aa4f5caf0de9ab62b7aa5ffdc0cefd7d1531387010bae80d07b61e580c1",
+      "json_sha256": "a0616546daaedda22a7788cf17db1cd035461bb926ab80843e3a172535a0f121",
+      "passed": true
+    },
+    {
+      "fixture": "people-3",
+      "case": "full",
+      "strengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "size_px": [
+        960,
+        640
+      ],
+      "changed_pixel_positions": 612397,
+      "png_sha256": "014bf0deb5dc730aeed81411bd1de8cb9a3e1c70b927dc65e7e99d4dbf791f07",
+      "json_sha256": "f80b0a24e18a39c74825c755212f854d2eca228f7cec3746ba42342c71d7e0d5",
+      "passed": true
+    },
+    {
+      "fixture": "people-3",
+      "case": "lighting-zero-overall-full",
+      "strengths": [
+        1.0,
+        0.0,
+        1.0
+      ],
+      "size_px": [
+        960,
+        640
+      ],
+      "changed_pixel_positions": 0,
+      "png_sha256": "3236b985c234e9ef4531e27231bf1b3124ea4ea5d9e48cbff918cde16ddc89e1",
+      "json_sha256": "d96dd6a94de0ceb1a2c901bef78544288a16d6b52b1d0157f49c59690549864c",
+      "passed": true
+    },
+    {
+      "fixture": "people-3",
+      "case": "overall-zero",
+      "strengths": [
+        1.0,
+        1.0,
+        0.0
+      ],
+      "size_px": [
+        960,
+        640
+      ],
+      "changed_pixel_positions": 0,
+      "png_sha256": "3236b985c234e9ef4531e27231bf1b3124ea4ea5d9e48cbff918cde16ddc89e1",
+      "json_sha256": "77e9bdc394cae69469e3aac5e13b095c86b4ceccf6e678698d6957aae64ee2a1",
+      "passed": true
+    }
+  ],
+  "source_files_unchanged": true,
+  "browser_downloads": {
+    "png": 6,
+    "json": 6
+  },
+  "screenshots_format_size_verified": true,
+  "limitation": "Historical rejected internal URL not present in retained logs; this audit does not establish its root cause.",
+  "frozen_core_hashes_unchanged": {
+    "src/automatic_color.py": true,
+    "src/global_tone.py": true,
+    "src/color_lighting_candidate.py": true,
+    "src/white_balance.py": true,
+    "src/scene_policy.py": true,
+    "src/lut_natural.py": true,
+    "src/photo_input.py": true,
+    "src/photo_delivery.py": true
+  },
+  "visual_review": {
+    "people-final-comparison.jpg": "root visually inspected original and adjusted full images and selected experimental mode",
+    "people-visible-native-crop.jpg": "root visually inspected both rendered original-size 320x320 crops",
+    "backlight-full-controls.jpg": "root visually inspected selected mode and all three strength controls"
+  }
+}

@@ -1,0 +1,266 @@
+{
+  "id": "backlit_landscape",
+  "public": true,
+  "synthetic": false,
+  "size": [
+    512,
+    341
+  ],
+  "original": {
+    "pooled_rgb_reference_mae": 0.0,
+    "display_luma_mean": 0.5392323732376099,
+    "display_luma_q30": 0.39055919647216797
+  },
+  "previous": {
+    "pooled_rgb_reference_mae": 0.007179619278758764,
+    "display_luma_mean": 0.5391823053359985,
+    "display_luma_q30": 0.3907952904701233
+  },
+  "scene": {
+    "pooled_rgb_reference_mae": 0.003318527014926076,
+    "display_luma_mean": 0.5392259359359741,
+    "display_luma_q30": 0.39082664251327515
+  },
+  "result": {
+    "schema_version": 1,
+    "input_format": "JPEG",
+    "input_status": "experimental_natural_lut",
+    "processing_version": "scene-aware-natural-v2",
+    "input_sha256": "d3ccf596f4c132e093f213a013e7bad1e6ae914a35e779f174ab14dee7b90b61",
+    "selected_recipe": "natural-color",
+    "natural_color": {
+      "pretrained": {
+        "version": "image-adaptive-3dlut-paired-srgb-v1",
+        "engine": "Image-Adaptive-3DLUT",
+        "model": {
+          "author_repository": "https://github.com/HuiZeng/Image-Adaptive-3DLUT",
+          "revision": "b491f6df64a588864739a157db271e5c848e1805",
+          "variant": "paired-sRGB",
+          "repository_license": "Apache-2.0",
+          "files": {
+            "pretrained_models/sRGB/classifier.pth": {
+              "bytes": 1083261,
+              "git_blob": "439f2ada316f45d1d28dd86a161790aa3b4e334b",
+              "sha256": "bae9865395625ecae58cfe86147e521093bb1e29e7b2544e02adb238b8035021",
+              "url": "https://raw.githubusercontent.com/HuiZeng/Image-Adaptive-3DLUT/b491f6df64a588864739a157db271e5c848e1805/pretrained_models/sRGB/classifier.pth"
+            },
+            "pretrained_models/sRGB/LUTs.pth": {
+              "bytes": 1294452,
+              "git_blob": "0830dceee2256ea5d0965c029945c329fac82a26",
+              "sha256": "c1bb2bc4b7239c1a7e96159f5923123ba796b1fceb0b8c3132b423ea825b821a",
+              "url": "https://raw.githubusercontent.com/HuiZeng/Image-Adaptive-3DLUT/b491f6df64a588864739a157db271e5c848e1805/pretrained_models/sRGB/LUTs.pth"
+            },
+            "models.py": {
+              "bytes": 12014,
+              "git_blob": "8fbc2de9c12a474de774880a524198d54fb25fb7",
+              "sha256": "3f39c49aebd2b85787638bc9d402d21d5d664b844edd5fb8d5e4ce1fdb1d9f3f",
+              "url": "https://raw.githubusercontent.com/HuiZeng/Image-Adaptive-3DLUT/b491f6df64a588864739a157db271e5c848e1805/models.py"
+            },
+            "models_x.py": {
+              "bytes": 8474,
+              "git_blob": "fb3c44475ec62682a062d84ed89601f6a4458a0e",
+              "sha256": "5553ed2306152ecb31a51951f20388de65b96898ddeb4b9d03dc52bf3aa7ad9e",
+              "url": "https://raw.githubusercontent.com/HuiZeng/Image-Adaptive-3DLUT/b491f6df64a588864739a157db271e5c848e1805/models_x.py"
+            },
+            "demo_eval.py": {
+              "bytes": 2793,
+              "git_blob": "f6dd73969940e4eb6a21f3f9ef587289bba712df",
+              "sha256": "6d41a39d39041a098cccef085571816935955f9bba42810d4059e3d01dce5bcd",
+              "url": "https://raw.githubusercontent.com/HuiZeng/Image-Adaptive-3DLUT/b491f6df64a588864739a157db271e5c848e1805/demo_eval.py"
+            },
+            "trilinear_cpp/src/trilinear.cpp": {
+              "bytes": 7615,
+              "git_blob": "b4d75b04c36b97559d7421b2ff2df98ee16405a2",
+              "sha256": "5b2b132b625b4bb1ba802213831dcb02e6d4c70b0fffad99f6d3b045da988185",
+              "url": "https://raw.githubusercontent.com/HuiZeng/Image-Adaptive-3DLUT/b491f6df64a588864739a157db271e5c848e1805/trilinear_cpp/src/trilinear.cpp"
+            },
+            "LICENSE": {
+              "bytes": 11357,
+              "git_blob": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+              "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+              "url": "https://raw.githubusercontent.com/HuiZeng/Image-Adaptive-3DLUT/b491f6df64a588864739a157db271e5c848e1805/LICENSE"
+            },
+            "README.md": {
+              "bytes": 5488,
+              "git_blob": "eae43b086353d920e83042098dbefad24a642267",
+              "sha256": "45cd2cc7d86bd7f45649308b508fd1e42b5061e15d89d0ca9980e72656dd8956",
+              "url": "https://raw.githubusercontent.com/HuiZeng/Image-Adaptive-3DLUT/b491f6df64a588864739a157db271e5c848e1805/README.md"
+            }
+          },
+          "semantics": "Frozen external color/tone model, not validated Adobe parameters or a personal-photo preference model."
+        },
+        "weights": [
+          1.2833473682403564,
+          1.1663846969604492,
+          -1.44394850730896
+        ],
+        "lut_sha256": "ba1ecab3a1c296719351e70d7eed0613f272231642578c18453bd65fcdbbd32a",
+        "size": [
+          512,
+          341
+        ],
+        "device": "cpu",
+        "row_chunk": 128,
+        "new_full_channel_fraction": 0.0,
+        "new_black_pixel_fraction": 0.008986666055718476,
+        "float_below_zero_pixel_fraction": 0.032080507697947215,
+        "float_above_one_pixel_fraction": 0.0,
+        "input_pixels_sha256": "b125e38d7c575b2cf85dbdbcdc839afed189c7ec16f727054598f7cbc09f0668",
+        "output_pixels_sha256": "b9b8e6cf2c5699275424f659e86253e7647876fb59288c6b9c03aab75afa00f5",
+        "predictor_seconds": 0.02928479199999856,
+        "table_seconds": 0.02142470800001206,
+        "seconds": 0.050709917000006044,
+        "quality_status": "isolated experimental pilot; personal-photo preference pending",
+        "semantics": "Learned global sRGB color/tone transform of original pixels; not camera Kelvin, semantic region edits, denoising or reconstructed detail."
+      },
+      "natural": {
+        "version": "natural-adaptive-lut-v2",
+        "settings": {
+          "color_strength": 0.15,
+          "tone_lift": 0.0,
+          "sample_color_change_p95": 0.12279607355594635,
+          "sample_luminance_q30": 0.3902917802333832,
+          "sample_size": [
+            256,
+            171
+          ]
+        },
+        "size": [
+          512,
+          341
+        ],
+        "new_black_pixel_fraction": 0.0,
+        "new_full_channel_fraction": 0.0,
+        "minimum_shadow_luminance_delta_codes": -0.4291999936103821,
+        "row_chunk": 128,
+        "input_pixels_sha256": "b125e38d7c575b2cf85dbdbcdc839afed189c7ec16f727054598f7cbc09f0668",
+        "output_pixels_sha256": "217585e842ab2675c9f01437a31a4e860e31a8815189950296b3ccfd8b10526f",
+        "seconds": 0.03558641600000101,
+        "shadow_protection": true,
+        "neutral_color_protection": true,
+        "semantics": "Bounded global display-sRGB color change with independent monotone mild brightness; not semantic masks, camera Kelvin/EV, denoising, sharpening or reconstructed detail."
+      },
+      "seconds": 0.08650616699999603
+    },
+    "output_size": [
+      512,
+      341
+    ],
+    "shadow_adjustment": {
+      "version": "natural-shadow-curve-v1",
+      "strength": 0.0,
+      "size": [
+        512,
+        341
+      ],
+      "new_black_pixel_fraction": 0.0,
+      "new_full_channel_fraction": 0.0,
+      "input_pixels_sha256": "217585e842ab2675c9f01437a31a4e860e31a8815189950296b3ccfd8b10526f",
+      "output_pixels_sha256": "217585e842ab2675c9f01437a31a4e860e31a8815189950296b3ccfd8b10526f",
+      "seconds": 0.0005642080000001215,
+      "row_chunk": 128,
+      "semantics": "Brightness-only common display-sRGB RGB gain; deep-black and upper-midtone taper, bounded channel headroom. No semantic region detection or spatial processing.",
+      "selection": {
+        "suggested_strength": 0.0,
+        "sample_luminance_q30": 0.3902917802333832,
+        "sample_shadow_fraction": 0.22345577485380116,
+        "sample_size": [
+          256,
+          171
+        ],
+        "semantics": "Provisional brightness-distribution rule; photographic intent is unknown.",
+        "unconstrained_suggested_strength": 0.0,
+        "scene_limit": 0.15
+      }
+    },
+    "jpeg_color": {
+      "embedded_icc_converted_to_srgb": true,
+      "without_icc": "assumed sRGB"
+    },
+    "quality_status": "experimental; independent personal-photo preference acceptance pending",
+    "timing": {
+      "end_to_end_seconds": 0.3404231660000079
+    },
+    "scene_analysis": {
+      "status": "available",
+      "views": {
+        "center_crop": {
+          "subject": {
+            "people": 0.09867647290229797,
+            "natural_landscape": 0.20423820614814758,
+            "indoor_room": 0.0700351670384407,
+            "urban_architecture": 0.057578884065151215,
+            "animal_pet": 0.1260170191526413,
+            "food": 0.08375702053308487,
+            "object_still_life": 0.09563327580690384,
+            "document_graphic": 0.11938570439815521
+          },
+          "lighting": {
+            "daylight": 0.18900564312934875,
+            "overcast": 0.1720638871192932,
+            "sunset_sunrise": 0.18041935563087463,
+            "night": 0.1624007523059845,
+            "indoor_artificial": 0.12290920317173004,
+            "indoor_natural": 0.1528073102235794,
+            "underexposed_daylight": 0.1819743514060974
+          }
+        },
+        "full_frame": {
+          "subject": {
+            "people": 0.0944618284702301,
+            "natural_landscape": 0.21192634105682373,
+            "indoor_room": 0.06664959341287613,
+            "urban_architecture": 0.04900095984339714,
+            "animal_pet": 0.12498091906309128,
+            "food": 0.06981703639030457,
+            "object_still_life": 0.08990022540092468,
+            "document_graphic": 0.12506899237632751
+          },
+          "lighting": {
+            "daylight": 0.1792621612548828,
+            "overcast": 0.17242074012756348,
+            "sunset_sunrise": 0.17689934372901917,
+            "night": 0.17110824584960938,
+            "indoor_artificial": 0.12663638591766357,
+            "indoor_natural": 0.1469217836856842,
+            "underexposed_daylight": 0.1879548877477646
+          }
+        }
+      },
+      "model": "MobileCLIP2-S0",
+      "model_sha256": "3719246574ad6edba0f5c700ed2cea82210d1318f29689355c3db2e165946a90",
+      "text_sha256": "9c08adcf7174338c0d6dcda27d7f8887c7a92c69b11a4048768564f18b40cee7",
+      "semantics": "Source-only cosine similarities; not calibrated probabilities, illuminant or artistic intent.",
+      "seconds": 0.23202387499999588
+    },
+    "scene_policy": {
+      "version": "scene-aware-natural-v2",
+      "limits": {
+        "color_strength": 0.15,
+        "tone_lift": 0.025,
+        "shadow_strength": 0.15
+      },
+      "reasons": [
+        "sunset_silhouette",
+        "uncertain_lighting"
+      ],
+      "status": "restricted",
+      "white_balance": "not applied; illuminant/neutral evidence is unvalidated",
+      "source_display_luma_median": 0.5166674852371216,
+      "final_check": {
+        "malformed": false,
+        "new_black_pixel_positions": 0,
+        "new_full_pixel_positions": 0
+      }
+    }
+  },
+  "new_black_pixel_positions": 0,
+  "new_full_pixel_positions": 0,
+  "exports_sha256": {
+    "data/external/scene_policy_connection_v2/automatic/backlit_landscape.png": "4c1f4d939e3f7f52212085f1ce06fd5531817c6bc4f74d110692bd2bf93eb650",
+    "data/external/scene_policy_connection_v2/public_original/backlit_landscape.png": "09d269ac840e698efa06da466368b62aecdd5b04d3cffc6350b0da2a68442011",
+    "data/external/scene_policy_connection_v2/public_previous/backlit_landscape.png": "f838638dc6213d2495aa24798d993d97cae2093fa78c74310c882908cf7ee5ef"
+  },
+  "jpeg_sha256": "d3ccf596f4c132e093f213a013e7bad1e6ae914a35e779f174ab14dee7b90b61",
+  "default_matches_frozen_previous": false
+}

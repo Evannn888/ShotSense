@@ -1,0 +1,85 @@
+{
+  "app_sha256": "cc7c22f13d0eb5162edffe78b090f2c26cfb89a338eabe444b6790ca1ccecafd",
+  "baseline_source_freeze_sha256": "0a022240b8b525ee5147b34c5e93e9b20fe5265eebb9e514303c71cf10b6254d",
+  "candidate": {
+    "api": "analyze_style(source_rgb, preset); compose(source_rgb, plan, technical_base=None, technical_strength=0.0, style_strength=1.0)",
+    "core_path": "src/film_style.py",
+    "core_sha256": "11486b89ff116882cef6ce5d6ca86bb662dfd940d959ce6bfde5a748befe12dc",
+    "current_default_equivalence_dev_sha256": "041454dd19c1fcdca73b081ec2e20a5de963502703b68536e9b4cbbc7ab5564f",
+    "delivery_style_strength": 0.7,
+    "delivery_technical_strength": 0.0,
+    "evaluator_sha256": "de82928bb9160698603550096d06fbe8953c957327fad60e5cc25ec9fccdec55",
+    "focused_contract_test_receipt_sha256": "e3705cf0973685849c7b9f72610ee12ce999c0e7464bfda34a1fdab831f33eb4",
+    "focused_contract_test_sha256": "79e2022ecb118854c45a6fe895fbdaeb80b3756da6d1c47995f894df5e79d82f",
+    "gamut_ramp_audit_receipt_sha256": "e50b3f202226dd837b29b81256c205321d09d4330db2f9925ed557571fa82a40",
+    "parent_100_candidate_freeze_sha256": "af26e7672d5d1b70e4c29f535dd78f329559e5cda59450cf5fabf55ccaa9bdc3",
+    "pillow_version": "11.3.0",
+    "preset_order": [
+      "warm_film",
+      "clean_film",
+      "teal_orange"
+    ],
+    "render_decode_helper_sha256": {
+      "src/adaptive_lut.py": "5c0f15ba762a92d1d267ca3350ee9084bfd2b49c12ad8cd4caa7b0411de117fe",
+      "src/film_style.py": "11486b89ff116882cef6ce5d6ca86bb662dfd940d959ce6bfde5a748befe12dc",
+      "src/lut_natural.py": "f5cef48dd599ed6c5af1bf575106ffd12adcb3cc91e95de8b365a3f3020fdf51",
+      "src/photo_engine.py": "24876de270047da0a9fd48487df886a55a6dd2cf5ed6fa7d7da563be3166291e",
+      "src/photo_input.py": "13669725f519a9f69398bd4d507688d1debd7c0c384f571b08610202f14ddc9b"
+    },
+    "torch_version": "2.8.0+cu128",
+    "version": "film-style-v2"
+  },
+  "created_unix": 1792482657.7848973,
+  "current_default_equivalence_dev_sha256": "041454dd19c1fcdca73b081ec2e20a5de963502703b68536e9b4cbbc7ab5564f",
+  "delivery_version": "film-style-v2-style70",
+  "dose70_calibration_photo_ids": [
+    "landscape_flatlight-28787309",
+    "night_dimintent-11866546",
+    "portrait_skin-07"
+  ],
+  "dose70_dev_scope": "3 representative development photos / 9 native outputs plus one previously reviewed 50.33 MP hotspot tile; not a full 24-photo 70% run",
+  "dose70_dev_validation_sha256": "36c5a0b4355e1699580266b7752122c84fed1fdd2d21672200606919304b584d",
+  "dose70_hotspot_review_sha256": "0b0657d57c8d9687b9476b7941d7e63df90d85ba7f10565a3c8a382976bd4a77",
+  "dose70_output_sha256": {
+    "landscape_flatlight-28787309:clean_film": "e98b5f940a31e8e5f7274c52bf0f67270ca7ecaba71752ba6b73bed68533e03b",
+    "landscape_flatlight-28787309:teal_orange": "7edfb08d0b0ff49353744b5836030371d5e28f2c1ef4c0f5b285eb5195cdc047",
+    "landscape_flatlight-28787309:warm_film": "61a461b0b306ce8e27dad78067760a9901608b093a1bc54581e6cacf798c6eb9",
+    "night_dimintent-11866546:clean_film": "f55c63652537c992bf3ad80d5f32d3ffb4c35a481a563dfad70d97ed8be9c03e",
+    "night_dimintent-11866546:teal_orange": "180ac0b4babbe1263e9b78678694a945b35f78cd92d2a7f2addd0736da837069",
+    "night_dimintent-11866546:warm_film": "f90a02cc01e3096dacf62e3e976f0aae1bf4ff168c5d773b1bee0dcf51184875",
+    "portrait_skin-07:clean_film": "8515c91bfc450d9d35788a034fcfa4f20406c75bffc9504692694b9634820638",
+    "portrait_skin-07:teal_orange": "0f7420efbe38000a7f144e289115ab7b67e76de98bf9458b5615c78e309cd640",
+    "portrait_skin-07:warm_film": "01ea7f05e4612af01940de295dcccb599a037e0a8c95ab52fc8189c802f6f095"
+  },
+  "evaluation_protocol_sha256": "acd528c29aa8c0a9f3cef5cb853153a85d5cfc8d8f25e3d623f5eda0a95b82eb",
+  "freeze_status": "final delivery configuration; no held-out access authorized",
+  "frozen_evaluation_files": {
+    "artifacts/experiments/color_lighting_v4_fresh/film_style_delivery70/build_delivery70_freeze.py": "a8684ecf08435292df947ce2ba2dee0587b994801d07052378bf890df200ea11",
+    "artifacts/experiments/color_lighting_v4_fresh/film_style_delivery70/build_delivery70_gallery.py": "f95c0f9d515cf22dd166ce167f9bc57cf917b5218e3c448b9fd79f0e0e29330c",
+    "artifacts/experiments/color_lighting_v4_fresh/film_style_delivery70/evaluate_style_holdout_70.py": "d2d3cbd3c9c4947abff3526d3ea249fd4ed2becf11c62017bf7c855235d9daad",
+    "artifacts/experiments/color_lighting_v4_fresh/film_style_delivery70/prepare_holdout_sources_70.py": "1b57ebc8dd196071c44d879c89b03e4c32af98f84bb6e3b57165e55fd4be0813"
+  },
+  "manifest_sha256": "55e1f952b7dec54928e8132f494ea33ce70b8066ae875d09fa4555c72c5b5272",
+  "parent_100_all24_run_receipt_sha256": "3d703e7c22d95bc061eaa43b37c975d91a7fd04ed278e176449951be7a1ad113",
+  "parent_100_candidate_freeze_sha256": "af26e7672d5d1b70e4c29f535dd78f329559e5cda59450cf5fabf55ccaa9bdc3",
+  "parent_100_review_receipt_sha256": "99ef0f8ebfc421abff5da667902402a23dad450e2bbda922471818d2508aff9d",
+  "root_delivery_decision_sha256": "3f7a65234e81ddfa7842a6264e593bfc1c1e963fef74e06d8cdb9a922f5e2dd6",
+  "runtime": {
+    "platform": "Linux-7.0.0-38-generic-x86_64-with-glibc2.43",
+    "python": "3.9.25 (main, Oct 31 2025, 23:00:23) \n[Clang 21.1.4 ]"
+  },
+  "schema_version": 1,
+  "scope": {
+    "development": "24 photos rendered at style100 as stress/look review; separate 3-photo style70 dose calibration",
+    "heldout": "24 photos planned at style70/technical0 only after separate source-only review and root inference authorization",
+    "heldout_access_authorized": false
+  },
+  "style_presets": [
+    "warm_film",
+    "clean_film",
+    "teal_orange"
+  ],
+  "style_strength": 0.7,
+  "technical_strength": 0.0,
+  "ui_test_sha256": "82592f6be0c80e88fb415087a3e9a488ff424dc17bdf257fa9e372d265b2cf28"
+}

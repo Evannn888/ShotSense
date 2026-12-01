@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="12" time="0.820" timestamp="2026-10-25T04:16:34.937928" hostname="evan-System-Product-Name"><testcase classname="artifacts.experiments.photo_action_model_v1.test_data_pipeline" name="test_features_have_exact_source_statistics_raw_cosines_and_disagreements" time="0.670" /><testcase classname="artifacts.experiments.photo_action_model_v1.test_data_pipeline" name="test_features_reject_reused_cross_source_or_model_evidence[file]" time="0.001" /><testcase classname="artifacts.experiments.photo_action_model_v1.test_data_pipeline" name="test_features_reject_reused_cross_source_or_model_evidence[pixel]" time="0.000" /><testcase classname="artifacts.experiments.photo_action_model_v1.test_data_pipeline" name="test_features_reject_reused_cross_source_or_model_evidence[size]" time="0.000" /><testcase classname="artifacts.experiments.photo_action_model_v1.test_data_pipeline" name="test_features_reject_reused_cross_source_or_model_evidence[model]" time="0.000" /><testcase classname="artifacts.experiments.photo_action_model_v1.test_data_pipeline" name="test_features_reject_reused_cross_source_or_model_evidence[text]" time="0.000" /><testcase classname="artifacts.experiments.photo_action_model_v1.test_data_pipeline" name="test_target_change_changes_cost_but_not_source_only_features" time="0.001" /><testcase classname="artifacts.experiments.photo_action_model_v1.test_data_pipeline" name="test_low_frequency_cost_fixed_weights_and_dimensions" time="0.001" /><testcase classname="artifacts.experiments.photo_action_model_v1.test_data_pipeline" name="test_action_guards_never_modify_and_identity_is_always_legal" time="0.001" /><testcase classname="artifacts.experiments.photo_action_model_v1.test_data_pipeline" name="test_verified_view_rejects_changed_bytes_high_depth_and_wrong_extension" time="0.006" /><testcase classname="artifacts.experiments.photo_action_model_v1.test_data_pipeline" name="test_action_mapping_matches_frontend_and_reuses_exact_existing_recipes" time="0.042" /><testcase classname="artifacts.experiments.photo_action_model_v1.test_data_pipeline" name="test_preparation_decodes_target_only_after_features_and_actions_and_never_caches_it" time="0.006"><failure message="KeyError: 'approved_view_bytes'">tmp_path = PosixPath('/tmp/pytest-of-evan/pytest-4/test_preparation_decodes_targe0')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7df215bf66d0&gt;
+
+    def test_preparation_decodes_target_only_after_features_and_actions_and_never_caches_it(tmp_path, monkeypatch):
+        """Exercise actual orchestration on one synthetic pair with a fake recognizer."""
+        from src import scene_policy
+        real_loader = data.load_approved_view
+        real_features = data.feature_vector
+        rgb = source()
+        target = np.clip(rgb.astype(np.int16) + 5, 0, 255).astype(np.uint8)
+        for name, pixels in (("source", rgb), ("target", target)):
+            Image.fromarray(pixels).save(tmp_path / (name + ".png"))
+        experiment = tmp_path / "experiment"
+        experiment.mkdir()
+        (tmp_path / "src").mkdir()
+        (tmp_path / "src/scene_policy.py").write_text("synthetic scene implementation identity")
+        manifest_path = experiment / "source_manifest.json"
+        manifest = {"photos": [{"source_id": "synthetic.dng", "group": "synthetic-group", "split": "train",
+                                "source_view_path": "source.png", "source_view_sha256": data.sha(tmp_path / "source.png"),
+                                "target_view_path": "target.png", "target_view_sha256": data.sha(tmp_path / "target.png")} ]}
+        manifest_path.write_text(json.dumps(manifest))
+        (experiment / "data_freeze.json").write_text("synthetic fixture only")
+        monkeypatch.setattr(data, "ROOT", tmp_path)
+        monkeypatch.setattr(data, "HERE", experiment)
+        monkeypatch.setattr(data, "verify_freeze", lambda: {"source_manifest_path": "experiment/source_manifest.json",
+                                                           "source_manifest_sha256": data.sha(manifest_path)})
+        order = []
+        def loader(path, expected):
+            order.append("decode_" + Path(path).stem)
+            return real_loader(path, expected, root=tmp_path)
+        def recognize(pixels):
+            order.append("scene")
+            np.testing.assert_array_equal(pixels, rgb)
+            evidence = scene(pixels)["evidence"]
+            evidence["model_sha256"] = scene_policy.MODEL_SHA
+            evidence["text_sha256"] = scene_policy.TEXT_SHA
+            return evidence
+        def features(*args):
+            order.append("features")
+            return real_features(*args)
+        def render(pixels, evidence, dependencies):
+            order.append("actions")
+            return np.stack([pixels.copy() for _ in range(9)]), pixels.copy(), {"synthetic": True}
+        monkeypatch.setattr(data, "load_approved_view", loader)
+        monkeypatch.setattr(data, "feature_vector", features)
+        monkeypatch.setattr(scene_policy, "analyze_scene", recognize)
+        monkeypatch.setattr(data, "render_actions", render)
+        monkeypatch.setattr(data, "renderer_dependencies", lambda: ())
+&gt;       receipt = data.prepare(manifest_path)
+
+artifacts/experiments/photo_action_model_v1/test_data_pipeline.py:193: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+source_manifest = PosixPath('/tmp/pytest-of-evan/pytest-4/test_preparation_decodes_targe0/experiment/source_manifest.json')
+
+    def prepare(source_manifest):
+        """Run once after root protocol and source-selection audit have been frozen."""
+        from src.scene_policy import analyze_scene, MODEL_SHA, TEXT_SHA
+        import torch
+        torch.set_num_threads(1)
+        cv2.setNumThreads(1)
+        frozen = verify_freeze()
+        source_manifest = Path(source_manifest).resolve()
+        if (str(source_manifest.relative_to(ROOT)) != frozen["source_manifest_path"]
+                or sha(source_manifest) != frozen["source_manifest_sha256"]):
+            raise ValueError("Preparation manifest differs from frozen approved manifest")
+        manifest = json.loads(source_manifest.read_text())
+        rows = manifest["photos"]
+        output = HERE / "prepared"
+        output.mkdir(exist_ok=False)
+        (output / "records").mkdir()
+        (output / "arrays").mkdir()
+        dependencies = renderer_dependencies()
+        features, costs, legal, rules, records, components, rule_components = [], [], [], [], [], [], []
+        began = time.perf_counter()
+        for index, row in enumerate(rows):
+            if row["split"] not in ("train", "val"):
+                raise ValueError("Only inherited train/val developer rows may be decoded")
+            pid = Path(row["source_id"]).stem
+            if not re.fullmatch(r"[A-Za-z0-9_.-]+", pid):
+                raise ValueError("Unsafe source identifier")
+            verify_freeze()
+            source = load_approved_view(row["source_view_path"], row["source_view_sha256"])
+            source_identity = pixel_sha(source)
+            evidence = analyze_scene(source)
+            scene = bind_scene(source, row["source_view_sha256"], evidence,
+                               model_sha256=MODEL_SHA, text_sha256=TEXT_SHA)
+            feature = feature_vector(source, scene, row["source_view_sha256"])
+            actions, rule, renderer = render_actions(source, evidence, dependencies)
+            guards = [action_legality(source, a) for a in actions]
+            # Target is first decoded here: source features and actions already exist.
+            target = load_approved_view(row["target_view_path"], row["target_view_sha256"])
+            action_costs = [low_frequency_cost(a, target) for a in actions]
+            rule_cost = low_frequency_cost(rule, target)
+            if not guards[0]["legal"] or not np.array_equal(source, actions[0]):
+                raise ValueError("Identity action must remain exactly source and legal")
+            if pixel_sha(source) != source_identity:
+                raise ValueError("Source was mutated during preparation")
+            for key in ("source", "target"):
+                if sha(ROOT / row[f"{key}_view_path"]) != row[f"{key}_view_sha256"]:
+                    raise ValueError("Approved input changed during preparation")
+            array_path = output / "arrays" / (pid + ".npz")
+            np.savez_compressed(array_path, source=source, actions=actions, rule_baseline=rule)
+            record = {"source_id": row["source_id"], "split": row["split"], "group": row["group"],
+                      "source_view_path": row["source_view_path"],
+                      "source_view_sha256": row["source_view_sha256"],
+                      "source_pixel_sha256": source_identity,
+                      "target_supervision_path": row["target_view_path"],
+                      "target_supervision_sha256": row["target_view_sha256"],
+                      "size": scene["size"], "scene": scene,
+                      "attributes": row.get("attributes", {}),
+                      "features": feature.tolist(), "feature_names": list(FEATURE_NAMES),
+                      "source_only_features_and_actions_complete_before_target_decode": True,
+                      "target_never_in_model_input_or_array_cache": True,
+                      "action_ids": list(ACTION_IDS), "costs": action_costs, "guards": guards,
+                      "action_pixel_sha256": [pixel_sha(a) for a in actions],
+                      "rule_baseline": {"cost": rule_cost, "guards": action_legality(source, rule),
+                                        "pixel_sha256": pixel_sha(rule)},
+                      "renderer": renderer, "array_path": str(array_path.relative_to(HERE)),
+                      "array_sha256": sha(array_path)}
+            write_json(output / "records" / (pid + ".json"), record)
+            records.append({"source_id": row["source_id"], "path": f"records/{pid}.json",
+                            "sha256": sha(output / "records" / (pid + ".json"))})
+            features.append(feature)
+            costs.append([c["cost"] for c in action_costs])
+            legal.append([g["legal"] for g in guards])
+            rules.append(rule_cost["cost"])
+            components.append([[c[name] for name in COST_COMPONENT_NAMES] for c in action_costs])
+            rule_components.append([rule_cost[name] for name in COST_COMPONENT_NAMES])
+            print(f"Prepared {index + 1}/{len(rows)} {pid}", flush=True)
+        np.savez(output / "dataset.npz", features=np.asarray(features, dtype=np.float32),
+                 costs=np.asarray(costs, dtype=np.float32), legal=np.asarray(legal, dtype=bool),
+                 rule_costs=np.asarray(rules, dtype=np.float32),
+                 cost_components=np.asarray(components, dtype=np.float32),
+                 rule_cost_components=np.asarray(rule_components, dtype=np.float32),
+                 cost_component_names=np.asarray(COST_COMPONENT_NAMES),
+                 ids=np.asarray([r["source_id"] for r in rows]), groups=np.asarray([r["group"] for r in rows]),
+                 splits=np.asarray([r["split"] for r in rows]), action_ids=np.asarray(ACTION_IDS))
+        verify_freeze()
+&gt;       for name, expected in frozen["approved_view_bytes"].items():
+E       KeyError: 'approved_view_bytes'
+
+artifacts/experiments/photo_action_model_v1/data_pipeline.py:391: KeyError</failure></testcase></testsuite></testsuites>

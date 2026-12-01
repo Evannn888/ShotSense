@@ -1,0 +1,27 @@
+{
+  "scope": "Four native sources, three fixed 320-pixel crops each; no sharpening or generated detail. Larger sheets use encoded JPEG for display; exact PNG crops preserved locally.",
+  "rows": [
+    {
+      "id": "people-1",
+      "spatial_vs_scene": "tie",
+      "reason": "Native grain and green/warm source cast remain. Default increases hood/skin brightness and yellowness. Spatial does not correct the cast."
+    },
+    {
+      "id": "people-2",
+      "spatial_vs_scene": "tie",
+      "reason": "Default lifts facial highlights and dark background more than scene/spatial. Original texture/grain remains; hair warms. No defensible local visibility advantage."
+    },
+    {
+      "id": "sunset-1",
+      "spatial_vs_scene": "tie",
+      "reason": "Default raises reddish mountain silhouettes; local retains more separation but closely matches scene and cannot infer intent."
+    },
+    {
+      "id": "old-50mp",
+      "spatial_vs_scene": "tie",
+      "reason": "Native rock/grass texture retained but no detail recovered. Global default lift is visibly flatter; local is restrained and nearly scene-equivalent."
+    }
+  ],
+  "halo_assessment": "No conspicuous new boundary halo observed in these fixed crops. This is limited inspection, not all-border acceptance.",
+  "decision": "Keep local pilot offline; prioritize neutral surfaces, skin casts and artistic mood rather than further luminance-only lift."
+}

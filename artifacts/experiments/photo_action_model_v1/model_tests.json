@@ -1,0 +1,19 @@
+{
+  "synthetic_only_before_training": true,
+  "results": [
+    {
+      "suite": "test_model.py",
+      "exit_code": 0,
+      "seconds": 1.039670274999935,
+      "stdout": "",
+      "stderr": "test_finite_gradients_and_feature_clamp (test_model.ModelContract) ... ok\ntest_identity_and_margin (test_model.ModelContract) ... ok\ntest_illegal_best_is_never_selected (test_model.ModelContract) ... ok\ntest_initial_model_matches_constant_and_roundtrip (test_model.ModelContract) ... ok\ntest_missing_identity_or_nonfinite_rejected (test_model.ModelContract) ... ok\ntest_ridge_constant_fit_and_shape (test_model.ModelContract) ... ok\ntest_train_only_stats_and_constant_columns (test_model.ModelContract) ... ok\n\n----------------------------------------------------------------------\nRan 7 tests in 0.075s\n\nOK\n"
+    },
+    {
+      "suite": "test_training.py",
+      "exit_code": 0,
+      "seconds": 1.5409791280001173,
+      "stdout": "",
+      "stderr": "test_checkpoint_replays_selected_prediction_and_beats_constant_on_synthetic_relation (test_training.TrainingContract) ... ok\ntest_epoch_zero_can_remain_best (test_training.TrainingContract) ... ok\ntest_exact_membership_order_and_split_mismatch_rejected (test_training.TrainingContract) ... ok\ntest_group_bootstrap_known_effect_and_reproducibility (test_training.TrainingContract) ... ok\ntest_pilot_requires_both_matched_baselines (test_training.TrainingContract) ... ok\n\n----------------------------------------------------------------------\nRan 5 tests in 0.547s\n\nOK\n"
+    }
+  ]
+}

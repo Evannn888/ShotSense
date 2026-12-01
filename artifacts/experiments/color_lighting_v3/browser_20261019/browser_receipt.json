@@ -1,0 +1,329 @@
+{
+  "status": "completed",
+  "date": "2026-10-19",
+  "browser_access": {
+    "surface": "in-app browser selected IAB",
+    "fresh_http_tab": "ShotSense tab3 created with normal same-origin URL navigation",
+    "permissions_or_source_code_changed": false,
+    "original_url_policy_root_cause": "not established by recovery success",
+    "old_data_tab": "the metadata inventory contained a data: tab; it was not opened or read",
+    "old_data_tab_original_rejection_target_relation": "unknown; not established"
+  },
+  "ui_acceptance": {
+    "uploaded_fixtures": [
+      "backlight-1",
+      "people-3"
+    ],
+    "upload_method": "documented supported browser file chooser",
+    "default_flow": "backlight-1 completed with improved automatic color unchecked and original/adjusted at 960x720",
+    "experimental_selector": "Color correction default; Color and lighting required Process image to replace current result",
+    "controls": {
+      "color_strength": {
+        "observed_default": 100,
+        "step": 5,
+        "Home_key": "did not change value",
+        "ArrowLeft": "changed by expected 5 points"
+      },
+      "lighting_strength": 100,
+      "overall_strength_tested": [
+        100,
+        0
+      ]
+    },
+    "download_invalidation": "prepared browser download button disappeared and Other download options collapsed after slider changes; preparing again exposed current buttons",
+    "parameter_persistence": "overall strength zero carried from first fixture to second until explicitly restored to 100",
+    "native_crops": [
+      {
+        "fixture": "backlight-1",
+        "x": 320,
+        "y": 200,
+        "width": 320,
+        "height": 320,
+        "screenshot": "artifacts/experiments/color_lighting_v3/browser_20261019/backlight-full-controls.jpg",
+        "both_views_observed": true,
+        "evidence": "AX/DOM state confirms selected center native crop and both image elements",
+        "screenshot_shows_crop_images": false,
+        "screenshot_role": "controls and selected mode only"
+      },
+      {
+        "fixture": "people-3",
+        "x": 320,
+        "y": 160,
+        "width": 320,
+        "height": 320,
+        "screenshot": "artifacts/experiments/color_lighting_v3/browser_20261019/people-visible-native-crop.jpg",
+        "both_original_and_adjusted_crop_images_visible": true,
+        "evidence": "visually inspected screenshot with both original and adjusted crop images visible",
+        "screenshot_shows_crop_images": true
+      }
+    ],
+    "save_paths": {
+      "primary_button": "Save PNG to Downloads",
+      "browser_downloads": "Other download options with Prepare PNG download then PNG and JSON controls",
+      "primary_save_path": "/home/evan/Downloads/shotsense-color-lighting-candidate-v1-s100-960x640-014bf0de.png",
+      "primary_save_sha256": "014bf0deb5dc730aeed81411bd1de8cb9a3e1c70b927dc65e7e99d4dbf791f07",
+      "primary_save_matches_verified_browser_png": true
+    },
+    "actual_browser_download_events": {
+      "png_count": 6,
+      "json_count": 6
+    }
+  },
+  "downloads": [
+    {
+      "fixture": "backlight-1",
+      "case": "full",
+      "source_file_sha256": "44f8f9e780fffdc890833608aa19ceeca76b7ce97044939268cb2c0082d321d3",
+      "input_sha256": "44f8f9e780fffdc890833608aa19ceeca76b7ce97044939268cb2c0082d321d3",
+      "candidate_version": "color-lighting-candidate-v1",
+      "white_balance": {
+        "status": "applied",
+        "applied": true
+      },
+      "tone": {
+        "version": "global-tone-v1",
+        "identity": true,
+        "strength": 1.0
+      },
+      "color_strength": 1.0,
+      "lighting_strength": 1.0,
+      "overall_strength": 1.0,
+      "png_path": "/home/evan/Downloads/shotsense-color-lighting-candidate-v1-s100-960x720-edb72c2c.png",
+      "png_sha256": "edb72c2c3690d11ea69a292998b05a0d81eaa846492797521f09f9dd7ac8dce8",
+      "png_dimensions": [
+        960,
+        720
+      ],
+      "png_format": "PNG",
+      "png_mode": "RGB",
+      "png_srgb_chunk": true,
+      "png_icc_profile_bytes": 0,
+      "json_path": "/home/evan/Downloads/shotsense-color-lighting-candidate-v1-s100-960x720-edb72c2c.json",
+      "json_sha256": "4696c46924beeea1432583aa0b0f467b9356addefd5bb95360a541d50f54d214",
+      "json_png_hash_matches": true,
+      "decoded_png_rgb_sha256": "77362ff0c7085554306f72b0648c88f458ffb3c6c94b845b4abe47309caeeedb",
+      "json_adjusted_rgb_hash_matches": true,
+      "pixel_exactly_matches_uploaded_fixture": false,
+      "verification_receipt": "artifacts/experiments/color_lighting_v3/browser_20261019/backlight_full_download_verification.json",
+      "overall_zero_identity_required": false,
+      "overall_zero_identity_passed": null
+    },
+    {
+      "fixture": "backlight-1",
+      "case": "color-zero-lighting-full",
+      "source_file_sha256": "44f8f9e780fffdc890833608aa19ceeca76b7ce97044939268cb2c0082d321d3",
+      "input_sha256": "44f8f9e780fffdc890833608aa19ceeca76b7ce97044939268cb2c0082d321d3",
+      "candidate_version": "color-lighting-candidate-v1",
+      "white_balance": {
+        "status": "applied",
+        "applied": false
+      },
+      "tone": {
+        "version": "global-tone-v1",
+        "identity": true,
+        "strength": 1.0
+      },
+      "color_strength": 0.0,
+      "lighting_strength": 1.0,
+      "overall_strength": 1.0,
+      "png_path": "/home/evan/Downloads/shotsense-color-lighting-candidate-v1-s100-960x720-d2542aa4.png",
+      "png_sha256": "d2542aa4f5caf0de9ab62b7aa5ffdc0cefd7d1531387010bae80d07b61e580c1",
+      "png_dimensions": [
+        960,
+        720
+      ],
+      "png_format": "PNG",
+      "png_mode": "RGB",
+      "png_srgb_chunk": true,
+      "png_icc_profile_bytes": 0,
+      "json_path": "/home/evan/Downloads/shotsense-color-lighting-candidate-v1-s100-960x720-d2542aa4.json",
+      "json_sha256": "bc70beb431138e9746eeb67046a8d6ca17089cd8e31713502cb76c0022c789ea",
+      "json_png_hash_matches": true,
+      "decoded_png_rgb_sha256": "138176fe3de3162b9a1f97e2dd5ba71e479d4d7419aab1ceb36ac3f5e0f5401a",
+      "json_adjusted_rgb_hash_matches": true,
+      "pixel_exactly_matches_uploaded_fixture": true,
+      "verification_receipt": "artifacts/experiments/color_lighting_v3/browser_20261019/backlight_no_color_download_verification.json",
+      "overall_zero_identity_required": false,
+      "overall_zero_identity_passed": null
+    },
+    {
+      "fixture": "backlight-1",
+      "case": "overall-zero",
+      "source_file_sha256": "44f8f9e780fffdc890833608aa19ceeca76b7ce97044939268cb2c0082d321d3",
+      "input_sha256": "44f8f9e780fffdc890833608aa19ceeca76b7ce97044939268cb2c0082d321d3",
+      "candidate_version": "color-lighting-candidate-v1",
+      "white_balance": {
+        "status": "applied",
+        "applied": true
+      },
+      "tone": {
+        "version": "global-tone-v1",
+        "identity": true,
+        "strength": 1.0
+      },
+      "color_strength": 1.0,
+      "lighting_strength": 1.0,
+      "overall_strength": 0.0,
+      "png_path": "/home/evan/Downloads/shotsense-color-lighting-candidate-v1-s0-960x720-d2542aa4.png",
+      "png_sha256": "d2542aa4f5caf0de9ab62b7aa5ffdc0cefd7d1531387010bae80d07b61e580c1",
+      "png_dimensions": [
+        960,
+        720
+      ],
+      "png_format": "PNG",
+      "png_mode": "RGB",
+      "png_srgb_chunk": true,
+      "png_icc_profile_bytes": 0,
+      "json_path": "/home/evan/Downloads/shotsense-color-lighting-candidate-v1-s0-960x720-d2542aa4.json",
+      "json_sha256": "a0616546daaedda22a7788cf17db1cd035461bb926ab80843e3a172535a0f121",
+      "json_png_hash_matches": true,
+      "decoded_png_rgb_sha256": "138176fe3de3162b9a1f97e2dd5ba71e479d4d7419aab1ceb36ac3f5e0f5401a",
+      "json_adjusted_rgb_hash_matches": false,
+      "pixel_exactly_matches_uploaded_fixture": true,
+      "verification_receipt": "artifacts/experiments/color_lighting_v3/browser_20261019/backlight_overall_zero_download_verification.json",
+      "overall_zero_identity_required": true,
+      "overall_zero_identity_passed": true
+    },
+    {
+      "fixture": "people-3",
+      "case": "full",
+      "source_file_sha256": "ffbc777cf2848708cc68f39b1569182d35474f9357b4ce045c259216349fe6c0",
+      "input_sha256": "ffbc777cf2848708cc68f39b1569182d35474f9357b4ce045c259216349fe6c0",
+      "candidate_version": "color-lighting-candidate-v1",
+      "white_balance": {
+        "status": "fallback",
+        "applied": false
+      },
+      "tone": {
+        "version": "global-tone-v1",
+        "identity": false,
+        "strength": 1.0
+      },
+      "color_strength": 1.0,
+      "lighting_strength": 1.0,
+      "overall_strength": 1.0,
+      "png_path": "/home/evan/Downloads/shotsense-color-lighting-candidate-v1-s100-960x640-014bf0de.png",
+      "png_sha256": "014bf0deb5dc730aeed81411bd1de8cb9a3e1c70b927dc65e7e99d4dbf791f07",
+      "png_dimensions": [
+        960,
+        640
+      ],
+      "png_format": "PNG",
+      "png_mode": "RGB",
+      "png_srgb_chunk": true,
+      "png_icc_profile_bytes": 0,
+      "json_path": "/home/evan/Downloads/shotsense-color-lighting-candidate-v1-s100-960x640-014bf0de.json",
+      "json_sha256": "f80b0a24e18a39c74825c755212f854d2eca228f7cec3746ba42342c71d7e0d5",
+      "json_png_hash_matches": true,
+      "decoded_png_rgb_sha256": "c6cd590c207aec603139f6c1101511f34e10e594c0183ddbb257156e3e59cd76",
+      "json_adjusted_rgb_hash_matches": true,
+      "pixel_exactly_matches_uploaded_fixture": false,
+      "verification_receipt": "artifacts/experiments/color_lighting_v3/browser_20261019/people_full_download_verification.json",
+      "overall_zero_identity_required": false,
+      "overall_zero_identity_passed": null
+    },
+    {
+      "fixture": "people-3",
+      "case": "lighting-zero-overall-full",
+      "source_file_sha256": "ffbc777cf2848708cc68f39b1569182d35474f9357b4ce045c259216349fe6c0",
+      "input_sha256": "ffbc777cf2848708cc68f39b1569182d35474f9357b4ce045c259216349fe6c0",
+      "candidate_version": "color-lighting-candidate-v1",
+      "white_balance": {
+        "status": "fallback",
+        "applied": false
+      },
+      "tone": {
+        "version": "global-tone-v1",
+        "identity": true,
+        "strength": 0.0
+      },
+      "color_strength": 1.0,
+      "lighting_strength": 0.0,
+      "overall_strength": 1.0,
+      "png_path": "/home/evan/Downloads/shotsense-color-lighting-candidate-v1-s100-960x640-3236b985.png",
+      "png_sha256": "3236b985c234e9ef4531e27231bf1b3124ea4ea5d9e48cbff918cde16ddc89e1",
+      "png_dimensions": [
+        960,
+        640
+      ],
+      "png_format": "PNG",
+      "png_mode": "RGB",
+      "png_srgb_chunk": true,
+      "png_icc_profile_bytes": 0,
+      "json_path": "/home/evan/Downloads/shotsense-color-lighting-candidate-v1-s100-960x640-3236b985.json",
+      "json_sha256": "d96dd6a94de0ceb1a2c901bef78544288a16d6b52b1d0157f49c59690549864c",
+      "json_png_hash_matches": true,
+      "decoded_png_rgb_sha256": "e9ce862597c2997d621ff1236e5575d0e89359d8a68580ea3a9170451d0254e3",
+      "json_adjusted_rgb_hash_matches": true,
+      "pixel_exactly_matches_uploaded_fixture": true,
+      "verification_receipt": "artifacts/experiments/color_lighting_v3/browser_20261019/people_no_lighting_download_verification.json",
+      "overall_zero_identity_required": false,
+      "overall_zero_identity_passed": null
+    },
+    {
+      "fixture": "people-3",
+      "case": "overall-zero",
+      "source_file_sha256": "ffbc777cf2848708cc68f39b1569182d35474f9357b4ce045c259216349fe6c0",
+      "input_sha256": "ffbc777cf2848708cc68f39b1569182d35474f9357b4ce045c259216349fe6c0",
+      "candidate_version": "color-lighting-candidate-v1",
+      "white_balance": {
+        "status": "fallback",
+        "applied": false
+      },
+      "tone": {
+        "version": "global-tone-v1",
+        "identity": false,
+        "strength": 1.0
+      },
+      "color_strength": 1.0,
+      "lighting_strength": 1.0,
+      "overall_strength": 0.0,
+      "png_path": "/home/evan/Downloads/shotsense-color-lighting-candidate-v1-s0-960x640-3236b985.png",
+      "png_sha256": "3236b985c234e9ef4531e27231bf1b3124ea4ea5d9e48cbff918cde16ddc89e1",
+      "png_dimensions": [
+        960,
+        640
+      ],
+      "png_format": "PNG",
+      "png_mode": "RGB",
+      "png_srgb_chunk": true,
+      "png_icc_profile_bytes": 0,
+      "json_path": "/home/evan/Downloads/shotsense-color-lighting-candidate-v1-s0-960x640-3236b985.json",
+      "json_sha256": "77e9bdc394cae69469e3aac5e13b095c86b4ceccf6e678698d6957aae64ee2a1",
+      "json_png_hash_matches": true,
+      "decoded_png_rgb_sha256": "e9ce862597c2997d621ff1236e5575d0e89359d8a68580ea3a9170451d0254e3",
+      "json_adjusted_rgb_hash_matches": false,
+      "pixel_exactly_matches_uploaded_fixture": true,
+      "verification_receipt": "artifacts/experiments/color_lighting_v3/browser_20261019/people_overall_zero_download_verification.json",
+      "overall_zero_identity_required": true,
+      "overall_zero_identity_passed": true
+    }
+  ],
+  "source_integrity_recheck": [
+    {
+      "fixture": "backlight-1",
+      "path": "data/user_photo_diagnostics/practical-stage-v1/evaluation/backlight-1/decoded.png",
+      "frozen_sha256": "44f8f9e780fffdc890833608aa19ceeca76b7ce97044939268cb2c0082d321d3",
+      "current_sha256": "44f8f9e780fffdc890833608aa19ceeca76b7ce97044939268cb2c0082d321d3",
+      "unchanged": true
+    },
+    {
+      "fixture": "people-3",
+      "path": "data/user_photo_diagnostics/practical-stage-v1/evaluation/people-3/decoded.png",
+      "frozen_sha256": "ffbc777cf2848708cc68f39b1569182d35474f9357b4ce045c259216349fe6c0",
+      "current_sha256": "ffbc777cf2848708cc68f39b1569182d35474f9357b4ce045c259216349fe6c0",
+      "unchanged": true
+    }
+  ],
+  "quality_boundary": "These two previously used development fixtures verify UI wiring and source-preserving endpoints. They do not establish fresh photographic-quality acceptance, aesthetic preference, default promotion, or the original URL-policy denial root cause.",
+  "independent_supervisor_receipt": "artifacts/experiments/color_lighting_v3/browser_20261019/supervisor_browser_verification.json",
+  "protocol_diagnosis": {
+    "details": ".local/runtime/browser-protocol-diagnosis-20261019/report.md",
+    "independent_static_review": ".local/runtime/browser-protocol-diagnosis-20261019/independent-static-review.json",
+    "original_error_root_cause_proven": false,
+    "normal_same_iab_http_navigation_succeeded": true,
+    "low_agent_cua_session": "Chrome extension only; no IAB tab exposed, so parent performed actual browser operations",
+    "metadata_listed_old_data_tab_read": false,
+    "metadata_listed_old_data_tab_original_rejection_target_relation": "unknown; not established"
+  }
+}

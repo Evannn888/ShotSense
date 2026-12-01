@@ -1,0 +1,1517 @@
+{
+  "manifest_id": "color_lighting_fresh_v4_fresh48",
+  "freeze_status": "frozen",
+  "frozen_utc_date": "2026-10-19",
+  "selection_protocol": {
+    "goal": "Fresh real-photo pilot for comparing existing color+lighting versions across six photographic situations; source category is descriptive only, not source ground truth or an intended edit.",
+    "source_mix": "8 Wikimedia Commons original upload files (portrait/skin) and 40 Pexels publisher-served stock JPEGs (8 each indoor/mixed light, backlight/high contrast, landscape/flat light, sunset/warm intent, night/dim intent). Stock source derivatives can have unknown upstream processing; 9 high-resolution Pexels images use non-cropping publisher CDN dimension variants to reduce evaluation memory, while the downloaded full-size publisher files and hashes are archived under acquisition/native_downloads/.",
+    "selection_seed": "ShotSense-color-lighting-fresh-v4|freeze-2026-10-19|split-v1",
+    "split_method": "Within each category, sort by SHA256(seed|category|id); first four are development and remaining four heldout. A global source-group audit confirms that photographer/source groups do not cross splits.",
+    "freeze_gate": "All 48 selected assets were fetched before model/output evaluation; source-file integrity, decodability, source identity, category balance, global photographer grouping, and perceptual-dedup checks were completed before freeze. After freeze the heldout files must remain unrendered/unopened until parent approval.",
+    "selection_bias": "Pexels stock submissions and retained Wikimedia Commons portraits are convenience samples with probable curation and unknown editing history. Several publisher pages disclose camera/software; this does not establish raw/original or untouched processing. No source is treated as camera ground truth."
+  },
+  "category_counts": {
+    "portrait_skin": {
+      "total": 8,
+      "development": 4,
+      "heldout": 4
+    },
+    "indoor_mixedlight": {
+      "total": 8,
+      "development": 4,
+      "heldout": 4
+    },
+    "backlight_highcontrast": {
+      "total": 8,
+      "development": 4,
+      "heldout": 4
+    },
+    "landscape_flatlight": {
+      "total": 8,
+      "development": 4,
+      "heldout": 4
+    },
+    "sunset_warmintent": {
+      "total": 8,
+      "development": 4,
+      "heldout": 4
+    },
+    "night_dimintent": {
+      "total": 8,
+      "development": 4,
+      "heldout": 4
+    }
+  },
+  "uniqueness_and_integrity": {
+    "candidate_count": 48,
+    "unique_source_sha256_count": 48,
+    "internal_perceptual_check": "All 48 decoded before freeze for integrity/subject-format validation; pHash DCT 8x8, threshold Hamming <=6 found no near-duplicate pairs among candidates.",
+    "prior_project_photo_paths_compared": 75,
+    "prior_project_phash_paths_decoded": 65,
+    "prior_project_phash_matches_hamming_le_6": 0,
+    "prior_manifest_identity_check": "Commons candidates checked against the 218 prior Commons page identities listed in previous_sources_excluded.json; no match. Pexels photo IDs checked against prior source URLs found in prior experiment files; selected IDs differ from the only prior Pexels ID (589810).",
+    "known_scope_limit": "Previous hash ledger contains mixed artifact hashes, so the pHash comparison used identifiable prior photo-input paths rather than treating all 1,094 recorded hashes as photo originals."
+  },
+  "acquisition_failures": {
+    "commons_api_response": "Wikimedia API returned HTTP 429 Retry-After: 600 during a paced candidate fetch. The pending 40 Commons entries were abandoned rather than retried/evaded; 8 valid Commons portraits were retained. Replacements were fetched from distinct Pexels individual pages and licensed source URLs.",
+    "replaced_candidate_count": 40
+  },
+  "photos": [
+    {
+      "id": "portrait_skin-02",
+      "category": "portrait_skin",
+      "local_path": "data/color_lighting_fresh_v4/originals/portrait_skin-02_Candid (14422371424).jpg",
+      "path": "data/color_lighting_fresh_v4/originals/portrait_skin-02_Candid (14422371424).jpg",
+      "source_platform": "Wikimedia Commons (original upload bytes)",
+      "page_url": "https://commons.wikimedia.org/wiki/File:Candid_(14422371424).jpg",
+      "file_url": "https://upload.wikimedia.org/wikipedia/commons/1/17/Candid_%2814422371424%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "license": "CC BY 2.0",
+      "license_code": "cc-by-2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "artist": "Gemma Stiles from Sydney, Australia",
+      "source_group": "commons-author:gemma stiles from sydney, australia",
+      "attribution": "<a rel=\"nofollow\" class=\"external text\" href=\"https://www.flickr.com/photos/gemmastiles/14422371424/\">Candid</a>",
+      "title": "Candid (14422371424).jpg",
+      "description": "Candid portraits at Vivid are fairly easy to achieve when people are focused on the stunning light installations and projections. This young couple stayed in their warm embrace for a long time, just watching the projections on the Opera House.",
+      "source_dimensions_px": [
+        4975,
+        3395
+      ],
+      "actual_dimensions_px": [
+        4975,
+        3395
+      ],
+      "bytes": 9665379,
+      "sha256": "224d48f7720322ca3fd12ded31c63e1578f6db2dba2713dade030d22fbe00fd9",
+      "source_rendering_uncertainty": "Wikimedia Commons original upload bytes will be preserved; original camera processing, development, retouching, noise reduction, color grading, cropping and export history are generally unknown unless the Commons page says otherwise. Category is a source-page selection, not quality ground truth.",
+      "source_variant": "Wikimedia Commons file bytes fetched as the original upload; no local transform.",
+      "split": "development"
+    },
+    {
+      "id": "portrait_skin-06",
+      "category": "portrait_skin",
+      "local_path": "data/color_lighting_fresh_v4/originals/portrait_skin-06_Jyothika Sahoo (standing on balcony with candid style portrait pose).png",
+      "path": "data/color_lighting_fresh_v4/originals/portrait_skin-06_Jyothika Sahoo (standing on balcony with candid style portrait pose).png",
+      "source_platform": "Wikimedia Commons (original upload bytes)",
+      "page_url": "https://commons.wikimedia.org/wiki/File:Jyothika_Sahoo_(standing_on_balcony_with_candid_style_portrait_pose).png",
+      "file_url": "https://upload.wikimedia.org/wikipedia/commons/2/21/Jyothika_Sahoo_%28standing_on_balcony_with_candid_style_portrait_pose%29.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "license": "CC BY 4.0",
+      "license_code": "cc-by-4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0",
+      "artist": "Jyothika Sahoo",
+      "source_group": "commons-author:jyothika sahoo",
+      "attribution": "<a rel=\"nofollow\" class=\"external free\" href=\"https://www.flickr.com/photos/199844739@N08/55093636460/\">https://www.flickr.com/photos/199844739@N08/55093636460/</a>",
+      "title": "Jyothika Sahoo (standing on balcony with candid style portrait pose).png",
+      "description": "Jyothika Sahoo, whose birthname was Sumitra Baliarsingh, is a well-known Indian creator who has after married gained recognition through named ManguJyoti, the named associated with  for Mangu Kumar Sahoo and Jyothika Sahoo.  She was born under the name Sumitra Baliarsingh on 17 September 2006, into a Khandayat Odia family the families surname Baliarsingh, into the parents name of Gagan Bihari Baliarsingh, aliase Gurei, a trained tailor and garments shop owner, with his mother is Manjulata Baliarsingh, also birthsurname was Patra, a homemaker, in the village of Kamaguru, located in the Khordha district of Odisha, India.",
+      "source_dimensions_px": [
+        1867,
+        2045
+      ],
+      "actual_dimensions_px": [
+        1867,
+        2045
+      ],
+      "bytes": 8222082,
+      "sha256": "92379e496a56c69d266b59ad6639129ad527a43f8a0bf48ea7fa8ebcf9a55953",
+      "source_rendering_uncertainty": "Wikimedia Commons original upload bytes will be preserved; original camera processing, development, retouching, noise reduction, color grading, cropping and export history are generally unknown unless the Commons page says otherwise. Category is a source-page selection, not quality ground truth.",
+      "source_variant": "Wikimedia Commons file bytes fetched as the original upload; no local transform.",
+      "split": "development"
+    },
+    {
+      "id": "portrait_skin-07",
+      "category": "portrait_skin",
+      "local_path": "data/color_lighting_fresh_v4/originals/portrait_skin-07_Not candid at all with Ms. Yuval Gargir.jpg",
+      "path": "data/color_lighting_fresh_v4/originals/portrait_skin-07_Not candid at all with Ms. Yuval Gargir.jpg",
+      "source_platform": "Wikimedia Commons (original upload bytes)",
+      "page_url": "https://commons.wikimedia.org/wiki/File:Not_candid_at_all_with_Ms._Yuval_Gargir.jpg",
+      "file_url": "https://upload.wikimedia.org/wikipedia/commons/b/b1/Not_candid_at_all_with_Ms._Yuval_Gargir.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "license": "CC BY 2.0",
+      "license_code": "cc-by-2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "artist": "Flavio~",
+      "source_group": "commons-author:flavio~",
+      "attribution": "<a rel=\"nofollow\" class=\"external free\" href=\"https://www.flickr.com/photos/37873897@N06/7806184462/\">https://www.flickr.com/photos/37873897@N06/7806184462/</a>",
+      "title": "Not candid at all with Ms. Yuval Gargir.jpg",
+      "description": "Made during a workshop organized by PhotoFreak. Used a huge soft-box umbrella (radius 110 cm) for main, and a bear flash for hair light.",
+      "source_dimensions_px": [
+        1844,
+        2305
+      ],
+      "actual_dimensions_px": [
+        1844,
+        2305
+      ],
+      "bytes": 2274140,
+      "sha256": "5a715e151a821d04d28203e23440d52ed83b4816f4af56efdd8f1d9596fdaadb",
+      "source_rendering_uncertainty": "Wikimedia Commons original upload bytes will be preserved; original camera processing, development, retouching, noise reduction, color grading, cropping and export history are generally unknown unless the Commons page says otherwise. Category is a source-page selection, not quality ground truth.",
+      "source_variant": "Wikimedia Commons file bytes fetched as the original upload; no local transform.",
+      "split": "development"
+    },
+    {
+      "id": "portrait_skin-08",
+      "category": "portrait_skin",
+      "local_path": "data/color_lighting_fresh_v4/originals/portrait_skin-08_Portrait (123994599).jpeg",
+      "path": "data/color_lighting_fresh_v4/originals/portrait_skin-08_Portrait (123994599).jpeg",
+      "source_platform": "Wikimedia Commons (original upload bytes)",
+      "page_url": "https://commons.wikimedia.org/wiki/File:Portrait_(123994599).jpeg",
+      "file_url": "https://upload.wikimedia.org/wikipedia/commons/5/51/Portrait_%28123994599%29.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "license": "CC BY-SA 3.0",
+      "license_code": "cc-by-sa-3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "artist": "Fleeting Pix",
+      "source_group": "commons-author:fleeting pix",
+      "attribution": "Imported from <a rel=\"nofollow\" class=\"external text\" href=\"https://500px.com/photo/123994599/portrait-by-fleeting-pix\">500px</a> (<a rel=\"nofollow\" class=\"external text\" href=\"https://web.archive.org/web/201807id_/https://drscdn.500px.org/photo/123994599/m%3D2048/v2?webp=true&amp;sig=16f622980b3f7078d8974e9bdd324ac6cc1fed5c243bf7e15b33230e0a4aaa58\">archived version</a>) by <a rel=\"nofollow\" class=\"external text\" href=\"https://www.archiveteam.org/index.php?title=500px\">the Archive Team</a>. (<a href=\"https://iw.toolforge.org/import-500px/photo/123994599\" class=\"extiw\" title=\"toolforge:import-500px/photo/123994599\">detail page</a>)",
+      "title": "Portrait (123994599).jpeg",
+      "description": "<div class=\"description\">\n500px provided description: Portrait [#portrait ,#b/w ,#candid ,#fujifilm ,#street photography ,#Berlin ,#Alexanderplatz ,#X100T]</div>",
+      "source_dimensions_px": [
+        2048,
+        2048
+      ],
+      "actual_dimensions_px": [
+        2048,
+        2048
+      ],
+      "bytes": 1555922,
+      "sha256": "68a702e5b03868b9a8051ed392a6b77b742b4ff1261f18c01e05c44dc5c4f0ac",
+      "source_rendering_uncertainty": "Wikimedia Commons original upload bytes will be preserved; original camera processing, development, retouching, noise reduction, color grading, cropping and export history are generally unknown unless the Commons page says otherwise. Category is a source-page selection, not quality ground truth.",
+      "source_variant": "Wikimedia Commons file bytes fetched as the original upload; no local transform.",
+      "split": "development"
+    },
+    {
+      "id": "portrait_skin-01",
+      "category": "portrait_skin",
+      "local_path": "data/color_lighting_fresh_v4/originals/portrait_skin-01_A candid girl multitasking (15564777093).jpg",
+      "path": "data/color_lighting_fresh_v4/originals/portrait_skin-01_A candid girl multitasking (15564777093).jpg",
+      "source_platform": "Wikimedia Commons (original upload bytes)",
+      "page_url": "https://commons.wikimedia.org/wiki/File:A_candid_girl_multitasking_(15564777093).jpg",
+      "file_url": "https://upload.wikimedia.org/wikipedia/commons/3/37/A_candid_girl_multitasking_%2815564777093%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "license": "CC BY 2.0",
+      "license_code": "cc-by-2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "artist": "Pedro Ribeiro Simões from Lisboa, Portugal",
+      "source_group": "commons-author:pedro ribeiro simões from lisboa, portugal",
+      "attribution": "<a rel=\"nofollow\" class=\"external text\" href=\"https://www.flickr.com/photos/pedrosimoes7/15564777093/\">A candid girl multitasking</a>",
+      "title": "A candid girl multitasking (15564777093).jpg",
+      "description": "Largo Camões, Lisbon, Portugal",
+      "source_dimensions_px": [
+        2618,
+        3321
+      ],
+      "actual_dimensions_px": [
+        2618,
+        3321
+      ],
+      "bytes": 1959654,
+      "sha256": "52dbbc1dbd52f5093fe2a2c673c5e863c0cf6e3088888aa8bb46c13203175ef0",
+      "source_rendering_uncertainty": "Wikimedia Commons original upload bytes will be preserved; original camera processing, development, retouching, noise reduction, color grading, cropping and export history are generally unknown unless the Commons page says otherwise. Category is a source-page selection, not quality ground truth.",
+      "source_variant": "Wikimedia Commons file bytes fetched as the original upload; no local transform.",
+      "split": "heldout"
+    },
+    {
+      "id": "portrait_skin-03",
+      "category": "portrait_skin",
+      "local_path": "data/color_lighting_fresh_v4/originals/portrait_skin-03_Candid (57874780).jpeg",
+      "path": "data/color_lighting_fresh_v4/originals/portrait_skin-03_Candid (57874780).jpeg",
+      "source_platform": "Wikimedia Commons (original upload bytes)",
+      "page_url": "https://commons.wikimedia.org/wiki/File:Candid_(57874780).jpeg",
+      "file_url": "https://upload.wikimedia.org/wikipedia/commons/a/a6/Candid_%2857874780%29.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "license": "CC BY-SA 3.0",
+      "license_code": "cc-by-sa-3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "artist": "Sascha Kohlmann",
+      "source_group": "commons-author:sascha kohlmann",
+      "attribution": "Imported from <a rel=\"nofollow\" class=\"external text\" href=\"https://500px.com/photo/57874780/candid-by-sascha-kohlmann\">500px</a> (<a rel=\"nofollow\" class=\"external text\" href=\"https://web.archive.org/web/201807id_/https://drscdn.500px.org/photo/57874780/m%3D2048/v2?webp=true&amp;sig=2c8080a01acf7e750ad3299ed3fee388164f4a711572b1b3b03d8bfafcbfb685\">archived version</a>) by <a rel=\"nofollow\" class=\"external text\" href=\"https://www.archiveteam.org/index.php?title=500px\">the Archive Team</a>. (<a href=\"https://iw.toolforge.org/import-500px/photo/57874780\" class=\"extiw\" title=\"toolforge:import-500px/photo/57874780\">detail page</a>)",
+      "title": "Candid (57874780).jpeg",
+      "description": "<div class=\"description\">\n500px provided description: Dicsussion [#Zweirad ,#Nature ,#Street Photography ,#People ,#Street ,#Tree ,#Menschen ,#Baum ,#Man ,#Treppe ,#Plant ,#Natur ,#Geb?ude ,#Walker ,#Building ,#Fu?g?nger ,#Traffic ,#Candid ,#Bike ,#Pedestrian ,#Stair ,#Bicycle ,#Group Of People ,#Mensch ,#Menschengruppe ,#Street Portrait ,#Streetfotografie ,#Technik ,#Technique ,#Mann ,#Pflanze ,#Fahrrad ,#Verkehr ,#Stra?enfotografie ,#Fortbewegungsmittel ,#Candid Portrait ,#Velo ,#Biciclo ,#Deux-roues ,#Two-wheeler ,#Pi?ton ,#????? ,#Peat?n ,#Piechur ,#Viandante]</div>",
+      "source_dimensions_px": [
+        2048,
+        1622
+      ],
+      "actual_dimensions_px": [
+        2048,
+        1622
+      ],
+      "bytes": 1411687,
+      "sha256": "77265c529a81a4c8851e79b1e1051e6e4464e2f7a37a7a6431627c7f2c2a71ab",
+      "source_rendering_uncertainty": "Wikimedia Commons original upload bytes will be preserved; original camera processing, development, retouching, noise reduction, color grading, cropping and export history are generally unknown unless the Commons page says otherwise. Category is a source-page selection, not quality ground truth.",
+      "source_variant": "Wikimedia Commons file bytes fetched as the original upload; no local transform.",
+      "split": "heldout"
+    },
+    {
+      "id": "portrait_skin-04",
+      "category": "portrait_skin",
+      "local_path": "data/color_lighting_fresh_v4/originals/portrait_skin-04_Candid portrait (1) (19034830594).jpg",
+      "path": "data/color_lighting_fresh_v4/originals/portrait_skin-04_Candid portrait (1) (19034830594).jpg",
+      "source_platform": "Wikimedia Commons (original upload bytes)",
+      "page_url": "https://commons.wikimedia.org/wiki/File:Candid_portrait_(1)_(19034830594).jpg",
+      "file_url": "https://upload.wikimedia.org/wikipedia/commons/1/13/Candid_portrait_%281%29_%2819034830594%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "license": "CC BY-SA 2.0",
+      "license_code": "cc-by-sa-2.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+      "artist": "Christian Hornick from Aubenas ( Sud-Ardeche), France",
+      "source_group": "commons-author:christian hornick from aubenas ( sud-ardeche), france",
+      "attribution": "<a rel=\"nofollow\" class=\"external text\" href=\"https://www.flickr.com/photos/chrislaboule/19034830594/\">Candid portrait (1)</a>",
+      "title": "Candid portrait (1) (19034830594).jpg",
+      "description": "Candid portrait (1)",
+      "source_dimensions_px": [
+        3307,
+        2480
+      ],
+      "actual_dimensions_px": [
+        3307,
+        2480
+      ],
+      "bytes": 4274197,
+      "sha256": "182a83db7f1ea3ea5785ffd83e736a9aae5f0b32ec51cd9325384600ef0ebc43",
+      "source_rendering_uncertainty": "Wikimedia Commons original upload bytes will be preserved; original camera processing, development, retouching, noise reduction, color grading, cropping and export history are generally unknown unless the Commons page says otherwise. Category is a source-page selection, not quality ground truth.",
+      "source_variant": "Wikimedia Commons file bytes fetched as the original upload; no local transform.",
+      "split": "heldout"
+    },
+    {
+      "id": "portrait_skin-05",
+      "category": "portrait_skin",
+      "local_path": "data/color_lighting_fresh_v4/originals/portrait_skin-05_Candid portraits (8261204618).jpg",
+      "path": "data/color_lighting_fresh_v4/originals/portrait_skin-05_Candid portraits (8261204618).jpg",
+      "source_platform": "Wikimedia Commons (original upload bytes)",
+      "page_url": "https://commons.wikimedia.org/wiki/File:Candid_portraits_(8261204618).jpg",
+      "file_url": "https://upload.wikimedia.org/wikipedia/commons/4/48/Candid_portraits_%288261204618%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "license": "CC BY 2.0",
+      "license_code": "cc-by-2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "artist": "Garry Knight from London, England",
+      "source_group": "commons-author:garry knight from london, england",
+      "attribution": "<a rel=\"nofollow\" class=\"external text\" href=\"https://www.flickr.com/photos/garryknight/8261204618/\">Diwali 2012 - 13</a>",
+      "title": "Candid portraits (8261204618).jpg",
+      "description": "Candid portraits were taken at the <a href=\"https://en.wikipedia.org/wiki/Diwali\" class=\"extiw\" title=\"w:Diwali\">Diwali</a> celebration at <a href=\"https://en.wikipedia.org/wiki/Trafalgar_Square\" class=\"extiw\" title=\"w:Trafalgar Square\">Trafalgar Square</a> in October 2012.",
+      "source_dimensions_px": [
+        4000,
+        3000
+      ],
+      "actual_dimensions_px": [
+        4000,
+        3000
+      ],
+      "bytes": 2710660,
+      "sha256": "b39a205ba1e06d6a685b1842ddec8a3d22625d087925cf80a0ad78dad3da148a",
+      "source_rendering_uncertainty": "Wikimedia Commons original upload bytes will be preserved; original camera processing, development, retouching, noise reduction, color grading, cropping and export history are generally unknown unless the Commons page says otherwise. Category is a source-page selection, not quality ground truth.",
+      "source_variant": "Wikimedia Commons file bytes fetched as the original upload; no local transform.",
+      "split": "heldout"
+    },
+    {
+      "id": "indoor_mixedlight-14101039",
+      "category": "indoor_mixedlight",
+      "local_path": "data/color_lighting_fresh_v4/alternate_indoor_backlight/indoor_mixed_03.jpg",
+      "path": "data/color_lighting_fresh_v4/alternate_indoor_backlight/indoor_mixed_03.jpg",
+      "source_platform": "Pexels publisher-served stock photograph",
+      "pexels_photo_id": "14101039",
+      "page_url": "https://www.pexels.com/photo/a-man-working-near-a-lamp-14101039/",
+      "file_url": "https://images.pexels.com/photos/14101039/pexels-photo-14101039.jpeg?cs=srgb&dl=pexels-minh-h-i-nguy-n-345256522-14101039.jpg&fm=jpg",
+      "license": "Free / Free to use as shown on individual Pexels page",
+      "license_url": "https://www.pexels.com/license/",
+      "artist": "Minh Hải Nguyễn",
+      "source_group": "pexels-author:minh hải nguyễn",
+      "attribution": "Minh Hải Nguyễn / Pexels: https://www.pexels.com/photo/a-man-working-near-a-lamp-14101039/",
+      "source_dimensions_px": [
+        3168,
+        4752
+      ],
+      "actual_dimensions_px": [
+        3168,
+        4752
+      ],
+      "bytes": 664644,
+      "sha256": "1d28c7a9d3fb79973bdde510c1dafb334891e0dbec4494866dd1c48128dd78ba",
+      "source_variant": "Exact publisher-linked Pexels CDN JPEG fetched once; stored byte-for-byte without transform/re-encode.",
+      "source_processing_uncertainty": "Unknown overall; Pexels stock selection and any upstream processing are not controlled. Camera/software disclosure: Warm room, person reading through glass; ISO 800, 1/30 sec, Adobe Photoshop Lightroom Classic 10.0 listed.",
+      "split": "development"
+    },
+    {
+      "id": "indoor_mixedlight-28830218",
+      "category": "indoor_mixedlight",
+      "local_path": "data/color_lighting_fresh_v4/alternate_indoor_backlight/indoor_mixed_04.jpg",
+      "path": "data/color_lighting_fresh_v4/alternate_indoor_backlight/indoor_mixed_04.jpg",
+      "source_platform": "Pexels publisher-served stock photograph",
+      "pexels_photo_id": "28830218",
+      "page_url": "https://www.pexels.com/photo/modern-portrait-with-neon-lighting-indoors-28830218/",
+      "file_url": "https://images.pexels.com/photos/28830218/pexels-photo-28830218.jpeg?cs=srgb&dl=pexels-kenzero14-28830218.jpg&fm=jpg",
+      "license": "Free / Free to use as shown on individual Pexels page",
+      "license_url": "https://www.pexels.com/license/",
+      "artist": "Kenneth Surillo",
+      "source_group": "pexels-author:kenneth surillo",
+      "attribution": "Kenneth Surillo / Pexels: https://www.pexels.com/photo/modern-portrait-with-neon-lighting-indoors-28830218/",
+      "source_dimensions_px": [
+        3500,
+        2333
+      ],
+      "actual_dimensions_px": [
+        3500,
+        2333
+      ],
+      "bytes": 1231404,
+      "sha256": "515695e2611f78b413bd801da942a7e56df2fd78516b8fe580c8c77c5d628e71",
+      "source_variant": "Exact publisher-linked Pexels CDN JPEG fetched once; stored byte-for-byte without transform/re-encode.",
+      "source_processing_uncertainty": "Unknown overall; Pexels stock selection and any upstream processing are not controlled. Camera/software disclosure: Portrait in colorful neon indoor lighting; ILCE-7M4, ISO 1250, 1/60 sec, Adobe Photoshop 25.10 listed.",
+      "split": "development"
+    },
+    {
+      "id": "indoor_mixedlight-32608379",
+      "category": "indoor_mixedlight",
+      "local_path": "data/color_lighting_fresh_v4/alternate_indoor_backlight/indoor_mixed_01.jpg",
+      "path": "data/color_lighting_fresh_v4/alternate_indoor_backlight/indoor_mixed_01.jpg",
+      "source_platform": "Pexels publisher-served stock photograph",
+      "pexels_photo_id": "32608379",
+      "page_url": "https://www.pexels.com/photo/cozy-kitchen-with-coffee-machine-and-sunlight-32608379/",
+      "file_url": "https://images.pexels.com/photos/32608379/pexels-photo-32608379.jpeg?cs=srgb&dl=pexels-james-collington-2147687246-32608379.jpg&fm=jpg",
+      "license": "Free / Free to use as shown on individual Pexels page",
+      "license_url": "https://www.pexels.com/license/",
+      "artist": "James Collington",
+      "source_group": "pexels-author:james collington",
+      "attribution": "James Collington / Pexels: https://www.pexels.com/photo/cozy-kitchen-with-coffee-machine-and-sunlight-32608379/",
+      "source_dimensions_px": [
+        3575,
+        5362
+      ],
+      "actual_dimensions_px": [
+        3575,
+        5362
+      ],
+      "bytes": 3045906,
+      "sha256": "6d31df7bd6ad472ba745411c06bb80232a4edf24026ba63d4dde0e4af50d8360",
+      "source_variant": "Exact publisher-linked Pexels CDN JPEG fetched once; stored byte-for-byte without transform/re-encode.",
+      "source_processing_uncertainty": "Unknown overall; Pexels stock selection and any upstream processing are not controlled. Camera/software disclosure: Warm kitchen with daylight through window; Pexels page says Free; page shows no camera/software metadata.",
+      "split": "development"
+    },
+    {
+      "id": "indoor_mixedlight-6598868",
+      "category": "indoor_mixedlight",
+      "local_path": "data/color_lighting_fresh_v4/alternate_indoor_backlight/indoor_mixed_06.jpg",
+      "path": "data/color_lighting_fresh_v4/alternate_indoor_backlight/indoor_mixed_06.jpg",
+      "source_platform": "Pexels publisher-served stock photograph",
+      "pexels_photo_id": "6598868",
+      "page_url": "https://www.pexels.com/photo/light-person-people-sitting-6598868/",
+      "file_url": "https://images.pexels.com/photos/6598868/pexels-photo-6598868.jpeg?cs=srgb&dl=pexels-tima-miroshnichenko-6598868.jpg&fm=jpg",
+      "license": "Free / Free to use as shown on individual Pexels page",
+      "license_url": "https://www.pexels.com/license/",
+      "artist": "Tima Miroshnichenko",
+      "source_group": "pexels-author:tima miroshnichenko",
+      "attribution": "Tima Miroshnichenko / Pexels: https://www.pexels.com/photo/light-person-people-sitting-6598868/",
+      "source_dimensions_px": [
+        3982,
+        5973
+      ],
+      "actual_dimensions_px": [
+        3982,
+        5973
+      ],
+      "bytes": 2541654,
+      "sha256": "8d2f36d3036145b9293d3d3387c90603545fa0c3beec7bccee7f4f8f793c91a8",
+      "source_variant": "Exact publisher-linked Pexels CDN JPEG fetched once; stored byte-for-byte without transform/re-encode.",
+      "source_processing_uncertainty": "Unknown overall; Pexels stock selection and any upstream processing are not controlled. Camera/software disclosure: Man playing chess by candlelight; no camera/software metadata surfaced.",
+      "split": "development"
+    },
+    {
+      "id": "indoor_mixedlight-18243139",
+      "category": "indoor_mixedlight",
+      "local_path": "data/color_lighting_fresh_v4/alternate_indoor_backlight/indoor_mixed_08.jpg",
+      "path": "data/color_lighting_fresh_v4/alternate_indoor_backlight/indoor_mixed_08.jpg",
+      "source_platform": "Pexels publisher-served stock photograph",
+      "pexels_photo_id": "18243139",
+      "page_url": "https://www.pexels.com/photo/sunlight-illuminating-the-interior-of-an-empty-bar-18243139/",
+      "file_url": "https://images.pexels.com/photos/18243139/pexels-photo-18243139.jpeg?cs=srgb&dl=pexels-beratilgin-18243139.jpg&fm=jpg",
+      "license": "Free / Free to use as shown on individual Pexels page",
+      "license_url": "https://www.pexels.com/license/",
+      "artist": "Ragucci",
+      "source_group": "pexels-author:ragucci",
+      "attribution": "Ragucci / Pexels: https://www.pexels.com/photo/sunlight-illuminating-the-interior-of-an-empty-bar-18243139/",
+      "source_dimensions_px": [
+        3024,
+        4032
+      ],
+      "actual_dimensions_px": [
+        3024,
+        4032
+      ],
+      "bytes": 1589932,
+      "sha256": "a1286d3eb2186a970a2a688c8b539770629acad312d6f2d13b1780efabe4f256",
+      "source_variant": "Exact publisher-linked Pexels CDN JPEG fetched once; stored byte-for-byte without transform/re-encode.",
+      "source_processing_uncertainty": "Unknown overall; Pexels stock selection and any upstream processing are not controlled. Camera/software disclosure: Dim bar interior with sunbeam, lens flare and reflections; no camera/software metadata surfaced.",
+      "split": "heldout"
+    },
+    {
+      "id": "indoor_mixedlight-23940554",
+      "category": "indoor_mixedlight",
+      "local_path": "data/color_lighting_fresh_v4/alternate_indoor_backlight/indoor_mixed_07.jpg",
+      "path": "data/color_lighting_fresh_v4/alternate_indoor_backlight/indoor_mixed_07.jpg",
+      "source_platform": "Pexels publisher-served stock photograph",
+      "pexels_photo_id": "23940554",
+      "page_url": "https://www.pexels.com/photo/smiling-men-sitting-23940554/",
+      "file_url": "https://images.pexels.com/photos/23940554/pexels-photo-23940554.jpeg?cs=srgb&dl=pexels-busra-bakis-328303731-23940554.jpg&fm=jpg",
+      "license": "Free / Free to use as shown on individual Pexels page",
+      "license_url": "https://www.pexels.com/license/",
+      "artist": "Büşra Bakış",
+      "source_group": "pexels-author:büşra bakış",
+      "attribution": "Büşra Bakış / Pexels: https://www.pexels.com/photo/smiling-men-sitting-23940554/",
+      "source_dimensions_px": [
+        4001,
+        6000
+      ],
+      "actual_dimensions_px": [
+        4001,
+        6000
+      ],
+      "bytes": 1407064,
+      "sha256": "b82775aa78ceec1b0c46560fbc31991cd9a4cecf26439cc67e43f9cee547d002",
+      "source_variant": "Exact publisher-linked Pexels CDN JPEG fetched once; stored byte-for-byte without transform/re-encode.",
+      "source_processing_uncertainty": "Unknown overall; Pexels stock selection and any upstream processing are not controlled. Camera/software disclosure: Two people talking in warm indoor light; Canon EOS 1100D, ISO 100, 1/125 sec, Adobe Lightroom 9.0.1 iOS listed.",
+      "split": "heldout"
+    },
+    {
+      "id": "indoor_mixedlight-4190566",
+      "category": "indoor_mixedlight",
+      "local_path": "data/color_lighting_fresh_v4/alternate_indoor_backlight/indoor_mixed_02.jpg",
+      "path": "data/color_lighting_fresh_v4/alternate_indoor_backlight/indoor_mixed_02.jpg",
+      "source_platform": "Pexels publisher-served stock photograph",
+      "pexels_photo_id": "4190566",
+      "page_url": "https://www.pexels.com/photo/man-smiling-in-warm-lighting-indoors-4190566/",
+      "file_url": "https://images.pexels.com/photos/4190566/pexels-photo-4190566.jpeg?cs=srgb&dl=pexels-leventsimsek-4190566.jpg&fm=jpg",
+      "license": "Free / Free to use as shown on individual Pexels page",
+      "license_url": "https://www.pexels.com/license/",
+      "artist": "Levent Simsek",
+      "source_group": "pexels-author:levent simsek",
+      "attribution": "Levent Simsek / Pexels: https://www.pexels.com/photo/man-smiling-in-warm-lighting-indoors-4190566/",
+      "source_dimensions_px": null,
+      "actual_dimensions_px": [
+        4000,
+        6000
+      ],
+      "bytes": 942195,
+      "sha256": "40630e4caaf2d7249ece9487409ebdf42d198f791d4afa0b4a92de0d856b1bb9",
+      "source_variant": "Exact publisher-linked Pexels CDN JPEG fetched once; stored byte-for-byte without transform/re-encode.",
+      "source_processing_uncertainty": "Unknown overall; Pexels stock selection and any upstream processing are not controlled. Camera/software disclosure: Portrait under vibrant warm indoor lighting; Pexels page says Free to use; dimensions not listed in retrieved page.",
+      "split": "heldout"
+    },
+    {
+      "id": "indoor_mixedlight-9588614",
+      "category": "indoor_mixedlight",
+      "local_path": "data/color_lighting_fresh_v4/alternate_indoor_backlight/indoor_mixed_05.jpg",
+      "path": "data/color_lighting_fresh_v4/alternate_indoor_backlight/indoor_mixed_05.jpg",
+      "source_platform": "Pexels publisher-served stock photograph",
+      "pexels_photo_id": "9588614",
+      "page_url": "https://www.pexels.com/photo/people-on-party-9588614/",
+      "file_url": "https://images.pexels.com/photos/9588614/pexels-photo-9588614.jpeg?cs=srgb&dl=pexels-chehomova-ph-9588614.jpg&fm=jpg",
+      "license": "Free / Free to use as shown on individual Pexels page",
+      "license_url": "https://www.pexels.com/license/",
+      "artist": "Christina Chekhomova",
+      "source_group": "pexels-author:christina chekhomova",
+      "attribution": "Christina Chekhomova / Pexels: https://www.pexels.com/photo/people-on-party-9588614/",
+      "source_dimensions_px": [
+        3712,
+        5568
+      ],
+      "actual_dimensions_px": [
+        3712,
+        5568
+      ],
+      "bytes": 1211719,
+      "sha256": "0ad49cb6d1950b27a3ba48fec215a2b2106021920eb7b8d236909ac117a45d4a",
+      "source_variant": "Exact publisher-linked Pexels CDN JPEG fetched once; stored byte-for-byte without transform/re-encode.",
+      "source_processing_uncertainty": "Unknown overall; Pexels stock selection and any upstream processing are not controlled. Camera/software disclosure: Indoor party with colorful neon; Nikon D7500, ISO 800, 1/125 sec, Ver.1.10 listed.",
+      "split": "heldout"
+    },
+    {
+      "id": "backlight_highcontrast-10352672",
+      "category": "backlight_highcontrast",
+      "local_path": "data/color_lighting_fresh_v4/alternate_indoor_backlight/backlight_04.jpg",
+      "path": "data/color_lighting_fresh_v4/alternate_indoor_backlight/backlight_04.jpg",
+      "source_platform": "Pexels publisher-served stock photograph",
+      "pexels_photo_id": "10352672",
+      "page_url": "https://www.pexels.com/photo/sun-rays-coming-through-trees-10352672/",
+      "file_url": "https://images.pexels.com/photos/10352672/pexels-photo-10352672.jpeg?cs=srgb&dl=pexels-francesco-altamura-958261-10352672.jpg&fm=jpg",
+      "license": "Free / Free to use as shown on individual Pexels page",
+      "license_url": "https://www.pexels.com/license/",
+      "artist": "Francesco Altamura",
+      "source_group": "pexels-author:francesco altamura",
+      "attribution": "Francesco Altamura / Pexels: https://www.pexels.com/photo/sun-rays-coming-through-trees-10352672/",
+      "source_dimensions_px": [
+        6000,
+        3376
+      ],
+      "actual_dimensions_px": [
+        6000,
+        3376
+      ],
+      "bytes": 1077550,
+      "sha256": "e65b769d36fb5c10b298efbc9dd00bd9a6e95d65b4f67442eb54d9862a17697d",
+      "source_variant": "Exact publisher-linked Pexels CDN JPEG fetched once; stored byte-for-byte without transform/re-encode.",
+      "source_processing_uncertainty": "Unknown overall; Pexels stock selection and any upstream processing are not controlled. Camera/software disclosure: Sunlight through trees with dramatic silhouette; ILCE-6000, ISO 640, 1/4000 sec, Luminar AI listed.",
+      "split": "development"
+    },
+    {
+      "id": "backlight_highcontrast-12453842",
+      "category": "backlight_highcontrast",
+      "local_path": "data/color_lighting_fresh_v4/alternate_indoor_backlight/backlight_05.jpg",
+      "path": "data/color_lighting_fresh_v4/alternate_indoor_backlight/backlight_05.jpg",
+      "source_platform": "Pexels publisher-served stock photograph",
+      "pexels_photo_id": "12453842",
+      "page_url": "https://www.pexels.com/photo/photo-of-a-view-of-the-sun-through-trees-12453842/",
+      "file_url": "https://images.pexels.com/photos/12453842/pexels-photo-12453842.jpeg?cs=srgb&dl=pexels-ibad-badrul-1248354-12453842.jpg&fm=jpg",
+      "license": "Free / Free to use as shown on individual Pexels page",
+      "license_url": "https://www.pexels.com/license/",
+      "artist": "Ibad Badrul",
+      "source_group": "pexels-author:ibad badrul",
+      "attribution": "Ibad Badrul / Pexels: https://www.pexels.com/photo/photo-of-a-view-of-the-sun-through-trees-12453842/",
+      "source_dimensions_px": [
+        3072,
+        4608
+      ],
+      "actual_dimensions_px": [
+        3072,
+        4608
+      ],
+      "bytes": 2231851,
+      "sha256": "7f65c3921f3593dbfd005615adf21b1750d8e7d0c6ad7ef41c8a29401194af2b",
+      "source_variant": "Exact publisher-linked Pexels CDN JPEG fetched once; stored byte-for-byte without transform/re-encode.",
+      "source_processing_uncertainty": "Unknown overall; Pexels stock selection and any upstream processing are not controlled. Camera/software disclosure: Sunlight filtering through dense pine trees; Nikon D3100, ISO 100, 1/4000 sec, Adobe Lightroom 4.1 listed.",
+      "split": "development"
+    },
+    {
+      "id": "backlight_highcontrast-32171770",
+      "category": "backlight_highcontrast",
+      "local_path": "data/color_lighting_fresh_v4/alternate_indoor_backlight/backlight_08.jpg",
+      "path": "data/color_lighting_fresh_v4/alternate_indoor_backlight/backlight_08.jpg",
+      "source_platform": "Pexels publisher-served stock photograph",
+      "pexels_photo_id": "32171770",
+      "page_url": "https://www.pexels.com/photo/sunlight-filtering-through-forest-trees-at-dawn-32171770/",
+      "file_url": "https://images.pexels.com/photos/32171770/pexels-photo-32171770.jpeg?cs=srgb&dl=pexels-aliakdemir-32171770.jpg&fm=jpg",
+      "license": "Free / Free to use as shown on individual Pexels page",
+      "license_url": "https://www.pexels.com/license/",
+      "artist": "Ali Akdemir",
+      "source_group": "pexels-author:ali akdemir",
+      "attribution": "Ali Akdemir / Pexels: https://www.pexels.com/photo/sunlight-filtering-through-forest-trees-at-dawn-32171770/",
+      "source_dimensions_px": null,
+      "actual_dimensions_px": [
+        3024,
+        4032
+      ],
+      "bytes": 1655425,
+      "sha256": "b676a2d1b702a3c3c61fe9bcbfd136394d8169802e1e452e4cf1c5b63ee13d0e",
+      "source_variant": "Exact publisher-linked Pexels CDN JPEG fetched once; stored byte-for-byte without transform/re-encode.",
+      "source_processing_uncertainty": "Unknown overall; Pexels stock selection and any upstream processing are not controlled. Camera/software disclosure: Forest landscape with sunlight rays; Pexels page says Free to use; dimensions not surfaced in retrieved page.",
+      "split": "development"
+    },
+    {
+      "id": "backlight_highcontrast-33661761",
+      "category": "backlight_highcontrast",
+      "local_path": "data/color_lighting_fresh_v4/alternate_indoor_backlight/backlight_03.jpg",
+      "path": "data/color_lighting_fresh_v4/alternate_indoor_backlight/backlight_03.jpg",
+      "source_platform": "Pexels publisher-served stock photograph",
+      "pexels_photo_id": "33661761",
+      "page_url": "https://www.pexels.com/photo/backlit-woman-in-sunlit-outdoor-setting-33661761/",
+      "file_url": "https://images.pexels.com/photos/33661761/pexels-photo-33661761.jpeg?cs=srgb&dl=pexels-bahadir-caya-2154365775-33661761.jpg&fm=jpg",
+      "license": "Free / Free to use as shown on individual Pexels page",
+      "license_url": "https://www.pexels.com/license/",
+      "artist": "Bahadir Caya",
+      "source_group": "pexels-author:bahadir caya",
+      "attribution": "Bahadir Caya / Pexels: https://www.pexels.com/photo/backlit-woman-in-sunlit-outdoor-setting-33661761/",
+      "source_dimensions_px": [
+        4240,
+        2384
+      ],
+      "actual_dimensions_px": [
+        4240,
+        2384
+      ],
+      "bytes": 552242,
+      "sha256": "b0e89af159d988a6e6406d53b47919c73071c49537c2e1a53e7f7de71c6c05a3",
+      "source_variant": "Exact publisher-linked Pexels CDN JPEG fetched once; stored byte-for-byte without transform/re-encode.",
+      "source_processing_uncertainty": "Unknown overall; Pexels stock selection and any upstream processing are not controlled. Camera/software disclosure: Wide outdoor silhouette of woman in sunlit nature; no camera/software metadata surfaced.",
+      "split": "development"
+    },
+    {
+      "id": "backlight_highcontrast-14805837",
+      "category": "backlight_highcontrast",
+      "local_path": "data/color_lighting_fresh_v4/alternate_indoor_backlight/backlight_02.jpg",
+      "path": "data/color_lighting_fresh_v4/alternate_indoor_backlight/backlight_02.jpg",
+      "source_platform": "Pexels publisher-served stock photograph",
+      "pexels_photo_id": "14805837",
+      "page_url": "https://www.pexels.com/photo/back-lit-person-14805837/",
+      "file_url": "https://images.pexels.com/photos/14805837/pexels-photo-14805837.jpeg?cs=srgb&dl=pexels-zandatsu-14805837.jpg&fm=jpg",
+      "license": "Free / Free to use as shown on individual Pexels page",
+      "license_url": "https://www.pexels.com/license/",
+      "artist": "Yusuf Çelik",
+      "source_group": "pexels-author:yusuf çelik",
+      "attribution": "Yusuf Çelik / Pexels: https://www.pexels.com/photo/back-lit-person-14805837/",
+      "source_dimensions_px": [
+        3264,
+        4928
+      ],
+      "actual_dimensions_px": [
+        3264,
+        4928
+      ],
+      "bytes": 821928,
+      "sha256": "e402a09408f892aaee212d102354fc38ba52973313aed24d06a3ef7e023daffb",
+      "source_variant": "Exact publisher-linked Pexels CDN JPEG fetched once; stored byte-for-byte without transform/re-encode.",
+      "source_processing_uncertainty": "Unknown overall; Pexels stock selection and any upstream processing are not controlled. Camera/software disclosure: Natural-light backlit silhouette; Nikon D5100, ISO 100, 1/400 sec, Adobe Lightroom 5.5 listed.",
+      "split": "heldout"
+    },
+    {
+      "id": "backlight_highcontrast-37106306",
+      "category": "backlight_highcontrast",
+      "local_path": "data/color_lighting_fresh_v4/alternate_indoor_backlight/backlight_07.jpg",
+      "path": "data/color_lighting_fresh_v4/alternate_indoor_backlight/backlight_07.jpg",
+      "source_platform": "Pexels publisher-served stock photograph",
+      "pexels_photo_id": "37106306",
+      "page_url": "https://www.pexels.com/photo/serene-forest-with-sunlight-filtering-through-trees-37106306/",
+      "file_url": "https://images.pexels.com/photos/37106306/pexels-photo-37106306.jpeg?cs=srgb&dl=pexels-andromeda99-37106306.jpg&fm=jpg",
+      "license": "Free / Free to use as shown on individual Pexels page",
+      "license_url": "https://www.pexels.com/license/",
+      "artist": "Jeffry Surianto",
+      "source_group": "pexels-author:jeffry surianto",
+      "attribution": "Jeffry Surianto / Pexels: https://www.pexels.com/photo/serene-forest-with-sunlight-filtering-through-trees-37106306/",
+      "source_dimensions_px": [
+        3504,
+        2336
+      ],
+      "actual_dimensions_px": [
+        3504,
+        2336
+      ],
+      "bytes": 2114819,
+      "sha256": "4443c196cfcf004b4edb44600582fff1014e503135a1a5ec871b9ac96d88e18e",
+      "source_variant": "Exact publisher-linked Pexels CDN JPEG fetched once; stored byte-for-byte without transform/re-encode.",
+      "source_processing_uncertainty": "Unknown overall; Pexels stock selection and any upstream processing are not controlled. Camera/software disclosure: Forest landscape with sunlight; taken 2008 per page; Adobe Photoshop 24.5 listed.",
+      "split": "heldout"
+    },
+    {
+      "id": "backlight_highcontrast-38908629",
+      "category": "backlight_highcontrast",
+      "local_path": "data/color_lighting_fresh_v4/alternate_indoor_backlight/backlight_01.jpg",
+      "path": "data/color_lighting_fresh_v4/alternate_indoor_backlight/backlight_01.jpg",
+      "source_platform": "Pexels publisher-served stock photograph",
+      "pexels_photo_id": "38908629",
+      "page_url": "https://www.pexels.com/photo/silhouette-portrait-of-a-man-with-backlighting-38908629/",
+      "file_url": "https://images.pexels.com/photos/38908629/pexels-photo-38908629.jpeg?cs=srgb&dl=pexels-melquizedeque-38908629.jpg&fm=jpg",
+      "license": "Free / Free to use as shown on individual Pexels page",
+      "license_url": "https://www.pexels.com/license/",
+      "artist": "MELQUIZEDEQUE ALMEIDA",
+      "source_group": "pexels-author:melquizedeque almeida",
+      "attribution": "MELQUIZEDEQUE ALMEIDA / Pexels: https://www.pexels.com/photo/silhouette-portrait-of-a-man-with-backlighting-38908629/",
+      "source_dimensions_px": [
+        3264,
+        4892
+      ],
+      "actual_dimensions_px": [
+        3264,
+        4892
+      ],
+      "bytes": 439231,
+      "sha256": "f15298f6438e869ee85ef665f4ad5eaf371e40630810440a073d0d568f68ffa5",
+      "source_variant": "Exact publisher-linked Pexels CDN JPEG fetched once; stored byte-for-byte without transform/re-encode.",
+      "source_processing_uncertainty": "Unknown overall; Pexels stock selection and any upstream processing are not controlled. Camera/software disclosure: High-contrast backlit silhouette; ILCE-7RM2, ISO 160, 1/200 sec, Adobe Photoshop 27.8 listed (edited stock provenance explicit).",
+      "split": "heldout"
+    },
+    {
+      "id": "backlight_highcontrast-6567785",
+      "category": "backlight_highcontrast",
+      "local_path": "data/color_lighting_fresh_v4/alternate_indoor_backlight/backlight_06.jpg",
+      "path": "data/color_lighting_fresh_v4/alternate_indoor_backlight/backlight_06.jpg",
+      "source_platform": "Pexels publisher-served stock photograph",
+      "pexels_photo_id": "6567785",
+      "page_url": "https://www.pexels.com/photo/sunlight-shining-through-trees-6567785/",
+      "file_url": "https://images.pexels.com/photos/6567785/pexels-photo-6567785.jpeg?cs=srgb&dl=pexels-b-o-hu-nh-3356263-6567785.jpg&fm=jpg",
+      "license": "Free / Free to use as shown on individual Pexels page",
+      "license_url": "https://www.pexels.com/license/",
+      "artist": "Bảo Huỳnh",
+      "source_group": "pexels-author:bảo huỳnh",
+      "attribution": "Bảo Huỳnh / Pexels: https://www.pexels.com/photo/sunlight-shining-through-trees-6567785/",
+      "source_dimensions_px": [
+        2832,
+        4256
+      ],
+      "actual_dimensions_px": [
+        2832,
+        4256
+      ],
+      "bytes": 1189573,
+      "sha256": "d954337e5a5b06ead46d5e6f3c6efafa201576cb9e2534d39a03683de8a30bab",
+      "source_variant": "Exact publisher-linked Pexels CDN JPEG fetched once; stored byte-for-byte without transform/re-encode.",
+      "source_processing_uncertainty": "Unknown overall; Pexels stock selection and any upstream processing are not controlled. Camera/software disclosure: Sunrays in forest; Nikon D700, ISO 250, 1/160 sec, Adobe Photoshop Lightroom Classic 7.2 listed.",
+      "split": "heldout"
+    },
+    {
+      "id": "landscape_flatlight-28787309",
+      "category": "landscape_flatlight",
+      "local_path": "data/color_lighting_fresh_v4/originals/landscape_flatlight-28787309.jpg",
+      "path": "data/color_lighting_fresh_v4/originals/landscape_flatlight-28787309.jpg",
+      "source_platform": "Pexels publisher-served stock photograph",
+      "pexels_photo_id": "28787309",
+      "page_url": "https://www.pexels.com/photo/misty-mountain-peaks-in-a-cloudy-landscape-28787309/",
+      "file_url": "https://images.pexels.com/photos/28787309/pexels-photo-28787309.jpeg",
+      "license": "Pexels License; individual page marked Free / Free to use",
+      "license_url": "https://www.pexels.com/license/",
+      "artist": "Alam Saim",
+      "source_group": "pexels-author:alam saim",
+      "attribution": "Alam Saim / Pexels: https://www.pexels.com/photo/misty-mountain-peaks-in-a-cloudy-landscape-28787309/",
+      "title": "Misty Mountain Peaks in a Cloudy Landscape",
+      "source_dimensions_px": [
+        5248,
+        2944
+      ],
+      "actual_dimensions_px": [
+        5248,
+        2944
+      ],
+      "bytes": 906214,
+      "sha256": "fc3452d81c9d9a32b34e88b9619919d7b27ace9d3087b26563abc2d5ad9c3af5",
+      "source_variant": "Direct publisher-served JPEG with no local transform; source processing unknown",
+      "source_processing_uncertainty": "Pexels publishes stock JPEG derivatives; upstream capture, editing, noise reduction, color grading, and export history are not controlled here. Treat as real-world published photos, not camera-originals or source quality ground truth.",
+      "source_description": "Category assigned from the individual Pexels page title/description and source metadata; not a preference or quality label.",
+      "split": "development"
+    },
+    {
+      "id": "landscape_flatlight-33321648",
+      "category": "landscape_flatlight",
+      "local_path": "data/color_lighting_fresh_v4/originals/landscape_flatlight-33321648.jpg",
+      "path": "data/color_lighting_fresh_v4/originals/landscape_flatlight-33321648.jpg",
+      "source_platform": "Pexels publisher-served stock photograph",
+      "pexels_photo_id": "33321648",
+      "page_url": "https://www.pexels.com/photo/dramatic-cloudy-landscape-over-vast-plains-33321648/",
+      "file_url": "https://images.pexels.com/photos/33321648/pexels-photo-33321648.jpeg?auto=compress&cs=tinysrgb&w=4000",
+      "license": "Pexels License; individual page marked Free / Free to use",
+      "license_url": "https://www.pexels.com/license/",
+      "artist": "Lywin",
+      "source_group": "pexels-author:lywin",
+      "attribution": "Lywin / Pexels: https://www.pexels.com/photo/dramatic-cloudy-landscape-over-vast-plains-33321648/",
+      "title": "Dramatic Cloudy Landscape Over Vast Plains",
+      "source_dimensions_px": [
+        8192,
+        6144
+      ],
+      "actual_dimensions_px": [
+        4000,
+        3000
+      ],
+      "bytes": 939087,
+      "sha256": "ada6e738b5443682f938e99506e3a09c36c9fad7edaa8082dcc291570158beb5",
+      "source_variant": "Pexels CDN width=4000 automatic scale; bytes retained as served; no local transform",
+      "source_processing_uncertainty": "Pexels publishes stock JPEG derivatives; upstream capture, editing, noise reduction, color grading, and export history are not controlled here. Treat as real-world published photos, not camera-originals or source quality ground truth.",
+      "source_description": "Category assigned from the individual Pexels page title/description and source metadata; not a preference or quality label.",
+      "native_download_evidence": {
+        "path": "artifacts/experiments/color_lighting_v4_fresh/acquisition/native_downloads/33321648_native.jpg",
+        "url": "https://images.pexels.com/photos/33321648/pexels-photo-33321648.jpeg",
+        "bytes": 4864491,
+        "sha256": "6b5d4d8e0349951fcc06e916fae4ff144ccc759209878992218160030278bfc5"
+      },
+      "split": "development"
+    },
+    {
+      "id": "landscape_flatlight-34988840",
+      "category": "landscape_flatlight",
+      "local_path": "data/color_lighting_fresh_v4/originals/landscape_flatlight-34988840.jpg",
+      "path": "data/color_lighting_fresh_v4/originals/landscape_flatlight-34988840.jpg",
+      "source_platform": "Pexels publisher-served stock photograph",
+      "pexels_photo_id": "34988840",
+      "page_url": "https://www.pexels.com/photo/scenic-mountainous-landscape-near-bengaluru-34988840/",
+      "file_url": "https://images.pexels.com/photos/34988840/pexels-photo-34988840.jpeg?auto=compress&cs=tinysrgb&w=4000",
+      "license": "Pexels License; individual page marked Free / Free to use",
+      "license_url": "https://www.pexels.com/license/",
+      "artist": "Suhas Hanjar",
+      "source_group": "pexels-author:suhas hanjar",
+      "attribution": "Suhas Hanjar / Pexels: https://www.pexels.com/photo/scenic-mountainous-landscape-near-bengaluru-34988840/",
+      "title": "Scenic Mountainous Landscape Near Bengaluru",
+      "source_dimensions_px": [
+        6000,
+        4000
+      ],
+      "actual_dimensions_px": [
+        4000,
+        2667
+      ],
+      "bytes": 1249424,
+      "sha256": "e632f540ce6d294565d5a35e5fbe4c874b196d6e9e1bcd3fb6a97b2fa6a9e506",
+      "source_variant": "Pexels CDN width=4000 automatic scale; bytes retained as served; no local transform",
+      "source_processing_uncertainty": "Pexels publishes stock JPEG derivatives; upstream capture, editing, noise reduction, color grading, and export history are not controlled here. Treat as real-world published photos, not camera-originals or source quality ground truth.",
+      "source_description": "Category assigned from the individual Pexels page title/description and source metadata; not a preference or quality label.",
+      "native_download_evidence": {
+        "path": "artifacts/experiments/color_lighting_v4_fresh/acquisition/native_downloads/34988840_native.jpg",
+        "url": "https://images.pexels.com/photos/34988840/pexels-photo-34988840.jpeg",
+        "bytes": 2655615,
+        "sha256": "76adc99ba915c49ca6b87547e42d6982fc96b915f2df655b42a2a094eda19497"
+      },
+      "split": "development"
+    },
+    {
+      "id": "landscape_flatlight-7241978",
+      "category": "landscape_flatlight",
+      "local_path": "data/color_lighting_fresh_v4/originals/landscape_flatlight-7241978.jpg",
+      "path": "data/color_lighting_fresh_v4/originals/landscape_flatlight-7241978.jpg",
+      "source_platform": "Pexels publisher-served stock photograph",
+      "pexels_photo_id": "7241978",
+      "page_url": "https://www.pexels.com/photo/view-of-city-and-river-on-an-overcast-day-7241978/",
+      "file_url": "https://images.pexels.com/photos/7241978/pexels-photo-7241978.jpeg",
+      "license": "Pexels License; individual page marked Free / Free to use",
+      "license_url": "https://www.pexels.com/license/",
+      "artist": "David Yu",
+      "source_group": "pexels-author:david yu",
+      "attribution": "David Yu / Pexels: https://www.pexels.com/photo/view-of-city-and-river-on-an-overcast-day-7241978/",
+      "title": "View of City and River on an Overcast Day",
+      "source_dimensions_px": [
+        4096,
+        3072
+      ],
+      "actual_dimensions_px": [
+        4096,
+        3072
+      ],
+      "bytes": 1654990,
+      "sha256": "c717151a6f51ec3899d02e4bbff97f14016de7e5376efc3d222bab53dcd4c3d7",
+      "source_variant": "Direct publisher-served JPEG with no local transform; source processing unknown",
+      "source_processing_uncertainty": "Pexels publishes stock JPEG derivatives; upstream capture, editing, noise reduction, color grading, and export history are not controlled here. Treat as real-world published photos, not camera-originals or source quality ground truth.",
+      "source_description": "Category assigned from the individual Pexels page title/description and source metadata; not a preference or quality label.",
+      "split": "development"
+    },
+    {
+      "id": "landscape_flatlight-13655679",
+      "category": "landscape_flatlight",
+      "local_path": "data/color_lighting_fresh_v4/originals/landscape_flatlight-13655679.jpg",
+      "path": "data/color_lighting_fresh_v4/originals/landscape_flatlight-13655679.jpg",
+      "source_platform": "Pexels publisher-served stock photograph",
+      "pexels_photo_id": "13655679",
+      "page_url": "https://www.pexels.com/photo/clouds-over-river-13655679/",
+      "file_url": "https://images.pexels.com/photos/13655679/pexels-photo-13655679.jpeg",
+      "license": "Pexels License; individual page marked Free / Free to use",
+      "license_url": "https://www.pexels.com/license/",
+      "artist": "91 TAF",
+      "source_group": "pexels-author:91 taf",
+      "attribution": "91 TAF / Pexels: https://www.pexels.com/photo/clouds-over-river-13655679/",
+      "title": "Clouds over River",
+      "source_dimensions_px": [
+        3688,
+        5227
+      ],
+      "actual_dimensions_px": [
+        3688,
+        5227
+      ],
+      "bytes": 2209577,
+      "sha256": "101ab97a3247c55bea511bfba249ecabf1e5f1e28269d5754e724c2d89dea467",
+      "source_variant": "Direct publisher-served JPEG with no local transform; source processing unknown",
+      "source_processing_uncertainty": "Pexels publishes stock JPEG derivatives; upstream capture, editing, noise reduction, color grading, and export history are not controlled here. Treat as real-world published photos, not camera-originals or source quality ground truth.",
+      "source_description": "Category assigned from the individual Pexels page title/description and source metadata; not a preference or quality label.",
+      "split": "heldout"
+    },
+    {
+      "id": "landscape_flatlight-15619266",
+      "category": "landscape_flatlight",
+      "local_path": "data/color_lighting_fresh_v4/originals/landscape_flatlight-15619266.jpg",
+      "path": "data/color_lighting_fresh_v4/originals/landscape_flatlight-15619266.jpg",
+      "source_platform": "Pexels publisher-served stock photograph",
+      "pexels_photo_id": "15619266",
+      "page_url": "https://www.pexels.com/photo/clouds-over-flowing-water-in-river-15619266/",
+      "file_url": "https://images.pexels.com/photos/15619266/pexels-photo-15619266.jpeg?auto=compress&cs=tinysrgb&w=4000",
+      "license": "Pexels License; individual page marked Free / Free to use",
+      "license_url": "https://www.pexels.com/license/",
+      "artist": "Connor Scott McManus",
+      "source_group": "pexels-author:connor scott mcmanus",
+      "attribution": "Connor Scott McManus / Pexels: https://www.pexels.com/photo/clouds-over-flowing-water-in-river-15619266/",
+      "title": "Clouds over Flowing Water in River",
+      "source_dimensions_px": [
+        7626,
+        5084
+      ],
+      "actual_dimensions_px": [
+        4000,
+        2667
+      ],
+      "bytes": 1206244,
+      "sha256": "a2f0f94804a4e48492ed613cc8a58e0528f007433d6d40fd3dfc250030052148",
+      "source_variant": "Pexels CDN width=4000 automatic scale; bytes retained as served; no local transform",
+      "source_processing_uncertainty": "Pexels publishes stock JPEG derivatives; upstream capture, editing, noise reduction, color grading, and export history are not controlled here. Treat as real-world published photos, not camera-originals or source quality ground truth.",
+      "source_description": "Category assigned from the individual Pexels page title/description and source metadata; not a preference or quality label.",
+      "native_download_evidence": {
+        "path": "artifacts/experiments/color_lighting_v4_fresh/acquisition/native_downloads/15619266_native.jpg",
+        "url": "https://images.pexels.com/photos/15619266/pexels-photo-15619266.jpeg",
+        "bytes": 4175781,
+        "sha256": "77fab350b6cf1fb77e260d8d5babb476716604d3cee1c3610102c7e88f670e24"
+      },
+      "split": "heldout"
+    },
+    {
+      "id": "landscape_flatlight-34958220",
+      "category": "landscape_flatlight",
+      "local_path": "data/color_lighting_fresh_v4/originals/landscape_flatlight-34958220.jpg",
+      "path": "data/color_lighting_fresh_v4/originals/landscape_flatlight-34958220.jpg",
+      "source_platform": "Pexels publisher-served stock photograph",
+      "pexels_photo_id": "34958220",
+      "page_url": "https://www.pexels.com/photo/dramatic-cloudy-landscape-over-mountain-lake-34958220/",
+      "file_url": "https://images.pexels.com/photos/34958220/pexels-photo-34958220.jpeg",
+      "license": "Pexels License; individual page marked Free / Free to use",
+      "license_url": "https://www.pexels.com/license/",
+      "artist": "Rino Adamo",
+      "source_group": "pexels-author:rino adamo",
+      "attribution": "Rino Adamo / Pexels: https://www.pexels.com/photo/dramatic-cloudy-landscape-over-mountain-lake-34958220/",
+      "title": "Dramatic Cloudy Landscape Over Mountain Lake",
+      "source_dimensions_px": [
+        3121,
+        4669
+      ],
+      "actual_dimensions_px": [
+        3121,
+        4669
+      ],
+      "bytes": 2270575,
+      "sha256": "01271d99b6de0a271be88aa3499306a90cc80a8a0f28b722caced91393ada37c",
+      "source_variant": "Direct publisher-served JPEG with no local transform; source processing unknown",
+      "source_processing_uncertainty": "Pexels publishes stock JPEG derivatives; upstream capture, editing, noise reduction, color grading, and export history are not controlled here. Treat as real-world published photos, not camera-originals or source quality ground truth.",
+      "source_description": "Category assigned from the individual Pexels page title/description and source metadata; not a preference or quality label.",
+      "split": "heldout"
+    },
+    {
+      "id": "landscape_flatlight-37105512",
+      "category": "landscape_flatlight",
+      "local_path": "data/color_lighting_fresh_v4/originals/landscape_flatlight-37105512.jpg",
+      "path": "data/color_lighting_fresh_v4/originals/landscape_flatlight-37105512.jpg",
+      "source_platform": "Pexels publisher-served stock photograph",
+      "pexels_photo_id": "37105512",
+      "page_url": "https://www.pexels.com/photo/scenic-river-and-mountain-landscape-on-a-cloudy-day-37105512/",
+      "file_url": "https://images.pexels.com/photos/37105512/pexels-photo-37105512.jpeg",
+      "license": "Pexels License; individual page marked Free / Free to use",
+      "license_url": "https://www.pexels.com/license/",
+      "artist": "CHINA YU",
+      "source_group": "pexels-author:china yu",
+      "attribution": "CHINA YU / Pexels: https://www.pexels.com/photo/scenic-river-and-mountain-landscape-on-a-cloudy-day-37105512/",
+      "title": "Scenic River and Mountain Landscape on a Cloudy Day",
+      "source_dimensions_px": [
+        4000,
+        3000
+      ],
+      "actual_dimensions_px": [
+        4000,
+        3000
+      ],
+      "bytes": 833586,
+      "sha256": "0a1e8b7d5efb9decb9071e48b156f0269b2803f15ba7e844f0e4da3c7d8333de",
+      "source_variant": "Direct publisher-served JPEG with no local transform; source processing unknown",
+      "source_processing_uncertainty": "Pexels publishes stock JPEG derivatives; upstream capture, editing, noise reduction, color grading, and export history are not controlled here. Treat as real-world published photos, not camera-originals or source quality ground truth.",
+      "source_description": "Category assigned from the individual Pexels page title/description and source metadata; not a preference or quality label.",
+      "split": "heldout"
+    },
+    {
+      "id": "sunset_warmintent-27823667",
+      "category": "sunset_warmintent",
+      "local_path": "data/color_lighting_fresh_v4/originals/sunset_warmintent-27823667.jpg",
+      "path": "data/color_lighting_fresh_v4/originals/sunset_warmintent-27823667.jpg",
+      "source_platform": "Pexels publisher-served stock photograph",
+      "pexels_photo_id": "27823667",
+      "page_url": "https://www.pexels.com/photo/three-people-walking-down-a-street-in-a-city-27823667/",
+      "file_url": "https://images.pexels.com/photos/27823667/pexels-photo-27823667.jpeg?auto=compress&cs=tinysrgb&h=4000",
+      "license": "Pexels License; individual page marked Free / Free to use",
+      "license_url": "https://www.pexels.com/license/",
+      "artist": "Fabio Akamine",
+      "source_group": "pexels-author:fabio akamine",
+      "attribution": "Fabio Akamine / Pexels: https://www.pexels.com/photo/three-people-walking-down-a-street-in-a-city-27823667/",
+      "title": "Three People Walking Down a Street in a City",
+      "source_dimensions_px": [
+        4000,
+        6000
+      ],
+      "actual_dimensions_px": [
+        2667,
+        4000
+      ],
+      "bytes": 1359793,
+      "sha256": "51525631d1051803dccd6750f188d6eab3cce3f3aae9b95e65623d06bc540f4b",
+      "source_variant": "Pexels CDN height=4000 automatic scale; bytes retained as served; no local transform",
+      "source_processing_uncertainty": "Pexels publishes stock JPEG derivatives; upstream capture, editing, noise reduction, color grading, and export history are not controlled here. Treat as real-world published photos, not camera-originals or source quality ground truth.",
+      "source_description": "Category assigned from the individual Pexels page title/description and source metadata; not a preference or quality label.",
+      "native_download_evidence": {
+        "path": "artifacts/experiments/color_lighting_v4_fresh/acquisition/native_downloads/27823667_native.jpg",
+        "url": "https://images.pexels.com/photos/27823667/pexels-photo-27823667.jpeg",
+        "bytes": 2912606,
+        "sha256": "bce012a312ffba766e816601e5e93b11e41a50c96fd62f5f5c34adfe17af3120"
+      },
+      "split": "development"
+    },
+    {
+      "id": "sunset_warmintent-36378131",
+      "category": "sunset_warmintent",
+      "local_path": "data/color_lighting_fresh_v4/originals/sunset_warmintent-36378131.jpg",
+      "path": "data/color_lighting_fresh_v4/originals/sunset_warmintent-36378131.jpg",
+      "source_platform": "Pexels publisher-served stock photograph",
+      "pexels_photo_id": "36378131",
+      "page_url": "https://www.pexels.com/photo/city-street-with-people-walking-at-sunset-36378131/",
+      "file_url": "https://images.pexels.com/photos/36378131/pexels-photo-36378131.jpeg",
+      "license": "Pexels License; individual page marked Free / Free to use",
+      "license_url": "https://www.pexels.com/license/",
+      "artist": "Harem",
+      "source_group": "pexels-author:harem",
+      "attribution": "Harem / Pexels: https://www.pexels.com/photo/city-street-with-people-walking-at-sunset-36378131/",
+      "title": "City Street with People Walking at Sunset",
+      "source_dimensions_px": [
+        5015,
+        3343
+      ],
+      "actual_dimensions_px": [
+        5015,
+        3343
+      ],
+      "bytes": 540842,
+      "sha256": "bd9fa96083da3c09fc40d3b97b9192d625676b2d2abab23ab14e8e73eb4b0ae6",
+      "source_variant": "Direct publisher-served JPEG with no local transform; source processing unknown",
+      "source_processing_uncertainty": "Pexels publishes stock JPEG derivatives; upstream capture, editing, noise reduction, color grading, and export history are not controlled here. Treat as real-world published photos, not camera-originals or source quality ground truth.",
+      "source_description": "Category assigned from the individual Pexels page title/description and source metadata; not a preference or quality label.",
+      "split": "development"
+    },
+    {
+      "id": "sunset_warmintent-37575352",
+      "category": "sunset_warmintent",
+      "local_path": "data/color_lighting_fresh_v4/originals/sunset_warmintent-37575352.jpg",
+      "path": "data/color_lighting_fresh_v4/originals/sunset_warmintent-37575352.jpg",
+      "source_platform": "Pexels publisher-served stock photograph",
+      "pexels_photo_id": "37575352",
+      "page_url": "https://www.pexels.com/photo/vibrant-street-scene-at-sunset-with-crowds-37575352/",
+      "file_url": "https://images.pexels.com/photos/37575352/pexels-photo-37575352.jpeg",
+      "license": "Pexels License; individual page marked Free / Free to use",
+      "license_url": "https://www.pexels.com/license/",
+      "artist": "Vaibhav Sahu",
+      "source_group": "pexels-author:vaibhav sahu",
+      "attribution": "Vaibhav Sahu / Pexels: https://www.pexels.com/photo/vibrant-street-scene-at-sunset-with-crowds-37575352/",
+      "title": "Vibrant Street Scene at Sunset with Crowds",
+      "source_dimensions_px": [
+        4272,
+        2297
+      ],
+      "actual_dimensions_px": [
+        4272,
+        2297
+      ],
+      "bytes": 1476671,
+      "sha256": "7d2b126f05b841e2c99e82c3ad04fafd2a4cd74455e1ca6e2e04eb3b488d5946",
+      "source_variant": "Direct publisher-served JPEG with no local transform; source processing unknown",
+      "source_processing_uncertainty": "Pexels publishes stock JPEG derivatives; upstream capture, editing, noise reduction, color grading, and export history are not controlled here. Treat as real-world published photos, not camera-originals or source quality ground truth.",
+      "source_description": "Category assigned from the individual Pexels page title/description and source metadata; not a preference or quality label.",
+      "split": "development"
+    },
+    {
+      "id": "sunset_warmintent-8502349",
+      "category": "sunset_warmintent",
+      "local_path": "data/color_lighting_fresh_v4/originals/sunset_warmintent-8502349.jpg",
+      "path": "data/color_lighting_fresh_v4/originals/sunset_warmintent-8502349.jpg",
+      "source_platform": "Pexels publisher-served stock photograph",
+      "pexels_photo_id": "8502349",
+      "page_url": "https://www.pexels.com/photo/people-walking-on-the-street-during-sunset-8502349/",
+      "file_url": "https://images.pexels.com/photos/8502349/pexels-photo-8502349.jpeg",
+      "license": "Pexels License; individual page marked Free / Free to use",
+      "license_url": "https://www.pexels.com/license/",
+      "artist": "Merve Sezer",
+      "source_group": "pexels-author:merve sezer",
+      "attribution": "Merve Sezer / Pexels: https://www.pexels.com/photo/people-walking-on-the-street-during-sunset-8502349/",
+      "title": "People Walking on the Street during Sunset",
+      "source_dimensions_px": [
+        2569,
+        4882
+      ],
+      "actual_dimensions_px": [
+        2569,
+        4882
+      ],
+      "bytes": 896630,
+      "sha256": "4a44d4e4b8025f0f29600b15b874e288177b8446e1d6c17984161a989756a153",
+      "source_variant": "Direct publisher-served JPEG with no local transform; source processing unknown",
+      "source_processing_uncertainty": "Pexels publishes stock JPEG derivatives; upstream capture, editing, noise reduction, color grading, and export history are not controlled here. Treat as real-world published photos, not camera-originals or source quality ground truth.",
+      "source_description": "Category assigned from the individual Pexels page title/description and source metadata; not a preference or quality label.",
+      "split": "development"
+    },
+    {
+      "id": "sunset_warmintent-10457188",
+      "category": "sunset_warmintent",
+      "local_path": "data/color_lighting_fresh_v4/originals/sunset_warmintent-10457188.jpg",
+      "path": "data/color_lighting_fresh_v4/originals/sunset_warmintent-10457188.jpg",
+      "source_platform": "Pexels publisher-served stock photograph",
+      "pexels_photo_id": "10457188",
+      "page_url": "https://www.pexels.com/photo/crowd-of-people-on-sidewalk-10457188/",
+      "file_url": "https://images.pexels.com/photos/10457188/pexels-photo-10457188.jpeg",
+      "license": "Pexels License; individual page marked Free / Free to use",
+      "license_url": "https://www.pexels.com/license/",
+      "artist": "Zeeshaan Shabbir",
+      "source_group": "pexels-author:zeeshaan shabbir",
+      "attribution": "Zeeshaan Shabbir / Pexels: https://www.pexels.com/photo/crowd-of-people-on-sidewalk-10457188/",
+      "title": "Crowd of People on Sidewalk",
+      "source_dimensions_px": [
+        3456,
+        5184
+      ],
+      "actual_dimensions_px": [
+        3456,
+        5184
+      ],
+      "bytes": 1035289,
+      "sha256": "15c1562ad43ca2ee99a249040a600cce1ec26cd12876b73564a0382d29743a08",
+      "source_variant": "Direct publisher-served JPEG with no local transform; source processing unknown",
+      "source_processing_uncertainty": "Pexels publishes stock JPEG derivatives; upstream capture, editing, noise reduction, color grading, and export history are not controlled here. Treat as real-world published photos, not camera-originals or source quality ground truth.",
+      "source_description": "Category assigned from the individual Pexels page title/description and source metadata; not a preference or quality label.",
+      "split": "heldout"
+    },
+    {
+      "id": "sunset_warmintent-111755",
+      "category": "sunset_warmintent",
+      "local_path": "data/color_lighting_fresh_v4/originals/sunset_warmintent-111755.jpg",
+      "path": "data/color_lighting_fresh_v4/originals/sunset_warmintent-111755.jpg",
+      "source_platform": "Pexels publisher-served stock photograph",
+      "pexels_photo_id": "111755",
+      "page_url": "https://www.pexels.com/photo/sunset-landscape-111755/",
+      "file_url": "https://images.pexels.com/photos/111755/pexels-photo-111755.jpeg",
+      "license": "Pexels License; individual page marked Free / Free to use",
+      "license_url": "https://www.pexels.com/license/",
+      "artist": "pattama choomsree",
+      "source_group": "pexels-author:pattama choomsree",
+      "attribution": "pattama choomsree / Pexels: https://www.pexels.com/photo/sunset-landscape-111755/",
+      "title": "Sunset Landscape",
+      "source_dimensions_px": [
+        4220,
+        2813
+      ],
+      "actual_dimensions_px": [
+        4220,
+        2813
+      ],
+      "bytes": 1593536,
+      "sha256": "0f137871cbd3b95b3f970a883c2947489af29e949d9e398ee10d3c6afa4891e4",
+      "source_variant": "Direct publisher-served JPEG with no local transform; source processing unknown",
+      "source_processing_uncertainty": "Pexels publishes stock JPEG derivatives; upstream capture, editing, noise reduction, color grading, and export history are not controlled here. Treat as real-world published photos, not camera-originals or source quality ground truth.",
+      "source_description": "Category assigned from the individual Pexels page title/description and source metadata; not a preference or quality label.",
+      "split": "heldout"
+    },
+    {
+      "id": "sunset_warmintent-15085109",
+      "category": "sunset_warmintent",
+      "local_path": "data/color_lighting_fresh_v4/originals/sunset_warmintent-15085109.jpg",
+      "path": "data/color_lighting_fresh_v4/originals/sunset_warmintent-15085109.jpg",
+      "source_platform": "Pexels publisher-served stock photograph",
+      "pexels_photo_id": "15085109",
+      "page_url": "https://www.pexels.com/photo/people-walking-on-city-street-on-sunset-15085109/",
+      "file_url": "https://images.pexels.com/photos/15085109/pexels-photo-15085109.jpeg?auto=compress&cs=tinysrgb&w=4000",
+      "license": "Pexels License; individual page marked Free / Free to use",
+      "license_url": "https://www.pexels.com/license/",
+      "artist": "Rodrigo Chablé",
+      "source_group": "pexels-author:rodrigo chablé",
+      "attribution": "Rodrigo Chablé / Pexels: https://www.pexels.com/photo/people-walking-on-city-street-on-sunset-15085109/",
+      "title": "People Walking on City Street on Sunset",
+      "source_dimensions_px": [
+        6000,
+        4000
+      ],
+      "actual_dimensions_px": [
+        4000,
+        2667
+      ],
+      "bytes": 1146221,
+      "sha256": "c994a040fb606d90cfc2ed100207e360cb779f4f6dbf00c128b646174ffa365f",
+      "source_variant": "Pexels CDN width=4000 automatic scale; bytes retained as served; no local transform",
+      "source_processing_uncertainty": "Pexels publishes stock JPEG derivatives; upstream capture, editing, noise reduction, color grading, and export history are not controlled here. Treat as real-world published photos, not camera-originals or source quality ground truth.",
+      "source_description": "Category assigned from the individual Pexels page title/description and source metadata; not a preference or quality label.",
+      "native_download_evidence": {
+        "path": "artifacts/experiments/color_lighting_v4_fresh/acquisition/native_downloads/15085109_native.jpg",
+        "url": "https://images.pexels.com/photos/15085109/pexels-photo-15085109.jpeg",
+        "bytes": 2370264,
+        "sha256": "5bfbdda02015d73d61baebce143d23f358f6162a47a54bf3684a612a9909072c"
+      },
+      "split": "heldout"
+    },
+    {
+      "id": "sunset_warmintent-29537924",
+      "category": "sunset_warmintent",
+      "local_path": "data/color_lighting_fresh_v4/originals/sunset_warmintent-29537924.jpg",
+      "path": "data/color_lighting_fresh_v4/originals/sunset_warmintent-29537924.jpg",
+      "source_platform": "Pexels publisher-served stock photograph",
+      "pexels_photo_id": "29537924",
+      "page_url": "https://www.pexels.com/photo/stunning-aosta-valley-mountain-sunset-landscape-29537924/",
+      "file_url": "https://images.pexels.com/photos/29537924/pexels-photo-29537924.jpeg",
+      "license": "Pexels License; individual page marked Free / Free to use",
+      "license_url": "https://www.pexels.com/license/",
+      "artist": "Marek Piwnicki",
+      "source_group": "pexels-author:marek piwnicki",
+      "attribution": "Marek Piwnicki / Pexels: https://www.pexels.com/photo/stunning-aosta-valley-mountain-sunset-landscape-29537924/",
+      "title": "Stunning Aosta Valley Mountain Sunset Landscape",
+      "source_dimensions_px": [
+        5213,
+        3160
+      ],
+      "actual_dimensions_px": [
+        5213,
+        3160
+      ],
+      "bytes": 528346,
+      "sha256": "02070a65cc9fc9d8661ca33afb31fb11c51d00305c4da7ecf96cdaca71fbc423",
+      "source_variant": "Direct publisher-served JPEG with no local transform; source processing unknown",
+      "source_processing_uncertainty": "Pexels publishes stock JPEG derivatives; upstream capture, editing, noise reduction, color grading, and export history are not controlled here. Treat as real-world published photos, not camera-originals or source quality ground truth.",
+      "source_description": "Category assigned from the individual Pexels page title/description and source metadata; not a preference or quality label.",
+      "split": "heldout"
+    },
+    {
+      "id": "night_dimintent-11866546",
+      "category": "night_dimintent",
+      "local_path": "data/color_lighting_fresh_v4/originals/night_dimintent-11866546.jpg",
+      "path": "data/color_lighting_fresh_v4/originals/night_dimintent-11866546.jpg",
+      "source_platform": "Pexels publisher-served stock photograph",
+      "pexels_photo_id": "11866546",
+      "page_url": "https://www.pexels.com/photo/rain-on-city-street-at-night-11866546/",
+      "file_url": "https://images.pexels.com/photos/11866546/pexels-photo-11866546.jpeg?auto=compress&cs=tinysrgb&w=4000",
+      "license": "Pexels License; individual page marked Free / Free to use",
+      "license_url": "https://www.pexels.com/license/",
+      "artist": "Yura Forrat",
+      "source_group": "pexels-author:yura forrat",
+      "attribution": "Yura Forrat / Pexels: https://www.pexels.com/photo/rain-on-city-street-at-night-11866546/",
+      "title": "Rain on City Street at Night",
+      "source_dimensions_px": [
+        5760,
+        3840
+      ],
+      "actual_dimensions_px": [
+        4000,
+        2667
+      ],
+      "bytes": 1239294,
+      "sha256": "03005d9401e1553f38cbfaddcde7e8dec6ff765e6bf35b9f97954fb4d7c83309",
+      "source_variant": "Pexels CDN width=4000 automatic scale; bytes retained as served; no local transform",
+      "source_processing_uncertainty": "Pexels publishes stock JPEG derivatives; upstream capture, editing, noise reduction, color grading, and export history are not controlled here. Treat as real-world published photos, not camera-originals or source quality ground truth.",
+      "source_description": "Category assigned from the individual Pexels page title/description and source metadata; not a preference or quality label.",
+      "native_download_evidence": {
+        "path": "artifacts/experiments/color_lighting_v4_fresh/acquisition/native_downloads/11866546_native.jpg",
+        "url": "https://images.pexels.com/photos/11866546/pexels-photo-11866546.jpeg",
+        "bytes": 2780471,
+        "sha256": "b5531dc7ebdc10d2d67a8c72050e941472dbfbaa31c3b4e28b7c4b97ab6799fc"
+      },
+      "split": "development"
+    },
+    {
+      "id": "night_dimintent-12944863",
+      "category": "night_dimintent",
+      "local_path": "data/color_lighting_fresh_v4/originals/night_dimintent-12944863.jpg",
+      "path": "data/color_lighting_fresh_v4/originals/night_dimintent-12944863.jpg",
+      "source_platform": "Pexels publisher-served stock photograph",
+      "pexels_photo_id": "12944863",
+      "page_url": "https://www.pexels.com/photo/illuminated-city-at-night-12944863/",
+      "file_url": "https://images.pexels.com/photos/12944863/pexels-photo-12944863.jpeg",
+      "license": "Pexels License; individual page marked Free / Free to use",
+      "license_url": "https://www.pexels.com/license/",
+      "artist": "_littlemoon_",
+      "source_group": "pexels-author:_littlemoon_",
+      "attribution": "_littlemoon_ / Pexels: https://www.pexels.com/photo/illuminated-city-at-night-12944863/",
+      "title": "Illuminated City at Night",
+      "source_dimensions_px": [
+        2913,
+        4369
+      ],
+      "actual_dimensions_px": [
+        2913,
+        4369
+      ],
+      "bytes": 1318692,
+      "sha256": "1e4708ba4a63b91a6be38d0013d932e9f540dac6f16c01962bc4854567954645",
+      "source_variant": "Direct publisher-served JPEG with no local transform; source processing unknown",
+      "source_processing_uncertainty": "Pexels publishes stock JPEG derivatives; upstream capture, editing, noise reduction, color grading, and export history are not controlled here. Treat as real-world published photos, not camera-originals or source quality ground truth.",
+      "source_description": "Category assigned from the individual Pexels page title/description and source metadata; not a preference or quality label.",
+      "split": "development"
+    },
+    {
+      "id": "night_dimintent-30315841",
+      "category": "night_dimintent",
+      "local_path": "data/color_lighting_fresh_v4/originals/night_dimintent-30315841.jpg",
+      "path": "data/color_lighting_fresh_v4/originals/night_dimintent-30315841.jpg",
+      "source_platform": "Pexels publisher-served stock photograph",
+      "pexels_photo_id": "30315841",
+      "page_url": "https://www.pexels.com/photo/moody-urban-street-at-night-with-rainfall-30315841/",
+      "file_url": "https://images.pexels.com/photos/30315841/pexels-photo-30315841.jpeg?auto=compress&cs=tinysrgb&h=4000",
+      "license": "Pexels License; individual page marked Free / Free to use",
+      "license_url": "https://www.pexels.com/license/",
+      "artist": "Allen Boguslavsky",
+      "source_group": "pexels-author:allen boguslavsky",
+      "attribution": "Allen Boguslavsky / Pexels: https://www.pexels.com/photo/moody-urban-street-at-night-with-rainfall-30315841/",
+      "title": "Moody Urban Street at Night with Rainfall",
+      "source_dimensions_px": [
+        4223,
+        5631
+      ],
+      "actual_dimensions_px": [
+        3000,
+        4000
+      ],
+      "bytes": 1895438,
+      "sha256": "f4f95f3e071b0d17ca7ee9eea7f467daafd62803821522a2046d65278753cc57",
+      "source_variant": "Pexels CDN height=4000 automatic scale; bytes retained as served; no local transform",
+      "source_processing_uncertainty": "Pexels publishes stock JPEG derivatives; upstream capture, editing, noise reduction, color grading, and export history are not controlled here. Treat as real-world published photos, not camera-originals or source quality ground truth.",
+      "source_description": "Category assigned from the individual Pexels page title/description and source metadata; not a preference or quality label.",
+      "native_download_evidence": {
+        "path": "artifacts/experiments/color_lighting_v4_fresh/acquisition/native_downloads/30315841_native.jpg",
+        "url": "https://images.pexels.com/photos/30315841/pexels-photo-30315841.jpeg",
+        "bytes": 3171388,
+        "sha256": "c8132f6a7336720bbf31c1c93bf92463c988d1b8eea1d4c07a50a3cec4d852e8"
+      },
+      "split": "development"
+    },
+    {
+      "id": "night_dimintent-30750084",
+      "category": "night_dimintent",
+      "local_path": "data/color_lighting_fresh_v4/originals/night_dimintent-30750084.jpg",
+      "path": "data/color_lighting_fresh_v4/originals/night_dimintent-30750084.jpg",
+      "source_platform": "Pexels publisher-served stock photograph",
+      "pexels_photo_id": "30750084",
+      "page_url": "https://www.pexels.com/photo/moody-night-street-in-urban-setting-30750084/",
+      "file_url": "https://images.pexels.com/photos/30750084/pexels-photo-30750084.jpeg?auto=compress&cs=tinysrgb&w=4000",
+      "license": "Pexels License; individual page marked Free / Free to use",
+      "license_url": "https://www.pexels.com/license/",
+      "artist": "Ahmad Shakir Shamsulbadri",
+      "source_group": "pexels-author:ahmad shakir shamsulbadri",
+      "attribution": "Ahmad Shakir Shamsulbadri / Pexels: https://www.pexels.com/photo/moody-night-street-in-urban-setting-30750084/",
+      "title": "Moody Night Street in Urban Setting",
+      "source_dimensions_px": [
+        6000,
+        4000
+      ],
+      "actual_dimensions_px": [
+        4000,
+        2667
+      ],
+      "bytes": 903941,
+      "sha256": "cb856d438bcac112973cbb6de098ae03cdea45c9b26ee856952f68b4264fb720",
+      "source_variant": "Pexels CDN width=4000 automatic scale; bytes retained as served; no local transform",
+      "source_processing_uncertainty": "Pexels publishes stock JPEG derivatives; upstream capture, editing, noise reduction, color grading, and export history are not controlled here. Treat as real-world published photos, not camera-originals or source quality ground truth.",
+      "source_description": "Category assigned from the individual Pexels page title/description and source metadata; not a preference or quality label.",
+      "native_download_evidence": {
+        "path": "artifacts/experiments/color_lighting_v4_fresh/acquisition/native_downloads/30750084_native.jpg",
+        "url": "https://images.pexels.com/photos/30750084/pexels-photo-30750084.jpeg",
+        "bytes": 2038907,
+        "sha256": "a6603ffd09d9d70ff873a0738d4828a3acaa55845af3b38ce6f3a5a4f66e8213"
+      },
+      "split": "development"
+    },
+    {
+      "id": "night_dimintent-14675975",
+      "category": "night_dimintent",
+      "local_path": "data/color_lighting_fresh_v4/originals/night_dimintent-14675975.jpg",
+      "path": "data/color_lighting_fresh_v4/originals/night_dimintent-14675975.jpg",
+      "source_platform": "Pexels publisher-served stock photograph",
+      "pexels_photo_id": "14675975",
+      "page_url": "https://www.pexels.com/photo/man-standing-on-night-street-14675975/",
+      "file_url": "https://images.pexels.com/photos/14675975/pexels-photo-14675975.jpeg?auto=compress&cs=tinysrgb&h=4000",
+      "license": "Pexels License; individual page marked Free / Free to use",
+      "license_url": "https://www.pexels.com/license/",
+      "artist": "Zeynep Sude Emek",
+      "source_group": "pexels-author:zeynep sude emek",
+      "attribution": "Zeynep Sude Emek / Pexels: https://www.pexels.com/photo/man-standing-on-night-street-14675975/",
+      "title": "Man Standing on Night Street",
+      "source_dimensions_px": [
+        3512,
+        6240
+      ],
+      "actual_dimensions_px": [
+        2251,
+        4000
+      ],
+      "bytes": 1062955,
+      "sha256": "b53943e455e7f5ec6ed687e71879651919f47a8b9a329f8a4d8ae1b42401472c",
+      "source_variant": "Pexels CDN height=4000 automatic scale; bytes retained as served; no local transform",
+      "source_processing_uncertainty": "Pexels publishes stock JPEG derivatives; upstream capture, editing, noise reduction, color grading, and export history are not controlled here. Treat as real-world published photos, not camera-originals or source quality ground truth.",
+      "source_description": "Category assigned from the individual Pexels page title/description and source metadata; not a preference or quality label.",
+      "native_download_evidence": {
+        "path": "artifacts/experiments/color_lighting_v4_fresh/acquisition/native_downloads/14675975_native.jpg",
+        "url": "https://images.pexels.com/photos/14675975/pexels-photo-14675975.jpeg",
+        "bytes": 2684313,
+        "sha256": "ff2a136cc8d0a4bc816a027f5c8f30758e0353cbb06eb7afb9817b9a7beb4767"
+      },
+      "split": "heldout"
+    },
+    {
+      "id": "night_dimintent-33046835",
+      "category": "night_dimintent",
+      "local_path": "data/color_lighting_fresh_v4/originals/night_dimintent-33046835.jpg",
+      "path": "data/color_lighting_fresh_v4/originals/night_dimintent-33046835.jpg",
+      "source_platform": "Pexels publisher-served stock photograph",
+      "pexels_photo_id": "33046835",
+      "page_url": "https://www.pexels.com/photo/night-street-scene-at-local-convenience-store-33046835/",
+      "file_url": "https://images.pexels.com/photos/33046835/pexels-photo-33046835.jpeg",
+      "license": "Pexels License; individual page marked Free / Free to use",
+      "license_url": "https://www.pexels.com/license/",
+      "artist": "meomupomofilm",
+      "source_group": "pexels-author:meomupomofilm",
+      "attribution": "meomupomofilm / Pexels: https://www.pexels.com/photo/night-street-scene-at-local-convenience-store-33046835/",
+      "title": "Night Street Scene at Local Convenience Store",
+      "source_dimensions_px": [
+        2397,
+        3543
+      ],
+      "actual_dimensions_px": [
+        2397,
+        3543
+      ],
+      "bytes": 954628,
+      "sha256": "3140b660c284cc18e2e19a1699ccdd8959bbb582b55fb5656e99d3ae8afc1b9c",
+      "source_variant": "Direct publisher-served JPEG with no local transform; source processing unknown",
+      "source_processing_uncertainty": "Pexels publishes stock JPEG derivatives; upstream capture, editing, noise reduction, color grading, and export history are not controlled here. Treat as real-world published photos, not camera-originals or source quality ground truth.",
+      "source_description": "Category assigned from the individual Pexels page title/description and source metadata; not a preference or quality label.",
+      "split": "heldout"
+    },
+    {
+      "id": "night_dimintent-33321284",
+      "category": "night_dimintent",
+      "local_path": "data/color_lighting_fresh_v4/originals/night_dimintent-33321284.jpg",
+      "path": "data/color_lighting_fresh_v4/originals/night_dimintent-33321284.jpg",
+      "source_platform": "Pexels publisher-served stock photograph",
+      "pexels_photo_id": "33321284",
+      "page_url": "https://www.pexels.com/photo/nighttime-city-street-with-traffic-lights-and-cars-33321284/",
+      "file_url": "https://images.pexels.com/photos/33321284/pexels-photo-33321284.jpeg",
+      "license": "Pexels License; individual page marked Free / Free to use",
+      "license_url": "https://www.pexels.com/license/",
+      "artist": "Lukas Kosc",
+      "source_group": "pexels-author:lukas kosc",
+      "attribution": "Lukas Kosc / Pexels: https://www.pexels.com/photo/nighttime-city-street-with-traffic-lights-and-cars-33321284/",
+      "title": "Nighttime City Street with Traffic Lights and Cars",
+      "source_dimensions_px": [
+        3379,
+        5069
+      ],
+      "actual_dimensions_px": [
+        3379,
+        5069
+      ],
+      "bytes": 1381758,
+      "sha256": "fe347948ea4716b15fe6e2ca9778550b432e9fcb10428a2f797a17ac60008a81",
+      "source_variant": "Direct publisher-served JPEG with no local transform; source processing unknown",
+      "source_processing_uncertainty": "Pexels publishes stock JPEG derivatives; upstream capture, editing, noise reduction, color grading, and export history are not controlled here. Treat as real-world published photos, not camera-originals or source quality ground truth.",
+      "source_description": "Category assigned from the individual Pexels page title/description and source metadata; not a preference or quality label.",
+      "split": "heldout"
+    },
+    {
+      "id": "night_dimintent-39040880",
+      "category": "night_dimintent",
+      "local_path": "data/color_lighting_fresh_v4/originals/night_dimintent-39040880.jpg",
+      "path": "data/color_lighting_fresh_v4/originals/night_dimintent-39040880.jpg",
+      "source_platform": "Pexels publisher-served stock photograph",
+      "pexels_photo_id": "39040880",
+      "page_url": "https://www.pexels.com/photo/night-street-scene-with-reflections-and-pedestrian-39040880/",
+      "file_url": "https://images.pexels.com/photos/39040880/pexels-photo-39040880.jpeg",
+      "license": "Pexels License; individual page marked Free / Free to use",
+      "license_url": "https://www.pexels.com/license/",
+      "artist": "Sevde Altıntaş",
+      "source_group": "pexels-author:sevde altıntaş",
+      "attribution": "Sevde Altıntaş / Pexels: https://www.pexels.com/photo/night-street-scene-with-reflections-and-pedestrian-39040880/",
+      "title": "Night Street Scene with Reflections and Pedestrian",
+      "source_dimensions_px": [
+        5359,
+        3573
+      ],
+      "actual_dimensions_px": [
+        5359,
+        3573
+      ],
+      "bytes": 2270777,
+      "sha256": "6ad567ff2ec9945396248c8e08bc091634fbbed6ea424d370484ca43cae6a12b",
+      "source_variant": "Direct publisher-served JPEG with no local transform; source processing unknown",
+      "source_processing_uncertainty": "Pexels publishes stock JPEG derivatives; upstream capture, editing, noise reduction, color grading, and export history are not controlled here. Treat as real-world published photos, not camera-originals or source quality ground truth.",
+      "source_description": "Category assigned from the individual Pexels page title/description and source metadata; not a preference or quality label.",
+      "split": "heldout"
+    }
+  ]
+}

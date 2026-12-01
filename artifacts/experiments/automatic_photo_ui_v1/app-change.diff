@@ -1,0 +1,143 @@
+--- before/app/streamlit_app.py
++++ current/app/streamlit_app.py
+@@ -30,7 +30,7 @@
+ 
+ def clear_prediction():
+     st.session_state.pop('prediction', None)
+-    for key in ('jpeg_preview_estimates','jpeg_preview_manual','jpeg_manual_exposure','jpeg_manual_recovery','restoration_strength','photo_strength','photo_shadow_strength','photo_shadow_result','photo_export_token','photo_saved_png','photo_inspect_details','photo_detail_x','photo_detail_y'):
++    for key in ('automatic_attempt','automatic_error','jpeg_preview_estimates','jpeg_preview_manual','jpeg_manual_exposure','jpeg_manual_recovery','restoration_strength','photo_strength','photo_shadow_strength','photo_shadow_result','photo_export_token','photo_saved_png','photo_inspect_details','photo_detail_x','photo_detail_y'):
+         st.session_state.pop(key,None)
+     reset_fine_tuning()
+ 
+@@ -101,7 +101,7 @@
+ 
+ def choose_recipe(is_sample, input_hash, choice='Gentle lift'):
+     clear_prediction()
+-    st.session_state['photo_workflow_v1']='Natural adjustment (experimental)'
++    st.session_state['photo_workflow_v2']='Natural adjustment (experimental)'
+     st.session_state['photo_recipe']=choice
+     st.session_state['pending_recipe']=(is_sample,input_hash)
+ 
+@@ -258,16 +258,47 @@
+         with adjusted_detail: show_png(crop_after,'Adjusted detail',width=cw)
+ 
+ 
+-st.set_page_config(page_title='ShotSense · Photo adjustment recommendations', page_icon='📷', layout='wide')
++def show_automatic_photo(result,preview):
++    from src.photo_engine import render_photo
++    st.caption('Current photo: '+result.get('input_name','Photo'))
++    with st.expander('Optional adjustments'):
++        st.caption('The automatic result is ready. Adjust these only if you prefer a different look.')
++        if result['input_status']=='experimental_natural_lut':
++            result,preview=natural_shadow_controls(result,preview)
++        else:
++            result,preview=fine_tuning_controls(result,preview)
++        strength=st.slider('Adjustment strength',0,100,100,step=5,key='photo_strength')/100
++    baseline,rendered,metadata=render_photo(preview,strength)
++    if result['input_status']=='experimental_natural_lut':
++        metadata['semantics']=result['natural_color']['natural']['semantics']+' '+result['shadow_adjustment']['semantics']+' Overall strength blends the complete result with the original.'
++    before,after=st.columns(2)
++    with before:show_png(baseline,'Original')
++    with after:show_png(rendered,'Original retained' if baseline==rendered else 'Automatically adjusted')
++    w,h=metadata['size'];st.caption(f'Original-resolution output: {w} × {h}')
++    if w*h<1_000_000:
++        st.caption('A small source photo keeps its original size; color adjustment cannot recover missing detail.')
++    with st.expander('Inspect photo details'):
++        photo_detail(preview,strength,w,h)
++        st.caption('Automatic brightness choices cannot infer artistic intent. Use Optional adjustments to retain a darker mood.')
++    png_downloads(rendered,dict(result,export=metadata))
++
++
++st.set_page_config(page_title='ShotSense · Automatic photo adjustment', page_icon='📷', layout='wide')
+ st.title('ShotSense')
+-st.write('Upload a DNG, JPG or JPEG for local photo adjustment.')
+-jpeg_workflow = st.radio('Photo workflow', ['Manual exposure (recommended)', 'Natural adjustment (experimental)', 'Natural color (experimental)', 'Legacy parameter estimates'],
+-                         key='photo_workflow_v1', on_change=clear_prediction,
+-                         help='Manual exposure starts unchanged. Adjust brightness after processing the image.')
++st.write('Upload a photo. Get a natural adjustment automatically, compare it with the original, and save the result.')
++advanced=st.expander('Advanced options')
++if 'photo_workflow_v2' not in st.session_state:clear_prediction()
++with advanced:
++    jpeg_workflow = st.radio('Photo workflow', ['Automatic (recommended)', 'Manual exposure', 'Natural adjustment (experimental)', 'Natural color (experimental)', 'Legacy parameter estimates'],
++                             key='photo_workflow_v2', on_change=clear_prediction,
++                             help='Automatic handles brightness and color for JPEG, and conservative brightness for DNG. Other workflows are optional.')
++automatic=jpeg_workflow=='Automatic (recommended)'
+ natural=jpeg_workflow=='Natural adjustment (experimental)'
+ color=jpeg_workflow=='Natural color (experimental)'
+ recipe='auto'
+-if color:
++if automatic:
++    st.caption('Automatic adjustment · Beta · Processing stays on this Mac. Original files are preserved.')
++elif color:
+     st.info('Natural color · JPG/JPEG only. Automatically adjusts color and suggests shadow lift. Fine-tune darker tones with Shadow lift; compare before/after. Results are experimental.')
+ elif natural:
+     choice=st.selectbox('Adjustment recipe', list(PHOTO_RECIPES),
+@@ -283,15 +314,26 @@
+ 
+ upload = st.file_uploader('Upload a DNG, JPG or JPEG', type=['jpg','jpeg'] if color else ['dng','jpg','jpeg'], on_change=clear_prediction,
+                           help='Maximum 128 MB; JPEG up to 64 megapixels, DNG up to 40 megapixels. Processed locally; not uploaded to a remote server.')
+-left, right = st.columns(2)
+-analyze = left.button('Process image', type='primary', disabled=upload is None)
+-sample = right.button('Use project sample',disabled=color,help='The project sample is a DNG; Natural color supports JPG/JPEG.')
++with advanced if automatic else st.container():
++    left, right = st.columns(2)
++    analyze = left.button('Process image', type='primary', disabled=upload is None,
++                          help='Automatic processes each new upload. Click here to retry or process it again.')
++    sample = right.button('Use project sample',disabled=color,help='The project sample is a DNG; Natural color supports JPG/JPEG.')
++attempt=None
++if automatic:
++    if upload is None:
++        if 'automatic_attempt' in st.session_state:clear_prediction()
++    else:
++        attempt=(upload.name,Path(upload.name).suffix.lower(),hashlib.sha256(upload.getvalue()).hexdigest())
++        # ponytail: one attempt per input prevents rerun loops; explicit retry handles transient failures.
++        if attempt!=st.session_state.get('automatic_attempt'):analyze=True
+ pending_recipe=st.session_state.pop('pending_recipe',None)
+ if pending_recipe is not None:
+     sample=pending_recipe[0]
+     analyze=not sample
+ if analyze or sample:
+     clear_prediction()
++    if automatic and attempt is not None:st.session_state['automatic_attempt']=attempt
+     try:
+         with st.spinner('Processing the image locally…'):
+             if analyze and upload is None:
+@@ -299,17 +341,34 @@
+             data = upload.getvalue() if analyze else next(iter(sorted((ROOT / 'data/raw/dngs').glob('*.dng')))).read_bytes()
+             if pending_recipe is not None and hashlib.sha256(data).hexdigest()!=pending_recipe[1]:
+                 raise ValueError('The source has changed. Process the current image again.')
+-            st.session_state.prediction = run_job(data,Path(upload.name).suffix if analyze else '.dng',natural=natural,recipe=recipe,color=color)
++            suffix=Path(upload.name).suffix if analyze else '.dng'
++            job_color=color or (automatic and suffix.lower()!='.dng')
++            job_natural=natural or (automatic and suffix.lower()=='.dng')
++            st.session_state.prediction = run_job(data,suffix,natural=job_natural,recipe=recipe,color=job_color)
+             st.session_state.prediction[0]['input_name']=upload.name if analyze else 'Project sample'
+-            if not natural and not color:
++            if automatic:
++                st.session_state.prediction[0]['automatic_workflow']={'version':'automatic-photo-ui-v1',
++                    'backend':'protected-natural-color' if job_color else 'conservative-native-raw'}
++            elif not natural and not color:
+                 st.session_state.prediction[0]['jpeg_workflow']='manual' if jpeg_workflow.startswith('Manual') else 'legacy'
+     except subprocess.TimeoutExpired:
+-        st.error('Processing exceeded 60 seconds and was stopped. Please use a smaller image.')
++        message='Processing exceeded 60 seconds and was stopped. Please use a smaller image.'
++        if automatic:st.session_state['automatic_error']=message
++        else:st.error(message)
+     except (ValueError, OSError, StopIteration) as error:
+-        st.error('Processing failed: ' + str(error))
++        message='Processing failed: ' + str(error)
++        if automatic:st.session_state['automatic_error']=message
++        else:st.error(message)
++
++if automatic and st.session_state.get('automatic_error'):
++    st.error(st.session_state['automatic_error'])
++    st.caption('Upload a different photo, or open Advanced options and click Process image to retry.')
+ 
+ if 'prediction' in st.session_state:
+     result, preview = st.session_state.prediction
++    if result.get('automatic_workflow'):
++        show_automatic_photo(result,preview)
++        st.stop()
+     if result.get('input_status') == 'experimental_natural_lut':
+         from src.photo_engine import render_photo
+         st.caption('Current result: ' + result.get('input_name','Photo'))

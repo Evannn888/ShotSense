@@ -1,0 +1,487 @@
+{
+  "category": "portrait_skin",
+  "current_default": {
+    "baseline_png_sha256": "48d79e6252f6a24847d795ffa822f0e5294c8c2b50174af1eb5f3a185a37410d",
+    "decoded_rgb_sha256": "03362077aa992d3106ae78e227cc0132d8f0bb2a8af24d1c1efaec176944b3f0",
+    "profile_embedded": false,
+    "source_baseline_receipt": "artifacts/experiments/color_lighting_v4_fresh/engineering/portrait_skin-02.json",
+    "version": "natural-adaptive-lut-v2"
+  },
+  "id": "portrait_skin-02",
+  "native_size": [
+    4975,
+    3395
+  ],
+  "review_disclosure": {
+    "new_style_candidate_mapping_opened": false,
+    "originals_previously_reviewed_source_only": true,
+    "portrait_skin_02_baseline_smoke_behavior_partially_disclosed": true,
+    "reviewer_evidence": "root visual review is assistant feedback, not independent human preference acceptance"
+  },
+  "source_file_sha256": "224d48f7720322ca3fd12ded31c63e1578f6db2dba2713dade030d22fbe00fd9",
+  "source_path": "data/color_lighting_fresh_v4/originals/portrait_skin-02_Candid (14422371424).jpg",
+  "source_profile_embedded": true,
+  "source_rgb_sha256": "7949243d29f63df1d0d94011b86980aaa0a4bfa3280fcb525403bcdb9e9e4cf7",
+  "split": "development",
+  "style_candidate": {
+    "clean_film": {
+      "compose_wall_seconds": 6.3765653779992135,
+      "memory_peak_rss_high_water_bytes_cumulative": 1199157248,
+      "metadata": {
+        "base_sha256": "7949243d29f63df1d0d94011b86980aaa0a4bfa3280fcb525403bcdb9e9e4cf7",
+        "color_protection": {
+          "low_chroma_pixels": 774811,
+          "skin_color_heuristic_pixels": 2003864,
+          "skin_protection_semantics": "color-gamut heuristic only; not face detection"
+        },
+        "composition": "source-to-technical blend, then selected look at style strength; both axes recomputed from source",
+        "endpoint_protection": {
+          "attempted_chromatic_255_values": 0,
+          "attempted_new_black_pixels": 0,
+          "capped_chromatic_255_values": 0,
+          "restored_new_black_pixels": 0
+        },
+        "identity": false,
+        "output_sha256": "8ab8b41359e0247af47af5eaae4a62a539e5b69e009dac8410bdb293192a0a3d",
+        "plan_sha256": "6d6a4ee7f0c7bf0fb7903774df009b30677cb14a40463ecd6c2a34c14180761d",
+        "preset": "clean_film",
+        "protected_exact_gray_pixels": 296504,
+        "semantics": "Film-inspired deterministic display-sRGB palette and tone look; not a named-film simulation, face mask, or scene-aware correction.",
+        "source_sha256": "7949243d29f63df1d0d94011b86980aaa0a4bfa3280fcb525403bcdb9e9e4cf7",
+        "source_size": [
+          4975,
+          3395
+        ],
+        "style_strength": 1.0,
+        "technical_base_sha256": null,
+        "technical_strength": 0.0,
+        "technical_version": null,
+        "version": "film-style-v1"
+      },
+      "native_size": [
+        4975,
+        3395
+      ],
+      "output_png": {
+        "decoded_rgb_sha256": "8ab8b41359e0247af47af5eaae4a62a539e5b69e009dac8410bdb293192a0a3d",
+        "png_decode_exact": true,
+        "png_sha256": "1256b0a83517111a059212e28285c729b8d0af1dfc1245ee51007b927d5b1e70",
+        "production_srgb_chunk": true
+      },
+      "output_rgb_sha256": "8ab8b41359e0247af47af5eaae4a62a539e5b69e009dac8410bdb293192a0a3d",
+      "plan": {
+        "curve": {
+          "interpolation": "piecewise-linear",
+          "x": [
+            0.0,
+            0.015,
+            0.04,
+            0.1,
+            0.22,
+            0.42,
+            0.62,
+            0.8,
+            0.92,
+            0.98,
+            1.0
+          ],
+          "y": [
+            0.0,
+            0.01,
+            0.034,
+            0.095,
+            0.226,
+            0.445,
+            0.682,
+            0.848,
+            0.94,
+            0.985,
+            1.0
+          ]
+        },
+        "domain": "native uint8 display-sRGB RGB; encoded-luma curve and OKLab palette offsets",
+        "intent": "Explicit user-selected creative look; no automatic night/sunset scene gate. Skin-like protection is a color-only heuristic, not face detection.",
+        "palette": {
+          "chroma": 0.105,
+          "highlight_a": 0.003,
+          "highlight_b": 0.006,
+          "hue_shift_deg": -1.5,
+          "mid_a": 0.002,
+          "mid_b": 0.003,
+          "shadow_a": -0.003,
+          "shadow_b": -0.004
+        },
+        "preset": "clean_film",
+        "processing": {
+          "endpoint_policy": "preserve source black pixels and prevent new 255 channel values",
+          "row_chunk": 128
+        },
+        "source": {
+          "sha256": "7949243d29f63df1d0d94011b86980aaa0a4bfa3280fcb525403bcdb9e9e4cf7",
+          "size": [
+            4975,
+            3395
+          ]
+        },
+        "technical_base": null,
+        "version": "film-style-v1"
+      },
+      "plan_wall_seconds": 0.02235810899946955,
+      "source_based": true,
+      "source_relative_endpoints": {
+        "new_black_pixel_positions": 0,
+        "new_full_channel_values": 0,
+        "new_full_pixel_positions": 0,
+        "result_black_pixel_positions": 11306,
+        "result_full_pixel_positions": 103953,
+        "source_black_pixel_positions": 11306,
+        "source_full_pixel_positions": 699747
+      },
+      "style_strength": 1.0,
+      "technical_strength": 0.0,
+      "version": "film-style-v1",
+      "zero_strength_identity_exact": true,
+      "zero_strength_metadata": {
+        "base_sha256": "7949243d29f63df1d0d94011b86980aaa0a4bfa3280fcb525403bcdb9e9e4cf7",
+        "color_protection": {
+          "low_chroma_pixels": 0,
+          "skin_color_heuristic_pixels": 0,
+          "skin_protection_semantics": "color-gamut heuristic only; not face detection"
+        },
+        "composition": "source-to-technical blend, then selected look at style strength; both axes recomputed from source",
+        "endpoint_protection": {
+          "attempted_chromatic_255_values": 0,
+          "attempted_new_black_pixels": 0,
+          "capped_chromatic_255_values": 0,
+          "restored_new_black_pixels": 0
+        },
+        "identity": true,
+        "output_sha256": "7949243d29f63df1d0d94011b86980aaa0a4bfa3280fcb525403bcdb9e9e4cf7",
+        "plan_sha256": "6d6a4ee7f0c7bf0fb7903774df009b30677cb14a40463ecd6c2a34c14180761d",
+        "preset": "clean_film",
+        "protected_exact_gray_pixels": 0,
+        "semantics": "Film-inspired deterministic display-sRGB palette and tone look; not a named-film simulation, face mask, or scene-aware correction.",
+        "source_sha256": "7949243d29f63df1d0d94011b86980aaa0a4bfa3280fcb525403bcdb9e9e4cf7",
+        "source_size": [
+          4975,
+          3395
+        ],
+        "style_strength": 0.0,
+        "technical_base_sha256": null,
+        "technical_strength": 0.0,
+        "technical_version": null,
+        "version": "film-style-v1"
+      }
+    },
+    "teal_orange": {
+      "compose_wall_seconds": 6.3443994609988295,
+      "memory_peak_rss_high_water_bytes_cumulative": 1250140160,
+      "metadata": {
+        "base_sha256": "7949243d29f63df1d0d94011b86980aaa0a4bfa3280fcb525403bcdb9e9e4cf7",
+        "color_protection": {
+          "low_chroma_pixels": 783445,
+          "skin_color_heuristic_pixels": 1961020,
+          "skin_protection_semantics": "color-gamut heuristic only; not face detection"
+        },
+        "composition": "source-to-technical blend, then selected look at style strength; both axes recomputed from source",
+        "endpoint_protection": {
+          "attempted_chromatic_255_values": 0,
+          "attempted_new_black_pixels": 0,
+          "capped_chromatic_255_values": 0,
+          "restored_new_black_pixels": 0
+        },
+        "identity": false,
+        "output_sha256": "b6bde4c84f57a0e02910f5104f3081ae5628eb3ce886208093d7980a74ec4cd4",
+        "plan_sha256": "9275141309e424e579f4c40760f182a74c978a7b976fcf99f3b8adc0edb314e9",
+        "preset": "teal_orange",
+        "protected_exact_gray_pixels": 296504,
+        "semantics": "Film-inspired deterministic display-sRGB palette and tone look; not a named-film simulation, face mask, or scene-aware correction.",
+        "source_sha256": "7949243d29f63df1d0d94011b86980aaa0a4bfa3280fcb525403bcdb9e9e4cf7",
+        "source_size": [
+          4975,
+          3395
+        ],
+        "style_strength": 1.0,
+        "technical_base_sha256": null,
+        "technical_strength": 0.0,
+        "technical_version": null,
+        "version": "film-style-v1"
+      },
+      "native_size": [
+        4975,
+        3395
+      ],
+      "output_png": {
+        "decoded_rgb_sha256": "b6bde4c84f57a0e02910f5104f3081ae5628eb3ce886208093d7980a74ec4cd4",
+        "png_decode_exact": true,
+        "png_sha256": "dd866070e4eba87765efdd745b8921f287df03b437d28b51b7fb53f2678d0fba",
+        "production_srgb_chunk": true
+      },
+      "output_rgb_sha256": "b6bde4c84f57a0e02910f5104f3081ae5628eb3ce886208093d7980a74ec4cd4",
+      "plan": {
+        "curve": {
+          "interpolation": "piecewise-linear",
+          "x": [
+            0.0,
+            0.015,
+            0.04,
+            0.1,
+            0.22,
+            0.42,
+            0.62,
+            0.8,
+            0.92,
+            0.98,
+            1.0
+          ],
+          "y": [
+            0.0,
+            0.008,
+            0.03,
+            0.086,
+            0.212,
+            0.445,
+            0.7,
+            0.866,
+            0.949,
+            0.988,
+            1.0
+          ]
+        },
+        "domain": "native uint8 display-sRGB RGB; encoded-luma curve and OKLab palette offsets",
+        "intent": "Explicit user-selected creative look; no automatic night/sunset scene gate. Skin-like protection is a color-only heuristic, not face detection.",
+        "palette": {
+          "chroma": 0.075,
+          "highlight_a": 0.012,
+          "highlight_b": 0.015,
+          "hue_shift_deg": 1.0,
+          "mid_a": -0.001,
+          "mid_b": 0.001,
+          "shadow_a": -0.015,
+          "shadow_b": -0.012
+        },
+        "preset": "teal_orange",
+        "processing": {
+          "endpoint_policy": "preserve source black pixels and prevent new 255 channel values",
+          "row_chunk": 128
+        },
+        "source": {
+          "sha256": "7949243d29f63df1d0d94011b86980aaa0a4bfa3280fcb525403bcdb9e9e4cf7",
+          "size": [
+            4975,
+            3395
+          ]
+        },
+        "technical_base": null,
+        "version": "film-style-v1"
+      },
+      "plan_wall_seconds": 0.02304702699984773,
+      "source_based": true,
+      "source_relative_endpoints": {
+        "new_black_pixel_positions": 0,
+        "new_full_channel_values": 0,
+        "new_full_pixel_positions": 0,
+        "result_black_pixel_positions": 11306,
+        "result_full_pixel_positions": 103953,
+        "source_black_pixel_positions": 11306,
+        "source_full_pixel_positions": 699747
+      },
+      "style_strength": 1.0,
+      "technical_strength": 0.0,
+      "version": "film-style-v1",
+      "zero_strength_identity_exact": true,
+      "zero_strength_metadata": {
+        "base_sha256": "7949243d29f63df1d0d94011b86980aaa0a4bfa3280fcb525403bcdb9e9e4cf7",
+        "color_protection": {
+          "low_chroma_pixels": 0,
+          "skin_color_heuristic_pixels": 0,
+          "skin_protection_semantics": "color-gamut heuristic only; not face detection"
+        },
+        "composition": "source-to-technical blend, then selected look at style strength; both axes recomputed from source",
+        "endpoint_protection": {
+          "attempted_chromatic_255_values": 0,
+          "attempted_new_black_pixels": 0,
+          "capped_chromatic_255_values": 0,
+          "restored_new_black_pixels": 0
+        },
+        "identity": true,
+        "output_sha256": "7949243d29f63df1d0d94011b86980aaa0a4bfa3280fcb525403bcdb9e9e4cf7",
+        "plan_sha256": "9275141309e424e579f4c40760f182a74c978a7b976fcf99f3b8adc0edb314e9",
+        "preset": "teal_orange",
+        "protected_exact_gray_pixels": 0,
+        "semantics": "Film-inspired deterministic display-sRGB palette and tone look; not a named-film simulation, face mask, or scene-aware correction.",
+        "source_sha256": "7949243d29f63df1d0d94011b86980aaa0a4bfa3280fcb525403bcdb9e9e4cf7",
+        "source_size": [
+          4975,
+          3395
+        ],
+        "style_strength": 0.0,
+        "technical_base_sha256": null,
+        "technical_strength": 0.0,
+        "technical_version": null,
+        "version": "film-style-v1"
+      }
+    },
+    "warm_film": {
+      "compose_wall_seconds": 6.236268139000458,
+      "memory_peak_rss_high_water_bytes_cumulative": 1148215296,
+      "metadata": {
+        "base_sha256": "7949243d29f63df1d0d94011b86980aaa0a4bfa3280fcb525403bcdb9e9e4cf7",
+        "color_protection": {
+          "low_chroma_pixels": 616623,
+          "skin_color_heuristic_pixels": 2060536,
+          "skin_protection_semantics": "color-gamut heuristic only; not face detection"
+        },
+        "composition": "source-to-technical blend, then selected look at style strength; both axes recomputed from source",
+        "endpoint_protection": {
+          "attempted_chromatic_255_values": 0,
+          "attempted_new_black_pixels": 0,
+          "capped_chromatic_255_values": 0,
+          "restored_new_black_pixels": 0
+        },
+        "identity": false,
+        "output_sha256": "6ab4e13dae50847c3ee825d8c0924a08c71d7add9af8e6c6ac4a86435d6ab465",
+        "plan_sha256": "1bc217a8f11686e1669d774ce5637af70e30069355c6cf91568c47a7bd88e199",
+        "preset": "warm_film",
+        "protected_exact_gray_pixels": 296504,
+        "semantics": "Film-inspired deterministic display-sRGB palette and tone look; not a named-film simulation, face mask, or scene-aware correction.",
+        "source_sha256": "7949243d29f63df1d0d94011b86980aaa0a4bfa3280fcb525403bcdb9e9e4cf7",
+        "source_size": [
+          4975,
+          3395
+        ],
+        "style_strength": 1.0,
+        "technical_base_sha256": null,
+        "technical_strength": 0.0,
+        "technical_version": null,
+        "version": "film-style-v1"
+      },
+      "native_size": [
+        4975,
+        3395
+      ],
+      "output_png": {
+        "decoded_rgb_sha256": "6ab4e13dae50847c3ee825d8c0924a08c71d7add9af8e6c6ac4a86435d6ab465",
+        "png_decode_exact": true,
+        "png_sha256": "9841012e6a326a5187427d20556c8cd4b034bdfc11fff58d79f2e79a350a79f0",
+        "production_srgb_chunk": true
+      },
+      "output_rgb_sha256": "6ab4e13dae50847c3ee825d8c0924a08c71d7add9af8e6c6ac4a86435d6ab465",
+      "plan": {
+        "curve": {
+          "interpolation": "piecewise-linear",
+          "x": [
+            0.0,
+            0.015,
+            0.04,
+            0.1,
+            0.22,
+            0.42,
+            0.62,
+            0.8,
+            0.92,
+            0.98,
+            1.0
+          ],
+          "y": [
+            0.0,
+            0.018,
+            0.048,
+            0.116,
+            0.245,
+            0.445,
+            0.655,
+            0.825,
+            0.93,
+            0.982,
+            1.0
+          ]
+        },
+        "domain": "native uint8 display-sRGB RGB; encoded-luma curve and OKLab palette offsets",
+        "intent": "Explicit user-selected creative look; no automatic night/sunset scene gate. Skin-like protection is a color-only heuristic, not face detection.",
+        "palette": {
+          "chroma": 0.055,
+          "highlight_a": 0.01,
+          "highlight_b": 0.02,
+          "hue_shift_deg": 2.0,
+          "mid_a": 0.004,
+          "mid_b": 0.006,
+          "shadow_a": -0.003,
+          "shadow_b": -0.008
+        },
+        "preset": "warm_film",
+        "processing": {
+          "endpoint_policy": "preserve source black pixels and prevent new 255 channel values",
+          "row_chunk": 128
+        },
+        "source": {
+          "sha256": "7949243d29f63df1d0d94011b86980aaa0a4bfa3280fcb525403bcdb9e9e4cf7",
+          "size": [
+            4975,
+            3395
+          ]
+        },
+        "technical_base": null,
+        "version": "film-style-v1"
+      },
+      "plan_wall_seconds": 0.021904594999796245,
+      "source_based": true,
+      "source_relative_endpoints": {
+        "new_black_pixel_positions": 0,
+        "new_full_channel_values": 0,
+        "new_full_pixel_positions": 0,
+        "result_black_pixel_positions": 11306,
+        "result_full_pixel_positions": 103953,
+        "source_black_pixel_positions": 11306,
+        "source_full_pixel_positions": 699747
+      },
+      "style_strength": 1.0,
+      "technical_strength": 0.0,
+      "version": "film-style-v1",
+      "zero_strength_identity_exact": true,
+      "zero_strength_metadata": {
+        "base_sha256": "7949243d29f63df1d0d94011b86980aaa0a4bfa3280fcb525403bcdb9e9e4cf7",
+        "color_protection": {
+          "low_chroma_pixels": 0,
+          "skin_color_heuristic_pixels": 0,
+          "skin_protection_semantics": "color-gamut heuristic only; not face detection"
+        },
+        "composition": "source-to-technical blend, then selected look at style strength; both axes recomputed from source",
+        "endpoint_protection": {
+          "attempted_chromatic_255_values": 0,
+          "attempted_new_black_pixels": 0,
+          "capped_chromatic_255_values": 0,
+          "restored_new_black_pixels": 0
+        },
+        "identity": true,
+        "output_sha256": "7949243d29f63df1d0d94011b86980aaa0a4bfa3280fcb525403bcdb9e9e4cf7",
+        "plan_sha256": "1bc217a8f11686e1669d774ce5637af70e30069355c6cf91568c47a7bd88e199",
+        "preset": "warm_film",
+        "protected_exact_gray_pixels": 0,
+        "semantics": "Film-inspired deterministic display-sRGB palette and tone look; not a named-film simulation, face mask, or scene-aware correction.",
+        "source_sha256": "7949243d29f63df1d0d94011b86980aaa0a4bfa3280fcb525403bcdb9e9e4cf7",
+        "source_size": [
+          4975,
+          3395
+        ],
+        "style_strength": 0.0,
+        "technical_base_sha256": null,
+        "technical_strength": 0.0,
+        "technical_version": null,
+        "version": "film-style-v1"
+      }
+    }
+  },
+  "visuals": {
+    "blind_sheet": "blind_review/portrait_skin-02/blind_ABCDE.jpg",
+    "category": "portrait_skin",
+    "crop_box_xyxy": [
+      2359,
+      1569,
+      2615,
+      1825
+    ],
+    "native_center_crop_sheet": "engineering/portrait_skin-02/center_crops100.png",
+    "overview": "engineering/portrait_skin-02/labeled_overview.jpg"
+  }
+}

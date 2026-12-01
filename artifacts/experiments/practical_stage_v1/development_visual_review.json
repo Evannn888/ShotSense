@@ -1,0 +1,116 @@
+{
+  "reviewer": "Codex visual inspection, not a human preference study",
+  "scope": "All 18 development overview contact-sheet outputs; native crops assessed separately. Labels are subjective and conservative.",
+  "frozen_candidate_unchanged": true,
+  "rows": [
+    {
+      "id": "people-1",
+      "default_vs_decoded": "worse",
+      "spatial_vs_scene": "tie",
+      "reason": "Default makes an already green/warm portrait yellower; scene and spatial retain a darker hood and less yellow face."
+    },
+    {
+      "id": "people-2",
+      "default_vs_decoded": "tie",
+      "spatial_vs_scene": "tie",
+      "reason": "Default improves face visibility but warms hair and flattens the dark background; scene/spatial are more restrained."
+    },
+    {
+      "id": "people-3",
+      "default_vs_decoded": "tie",
+      "spatial_vs_scene": "tie",
+      "reason": "Brighter skin is plausible, but warmer skin and brighter yellow-green foliage are a tradeoff; no clear spatial advantage."
+    },
+    {
+      "id": "indoor-1",
+      "default_vs_decoded": "tie",
+      "spatial_vs_scene": "tie",
+      "reason": "Useful shadow visibility, with visible source grain and a modest color shift; spatial versus scene is too small to prefer."
+    },
+    {
+      "id": "indoor-2",
+      "default_vs_decoded": "worse",
+      "spatial_vs_scene": "tie",
+      "reason": "Already bright white booth surfaces acquire a cream/yellow cast; more lift is unnecessary."
+    },
+    {
+      "id": "indoor-3",
+      "default_vs_decoded": "worse",
+      "spatial_vs_scene": "tie",
+      "reason": "Existing mixed warm/green illumination remains and warm wall/table tones become stronger; tone weighting cannot repair this cast."
+    },
+    {
+      "id": "backlight-1",
+      "default_vs_decoded": "tie",
+      "spatial_vs_scene": "tie",
+      "reason": "Slightly brighter flower with retained sky; orange saturation is already strong and the local change is subtle."
+    },
+    {
+      "id": "backlight-2",
+      "default_vs_decoded": "worse",
+      "spatial_vs_scene": "tie",
+      "reason": "The translucent green leaf becomes yellower; spatial is nearly the same as scene at this viewing size."
+    },
+    {
+      "id": "backlight-3",
+      "default_vs_decoded": "tie",
+      "spatial_vs_scene": "tie",
+      "reason": "Small warm/luminance change to an already translucent leaf; no convincing visibility benefit."
+    },
+    {
+      "id": "night-1",
+      "default_vs_decoded": "tie",
+      "spatial_vs_scene": "tie",
+      "reason": "A little additional building visibility, but an already processed HDR-like source risks flatter blacks; no clear local advantage."
+    },
+    {
+      "id": "night-2",
+      "default_vs_decoded": "worse",
+      "spatial_vs_scene": "tie",
+      "reason": "Concrete and sky shift slightly warmer without a clear need for lift."
+    },
+    {
+      "id": "night-3",
+      "default_vs_decoded": "tie",
+      "spatial_vs_scene": "tie",
+      "reason": "Street details become visible but orange lighting also strengthens; preserving darkness is a reasonable alternative."
+    },
+    {
+      "id": "sunset-1",
+      "default_vs_decoded": "worse",
+      "spatial_vs_scene": "tie",
+      "reason": "Default makes dark mountain silhouettes redder and hazier; scene/spatial better preserve the original mood."
+    },
+    {
+      "id": "sunset-2",
+      "default_vs_decoded": "worse",
+      "spatial_vs_scene": "tie",
+      "reason": "Warm lift/color shift adds little to an intentional hand silhouette; scene/spatial stay closer to the source."
+    },
+    {
+      "id": "sunset-3",
+      "default_vs_decoded": "worse",
+      "spatial_vs_scene": "tie",
+      "reason": "Default lightens the black dune and reduces silhouette separation; scene/spatial retain the intent better."
+    },
+    {
+      "id": "landscape-1",
+      "default_vs_decoded": "worse",
+      "spatial_vs_scene": "tie",
+      "reason": "Foreground visibility improves but foliage becomes more yellow and the hazy warm sky is not corrected."
+    },
+    {
+      "id": "landscape-2",
+      "default_vs_decoded": "better",
+      "spatial_vs_scene": "tie",
+      "reason": "Rock and vegetation shadows become more readable while the bright mountain/sky structure remains visible."
+    },
+    {
+      "id": "landscape-3",
+      "default_vs_decoded": "better",
+      "spatial_vs_scene": "better",
+      "reason": "Default reveals useful road/vegetation detail; spatial slightly restrains broad shadow flattening versus scene, with a very small margin."
+    }
+  ],
+  "decision_before_held_out": "Do not promote spatial candidate or scene policy. Inspect held-out once without retuning. Prioritize cast/mood failures over tiny local-tone changes."
+}

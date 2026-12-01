@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="6" time="10.802" timestamp="2026-10-05T16:34:45.048054" hostname="ipeach.local"><testcase classname="tests.test_automatic_photo" name="test_upload_automatically_processes_once_exports_current_photo_and_recovers" time="0.142"><failure message="AttributeError: 'Expander' object has no attribute 'expanded'">tmp_path = PosixPath('/private/var/folders/tf/9j8yy75173s0brj78n2zvg_c0000gn/T/pytest-of-evanchen/pytest-79/test_upload_automatically_proc0')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x317e22c10&gt;
+
+    def test_upload_automatically_processes_once_exports_current_photo_and_recovers(tmp_path,monkeypatch):
+        if not (adaptive_lut.BUNDLE/'manifest.json').exists():pytest.skip('Prepare pinned adaptive LUT')
+        current=[None];calls=[];exports={}
+        class Upload:
+            name='first.jpg'
+            def __init__(self,rgb):
+                buffer=io.BytesIO();Image.fromarray(rgb).save(buffer,format='JPEG',quality=95)
+                self.data=buffer.getvalue()
+            def getvalue(self):return self.data
+        first=Upload(np.full((128,192,3),[38,55,74],dtype=np.uint8))
+        popen=subprocess.Popen;download=st.download_button
+        def spawn(command,**kwargs):
+            if 'src.lut_natural' in command:calls.append(command)
+            return popen(command,**kwargs)
+        def capture(label,data,*args,**kwargs):
+            exports[label]=data
+            return download(label,data,*args,**kwargs)
+        monkeypatch.setattr(st,'file_uploader',lambda *args,**kwargs:current[0])
+        monkeypatch.setattr(st,'download_button',capture)
+        monkeypatch.setattr(subprocess,'Popen',spawn)
+        monkeypatch.setattr(Path,'home',lambda:tmp_path/'temporary-home')
+        at=AppTest.from_file(str(ROOT/'app/streamlit_app.py')).run(timeout=30)
+        assert not at.exception and not calls and at.radio[0].value=='Automatic (recommended)'
+        assert not at.get('imgs') and not at.slider
+&gt;       assert next(e for e in at.expander if e.label=='Advanced options').expanded is False
+E       AttributeError: 'Expander' object has no attribute 'expanded'
+
+tests/test_automatic_photo.py:42: AttributeError</failure></testcase><testcase classname="tests.test_automatic_photo" name="test_automatic_dng_dispatch_keeps_existing_conservative_worker_contract" time="0.757" /><testcase classname="tests.test_natural_lut" name="test_protection_preserves_neutral_tone_order_dark_detail_black_white_and_gamut" time="0.026" /><testcase classname="tests.test_natural_lut" name="test_policy_adapts_to_color_change_and_exports_native_identity_and_blend" time="0.025" /><testcase classname="tests.test_natural_lut" name="test_shadow_curve_dark_layering_neutral_order_highlight_identity_hue_and_no_accumulation" time="0.011" /><testcase classname="tests.test_natural_lut" name="test_natural_color_real_button_worker_png_json_blend_detail_save_and_failure" time="7.474" /></testsuite></testsuites>

@@ -1,0 +1,1051 @@
+{
+  "scope": "Previously developed Expert-C imitation proxy; not aesthetic truth or final test",
+  "train_photos": 79,
+  "validation_photos": 20,
+  "train_groups": 79,
+  "validation_groups": 20,
+  "baselines": {
+    "original": {
+      "mean": 0.12176460027694702,
+      "median": 0.10151629149913788,
+      "p90": 0.199816980957985,
+      "max": 0.25917214155197144
+    },
+    "fixed_rule": {
+      "mean": 0.11762789636850357,
+      "median": 0.09591162204742432,
+      "p90": 0.1858731150627137,
+      "max": 0.25530049204826355
+    },
+    "learned_constant": {
+      "mean": 0.09079872816801071,
+      "median": 0.08143562078475952,
+      "p90": 0.1545170828700066,
+      "max": 0.19487392902374268
+    },
+    "ridge_diagnostic": {
+      "mean": 0.09362684190273285,
+      "median": 0.08961494266986847,
+      "p90": 0.15302493274211884,
+      "max": 0.17328287661075592
+    },
+    "validation_legal_oracle_diagnostic": {
+      "mean": 0.06400865316390991,
+      "median": 0.0539449080824852,
+      "p90": 0.11153442040085794,
+      "max": 0.15836137533187866
+    }
+  },
+  "seeds": [
+    {
+      "seed": 42,
+      "epochs_run": 58,
+      "best_epoch": 8,
+      "best_validation_delta_mse": 0.003772427560761571,
+      "seconds": 0.3155581940009142,
+      "checkpoint_sha256": "348fd9aada49c053fa0a0c0d2a438a98bd93563b789c0848eee56a82225670da",
+      "cost": {
+        "mean": 0.08950071036815643,
+        "median": 0.07451407611370087,
+        "p90": 0.15913733989000323,
+        "max": 0.17328287661075592
+      },
+      "identity_count": 6,
+      "action_counts": {
+        "0": 6,
+        "1": 0,
+        "2": 10,
+        "3": 2,
+        "4": 2,
+        "5": 0,
+        "6": 0,
+        "7": 0,
+        "8": 0
+      },
+      "better_than_constant": true,
+      "better_than_rule": true,
+      "worse_than_original_gt25pct": {
+        "seed": 42,
+        "count": 1,
+        "fraction": 0.05,
+        "ids": [
+          "a0742-img_2429.dng"
+        ]
+      }
+    },
+    {
+      "seed": 43,
+      "epochs_run": 65,
+      "best_epoch": 15,
+      "best_validation_delta_mse": 0.0032570704352110624,
+      "seconds": 0.11272953799925745,
+      "checkpoint_sha256": "411b45e8af684717af3fead7b6ad7e4d16c9f35910a2b87385f6403a95df69d8",
+      "cost": {
+        "mean": 0.08552493155002594,
+        "median": 0.06977635622024536,
+        "p90": 0.16683720648288727,
+        "max": 0.18590110540390015
+      },
+      "identity_count": 4,
+      "action_counts": {
+        "0": 4,
+        "1": 1,
+        "2": 11,
+        "3": 1,
+        "4": 1,
+        "5": 2,
+        "6": 0,
+        "7": 0,
+        "8": 0
+      },
+      "better_than_constant": true,
+      "better_than_rule": true,
+      "worse_than_original_gt25pct": {
+        "seed": 43,
+        "count": 1,
+        "fraction": 0.05,
+        "ids": [
+          "a0742-img_2429.dng"
+        ]
+      }
+    },
+    {
+      "seed": 44,
+      "epochs_run": 67,
+      "best_epoch": 17,
+      "best_validation_delta_mse": 0.0031054471619427204,
+      "seconds": 0.11616844200034393,
+      "checkpoint_sha256": "b547a2ad0e70e9dfe8e57b30421a6558a8ce0d11defeaf99e2bc6ea037a24013",
+      "cost": {
+        "mean": 0.08575339615345001,
+        "median": 0.07301278412342072,
+        "p90": 0.15302493274211884,
+        "max": 0.16612102091312408
+      },
+      "identity_count": 5,
+      "action_counts": {
+        "0": 5,
+        "1": 1,
+        "2": 8,
+        "3": 3,
+        "4": 0,
+        "5": 1,
+        "6": 0,
+        "7": 0,
+        "8": 2
+      },
+      "better_than_constant": true,
+      "better_than_rule": true,
+      "worse_than_original_gt25pct": {
+        "seed": 44,
+        "count": 1,
+        "fraction": 0.05,
+        "ids": [
+          "a0605-_mg_7197.dng"
+        ]
+      }
+    }
+  ],
+  "constant_effect": {
+    "relative_improvement": 0.04264795035123825,
+    "interval95": [
+      -0.04169793631881475,
+      0.12143800668418397
+    ],
+    "groups": 20,
+    "resamples": 2000
+  },
+  "rule_effect": {
+    "relative_improvement": 0.2610056698322296,
+    "interval95": [
+      0.14248603396117687,
+      0.362275406718254
+    ],
+    "groups": 20,
+    "resamples": 2000
+  },
+  "per_seed_tail": [
+    {
+      "seed": 42,
+      "count": 1,
+      "fraction": 0.05,
+      "ids": [
+        "a0742-img_2429.dng"
+      ]
+    },
+    {
+      "seed": 43,
+      "count": 1,
+      "fraction": 0.05,
+      "ids": [
+        "a0742-img_2429.dng"
+      ]
+    },
+    {
+      "seed": 44,
+      "count": 1,
+      "fraction": 0.05,
+      "ids": [
+        "a0605-_mg_7197.dng"
+      ]
+    }
+  ],
+  "gates": {
+    "three_seeds": true,
+    "five_pct_vs_constant": false,
+    "five_pct_vs_rule": true,
+    "two_of_three_vs_each": true,
+    "group_interval_positive_constant": false,
+    "group_interval_positive_rule": true,
+    "worse_than_original_25pct_at_most_10pct": true,
+    "every_seed_tail_at_most_10pct": true,
+    "all_selected_legal": true
+  },
+  "all_proxy_gates_pass": false,
+  "validation": [
+    {
+      "id": "a0898-kme_251.dng",
+      "group": "a0898-kme_251.dng",
+      "original_cost": 0.13586165010929108,
+      "fixed_rule_cost": 0.10715310275554657,
+      "constant_action": 2,
+      "constant_cost": 0.0766940638422966,
+      "legal": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "action_costs": [
+        0.13586165010929108,
+        0.09399517625570297,
+        0.0766940638422966,
+        0.08225751668214798,
+        0.08818520605564117,
+        0.05385721102356911,
+        0.0413735955953598,
+        0.048207081854343414,
+        0.03951515257358551
+      ],
+      "seed_actions": [
+        0,
+        2,
+        2
+      ],
+      "seed_costs": [
+        0.13586165010929108,
+        0.0766940638422966,
+        0.0766940638422966
+      ],
+      "mean_model_cost": 0.09641659259796143,
+      "worsens_original_gt25pct": false
+    },
+    {
+      "id": "a0407-img_8270.dng",
+      "group": "a0407-img_8270.dng",
+      "original_cost": 0.1585368663072586,
+      "fixed_rule_cost": 0.1585368663072586,
+      "constant_action": 2,
+      "constant_cost": 0.05242743715643883,
+      "legal": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "action_costs": [
+        0.1585368663072586,
+        0.11349745839834213,
+        0.05242743715643883,
+        0.06813748925924301,
+        0.07880696654319763,
+        0.044673170894384384,
+        0.0521082803606987,
+        0.04546661674976349,
+        0.04164738953113556
+      ],
+      "seed_actions": [
+        4,
+        2,
+        5
+      ],
+      "seed_costs": [
+        0.07880696654319763,
+        0.05242743715643883,
+        0.044673170894384384
+      ],
+      "mean_model_cost": 0.058635860681533813,
+      "worsens_original_gt25pct": false
+    },
+    {
+      "id": "a1607-kme_325.dng",
+      "group": "a1607-kme_325.dng",
+      "original_cost": 0.18705929815769196,
+      "fixed_rule_cost": 0.17957468330860138,
+      "constant_action": 2,
+      "constant_cost": 0.11362023651599884,
+      "legal": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "action_costs": [
+        0.18705929815769196,
+        0.13919708132743835,
+        0.11362023651599884,
+        0.11657924205064774,
+        0.13207998871803284,
+        0.07819024473428726,
+        0.054199814796447754,
+        0.05484772101044655,
+        0.06552905589342117
+      ],
+      "seed_actions": [
+        2,
+        2,
+        3
+      ],
+      "seed_costs": [
+        0.11362023651599884,
+        0.11362023651599884,
+        0.11657924205064774
+      ],
+      "mean_model_cost": 0.11460656672716141,
+      "worsens_original_gt25pct": false
+    },
+    {
+      "id": "a4915-20090321_at_18h47m58__mg_0200.dng",
+      "group": "a4915-20090321_at_18h47m58__mg_0200.dng",
+      "original_cost": 0.10525722056627274,
+      "fixed_rule_cost": 0.09738320857286453,
+      "constant_action": 2,
+      "constant_cost": 0.06933151185512543,
+      "legal": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "action_costs": [
+        0.10525722056627274,
+        0.08719486743211746,
+        0.06933151185512543,
+        0.07236325740814209,
+        0.07888967543840408,
+        0.10636729747056961,
+        0.12423316389322281,
+        0.1217108964920044,
+        0.10242123156785965
+      ],
+      "seed_actions": [
+        2,
+        2,
+        2
+      ],
+      "seed_costs": [
+        0.06933151185512543,
+        0.06933151185512543,
+        0.06933151185512543
+      ],
+      "mean_model_cost": 0.06933151185512543,
+      "worsens_original_gt25pct": false
+    },
+    {
+      "id": "a0828-img_1822.dng",
+      "group": "a0828-img_1822.dng",
+      "original_cost": 0.08458349108695984,
+      "fixed_rule_cost": 0.08458349108695984,
+      "constant_action": 2,
+      "constant_cost": 0.09104467928409576,
+      "legal": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "action_costs": [
+        0.08458349108695984,
+        0.0828937441110611,
+        0.09104467928409576,
+        0.10501720011234283,
+        0.0760006308555603,
+        0.163112610578537,
+        0.20021840929985046,
+        0.2072792798280716,
+        0.18143075704574585
+      ],
+      "seed_actions": [
+        2,
+        2,
+        2
+      ],
+      "seed_costs": [
+        0.09104467928409576,
+        0.09104467928409576,
+        0.09104467928409576
+      ],
+      "mean_model_cost": 0.09104468673467636,
+      "worsens_original_gt25pct": false
+    },
+    {
+      "id": "a0350-_dsc2622.dng",
+      "group": "a0350-_dsc2622.dng",
+      "original_cost": 0.1950678676366806,
+      "fixed_rule_cost": 0.17715145647525787,
+      "constant_action": 2,
+      "constant_cost": 0.12943999469280243,
+      "legal": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "action_costs": [
+        0.1950678676366806,
+        0.15608499944210052,
+        0.12943999469280243,
+        0.13585659861564636,
+        0.14844627678394318,
+        0.10509805381298065,
+        0.0766482949256897,
+        0.08271931111812592,
+        0.08914576470851898
+      ],
+      "seed_actions": [
+        2,
+        2,
+        2
+      ],
+      "seed_costs": [
+        0.12943999469280243,
+        0.12943999469280243,
+        0.12943999469280243
+      ],
+      "mean_model_cost": 0.12943999469280243,
+      "worsens_original_gt25pct": false
+    },
+    {
+      "id": "a0835-mb_080329_061.dng",
+      "group": "a0835-mb_080329_061.dng",
+      "original_cost": 0.0791751965880394,
+      "fixed_rule_cost": 0.0791751965880394,
+      "constant_action": 2,
+      "constant_cost": 0.054680246859788895,
+      "legal": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "action_costs": [
+        0.0791751965880394,
+        0.06346508115530014,
+        0.054680246859788895,
+        0.05557526275515556,
+        0.05188245698809624,
+        0.10036572813987732,
+        0.1276073306798935,
+        0.12011263519525528,
+        0.12005400657653809
+      ],
+      "seed_actions": [
+        2,
+        2,
+        2
+      ],
+      "seed_costs": [
+        0.054680246859788895,
+        0.054680246859788895,
+        0.054680246859788895
+      ],
+      "mean_model_cost": 0.054680246859788895,
+      "worsens_original_gt25pct": false
+    },
+    {
+      "id": "a2072-img_2895.dng",
+      "group": "a2072-img_2895.dng",
+      "original_cost": 0.05369000509381294,
+      "fixed_rule_cost": 0.05369000509381294,
+      "constant_action": 2,
+      "constant_cost": 0.07436034828424454,
+      "legal": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "action_costs": [
+        0.05369000509381294,
+        0.056253962218761444,
+        0.07436034828424454,
+        0.06790290772914886,
+        0.05787524953484535,
+        0.11692117154598236,
+        0.1597190648317337,
+        0.14943534135818481,
+        0.14978095889091492
+      ],
+      "seed_actions": [
+        0,
+        0,
+        0
+      ],
+      "seed_costs": [
+        0.05369000509381294,
+        0.05369000509381294,
+        0.05369000509381294
+      ],
+      "mean_model_cost": 0.05369000509381294,
+      "worsens_original_gt25pct": false
+    },
+    {
+      "id": "a3269-_i2e5901.dng",
+      "group": "a3269-_i2e5901.dng",
+      "original_cost": 0.1292482614517212,
+      "fixed_rule_cost": 0.1292482614517212,
+      "constant_action": 2,
+      "constant_cost": 0.09809523075819016,
+      "legal": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "action_costs": [
+        0.1292482614517212,
+        0.11685223132371902,
+        0.09809523075819016,
+        0.10622056573629379,
+        0.10332141816616058,
+        0.11611679941415787,
+        0.12005983293056488,
+        0.1170566976070404,
+        0.11704667657613754
+      ],
+      "seed_actions": [
+        3,
+        2,
+        2
+      ],
+      "seed_costs": [
+        0.10622056573629379,
+        0.09809523075819016,
+        0.09809523075819016
+      ],
+      "mean_model_cost": 0.1008036732673645,
+      "worsens_original_gt25pct": false
+    },
+    {
+      "id": "a0605-_mg_7197.dng",
+      "group": "a0605-_mg_7197.dng",
+      "original_cost": 0.05440419539809227,
+      "fixed_rule_cost": 0.06292395293712616,
+      "constant_action": 2,
+      "constant_cost": 0.11233153194189072,
+      "legal": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "action_costs": [
+        0.05440419539809227,
+        0.09547542780637741,
+        0.11233153194189072,
+        0.11155685037374496,
+        0.093343585729599,
+        0.15898697078227997,
+        0.194758340716362,
+        0.18755710124969482,
+        0.1742771565914154
+      ],
+      "seed_actions": [
+        0,
+        0,
+        3
+      ],
+      "seed_costs": [
+        0.05440419539809227,
+        0.05440419539809227,
+        0.11155685037374496
+      ],
+      "mean_model_cost": 0.0734550803899765,
+      "worsens_original_gt25pct": true
+    },
+    {
+      "id": "a0209-_dgw6273.dng",
+      "group": "a0209-_dgw6273.dng",
+      "original_cost": 0.25917214155197144,
+      "fixed_rule_cost": 0.25530049204826355,
+      "constant_action": 2,
+      "constant_cost": 0.15243199467658997,
+      "legal": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "action_costs": [
+        0.25917214155197144,
+        0.1988634318113327,
+        0.15243199467658997,
+        0.16133102774620056,
+        0.1881282478570938,
+        0.11244798451662064,
+        0.055389177054166794,
+        0.06595787405967712,
+        0.09078764170408249
+      ],
+      "seed_actions": [
+        2,
+        5,
+        2
+      ],
+      "seed_costs": [
+        0.15243199467658997,
+        0.11244798451662064,
+        0.15243199467658997
+      ],
+      "mean_model_cost": 0.1391039937734604,
+      "worsens_original_gt25pct": false
+    },
+    {
+      "id": "a3182-_dgw6265.dng",
+      "group": "a3182-_dgw6265.dng",
+      "original_cost": 0.09777535498142242,
+      "fixed_rule_cost": 0.0944400355219841,
+      "constant_action": 2,
+      "constant_cost": 0.025380916893482208,
+      "legal": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "action_costs": [
+        0.09777535498142242,
+        0.05799310654401779,
+        0.025380916893482208,
+        0.03264486417174339,
+        0.04402735084295273,
+        0.05288197472691536,
+        0.0886046439409256,
+        0.0785924419760704,
+        0.06714899837970734
+      ],
+      "seed_actions": [
+        2,
+        3,
+        3
+      ],
+      "seed_costs": [
+        0.025380916893482208,
+        0.03264486417174339,
+        0.03264486417174339
+      ],
+      "mean_model_cost": 0.030223548412322998,
+      "worsens_original_gt25pct": false
+    },
+    {
+      "id": "a3744-nkim_mg_6757.dng",
+      "group": "a3744-nkim_mg_6757.dng",
+      "original_cost": 0.16612102091312408,
+      "fixed_rule_cost": 0.15693382918834686,
+      "constant_action": 2,
+      "constant_cost": 0.1336117535829544,
+      "legal": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "action_costs": [
+        0.16612102091312408,
+        0.1343042552471161,
+        0.1336117535829544,
+        0.13511750102043152,
+        0.12396268546581268,
+        0.11843794584274292,
+        0.1226944625377655,
+        0.1269635409116745,
+        0.11064551025629044
+      ],
+      "seed_actions": [
+        0,
+        0,
+        0
+      ],
+      "seed_costs": [
+        0.16612102091312408,
+        0.16612102091312408,
+        0.16612102091312408
+      ],
+      "mean_model_cost": 0.16612102091312408,
+      "worsens_original_gt25pct": false
+    },
+    {
+      "id": "a0954-_dsc0030.dng",
+      "group": "a0954-_dsc0030.dng",
+      "original_cost": 0.051094356924295425,
+      "fixed_rule_cost": 0.051094356924295425,
+      "constant_action": 2,
+      "constant_cost": 0.08617718517780304,
+      "legal": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "action_costs": [
+        0.051094356924295425,
+        0.05333261936903,
+        0.08617718517780304,
+        0.07842331379652023,
+        0.05798687785863876,
+        0.12403654307126999,
+        0.1813315749168396,
+        0.16609613597393036,
+        0.15731841325759888
+      ],
+      "seed_actions": [
+        0,
+        0,
+        0
+      ],
+      "seed_costs": [
+        0.051094356924295425,
+        0.051094356924295425,
+        0.051094356924295425
+      ],
+      "mean_model_cost": 0.051094356924295425,
+      "worsens_original_gt25pct": false
+    },
+    {
+      "id": "a3906-ls051025_day_3_ll003.dng",
+      "group": "a3906-ls051025_day_3_ll003.dng",
+      "original_cost": 0.24255900084972382,
+      "fixed_rule_cost": 0.24255900084972382,
+      "constant_action": 2,
+      "constant_cost": 0.17328287661075592,
+      "legal": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "action_costs": [
+        0.24255900084972382,
+        0.2009269893169403,
+        0.17328287661075592,
+        0.17364491522312164,
+        0.19426144659519196,
+        0.14605486392974854,
+        0.12110192328691483,
+        0.11953461170196533,
+        0.13161601126194
+      ],
+      "seed_actions": [
+        2,
+        2,
+        8
+      ],
+      "seed_costs": [
+        0.17328287661075592,
+        0.17328287661075592,
+        0.13161601126194
+      ],
+      "mean_model_cost": 0.15939392149448395,
+      "worsens_original_gt25pct": false
+    },
+    {
+      "id": "a0724-img_4637.dng",
+      "group": "a0724-img_4637.dng",
+      "original_cost": 0.060992080718278885,
+      "fixed_rule_cost": 0.060992080718278885,
+      "constant_action": 2,
+      "constant_cost": 0.04583064839243889,
+      "legal": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "action_costs": [
+        0.060992080718278885,
+        0.03537588566541672,
+        0.04583064839243889,
+        0.04776623472571373,
+        0.036075904965400696,
+        0.10814616084098816,
+        0.1392405480146408,
+        0.13654926419258118,
+        0.14474433660507202
+      ],
+      "seed_actions": [
+        4,
+        1,
+        1
+      ],
+      "seed_costs": [
+        0.036075904965400696,
+        0.03537588566541672,
+        0.03537588566541672
+      ],
+      "mean_model_cost": 0.035609226673841476,
+      "worsens_original_gt25pct": false
+    },
+    {
+      "id": "a0338-wp_crw_9580.dng",
+      "group": "a0338-wp_crw_9580.dng",
+      "original_cost": 0.15836137533187866,
+      "fixed_rule_cost": 0.15836137533187866,
+      "constant_action": 2,
+      "constant_cost": 0.19487392902374268,
+      "legal": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "action_costs": [
+        0.15836137533187866,
+        0.18097150325775146,
+        0.19487392902374268,
+        0.18806862831115723,
+        0.18590110540390015,
+        0.215623140335083,
+        0.23751839995384216,
+        0.22850565612316132,
+        0.22516897320747375
+      ],
+      "seed_actions": [
+        0,
+        4,
+        0
+      ],
+      "seed_costs": [
+        0.15836137533187866,
+        0.18590110540390015,
+        0.15836137533187866
+      ],
+      "mean_model_cost": 0.1675412803888321,
+      "worsens_original_gt25pct": false
+    },
+    {
+      "id": "a1029-jn_2007_05_11__724.dng",
+      "group": "a1029-jn_2007_05_11__724.dng",
+      "original_cost": 0.0740378126502037,
+      "fixed_rule_cost": 0.0740378126502037,
+      "constant_action": 2,
+      "constant_cost": 0.024094728752970695,
+      "legal": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "action_costs": [
+        0.0740378126502037,
+        0.04326264560222626,
+        0.024094728752970695,
+        0.02568594552576542,
+        0.022094914689660072,
+        0.05795358866453171,
+        0.09572792798280716,
+        0.08691111952066422,
+        0.08298169076442719
+      ],
+      "seed_actions": [
+        2,
+        2,
+        2
+      ],
+      "seed_costs": [
+        0.024094728752970695,
+        0.024094728752970695,
+        0.024094728752970695
+      ],
+      "mean_model_cost": 0.024094728752970695,
+      "worsens_original_gt25pct": false
+    },
+    {
+      "id": "a4927-_dgw0242.dng",
+      "group": "a4927-_dgw0242.dng",
+      "original_cost": 0.09345731884241104,
+      "fixed_rule_cost": 0.08079669624567032,
+      "constant_action": 2,
+      "constant_cost": 0.038044076412916183,
+      "legal": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "action_costs": [
+        0.09345731884241104,
+        0.07008148729801178,
+        0.038044076412916183,
+        0.04584988206624985,
+        0.058681052178144455,
+        0.06588724255561829,
+        0.07918937504291534,
+        0.07206469774246216,
+        0.0687052309513092
+      ],
+      "seed_actions": [
+        3,
+        5,
+        8
+      ],
+      "seed_costs": [
+        0.04584988206624985,
+        0.06588724255561829,
+        0.0687052309513092
+      ],
+      "mean_model_cost": 0.06014745309948921,
+      "worsens_original_gt25pct": false
+    },
+    {
+      "id": "a0742-img_2429.dng",
+      "group": "a0742-img_2429.dng",
+      "original_cost": 0.04883759468793869,
+      "fixed_rule_cost": 0.04862198978662491,
+      "constant_action": 2,
+      "constant_cost": 0.0702211931347847,
+      "legal": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "action_costs": [
+        0.04883759468793869,
+        0.06223073974251747,
+        0.0702211931347847,
+        0.06679847836494446,
+        0.06744510680437088,
+        0.13535888493061066,
+        0.16196849942207336,
+        0.15380406379699707,
+        0.15290632843971252
+      ],
+      "seed_actions": [
+        2,
+        2,
+        0
+      ],
+      "seed_costs": [
+        0.0702211931347847,
+        0.0702211931347847,
+        0.04883759468793869
+      ],
+      "mean_model_cost": 0.06309332698583603,
+      "worsens_original_gt25pct": true
+    }
+  ],
+  "preselected_display_seed": 42,
+  "production_replaced": false,
+  "peak_process_rss_bytes_linux": 663031808,
+  "training_freeze_sha256": "ad6e60b770816aba120ec4edb7b9d94ac96c3ff46e6c8050284a01275acf5953"
+}
