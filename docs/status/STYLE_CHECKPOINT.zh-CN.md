@@ -2,11 +2,11 @@
 
 记录日期：2026-10-23。用户要求“先记录一下”。本次只保存进度和续接位置，不启动下一轮开发、调参、推理或重渲染；本地对照服务保留供查看。
 
-后续文档更新：用户又要求检查并重新修订README、加入修改图，并继续优化。现已重写[英文README](README.md)及[中文README](README.zh-CN.md)，加入4组保存输出的轻量对比图（幼童、室内、逆光和WB冷雾反例），补齐[图片来源与许可](docs/readme-assets/SOURCES.md)。这些是文档排版，不是新的处理算法；下面的研发结论及待做颜色候选仍保持原状态。
+后续文档更新：用户又要求检查并重新修订README、加入修改图，并继续优化。现已重写[英文README](../../README.md)及[中文README](../../README.zh-CN.md)，加入4组保存输出的轻量对比图（幼童、室内、逆光和WB冷雾反例），补齐[图片来源与许可](../readme-assets/SOURCES.md)。这些是文档排版，不是新的处理算法；下面的研发结论及待做颜色候选仍保持原状态。
 
 ## 目标与已选路线
 
-前端续接（2026-10-23）：按用户“做一下前端输出”，新增[本地实图工作台](frontend/README.md)，端口8773。12张既有RAW开发案例，每张9条真实保存路线；可选明暗／配色、滑动对比、原生512局部及真实JPEG／完整PNG导出。独立2,991项检查通过，实际浏览器下载文件与清单SHA一致，桌面和320／390px窄屏复审通过；[交付报告与截图](artifacts/experiments/frontend_output_v1/REPORT.zh-CN.md)保留完整范围。生产代码与旧输出未改，未接新图推理、未开始新颜色候选，也不代替旧WB页面的待完成最终验收。约85.2MiB复制图片及原生输出继续留本地，代码／映射／说明可单独纳入Git。
+前端续接（2026-10-23）：按用户“做一下前端输出”，新增[本地实图工作台](../../frontend/README.md)，端口8773。12张既有RAW开发案例，每张9条真实保存路线；可选明暗／配色、滑动对比、原生512局部及真实JPEG／完整PNG导出。独立2,991项检查通过，实际浏览器下载文件与清单SHA一致，桌面和320／390px窄屏复审通过；[交付报告与截图](../../artifacts/experiments/frontend_output_v1/REPORT.zh-CN.md)保留完整范围。生产代码与旧输出未改，未接新图推理、未开始新颜色候选，也不代替旧WB页面的待完成最终验收。约85.2MiB复制图片及原生输出继续留本地，代码／映射／说明可单独纳入Git。
 
 继续改良现有方案，不整体重来。保留输入、RAW基础显影、色彩管理、缓存、原尺寸输出及零强度契约，分开处理底图明暗、偏色与风格。目标仍是更稳定、能出片的照片处理；后续手动颜色分支用于验证可控收益，不代表自动出片目标已经解决或产品已改为纯手动。
 
@@ -18,11 +18,11 @@
 
 | 实验 | 已保存结果 | 结论／入口 |
 |---|---|---|
-| 真实RAW风格对比 | 24源×16路线，384份native | [报告](artifacts/experiments/style_lut_comparison_v3_raw/REPORT.zh-CN.md)，端口8768 |
-| 温和明暗 | 24源，312份native；独立7450项检查通过 | [报告](artifacts/experiments/style_recipe_v1/REPORT.zh-CN.md)，端口8769 |
-| 场景限制 | 24源，288份native；独立8873项检查通过 | [报告](artifacts/experiments/style_recipe_v2_scene/REPORT.zh-CN.md)，端口8770 |
-| 手动加强明暗 | 12旧开发源，144份native；独立4190项最终通过 | [报告](artifacts/experiments/style_recipe_v3_manual/REPORT.zh-CN.md)，端口8771 |
-| 纯WB诊断 | 8旧开发源×2路线，16份native；独立1155项首轮通过 | [报告](artifacts/experiments/style_recipe_v4_wb/REPORT.zh-CN.md)，端口8772 |
+| 真实RAW风格对比 | 24源×16路线，384份native | [报告](../../artifacts/experiments/style_lut_comparison_v3_raw/REPORT.zh-CN.md)，端口8768 |
+| 温和明暗 | 24源，312份native；独立7450项检查通过 | [报告](../../artifacts/experiments/style_recipe_v1/REPORT.zh-CN.md)，端口8769 |
+| 场景限制 | 24源，288份native；独立8873项检查通过 | [报告](../../artifacts/experiments/style_recipe_v2_scene/REPORT.zh-CN.md)，端口8770 |
+| 手动加强明暗 | 12旧开发源，144份native；独立4190项最终通过 | [报告](../../artifacts/experiments/style_recipe_v3_manual/REPORT.zh-CN.md)，端口8771 |
+| 纯WB诊断 | 8旧开发源×2路线，16份native；独立1155项首轮通过 | [报告](../../artifacts/experiments/style_recipe_v4_wb/REPORT.zh-CN.md)，端口8772 |
 
 数量包含复用的旧对照和相同像素，不等于不同来源数。RAW风格原审计的2项HTTP日志保全失败与手动加强首次98项审计schema失败均保留原记录，不能改说历次全部通过。
 
@@ -42,14 +42,14 @@
 
 - freeze SHA-256：`4aa422e3acecc5a2a69d2bc2fab079d0d7a8ec3babae8ab834e01c7067c691b4`
 - run_receipt SHA-256：`e77c0f933f43cf883e559278288f323af0b01a57c34e04d9ed849173d8856f3b`
-- [实图对比图](artifacts/experiments/style_recipe_v4_wb/results_preview.png)、[数值审计](artifacts/experiments/style_recipe_v4_wb/independent_native_audit.json)、[两位助理评审](artifacts/experiments/style_recipe_v4_wb/independent_visual_review.json)
+- [实图对比图](../../artifacts/experiments/style_recipe_v4_wb/results_preview.png)、[数值审计](../../artifacts/experiments/style_recipe_v4_wb/independent_native_audit.json)、[两位助理评审](../../artifacts/experiments/style_recipe_v4_wb/independent_visual_review.json)
 
 ## 未完成与下次起点
 
-1. **最终画廊复检仍未完成。** 初版实际浏览器已核8项筛选、16张512裁切按512显示、全图切换和3040×2014 native PNG。补入第二助理意见及报告链接后，临时服务退出，浏览器安全策略拦截内部连接错误页；已恢复127.0.0.1:8772服务，但最终页面复检、最终截图和Deliverable确认未完成。本次没有重验，当前浏览器URL不能替代完整验收。以[browser_acceptance.json](artifacts/experiments/style_recipe_v4_wb/browser_acceptance.json)为准。
-2. **后续颜色分支只是设计，没有实现。** 助理推荐独立手动显示sRGB校色，保留气氛为默认，冷暖与绿／洋红分开，可选人指定希望中性的区域。不要放宽现有自动WB阈值来强迫改图，不称为物理Kelvin或RAW白平衡。具体见[NEXT_STEP.zh-CN.md](artifacts/experiments/style_recipe_v4_wb/NEXT_STEP.zh-CN.md)。
+1. **最终画廊复检仍未完成。** 初版实际浏览器已核8项筛选、16张512裁切按512显示、全图切换和3040×2014 native PNG。补入第二助理意见及报告链接后，临时服务退出，浏览器安全策略拦截内部连接错误页；已恢复127.0.0.1:8772服务，但最终页面复检、最终截图和Deliverable确认未完成。本次没有重验，当前浏览器URL不能替代完整验收。以[browser_acceptance.json](../../artifacts/experiments/style_recipe_v4_wb/browser_acceptance.json)为准。
+2. **后续颜色分支只是设计，没有实现。** 助理推荐独立手动显示sRGB校色，保留气氛为默认，冷暖与绿／洋红分开，可选人指定希望中性的区域。不要放宽现有自动WB阈值来强迫改图，不称为物理Kelvin或RAW白平衡。具体见[NEXT_STEP.zh-CN.md](../../artifacts/experiments/style_recipe_v4_wb/NEXT_STEP.zh-CN.md)。
 3. **混光及主体问题仍开放。** 全局校色不能保证同时改善a3663人物和背景；区域控制需另行指定、冻结和验证。暗脸、噪声、真实照明／意图判断没有解决，不把手动工具收益写成自动成功。
-4. 恢复工作时先读本检查点、[结果总入口](STYLE_RESULTS.zh-CN.md)、[主计划](SHOTSENSE_MASTER_PLAN.md)及WB报告。新候选先明确范围／参数／强度和测试，单独冻结再运行；保留本轮失败和所有旧冻结成品，不覆盖重渲染。新分组／未见样本和真实用户偏好验收尚未完成。
+4. 恢复工作时先读本检查点、[结果总入口](STYLE_RESULTS.zh-CN.md)、[主计划](../../SHOTSENSE_MASTER_PLAN.md)及WB报告。新候选先明确范围／参数／强度和测试，单独冻结再运行；保留本轮失败和所有旧冻结成品，不覆盖重渲染。新分组／未见样本和真实用户偏好验收尚未完成。
 
 上述实验和“先记录”检查点没有修改生产默认、RAW显影、训练数据／split、模型或依赖，当时未进行Git提交／推送。工作区原有未提交修改需保留。FiveK逐图许可对应尚未核实，现有WB模型为CC BY-NC-SA 4.0，仅按既有本地研究范围使用。
 

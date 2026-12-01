@@ -2,7 +2,7 @@
 
 本地照片调整原型：上传照片、对比修改前后效果，并导出原分辨率结果。项目同时保留独立的明暗、偏色和胶片配色研究，用实图决定哪些改良值得继续。
 
-[English](README.md) · [最新实图与结论](STYLE_RESULTS.zh-CN.md) · [进度检查点](STYLE_CHECKPOINT.zh-CN.md)
+[English](README.md) · [最新实图与结论](docs/status/STYLE_RESULTS.zh-CN.md) · [进度检查点](docs/status/STYLE_CHECKPOINT.zh-CN.md)
 
 ## 当前进度
 
@@ -47,7 +47,7 @@
 
 ![冷雾湖景：纯白平衡使原有冷调气氛减弱](docs/readme-assets/wb-mood-cost.jpg)
 
-这4张README轻量对比图随文档提供，只把保存的预览等比排版，没有再次调色、锐化或运行模型。原尺寸PNG和同坐标512像素局部仍保留在本地工作目录；[实验报告](STYLE_RESULTS.zh-CN.md)记录对应路径、哈希及其他正负例。[图片来源、精确路线、哈希与许可](docs/readme-assets/SOURCES.md)随图提供。
+这4张README轻量对比图随文档提供，只把保存的预览等比排版，没有再次调色、锐化或运行模型。原尺寸PNG和同坐标512像素局部仍保留在本地工作目录；[实验报告](docs/status/STYLE_RESULTS.zh-CN.md)记录对应路径、哈希及其他正负例。[图片来源、精确路线、哈希与许可](docs/readme-assets/SOURCES.md)随图提供。
 
 ## 实图前端工作台
 
@@ -79,7 +79,7 @@ SHOTSENSE_DEVICE=cpu scripts/run_ubuntu.sh
 
 **新建环境**时先核对[依赖锁](requirements.lock.txt)、本地迁移清单及`scripts/setup_ubuntu.sh`。Linux脚本保持Python 3.9和已有依赖锁，可选CPU或明确的`cu128` Torch版本，拒绝覆盖已有`venv`；末尾执行完整迁移／模型检查，因此需要相应本地资产，不是干净clone后的无条件一键安装。不要把Mac虚拟环境直接复制到Linux使用，也无需为本次README更新升级依赖。
 
-4张README排版图和许可说明放在`docs/readme-assets/`中随文档提供；原始数据、外部调色／识别／WB模型、LUT和完整实验图片没有随Git检查点打包。部分运行代码／启动脚本仍是工作区未提交修改；新检出不能当成完整工作环境，需结合`git status`、[检查点中的Git范围](STYLE_CHECKPOINT.zh-CN.md)及迁移清单确认。默认渲染照片流程的固定调色资产由`scripts/prepare_adaptive_lut.py`准备；其他可选模型有各自的准备步骤。迁移说明记录历史环境，最新风格结论以上面的实图报告为准。
+4张README排版图和许可说明放在`docs/readme-assets/`中随文档提供；原始数据、外部调色／识别／WB模型、LUT和完整实验图片没有随Git检查点打包。部分运行代码／启动脚本仍是工作区未提交修改；新检出不能当成完整工作环境，需结合`git status`、[检查点中的Git范围](docs/status/STYLE_CHECKPOINT.zh-CN.md)及迁移清单确认。默认渲染照片流程的固定调色资产由`scripts/prepare_adaptive_lut.py`准备；其他可选模型有各自的准备步骤。迁移说明记录历史环境，最新风格结论以上面的实图报告为准。
 
 ## 功能与边界
 
@@ -113,7 +113,7 @@ SHOTSENSE_DEVICE=cpu scripts/run_ubuntu.sh
 venv/bin/python -m src.inference path/to/input.dng --output result.json --preview input.jpg
 ```
 
-参数预测不等于还原专家完整成片。标签提取、预处理和训练需要本地数据、只读Catalog、匹配的处理版本及固定split。全量测试还依赖本地资产和平台二进制；这次文档修订没有新跑全项目测试，也不把历史测试数当作当前全部通过。见[模型验收](artifacts/model/ACCEPTANCE.md)、[模型路线](MODEL_IMPROVEMENT_PLAN.md)与[主计划](SHOTSENSE_MASTER_PLAN.md)。
+参数预测不等于还原专家完整成片。标签提取、预处理和训练需要本地数据、只读Catalog、匹配的处理版本及固定split。全量测试还依赖本地资产和平台二进制；这次文档修订没有新跑全项目测试，也不把历史测试数当作当前全部通过。见[模型验收](artifacts/model/ACCEPTANCE.md)、[模型路线](docs/plans/MODEL_IMPROVEMENT_PLAN.md)与[主计划](SHOTSENSE_MASTER_PLAN.md)。
 
 ## 目录入口
 
@@ -122,10 +122,11 @@ venv/bin/python -m src.inference path/to/input.dng --output result.json --previe
 | `app/`、`src/` | Streamlit界面、图像处理、参数推理 |
 | `scripts/`、`tests/` | 准备工具与功能检查 |
 | `docs/readme-assets/` | 轻量实图对比、来源和完整许可 |
+| [`docs/`](docs/README.md) | 计划、研究、当前状态与交接材料，先看索引 |
 | `artifacts/experiments/` | 协议、冻结、报告、回执、评审与本地输出 |
 | `data/` | 本地RAW、Catalog、缓存和外部模型，Git忽略 |
-| [STYLE_RESULTS.zh-CN.md](STYLE_RESULTS.zh-CN.md) | 当前全部实图对照和方案结论 |
-| [STYLE_CHECKPOINT.zh-CN.md](STYLE_CHECKPOINT.zh-CN.md) | 续接位置、未完成项和Git范围 |
+| [STYLE_RESULTS.zh-CN.md](docs/status/STYLE_RESULTS.zh-CN.md) | 当前全部实图对照和方案结论 |
+| [STYLE_CHECKPOINT.zh-CN.md](docs/status/STYLE_CHECKPOINT.zh-CN.md) | 续接位置、未完成项和Git范围 |
 
 ## 图片与第三方来源
 

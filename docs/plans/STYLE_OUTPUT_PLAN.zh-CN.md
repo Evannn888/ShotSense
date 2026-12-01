@@ -2,7 +2,7 @@
 
 日期：2026-10-22。本文是新一轮研究和候选方案，尚未实施新算法、下载 LUT 或完成效果比较。目标是照片的色彩与光影风格，不是页面视觉改版。
 
-同日深入复核已完成，改良/重建边界与实际合成诊断见 `STYLE_ARCHITECTURE_REVIEW.zh-CN.md`。结论是保留工程底座，局部重建可插拔风格与推荐层。本页原先对端点合成顺序的描述已按源码纠正；修正前副本保存在 `artifacts/research/style_architecture_2026-10-22/`。
+同日深入复核已完成，改良/重建边界与实际合成诊断见 `docs/research/STYLE_ARCHITECTURE_REVIEW.zh-CN.md`。结论是保留工程底座，局部重建可插拔风格与推荐层。本页原先对端点合成顺序的描述已按源码纠正；修正前副本保存在 `artifacts/research/style_architecture_2026-10-22/`。
 
 ## 1. 决策
 

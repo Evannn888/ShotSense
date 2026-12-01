@@ -2,7 +2,7 @@
 
 Local photo adjustment with before/after comparison and original-resolution export. The project combines a working Streamlit prototype with separate experiments on tone, color correction and film-like palettes.
 
-[中文说明](README.zh-CN.md) · [Current results](STYLE_RESULTS.zh-CN.md) · [Progress checkpoint](STYLE_CHECKPOINT.zh-CN.md)
+[中文说明](README.zh-CN.md) · [Current results](docs/status/STYLE_RESULTS.zh-CN.md) · [Progress checkpoint](docs/status/STYLE_CHECKPOINT.zh-CN.md)
 
 ## Current status
 
@@ -47,7 +47,7 @@ Left: fixed RAW base. Right: the existing WB-only candidate. Blue-gray fog becom
 
 ![Cold fog: the WB-only candidate weakens the original cool atmosphere](docs/readme-assets/wb-mood-cost.jpg)
 
-These four lightweight README images are included with the documentation. They are layouts of saved previews, with no additional color adjustment, sharpening or photo inference. Full-resolution outputs and same-coordinate 512-pixel crops remain in the prepared local workspace; the [experiment reports](STYLE_RESULTS.zh-CN.md) record their paths, hashes and negative cases. See [image sources, exact routes, hashes and licenses](docs/readme-assets/SOURCES.md).
+These four lightweight README images are included with the documentation. They are layouts of saved previews, with no additional color adjustment, sharpening or photo inference. Full-resolution outputs and same-coordinate 512-pixel crops remain in the prepared local workspace; the [experiment reports](docs/status/STYLE_RESULTS.zh-CN.md) record their paths, hashes and negative cases. See [image sources, exact routes, hashes and licenses](docs/readme-assets/SOURCES.md).
 
 ## Saved-photo frontend workspace
 
@@ -79,7 +79,7 @@ SHOTSENSE_DEVICE=cpu scripts/run_ubuntu.sh
 
 For a **new environment**, inspect the [dependency lock](requirements.lock.txt), the locally retained handoff manifest and `scripts/setup_ubuntu.sh` before running setup. The Linux setup uses Python 3.9 and the existing dependency lock, supports CPU or the explicit `cu128` Torch build, and refuses to overwrite an existing `venv`. It finishes with a full handoff/model check that requires local assets, so it is not an unconditional fresh-clone installer. The default rendered-photo LUT assets are prepared with `scripts/prepare_adaptive_lut.py`. Preserve the experiment environment rather than copying a Mac virtual environment to Linux or upgrading dependencies for this documentation change.
 
-A fresh Git checkout is not a complete copy of this prepared workstation. The four README comparison images and their license notices are provided under `docs/readme-assets/`; the full dataset, external adjustment/recognition/WB models, LUT assets and full experiment images stay local. Some runtime/setup changes are still uncommitted; check `git status` and the [checkpoint's Git scope](STYLE_CHECKPOINT.zh-CN.md) before treating a checkout as a complete runtime release. The locally retained migration notes describe a historical transfer; newer style results are linked above.
+A fresh Git checkout is not a complete copy of this prepared workstation. The four README comparison images and their license notices are provided under `docs/readme-assets/`; the full dataset, external adjustment/recognition/WB models, LUT assets and full experiment images stay local. Some runtime/setup changes are still uncommitted; check `git status` and the [checkpoint's Git scope](docs/status/STYLE_CHECKPOINT.zh-CN.md) before treating a checkout as a complete runtime release. The locally retained migration notes describe a historical transfer; newer style results are linked above.
 
 ## Application behavior and limits
 
@@ -115,7 +115,7 @@ The separate recommender combines EfficientNet-B0 semantic features with 132-dim
 venv/bin/python -m src.inference path/to/input.dng --output result.json --preview input.jpg
 ```
 
-This is parameter research, not a way to reproduce an expert's full rendering. Catalog extraction, preprocessing and training require the locally retained dataset, read-only Catalog, matching processing versions and fixed splits. Full test-suite results depend on these assets and platform-specific binaries; no new full-suite pass is claimed for this README revision. See [model acceptance](artifacts/model/ACCEPTANCE.md), [model roadmap](MODEL_IMPROVEMENT_PLAN.md) and the [master plan](SHOTSENSE_MASTER_PLAN.md).
+This is parameter research, not a way to reproduce an expert's full rendering. Catalog extraction, preprocessing and training require the locally retained dataset, read-only Catalog, matching processing versions and fixed splits. Full test-suite results depend on these assets and platform-specific binaries; no new full-suite pass is claimed for this README revision. See [model acceptance](artifacts/model/ACCEPTANCE.md), [model roadmap](docs/plans/MODEL_IMPROVEMENT_PLAN.md) and the [master plan](SHOTSENSE_MASTER_PLAN.md).
 
 ## Project map
 
@@ -124,10 +124,11 @@ This is parameter research, not a way to reproduce an expert's full rendering. C
 | `app/`, `src/` | Streamlit interface, image processing and parameter inference |
 | `scripts/`, `tests/` | Preparation tools and functional checks |
 | `docs/readme-assets/` | Lightweight, source-bound before/after examples and license notices |
+| [`docs/`](docs/README.md) | Plans, research notes, current status and handoff notes; start with the index |
 | `artifacts/experiments/` | Frozen protocols, reports, receipts, reviews and locally retained outputs |
 | `data/` | Local RAWs, Catalog, caches and external model assets; excluded from Git |
-| [STYLE_RESULTS.zh-CN.md](STYLE_RESULTS.zh-CN.md) | Current visual comparisons and decisions |
-| [STYLE_CHECKPOINT.zh-CN.md](STYLE_CHECKPOINT.zh-CN.md) | Resume point, known limitations and Git checkpoint scope |
+| [STYLE_RESULTS.zh-CN.md](docs/status/STYLE_RESULTS.zh-CN.md) | Current visual comparisons and decisions |
+| [STYLE_CHECKPOINT.zh-CN.md](docs/status/STYLE_CHECKPOINT.zh-CN.md) | Resume point, known limitations and Git checkpoint scope |
 
 ## Image and model provenance
 

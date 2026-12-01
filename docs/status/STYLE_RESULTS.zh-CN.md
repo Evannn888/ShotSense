@@ -1,6 +1,6 @@
 # ShotSense 出片改良：2026-10-23 实图结果入口
 
-当前续接记录：[STYLE_CHECKPOINT.zh-CN.md](STYLE_CHECKPOINT.zh-CN.md)。最新新增[实图前端工作台](frontend/README.md)：[本地打开](http://127.0.0.1:8773/)，12张既有开发照片、每张9个保存版本，支持明暗／配色选择、滑动对比、原生局部与下载。独立2,991项检查及实际浏览器、桌面／窄屏复审通过；[交付记录](artifacts/experiments/frontend_output_v1/REPORT.zh-CN.md)。这次是展示与导出界面，没有开始下一轮颜色候选或改变自动默认。
+当前续接记录：[STYLE_CHECKPOINT.zh-CN.md](STYLE_CHECKPOINT.zh-CN.md)。最新新增[实图前端工作台](../../frontend/README.md)：[本地打开](http://127.0.0.1:8773/)，12张既有开发照片、每张9个保存版本，支持明暗／配色选择、滑动对比、原生局部与下载。独立2,991项检查及实际浏览器、桌面／窄屏复审通过；[交付记录](../../artifacts/experiments/frontend_output_v1/REPORT.zh-CN.md)。这次是展示与导出界面，没有开始下一轮颜色候选或改变自动默认。
 
 本轮选择继续改良。保留输入、RAW基础显影、色彩管理、缓存与原尺寸输出，明确拆开明暗基础和风格。保留Portra40070暖人像、Fuji400H70柔和日常、现有青橙70冷调三条候选；原图/只调明暗/氛围模式也保留。加强明暗只适合用户明确选择，尚不接入自动默认。最新纯WB诊断没有显示可靠收益，暂不接入自动出片。
 
@@ -10,17 +10,17 @@
 
 | 对照 | 内容 | 本地页面 | 结果报告 |
 |---|---|---|---|
-| 原始风格筛选 | 24RAW×16路线，384native | [现有风格与六套LUT](http://127.0.0.1:8768/index.html) | [RAW风格报告](artifacts/experiments/style_lut_comparison_v3_raw/REPORT.zh-CN.md) |
-| 温和明暗试验 | 24×13路线，312native | [自动/手动明暗与配色](http://127.0.0.1:8769/index.html) | [第一轮报告](artifacts/experiments/style_recipe_v1/REPORT.zh-CN.md) |
-| 场景限制 | 24×12路线，288native | [场景版](http://127.0.0.1:8770/index.html) | [场景版报告](artifacts/experiments/style_recipe_v2_scene/REPORT.zh-CN.md) |
-| 更明显的手动改善 | 12旧开发样本×12路线，144native | [手动加强实图墙](http://127.0.0.1:8771/index.html) | [手动加强报告](artifacts/experiments/style_recipe_v3_manual/REPORT.zh-CN.md) |
-| 偏色单变量诊断 | 8旧开发样本×2路线，16native；7完全相同 | [纯WB实图墙](http://127.0.0.1:8772/index.html) | [白平衡诊断报告](artifacts/experiments/style_recipe_v4_wb/REPORT.zh-CN.md) |
+| 原始风格筛选 | 24RAW×16路线，384native | [现有风格与六套LUT](http://127.0.0.1:8768/index.html) | [RAW风格报告](../../artifacts/experiments/style_lut_comparison_v3_raw/REPORT.zh-CN.md) |
+| 温和明暗试验 | 24×13路线，312native | [自动/手动明暗与配色](http://127.0.0.1:8769/index.html) | [第一轮报告](../../artifacts/experiments/style_recipe_v1/REPORT.zh-CN.md) |
+| 场景限制 | 24×12路线，288native | [场景版](http://127.0.0.1:8770/index.html) | [场景版报告](../../artifacts/experiments/style_recipe_v2_scene/REPORT.zh-CN.md) |
+| 更明显的手动改善 | 12旧开发样本×12路线，144native | [手动加强实图墙](http://127.0.0.1:8771/index.html) | [手动加强报告](../../artifacts/experiments/style_recipe_v3_manual/REPORT.zh-CN.md) |
+| 偏色单变量诊断 | 8旧开发样本×2路线，16native；7完全相同 | [纯WB实图墙](http://127.0.0.1:8772/index.html) | [白平衡诊断报告](../../artifacts/experiments/style_recipe_v4_wb/REPORT.zh-CN.md) |
 
 数量包含复用的旧对照，不是这么多不同来源，也不保证每路线的像素都不同。每页可筛场景、横向比较同一图、选择配色、打开同坐标512原生局部和完整尺寸PNG。页面切换展示已保存结果，不是上传后实时处理器。
 
 较有说服力的例子是a0133室内幼童、a0472逆光儿童和a0072亮窗室内；手动加强比第一轮更清楚。a1603车内人像虽更可辨认，但仍暗且噪声粗；a2009黄色酒店仍黄，烛光/夕照和本来好的风景不宜统一加强。收益与失败都保存在图墙里。
 
-最新WB实图中，黄色酒店与窗边混光人物依然未改变，唯一改色的a0903冷雾反而变暖、变灰。两位助理分别看图均更倾向该原片。这次数值执行正确但未通过视觉收益检查，因此没有继续组合WB与明暗／LUT。[直接看真实输出对比图](artifacts/experiments/style_recipe_v4_wb/results_preview.png)。
+最新WB实图中，黄色酒店与窗边混光人物依然未改变，唯一改色的a0903冷雾反而变暖、变灰。两位助理分别看图均更倾向该原片。这次数值执行正确但未通过视觉收益检查，因此没有继续组合WB与明暗／LUT。[直接看真实输出对比图](../../artifacts/experiments/style_recipe_v4_wb/results_preview.png)。
 
 ## 已验证与未解决
 
@@ -32,7 +32,7 @@ RAW风格原始9880-check审计保留2项由旧HTTP访问日志追加导致的�
 
 场景识别只在部分夜景/夕照上减少提亮，也会使暗脸更难读。手动加强确实多显示一些暗部，同时使原生噪点更可见。仅套风格仍可能加黄、青化肤色、重新压暗或增加单通道端点；没有去噪、锐化、细节生成、局部补光或高光重建。
 
-下一方向确定为独立手动颜色控制：保留气氛为默认，冷暖与绿／洋红分开，可选人指定希望中性的区域；混合光另做区域控制。它仍是设计决定，尚未实施新候选，见[后续范围](artifacts/experiments/style_recipe_v4_wb/NEXT_STEP.zh-CN.md)。不放宽现有自动WB门槛来强迫改图。任何自动候选需先冻结，再用新分组/未见样本及真实用户偏好验收；不得把本24张反复开发叫新测试。
+下一方向确定为独立手动颜色控制：保留气氛为默认，冷暖与绿／洋红分开，可选人指定希望中性的区域；混合光另做区域控制。它仍是设计决定，尚未实施新候选，见[后续范围](../../artifacts/experiments/style_recipe_v4_wb/NEXT_STEP.zh-CN.md)。不放宽现有自动WB门槛来强迫改图。任何自动候选需先冻结，再用新分组/未见样本及真实用户偏好验收；不得把本24张反复开发叫新测试。
 
 ## 本地重开与边界
 

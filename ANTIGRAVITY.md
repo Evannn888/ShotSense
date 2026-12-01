@@ -3,7 +3,7 @@
 This file defines the strict autonomous behavior rules for the agent working on the ShotSense project.
 
 ## Core Rules
-1. **Auto-Initialization**: At the beginning of every new conversation, the agent MUST automatically read the `SHOTSENSE_MASTER_PLAN.md` file located in the root directory to understand the project context, architecture, and current progress.
+1. **Auto-Initialization**: At the beginning of every new conversation, the agent MUST automatically read the `SHOTSENSE_MASTER_PLAN.md` file located in the root directory to understand the project context, architecture, and current progress. The pre-v4 plan, with every authorized-cycle protocol and the full Progress Log through 2026-11-30, is archived verbatim at `docs/archive/MASTER_PLAN_V3.1_2026-11-30.md`; consult it when a frozen experiment cites an older section.
 2. **Auto-Tracking**: Update `SHOTSENSE_MASTER_PLAN.md` after each task, marking only work actually completed and verified with `[x]`. A plan edit or prototype does not complete implementation or acceptance gates.
 3. **Progress Logging**: Following any task completion or major milestone, the agent MUST automatically append a new log entry to the `Progress Log` section at the bottom of `SHOTSENSE_MASTER_PLAN.md`, detailing the date and a brief summary of the completed work.
 4. **V3.1 Ground-Truth Protocol**: Follow the current contracts and gates in `SHOTSENSE_MASTER_PLAN.md`. Training labels must come from the official Catalog, never from a regression proxy over rendered images; the model itself learns supervised parameter regression. Use rawpy for deterministic DNG development and colour-science for verified RGB -> XYZ D50 -> Lab conversions. Document necessary architecture amendments in the plan before implementing them.
@@ -15,6 +15,7 @@ This file defines the strict autonomous behavior rules for the agent working on 
 8. **Label Integrity and Leakage**: Open the Catalog read-only. Require one nonempty record per source image/expert, match complete keys and apply only verified omitted-field defaults. Preserve source data and extraction snapshots while fixing parsing bugs. Never use expert-edited pixels or expert WB as inputs. Fit feature statistics only on training data; persist the image-level split and processing version.
 
 ## Environment Notes
+- **Current host (2026-11-30)**: Ubuntu with an RTX 5070 and a project venv on Python 3.9.25 (Torch 2.8.0+cu128); ONNX Runtime runs on CPU. The macOS RawTherapee 5.11 engine and the reference `.dylib` cannot run here. The notes below were recorded on the original macOS host.
 - **Python**: System Python 3.9.8 was observed on 2026-10-02. An isolated project venv and requirements.lock.txt have been verified with pip check; do not use the incompatible global OpenCV environment. Reuse torchvision EfficientNet-B0 without adding timm.
 - **CPU**: 8 cores. Pilot was verified with 1/2/6 workers and identical output; full preprocessing uses 6 workers (3.053 images/s, 2.75 GB peak RSS on the 20-image benchmark). Keep one worker for small Pilot runs. Expose --workers, limit nested library threads and support macOS spawn.
 - **colour-science API**: Use RGB_to_XYZ(img, colourspace=RGB_cs, illuminant=..., apply_cctf_decoding=False) with a verified linear-input colourspace. API equivalence does not verify gamma or whitepoint correctness.

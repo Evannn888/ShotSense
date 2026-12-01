@@ -19,7 +19,7 @@
 
 ## 2. 必须纠正上一版研究的一处判断
 
-上一版 `STYLE_OUTPUT_PLAN.zh-CN.md` 第 2 节对“端点混合”的描述不准确。现有 `src/film_style.py:381–408` 实际已经实现：
+上一版 `docs/plans/STYLE_OUTPUT_PLAN.zh-CN.md` 第 2 节对“端点混合”的描述不准确。现有 `src/film_style.py:381–408` 实际已经实现：
 
 ```
 B = round(S + t × (T - S))       # 原图与技术结果混合
